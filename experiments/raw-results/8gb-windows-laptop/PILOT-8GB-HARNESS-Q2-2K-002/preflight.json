@@ -1,0 +1,15 @@
+﻿{
+    "schemaVersion":  2,
+    "observedUtc":  "2026-11-29T15:54:18.6536855+00:00",
+    "availablePhysicalBytes":  1163624448,
+    "totalVisiblePhysicalBytes":  8301043712,
+    "osCaption":  "Microsoft Windows 11 Home",
+    "osVersion":  "10.0.22631",
+    "osBuildNumber":  "22631",
+    "deviceManufacturer":  "LENOVO",
+    "deviceModel":  "82QC",
+    "logicalProcessorCount":  8,
+    "processorNames":  [
+                           "12th Gen Intel(R) Core(TM) i3-1215U"
+                       ]
+}

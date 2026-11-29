@@ -22,6 +22,6 @@ Time to first text was 1.79 s and 3.92 s, with completion times of 5.14 s and 8.
 
 Both runs demonstrate that the observer captured fit decisions, prompt events and process samples on the target laptop. Sampled peaks can miss brief spikes; working set includes shared pages and is not total model memory. Neither pilot measures observer overhead. The cause of the repeated server starts and the precise meaning of the load-ready boundary need further investigation before comparing load times.
 
-The raw events, samples, session records and summaries are retained locally under the matching run IDs in `experiments/raw-results/8gb-windows-laptop/`; they are not included in this documentation-only change. Chat screenshots were supplied separately and are not present in those raw folders. Review and preserve them separately if they are needed for quality evidence.
+The original events, samples, session records and summaries are retained under the matching run IDs in `experiments/raw-results/8gb-windows-laptop/`, alongside the separately supplied chat screenshots. Checksums are recorded in `PILOT-HARNESS-SHA256SUMS.txt`. The screenshots show the completed conversations; no compatibility screenshots were supplied for these pilots.
 
 Before formal Q3/4K repetitions, assess observer overhead on the target laptop, review sampling coverage and agree fixed workload and prompt procedures. Keep blocked and incomplete results.

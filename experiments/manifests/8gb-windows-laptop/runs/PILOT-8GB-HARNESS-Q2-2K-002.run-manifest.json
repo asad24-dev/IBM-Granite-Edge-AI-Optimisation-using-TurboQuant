@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0",
+  "run_id": "PILOT-8GB-HARNESS-Q2-2K-002",
+  "status": "exploratory_tooling_pilot",
+  "device": "Lenovo 82QC, 8 GB Windows laptop",
+  "package_version": "1.0.5.2",
+  "model_sha256_from_app_event": "e60b313fc0ce2a0a2c3903f4399ac61fe1048c38f219bcbd9f7a708e168b8ead",
+  "independent_model_rehash_for_run": false,
+  "requested_context_tokens": 2048,
+  "runtime": "CPU", "key_cache": "F16", "value_cache": "F16",
+  "observations": {"fit_decision": "EstimatedCompatible", "fit_available_bytes": 3872538624, "prompt_first_text_ms": [1789.88, 3923.46], "prompt_completion_ms": [5140.57, 8404.17], "snapshot_count": 102, "sampling_mean_seconds": 1.365, "sampling_max_seconds": 1.883, "summary_issues": ["process_sample_unavailable"]},
+  "limitations": ["Observational workload; not a controlled matrix run.", "Sampled peaks may miss spikes; runtime context is the request, not independent native-state verification.", "Two load sequences occurred; full load readiness is unverified."],
+  "evidence_directory": "experiments/raw-results/8gb-windows-laptop/PILOT-8GB-HARNESS-Q2-2K-002/"
+}
