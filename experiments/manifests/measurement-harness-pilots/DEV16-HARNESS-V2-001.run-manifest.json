@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "campaign_id": "MEASUREMENT-HARNESS-DEVELOPMENT-PILOTS",
+  "run_id": "DEV16-HARNESS-V2-001",
+  "status": "chat-completed-observer-failed",
+  "purpose": "Development-laptop schema-v2 validation after harness hardening; retained as diagnostic evidence after the observer encountered a malformed unrelated Windows process row.",
+  "environment": {
+    "device": "ASUS Zenbook UX3402VA development laptop",
+    "total_visible_physical_bytes": 16780562432,
+    "fresh_restart": false,
+    "workload_profile": "dev16-normal-desktop-v1"
+  },
+  "package": {
+    "identity": "GraniteEdgeAI.Asad.Context2048Experiment",
+    "version": "1.0.5.2",
+    "architecture": "x64",
+    "installed_executable_sha256": "95776BAE3E8031752005B04AAB20E23F2BCBEDB70F813F7E5CF26C6FBAC1908B"
+  },
+  "provenance": {
+    "source_base_commit": "0427f6c2906d2c681d06b78314daf2563aa0c051",
+    "source_state": "Harness app and scripts had uncommitted experimental changes.",
+    "sampler_sha256": "184386F1B26A4ABA9855212658251737891F234232F48E0A64D771DA889B5D3C",
+    "model_sha256_from_app_event": "e60b313fc0ce2a0a2c3903f4399ac61fe1048c38f219bcbd9f7a708e168b8ead",
+    "independent_model_rehash_for_run": false
+  },
+  "configuration": {
+    "selected_context_tokens": 2048,
+    "runtime_context_requested_tokens": 2048,
+    "backend": "Cpu",
+    "key_cache": "F16",
+    "value_cache": "F16",
+    "prompt_suite_id": "processor-two-turn-v1",
+    "native_engine_context_independently_verified": false
+  },
+  "observations": {
+    "started_utc": "2026-11-29T11:43:53.4825325+00:00",
+    "preflight_available_bytes": 1731903488,
+    "fit_available_bytes": [1659072512, 1987985408, 2800758784, 3789844480],
+    "fit_decisions": ["NoEstimatedSafeConfiguration", "NoEstimatedSafeConfiguration", "NoEstimatedSafeConfiguration", "EstimatedCompatible"],
+    "hardware_inspection_count": 4,
+    "chat": "Two prompt acceptance, first-text and completion event sequences; screenshot shows the completed two-turn chat.",
+    "observer_status": "error:RuntimeException",
+    "observer_error_id": "nullToObjectInvalidCast_Measure-ProcessTree.ps1",
+    "event_count": 43,
+    "process_sample_rows": 154,
+    "successful_process_sample_rows": 149,
+    "snapshot_count": 133,
+    "mean_observed_cadence_seconds": 1.771,
+    "prompt_windows": [
+      { "prompt_id": 1, "first_text_ms": 1612.04, "completion_ms": 4152.16, "process_attribution": "server_not_observed" },
+      { "prompt_id": 2, "first_text_ms": 2822.14, "completion_ms": 4737.63, "process_attribution": "server_not_observed" }
+    ],
+    "summary_issues": ["monitor_not_completed_normally", "process_sample_unavailable", "prompt_server_not_observed"]
+  },
+  "interpretation": "The app emitter and chat completed, but the observer stopped before both prompt windows. This run validates blocked-fit event capture and exposes an observer defect; it is not valid prompt-window memory or CPU evidence.",
+  "resolution": "The sampler now ignores process rows without parseable process and parent IDs. A regression test covers the malformed-row case, and DEV16-HARNESS-V2-002 validates the correction.",
+  "evidence": {
+    "directory": "experiments/raw-results/measurement-harness-pilots/DEV16-HARNESS-V2-001/",
+    "checksums": "experiments/raw-results/measurement-harness-pilots/SHA256SUMS.txt",
+    "summary": "summary.json",
+    "events": "events.jsonl",
+    "samples": "samples.csv",
+    "screenshots": [{ "file": "two-turn-chat.png", "supports": "Completed two-turn llama.cpp CPU chat and five stored chats visible at capture time." }]
+  }
+}

@@ -1,0 +1,225 @@
+﻿{
+    "schemaVersion":  2,
+    "runId":  "DEV16-HARNESS-V2-001",
+    "ownerId":  "b3e03c8b-7a76-47b7-bd43-ff49b573e05f",
+    "contextTokens":  2048,
+    "workloadProfile":  "dev16-normal-desktop-v1",
+    "promptSuiteId":  "processor-two-turn-v1",
+    "eventCount":  43,
+    "processSampleRows":  154,
+    "successfulProcessSampleRows":  149,
+    "snapshotCount":  133,
+    "samplingCadenceSeconds":  {
+                                   "intervalCount":  132,
+                                   "minimumSeconds":  1.562,
+                                   "meanSeconds":  1.771,
+                                   "maximumSeconds":  1.935
+                               },
+    "sampledMinimumAvailableBytesWholeSession":  787808256,
+    "sampledTreeCpu":  {
+                           "sampledMeanCpuEquivalentPercent":  24.66,
+                           "sampledPeakCpuEquivalentPercent":  117.59,
+                           "definition":  "Sum of process CPU time divided by elapsed wall time; 100 percent equals one fully occupied logical processor and values can exceed 100."
+                       },
+    "sampledProcessPeaks":  [
+                                {
+                                    "pid":  "87032",
+                                    "processName":  "IBM_Granite_with_TurboQuant__Intel_",
+                                    "startUtc":  "2026-11-29T11:45:44.9592762+00:00",
+                                    "sampledPeakWorkingSetBytes":  379944960,
+                                    "sampledPeakPrivateBytes":  233447424,
+                                    "sampledPeakCpuEquivalentPercent":  68.11
+                                },
+                                {
+                                    "pid":  "69760",
+                                    "processName":  "GraniteEdgeAI.ModelInspection.Worker",
+                                    "startUtc":  "2026-11-29T11:45:59.0623837+00:00",
+                                    "sampledPeakWorkingSetBytes":  70168576,
+                                    "sampledPeakPrivateBytes":  38297600,
+                                    "sampledPeakCpuEquivalentPercent":  69.44
+                                },
+                                {
+                                    "pid":  "45756",
+                                    "processName":  "llmfit",
+                                    "startUtc":  "2026-11-29T11:48:08.5296442+00:00",
+                                    "sampledPeakWorkingSetBytes":  11804672,
+                                    "sampledPeakPrivateBytes":  5062656,
+                                    "sampledPeakCpuEquivalentPercent":  null
+                                },
+                                {
+                                    "pid":  "83016",
+                                    "processName":  "conhost",
+                                    "startUtc":  "2026-11-29T11:48:08.5330158+00:00",
+                                    "sampledPeakWorkingSetBytes":  7290880,
+                                    "sampledPeakPrivateBytes":  1200128,
+                                    "sampledPeakCpuEquivalentPercent":  null
+                                },
+                                {
+                                    "pid":  "6336",
+                                    "processName":  "GraniteEdgeAI.GgufRuntime.Worker",
+                                    "startUtc":  "2026-11-29T11:49:35.7922579+00:00",
+                                    "sampledPeakWorkingSetBytes":  35704832,
+                                    "sampledPeakPrivateBytes":  10424320,
+                                    "sampledPeakCpuEquivalentPercent":  1.92
+                                },
+                                {
+                                    "pid":  "78544",
+                                    "processName":  "GraniteEdgeAI.GgufRuntime.NativeAdapter",
+                                    "startUtc":  "2026-11-29T11:49:36.0036247+00:00",
+                                    "sampledPeakWorkingSetBytes":  35733504,
+                                    "sampledPeakPrivateBytes":  9768960,
+                                    "sampledPeakCpuEquivalentPercent":  0
+                                },
+                                {
+                                    "pid":  "49872",
+                                    "processName":  "conhost",
+                                    "startUtc":  "2026-11-29T11:49:36.0328683+00:00",
+                                    "sampledPeakWorkingSetBytes":  7303168,
+                                    "sampledPeakPrivateBytes":  1224704,
+                                    "sampledPeakCpuEquivalentPercent":  0
+                                },
+                                {
+                                    "pid":  "67300",
+                                    "processName":  "llama-server",
+                                    "startUtc":  "2026-11-29T11:49:36.1222158+00:00",
+                                    "sampledPeakWorkingSetBytes":  1376358400,
+                                    "sampledPeakPrivateBytes":  264998912,
+                                    "sampledPeakCpuEquivalentPercent":  0
+                                },
+                                {
+                                    "pid":  "66624",
+                                    "processName":  "conhost",
+                                    "startUtc":  "2026-11-29T11:49:36.1586506+00:00",
+                                    "sampledPeakWorkingSetBytes":  7299072,
+                                    "sampledPeakPrivateBytes":  1216512,
+                                    "sampledPeakCpuEquivalentPercent":  0
+                                }
+                            ],
+    "stageDurations":  [
+                           {
+                               "start":  "model_inspection_started",
+                               "end":  "model_inspection_finished",
+                               "milliseconds":  5811.91,
+                               "outcome":  "Completed"
+                           },
+                           {
+                               "start":  "hardware_inspection_started",
+                               "end":  "hardware_inspection_finished",
+                               "milliseconds":  3355.83,
+                               "outcome":  "CompletedWithWarnings"
+                           },
+                           {
+                               "start":  "hardware_inspection_started",
+                               "end":  "hardware_inspection_finished",
+                               "milliseconds":  1023.97,
+                               "outcome":  "CompletedWithWarnings"
+                           },
+                           {
+                               "start":  "hardware_inspection_started",
+                               "end":  "hardware_inspection_finished",
+                               "milliseconds":  841.05,
+                               "outcome":  "CompletedWithWarnings"
+                           },
+                           {
+                               "start":  "hardware_inspection_started",
+                               "end":  "hardware_inspection_finished",
+                               "milliseconds":  769.75,
+                               "outcome":  "CompletedWithWarnings"
+                           },
+                           {
+                               "start":  "fit_assessment_started",
+                               "end":  "fit_assessment_finished",
+                               "milliseconds":  59.01,
+                               "outcome":  "NoEstimatedSafeConfiguration"
+                           },
+                           {
+                               "start":  "fit_assessment_started",
+                               "end":  "fit_assessment_finished",
+                               "milliseconds":  13.04,
+                               "outcome":  "NoEstimatedSafeConfiguration"
+                           },
+                           {
+                               "start":  "fit_assessment_started",
+                               "end":  "fit_assessment_finished",
+                               "milliseconds":  15.29,
+                               "outcome":  "NoEstimatedSafeConfiguration"
+                           },
+                           {
+                               "start":  "fit_assessment_started",
+                               "end":  "fit_assessment_finished",
+                               "milliseconds":  14.72,
+                               "outcome":  "EstimatedCompatible"
+                           },
+                           {
+                               "start":  "model_load_started",
+                               "end":  "model_load_ready",
+                               "milliseconds":  1378.54,
+                               "outcome":  null
+                           },
+                           {
+                               "start":  "model_load_started",
+                               "end":  "model_load_ready",
+                               "milliseconds":  1002.57,
+                               "outcome":  null
+                           },
+                           {
+                               "start":  "model_load_started",
+                               "end":  "model_load_ready",
+                               "milliseconds":  1098.24,
+                               "outcome":  null
+                           },
+                           {
+                               "start":  "model_load_started",
+                               "end":  "model_load_ready",
+                               "milliseconds":  1116.65,
+                               "outcome":  null
+                           }
+                       ],
+    "promptMeasurements":  [
+                               {
+                                   "prompt":  1,
+                                   "timeToFirstTextMs":  1612.04,
+                                   "totalMs":  4152.16,
+                                   "terminalEvent":  "response_completed",
+                                   "processAttribution":  "server_not_observed",
+                                   "serverIdentities":  [
+
+                                                        ],
+                                   "serverProcessRows":  0,
+                                   "sampledMinimumAvailableBytes":  null,
+                                   "sampledPeakServerWorkingSetBytes":  null,
+                                   "sampledPeakServerPrivateBytes":  null,
+                                   "sampledPeakServerCpuEquivalentPercent":  null
+                               },
+                               {
+                                   "prompt":  2,
+                                   "timeToFirstTextMs":  2822.14,
+                                   "totalMs":  4737.63,
+                                   "terminalEvent":  "response_completed",
+                                   "processAttribution":  "server_not_observed",
+                                   "serverIdentities":  [
+
+                                                        ],
+                                   "serverProcessRows":  0,
+                                   "sampledMinimumAvailableBytes":  null,
+                                   "sampledPeakServerWorkingSetBytes":  null,
+                                   "sampledPeakServerPrivateBytes":  null,
+                                   "sampledPeakServerCpuEquivalentPercent":  null
+                               }
+                           ],
+    "monitorStatus":  "error:RuntimeException",
+    "appTerminationObservation":  null,
+    "loggingErrorPresent":  false,
+    "issues":  [
+                   "monitor_not_completed_normally",
+                   "process_sample_unavailable",
+                   "prompt_server_not_observed"
+               ],
+    "limitations":  [
+                        "Sampled peaks can miss short spikes.",
+                        "Runtime context is the requested configuration, not independent native-engine verification.",
+                        "Process CPU is sampled CPU-time usage; 100 percent equals one logical processor and values may exceed 100.",
+                        "Whole-session minimum available memory is not an inference-only measurement.",
+                        "Review missing or interrupted events before interpreting results."
+                    ]
+}
