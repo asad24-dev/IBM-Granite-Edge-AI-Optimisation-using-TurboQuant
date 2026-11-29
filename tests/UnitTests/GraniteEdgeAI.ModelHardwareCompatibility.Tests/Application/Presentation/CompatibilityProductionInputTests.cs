@@ -27,6 +27,52 @@ public sealed class CompatibilityProductionInputTests
     }
 
     [TestMethod]
+    public void ProposedExperimentProfile_AcceptsOnlyPinnedModelsAndBoundedContexts()
+    {
+        const string q2 = "e60b313fc0ce2a0a2c3903f4399ac61fe1048c38f219bcbd9f7a708e168b8ead";
+        const string q3 = "bb684177d546a2c6d3aec9cc591fc8fa75d9c16a27e798cbb2400fe52d9b7e29";
+        foreach (string model in new[] { q2, q3.ToUpperInvariant() })
+        {
+            Assert.AreEqual(2048, CompatibilityEngine.ExperimentalGgufContextCeiling(model, 2048));
+            Assert.AreEqual(4096, CompatibilityEngine.ExperimentalGgufContextCeiling(model, 4096));
+        }
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => CompatibilityEngine.ExperimentalGgufContextCeiling(q2, 1024));
+        Assert.ThrowsExactly<ArgumentException>(() => CompatibilityEngine.ExperimentalGgufContextCeiling(new string('a', 64), 2048));
+        Assert.ThrowsExactly<ArgumentException>(() => CompatibilityEngine.ExperimentalGgufContextCeiling(null, 4096));
+    }
+
+    [TestMethod]
+    public void ExperimentContext_CannotBeConfiguredAfterFirstUseOrReconfigured()
+    {
+        var usedBeforeConfiguration = new ExperimentalContextSelection();
+        Assert.AreEqual(-1, usedBeforeConfiguration.FreezeAndGet());
+        Assert.ThrowsExactly<InvalidOperationException>(() => usedBeforeConfiguration.Configure(2048));
+
+        foreach (int context in new[] { 2048, 4096 })
+        {
+            var configured = new ExperimentalContextSelection();
+            configured.Configure(context);
+            Assert.AreEqual(context, configured.FreezeAndGet());
+            Assert.ThrowsExactly<InvalidOperationException>(() => configured.Configure(context));
+        }
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => new ExperimentalContextSelection().Configure(1024));
+    }
+
+    [TestMethod]
+    [DataRow("e60b313fc0ce2a0a2c3903f4399ac61fe1048c38f219bcbd9f7a708e168b8ead", 2048)]
+    [DataRow("e60b313fc0ce2a0a2c3903f4399ac61fe1048c38f219bcbd9f7a708e168b8ead", 4096)]
+    [DataRow("bb684177d546a2c6d3aec9cc591fc8fa75d9c16a27e798cbb2400fe52d9b7e29", 2048)]
+    [DataRow("bb684177d546a2c6d3aec9cc591fc8fa75d9c16a27e798cbb2400fe52d9b7e29", 4096)]
+    public void FrozenExperimentContext_ResolvesEachMatrixConfiguration(string hash, int context)
+    {
+        var profile = new ExperimentalContextSelection();
+        profile.Configure(context);
+        Assert.AreEqual(context, CompatibilityEngine.GgufContextCeilingForModel(hash, profile));
+        Assert.AreEqual(context, CompatibilityEngine.GgufContextCeilingForModel(hash, profile));
+        Assert.ThrowsExactly<InvalidOperationException>(() => profile.Configure(context));
+    }
+
+    [TestMethod]
     public void ValidProductionInput_ReachesARealDecision()
     {
         CompatibilityScreenModel result = CompatibilityEngine.Run(ValidInput());
