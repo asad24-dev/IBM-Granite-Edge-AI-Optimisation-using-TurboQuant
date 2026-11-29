@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0",
+  "campaign_id": "MEASUREMENT-HARNESS-DEVELOPMENT-PILOTS",
+  "run_id": "DEV-HARNESS-PILOT-002",
+  "status": "chat-completed-observer-incomplete",
+  "purpose": "Retest observer after adding handling for an exited child process; not an 8 GB campaign run.",
+  "environment": { "device": "16 GB development laptop", "total_visible_physical_bytes": 16780562432, "fresh_restart": "not recorded" },
+  "package": { "identity": "GraniteEdgeAI.Asad.Context2048Experiment", "version": "1.0.5.2", "architecture": "x64", "signed_sha256": "A721E883C69C94ABB088D2AC67476A054F42F28C5D9F5F7E734C0C191EA75E4D" },
+  "provenance": { "source_base_commit": "0427f6c2906d2c681d06b78314daf2563aa0c051", "source_state": "Harness app and scripts had uncommitted changes. Exact script hashes per run were not captured.", "model_sha256_from_app_event": "e60b313fc0ce2a0a2c3903f4399ac61fe1048c38f219bcbd9f7a708e168b8ead", "independent_model_rehash_for_run": false },
+  "configuration": { "selected_context_tokens": 2048, "runtime_context_requested_tokens": 2048, "backend": "Cpu", "key_cache": "F16", "value_cache": "F16", "native_engine_context_independently_verified": false },
+  "observations": { "started_utc": "2026-11-28T16:47:02.6763799+00:00", "preflight_available_bytes": 4000104448, "fit_available_bytes": 3534491648, "fit_decision": "EstimatedCompatible", "hardware_inspection_outcome": "CompletedWithWarnings", "chat": "Two prompt acceptance and completion events; operator reported two responses.", "observer_status": "error:RuntimeException", "sample_rows": 74, "last_sample_utc": "2026-11-28T16:48:47.8213598+00:00", "first_prompt_accepted_utc": "2026-11-28T16:48:52.5609371+00:00", "server_observed_before_prompts": true },
+  "limitations": ["Observer stopped before both prompts; no full-chat inference-memory peak.", "The original diagnostic retained only the exception type, so its exact cause was not established.", "Multiple model load events were recorded; their purpose has not been established.", "Exact response content was not included in automatic telemetry."],
+  "evidence": { "directory": "experiments/raw-results/measurement-harness-pilots/DEV-HARNESS-PILOT-002/", "checksums": "experiments/raw-results/measurement-harness-pilots/SHA256SUMS.txt", "summary": "summary.json", "events": "events.jsonl", "samples": "samples.csv", "screenshots": [] }
+}
