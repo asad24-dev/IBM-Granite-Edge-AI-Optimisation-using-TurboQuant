@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0",
+  "run_id": "PILOT-8GB-HARNESS-Q2-2K-001",
+  "status": "exploratory_tooling_pilot",
+  "device": "Lenovo 82QC, 8 GB Windows laptop",
+  "package_version": "1.0.5.2",
+  "model_sha256_from_app_event": "e60b313fc0ce2a0a2c3903f4399ac61fe1048c38f219bcbd9f7a708e168b8ead",
+  "independent_model_rehash_for_run": false,
+  "requested_context_tokens": 2048,
+  "runtime": "CPU", "key_cache": "F16", "value_cache": "F16",
+  "observations": {"fit_decisions": ["NoEstimatedSafeConfiguration", "EstimatedCompatible"], "fit_available_bytes": [2206437376, 3584950272], "prompt_first_text_ms": [3798.68, 3811.59], "prompt_completion_ms": [11277.97, 8753.54], "sampling_mean_seconds": 1.467, "sampling_max_seconds": 4.707, "summary_issues": ["process_sample_unavailable"]},
+  "limitations": ["VS Code was closed between fit checks; second prompt differed from the planned wording.", "Sampled peaks may miss spikes; runtime context is the request, not independent native-state verification.", "Three load sequences occurred; full load readiness is unverified."],
+  "evidence_directory": "experiments/raw-results/8gb-windows-laptop/PILOT-8GB-HARNESS-Q2-2K-001/"
+}

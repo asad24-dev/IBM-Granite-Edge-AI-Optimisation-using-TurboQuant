@@ -1,0 +1,20 @@
+﻿{
+    "schemaVersion":  2,
+    "runId":  "PILOT-8GB-HARNESS-Q2-2K-002",
+    "ownerId":  "de9ea36c-ff1e-428b-a1d5-49d0622c806c",
+    "contextTokens":  2048,
+    "workloadProfile":  "observational-v1",
+    "promptSuiteId":  "student-baseline-v1",
+    "createdUtc":  "2026-11-29T15:54:18.8228955+00:00",
+    "monitorPid":  7032,
+    "monitorStartUtc":  "2026-11-29T15:54:18.9231275Z",
+    "packageVersion":  "1.0.5.2",
+    "packageFamilyName":  "GraniteEdgeAI.Asad.Context2048Experiment_mzyd3a5swg3k4",
+    "installedExecutableSha256":  "95776BAE3E8031752005B04AAB20E23F2BCBEDB70F813F7E5CF26C6FBAC1908B",
+    "harnessScriptSha256":  {
+                                "Experiment.ps1":  "C58853D932521295B5AE484B45ABC04131AEBFB2028694C94FE7CA6F89180166",
+                                "SessionOwnership.psm1":  "06010E40270CA023FEA3B9ABB8D59D2B330F79D34026EBF19004AA46134CA557",
+                                "Watch-Experiment.ps1":  "738D664CF7924FE9F1AA8A34CA420CE994575E7904D8133AB2FE30A1852C2CF6",
+                                "Measure-ProcessTree.ps1":  "3ECF642FD46F48D7258A3DD93E1BC8B799BE543ED6852A19E452B1A5EFCC0D1D"
+                            }
+}
