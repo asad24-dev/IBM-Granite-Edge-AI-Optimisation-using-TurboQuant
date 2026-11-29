@@ -95,9 +95,9 @@ public sealed class NativeProcessExitCodeAuthorityTests
         StringAssert.Contains(launcher, "attributeCount: 2");
         StringAssert.Contains(launcher, "ProcThreadAttributeJobList");
         StringAssert.Contains(launcher, "job.Handle");
-        StringAssert.DoesNotContain(launcher, "job.TryAssign(");
-        StringAssert.DoesNotContain(launcher, "CreateSuspended");
-        StringAssert.DoesNotContain(launcher, "ResumeThread(");
+        StringAssert.DoesNotContain(launcher, "job.TryAssign(", StringComparison.Ordinal);
+        StringAssert.DoesNotContain(launcher, "CreateSuspended", StringComparison.Ordinal);
+        StringAssert.DoesNotContain(launcher, "ResumeThread(", StringComparison.Ordinal);
     }
 
     private static string FindRepositoryRoot()
