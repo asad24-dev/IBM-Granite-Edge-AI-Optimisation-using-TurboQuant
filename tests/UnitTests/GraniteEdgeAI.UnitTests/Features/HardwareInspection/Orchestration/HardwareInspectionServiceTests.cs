@@ -134,7 +134,7 @@ public sealed class HardwareInspectionServiceTests
         {
             (clean, HardwareInspectionOutcome.Completed, (string?)null),
             (warning, HardwareInspectionOutcome.CompletedWithWarnings, (string?)null),
-            (failed, HardwareInspectionOutcome.Failed, "HI-EVIDENCE-UNRESOLVED"),
+            (failed, HardwareInspectionOutcome.Failed, "HI-MEMORY-UNRESOLVED"),
         })
         {
             using ToolLeaseFixture tools = new();
