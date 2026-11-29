@@ -204,7 +204,8 @@ public sealed class GgufCompatibilityInputProjectorTests
     {
         ModelDownloadCatalogEntry entry = PinnedGraniteModelCatalog.ForPreferenceBand(
             OptimizationPreferenceBand.MaximumEfficiency);
-        ModelInspectionExecutionResult terminal = PinnedDownloadTerminal(entry, kvHeadCount: 8, fileType: 10);
+        ModelInspectionExecutionResult terminal = PinnedDownloadTerminal(
+            entry, kvHeadCount: 8, fileType: 10, declaredContextLength: 1_048_576);
         Assert.IsTrue(GgufCompatibilityInputProjector.TryPrepare(
             ModelHandoff(terminal), terminal, HardwareRunId, HardwareHandoff(),
             out PreparedGgufCompatibilityInput? prepared));
