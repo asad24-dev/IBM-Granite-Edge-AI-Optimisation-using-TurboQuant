@@ -1,0 +1,5 @@
+# Preserve captured evidence byte-for-byte, including its original line endings.
+*.json -text whitespace=-trailing-space
+*.jsonl -text whitespace=-trailing-space
+*.csv -text whitespace=-trailing-space
+*.png -text

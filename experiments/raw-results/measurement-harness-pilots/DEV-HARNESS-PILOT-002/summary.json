@@ -1,0 +1,141 @@
+﻿{
+    "schemaVersion":  1,
+    "runId":  "DEV-HARNESS-PILOT-002",
+    "ownerId":  "8b2f8e98-1fb8-466b-9806-5a09b17557c9",
+    "contextTokens":  2048,
+    "eventCount":  29,
+    "sampleRows":  74,
+    "sampledMinimumAvailableBytes":  1755152384,
+    "sampledProcessPeaks":  [
+                                {
+                                    "pid":  "47088",
+                                    "processName":  "IBM_Granite_with_TurboQuant__Intel_",
+                                    "startUtc":  "2026-11-28T16:47:12.9067885+00:00",
+                                    "sampledPeakWorkingSetBytes":  349491200,
+                                    "sampledPeakPrivateBytes":  203988992
+                                },
+                                {
+                                    "pid":  "49860",
+                                    "processName":  "GraniteEdgeAI.ModelInspection.Worker",
+                                    "startUtc":  "2026-11-28T16:47:54.3422863+00:00",
+                                    "sampledPeakWorkingSetBytes":  53575680,
+                                    "sampledPeakPrivateBytes":  23379968
+                                },
+                                {
+                                    "pid":  "32184",
+                                    "processName":  "GraniteEdgeAI.GgufRuntime.Worker",
+                                    "startUtc":  "2026-11-28T16:48:42.9620971+00:00",
+                                    "sampledPeakWorkingSetBytes":  35762176,
+                                    "sampledPeakPrivateBytes":  10506240
+                                },
+                                {
+                                    "pid":  "43260",
+                                    "processName":  "GraniteEdgeAI.GgufRuntime.NativeAdapter",
+                                    "startUtc":  "2026-11-28T16:48:43.0915965+00:00",
+                                    "sampledPeakWorkingSetBytes":  35864576,
+                                    "sampledPeakPrivateBytes":  9805824
+                                },
+                                {
+                                    "pid":  "55728",
+                                    "processName":  "conhost",
+                                    "startUtc":  "2026-11-28T16:48:43.1033437+00:00",
+                                    "sampledPeakWorkingSetBytes":  7512064,
+                                    "sampledPeakPrivateBytes":  1204224
+                                },
+                                {
+                                    "pid":  "58056",
+                                    "processName":  "llama-server",
+                                    "startUtc":  "2026-11-28T16:48:43.1805051+00:00",
+                                    "sampledPeakWorkingSetBytes":  1376718848,
+                                    "sampledPeakPrivateBytes":  265383936
+                                },
+                                {
+                                    "pid":  "57076",
+                                    "processName":  "conhost",
+                                    "startUtc":  "2026-11-28T16:48:43.2329001+00:00",
+                                    "sampledPeakWorkingSetBytes":  7516160,
+                                    "sampledPeakPrivateBytes":  1204224
+                                }
+                            ],
+    "stageDurations":  [
+                           {
+                               "start":  "model_inspection_started",
+                               "end":  "model_inspection_finished",
+                               "milliseconds":  2745.08,
+                               "outcome":  "Completed"
+                           },
+                           {
+                               "start":  "hardware_inspection_started",
+                               "end":  "hardware_inspection_finished",
+                               "milliseconds":  1067.2,
+                               "outcome":  "CompletedWithWarnings"
+                           },
+                           {
+                               "start":  "fit_assessment_started",
+                               "end":  "fit_assessment_finished",
+                               "milliseconds":  57.56,
+                               "outcome":  "EstimatedCompatible"
+                           },
+                           {
+                               "start":  "model_load_started",
+                               "end":  "model_load_ready",
+                               "milliseconds":  1468.83,
+                               "outcome":  null
+                           },
+                           {
+                               "start":  "model_load_started",
+                               "end":  "model_load_ready",
+                               "milliseconds":  1138.81,
+                               "outcome":  null
+                           },
+                           {
+                               "start":  "model_load_started",
+                               "end":  "model_load_ready",
+                               "milliseconds":  1142.52,
+                               "outcome":  null
+                           },
+                           {
+                               "start":  "model_load_started",
+                               "end":  "model_load_ready",
+                               "milliseconds":  1134.98,
+                               "outcome":  null
+                           },
+                           {
+                               "start":  "model_load_started",
+                               "end":  "model_load_ready",
+                               "milliseconds":  1108.91,
+                               "outcome":  null
+                           },
+                           {
+                               "start":  "model_load_started",
+                               "end":  "model_load_ready",
+                               "milliseconds":  1119.29,
+                               "outcome":  null
+                           }
+                       ],
+    "promptDurations":  [
+                            {
+                                "prompt":  1,
+                                "timeToFirstTextMs":  1515.98,
+                                "totalMs":  4227.76,
+                                "terminalEvent":  "response_completed"
+                            },
+                            {
+                                "prompt":  2,
+                                "timeToFirstTextMs":  1785.12,
+                                "totalMs":  3583.92,
+                                "terminalEvent":  "response_completed"
+                            }
+                        ],
+    "monitorStatus":  "error:RuntimeException",
+    "loggingErrorPresent":  false,
+    "issues":  [
+                   "monitor_not_completed_normally",
+                   "process_sample_unavailable"
+               ],
+    "limitations":  [
+                        "Sampled peaks can miss short spikes.",
+                        "Runtime context is the requested configuration, not independent native-engine verification.",
+                        "Review missing or interrupted events before interpreting results."
+                    ]
+}

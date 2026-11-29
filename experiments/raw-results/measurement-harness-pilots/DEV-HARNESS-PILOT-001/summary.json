@@ -1,0 +1,100 @@
+﻿{
+    "schemaVersion":  1,
+    "runId":  "DEV-HARNESS-PILOT-001",
+    "ownerId":  "27f97729-34e1-4564-87e3-e296c7a10e64",
+    "contextTokens":  2048,
+    "eventCount":  31,
+    "sampleRows":  40,
+    "sampledMinimumAvailableBytes":  127123456,
+    "sampledProcessPeaks":  [
+                                {
+                                    "pid":  "84196",
+                                    "processName":  "IBM_Granite_with_TurboQuant__Intel_",
+                                    "startUtc":  "2026-11-28T16:38:38.7994823+00:00",
+                                    "sampledPeakWorkingSetBytes":  286703616,
+                                    "sampledPeakPrivateBytes":  144666624
+                                },
+                                {
+                                    "pid":  "85896",
+                                    "processName":  "GraniteEdgeAI.ModelInspection.Worker",
+                                    "startUtc":  "2026-11-28T16:40:11.9464807+00:00",
+                                    "sampledPeakWorkingSetBytes":  82612224,
+                                    "sampledPeakPrivateBytes":  51671040
+                                }
+                            ],
+    "stageDurations":  [
+                           {
+                               "start":  "model_inspection_started",
+                               "end":  "model_inspection_finished",
+                               "milliseconds":  6738.03,
+                               "outcome":  "Completed"
+                           },
+                           {
+                               "start":  "hardware_inspection_started",
+                               "end":  "hardware_inspection_finished",
+                               "milliseconds":  4439.93,
+                               "outcome":  "CompletedWithWarnings"
+                           },
+                           {
+                               "start":  "hardware_inspection_started",
+                               "end":  "hardware_inspection_finished",
+                               "milliseconds":  1557,
+                               "outcome":  "CompletedWithWarnings"
+                           },
+                           {
+                               "start":  "hardware_inspection_started",
+                               "end":  "hardware_inspection_finished",
+                               "milliseconds":  857.96,
+                               "outcome":  "CompletedWithWarnings"
+                           },
+                           {
+                               "start":  "fit_assessment_started",
+                               "end":  "fit_assessment_finished",
+                               "milliseconds":  57.44,
+                               "outcome":  "NoEstimatedSafeConfiguration"
+                           },
+                           {
+                               "start":  "fit_assessment_started",
+                               "end":  "fit_assessment_finished",
+                               "milliseconds":  15.96,
+                               "outcome":  "NoEstimatedSafeConfiguration"
+                           },
+                           {
+                               "start":  "fit_assessment_started",
+                               "end":  "fit_assessment_finished",
+                               "milliseconds":  13.35,
+                               "outcome":  "EstimatedCompatible"
+                           },
+                           {
+                               "start":  "model_load_started",
+                               "end":  "model_load_ready",
+                               "milliseconds":  1654.13,
+                               "outcome":  null
+                           }
+                       ],
+    "promptDurations":  [
+                            {
+                                "prompt":  1,
+                                "timeToFirstTextMs":  1597.07,
+                                "totalMs":  4422.16,
+                                "terminalEvent":  "response_completed"
+                            },
+                            {
+                                "prompt":  2,
+                                "timeToFirstTextMs":  1885.89,
+                                "totalMs":  3704.74,
+                                "terminalEvent":  "response_completed"
+                            }
+                        ],
+    "monitorStatus":  "error:ProcessCommandException",
+    "loggingErrorPresent":  false,
+    "issues":  [
+                   "monitor_not_completed_normally",
+                   "llama_server_not_observed_in_samples"
+               ],
+    "limitations":  [
+                        "Sampled peaks can miss short spikes.",
+                        "Runtime context is the requested configuration, not independent native-engine verification.",
+                        "Review missing or interrupted events before interpreting results."
+                    ]
+}

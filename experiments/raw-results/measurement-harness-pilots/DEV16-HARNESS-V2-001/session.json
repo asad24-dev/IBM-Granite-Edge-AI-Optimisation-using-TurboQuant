@@ -1,0 +1,20 @@
+﻿{
+    "schemaVersion":  2,
+    "runId":  "DEV16-HARNESS-V2-001",
+    "ownerId":  "b3e03c8b-7a76-47b7-bd43-ff49b573e05f",
+    "contextTokens":  2048,
+    "workloadProfile":  "dev16-normal-desktop-v1",
+    "promptSuiteId":  "processor-two-turn-v1",
+    "createdUtc":  "2026-11-29T11:43:53.4825325+00:00",
+    "monitorPid":  16856,
+    "monitorStartUtc":  "2026-11-29T11:43:53.9187143Z",
+    "packageVersion":  "1.0.5.2",
+    "packageFamilyName":  "GraniteEdgeAI.Asad.Context2048Experiment_mzyd3a5swg3k4",
+    "installedExecutableSha256":  "95776BAE3E8031752005B04AAB20E23F2BCBEDB70F813F7E5CF26C6FBAC1908B",
+    "harnessScriptSha256":  {
+                                "Experiment.ps1":  "481C04AE722BA6125D6B9B71B03511CA49488E653F5108E9C3ACE00E11D1B2C3",
+                                "SessionOwnership.psm1":  "3B2D79EC89EE15F152D6B861DF7081279C34459C679E144ACB3D05567341AB79",
+                                "Watch-Experiment.ps1":  "E6035F8CA36BE3FE6F428239A3A6A1A3A2E4FB30350D198118C6AEE1B1F2009B",
+                                "Measure-ProcessTree.ps1":  "184386F1B26A4ABA9855212658251737891F234232F48E0A64D771DA889B5D3C"
+                            }
+}

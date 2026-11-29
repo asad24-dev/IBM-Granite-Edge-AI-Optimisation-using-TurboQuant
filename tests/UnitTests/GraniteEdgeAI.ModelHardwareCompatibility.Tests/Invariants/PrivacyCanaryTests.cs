@@ -451,8 +451,9 @@ public sealed class PrivacyCanaryTests
         // The fact digest functions hash length-prefixed numeric/enumerated
         // facts and never return or retain source values, paths, or names
         "CompatibilityEngine.FreshResourcePolicyVersion",
-        // Fixed public model digest; contains no paths or user data.
+        // Fixed public model digests; contain no paths or user data.
         "CompatibilityEngine.ExperimentalModelSha256",
+        "CompatibilityEngine.ExperimentalQ3ModelSha256",
         "CompatibilityFactDigest.ComputeHardware",
         "CompatibilityFactDigest.ComputeModel",
         "CompatibilityFactDigest.Digest",

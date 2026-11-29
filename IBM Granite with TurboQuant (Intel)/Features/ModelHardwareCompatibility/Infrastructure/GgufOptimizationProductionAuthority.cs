@@ -164,6 +164,8 @@ internal sealed class GgufOptimizationProductionAuthority
             int maximumContext = Math.Min(declaredContext, 32768);
             int evaluatedContext = Math.Min(
                 CompatibilityEngine.GgufContextCeilingForModel(prepared.ModelSha256), declaredContext);
+            GraniteEdgeAI.Features.Measurement.ExperimentTelemetry.Record("model_fit_configuration",
+                contextTokens: evaluatedContext, modelSha256: prepared.ModelSha256);
             GgufRouteConfiguration currentConfiguration = current.GgufConfiguration!;
             if (saved is not null)
             {

@@ -1,0 +1,10 @@
+﻿{
+    "schemaVersion":  1,
+    "runId":  "DEV-HARNESS-PILOT-003",
+    "ownerId":  "80579662-ff0a-4ddc-8372-4a6038b4f492",
+    "contextTokens":  2048,
+    "createdUtc":  "2026-11-28T16:54:31.6816180+00:00",
+    "monitorPid":  75536,
+    "monitorStartUtc":  "2026-11-28T16:54:31.7053899Z",
+    "packageVersion":  "1.0.5.2"
+}

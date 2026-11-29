@@ -57,6 +57,13 @@ public sealed class GgufProtocolSerializerTests
     }
 
     [TestMethod]
+    public void TextDeltaRejectsEmptyText()
+    {
+        Assert.ThrowsExactly<ArgumentException>(() => new TextDeltaEvent(
+            GgufProtocolVersion.Current, RequestId, SessionId, 1, string.Empty));
+    }
+
+    [TestMethod]
     [DataRow(GgufCompletionReason.Stop)]
     [DataRow(GgufCompletionReason.Length)]
     public void ResponseCompletedRoundTripPreservesReason(

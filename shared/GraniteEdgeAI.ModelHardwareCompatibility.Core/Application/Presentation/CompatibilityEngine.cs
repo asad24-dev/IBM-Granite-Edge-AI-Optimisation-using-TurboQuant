@@ -31,11 +31,45 @@ public static class CompatibilityEngine
     public const int ExperimentalGgufContextCeilingTokens = 2048;
     private const string ExperimentalModelSha256 =
         "e60b313fc0ce2a0a2c3903f4399ac61fe1048c38f219bcbd9f7a708e168b8ead";
+    private const string ExperimentalQ3ModelSha256 =
+        "bb684177d546a2c6d3aec9cc591fc8fa75d9c16a27e798cbb2400fe52d9b7e29";
+
+    private static readonly ExperimentalContextSelection ExperimentContext = new();
+
+    // A process may opt in only once, before compatibility evaluation starts.
+    // This keeps the assessed context and subsequent admission bound together.
+    public static void ConfigureExperimentalGgufContext(int contextTokens)
+    {
+        ExperimentContext.Configure(contextTokens);
+    }
 
     public static int GgufContextCeilingForModel(string? modelSha256) =>
-        string.Equals(modelSha256, ExperimentalModelSha256, StringComparison.OrdinalIgnoreCase)
-            ? ExperimentalGgufContextCeilingTokens
-            : 4096;
+        GgufContextCeilingForModel(modelSha256, ExperimentContext);
+
+    internal static int GgufContextCeilingForModel(string? modelSha256, ExperimentalContextSelection selection)
+    {
+        ArgumentNullException.ThrowIfNull(selection);
+        int selected = selection.FreezeAndGet();
+        if (selected > 0 &&
+            (string.Equals(modelSha256, ExperimentalModelSha256, StringComparison.OrdinalIgnoreCase)
+            || string.Equals(modelSha256, ExperimentalQ3ModelSha256, StringComparison.OrdinalIgnoreCase)))
+            return ExperimentalGgufContextCeiling(modelSha256, selected);
+        return string.Equals(modelSha256, ExperimentalModelSha256, StringComparison.OrdinalIgnoreCase)
+            ? ExperimentalGgufContextCeilingTokens : 4096;
+    }
+
+    // This helper only resolves a proposed experiment profile. The caller must
+    // bind the result to the same inspection and launch authority; it does not
+    // change the existing production selection or bypass any admission checks.
+    public static int ExperimentalGgufContextCeiling(string? modelSha256, int contextTokens)
+    {
+        if (contextTokens is not (2048 or 4096))
+            throw new ArgumentOutOfRangeException(nameof(contextTokens));
+        if (!string.Equals(modelSha256, ExperimentalModelSha256, StringComparison.OrdinalIgnoreCase)
+            && !string.Equals(modelSha256, ExperimentalQ3ModelSha256, StringComparison.OrdinalIgnoreCase))
+            throw new ArgumentException("The experiment profile requires one of the pinned Q2 or Q3 models.", nameof(modelSha256));
+        return contextTokens;
+    }
 
     // Matches the approved Hardware Inspection dynamic-memory evidence policy.
     internal static readonly TimeSpan FreshResourceMaximumAge =
@@ -119,6 +153,7 @@ public static class CompatibilityEngine
     {
         ArgumentNullException.ThrowIfNull(input);
         ArgumentNullException.ThrowIfNull(timeProvider);
+        _ = ExperimentContext.FreezeAndGet();
 
 #if DEBUG
         GgufCompatibilityModelInput? debugGguf = input.CurrentModel.Gguf;

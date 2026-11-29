@@ -1,0 +1,15 @@
+﻿{
+    "schemaVersion":  2,
+    "observedUtc":  "2026-11-29T11:43:53.2905165+00:00",
+    "availablePhysicalBytes":  1755148288,
+    "totalVisiblePhysicalBytes":  16780562432,
+    "osCaption":  "Microsoft Windows 11 Home",
+    "osVersion":  "10.0.26300",
+    "osBuildNumber":  "26300",
+    "deviceManufacturer":  "ASUSTeK COMPUTER INC.",
+    "deviceModel":  "Zenbook UX3402VA_UX3402VA",
+    "logicalProcessorCount":  20,
+    "processorNames":  [
+                           "13th Gen Intel(R) Core(TM) i7-13700H"
+                       ]
+}

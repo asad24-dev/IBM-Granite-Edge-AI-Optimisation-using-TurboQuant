@@ -26,7 +26,10 @@ namespace GraniteEdgeAI
     /// </summary>
     public partial class App : Application
     {
-        public static MainWindow MainWindow = new();
+        // The experiment profile must be configured before creating the window:
+        // its initialization may start services that evaluate compatibility.
+        private static MainWindow? _mainWindow;
+        public static MainWindow MainWindow => _mainWindow ??= new MainWindow();
 
         /// <summary>
         /// Initializes the singleton application object.  This is the first line of authored code
@@ -35,6 +38,11 @@ namespace GraniteEdgeAI
         public App()
         {
             InitializeComponent();
+            if (Features.Measurement.ExperimentTelemetry.ContextTokens is int context)
+            {
+                ModelHardwareCompatibility.Core.Application.Presentation.CompatibilityEngine.ConfigureExperimentalGgufContext(context);
+                Features.Measurement.ExperimentTelemetry.Record("app_started", contextTokens: context);
+            }
         }
 
         /// <summary>

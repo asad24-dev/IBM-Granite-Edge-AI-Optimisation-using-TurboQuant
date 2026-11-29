@@ -204,7 +204,8 @@ public sealed class GgufCompatibilityInputProjectorTests
     {
         ModelDownloadCatalogEntry entry = PinnedGraniteModelCatalog.ForPreferenceBand(
             OptimizationPreferenceBand.MaximumEfficiency);
-        ModelInspectionExecutionResult terminal = PinnedDownloadTerminal(entry, kvHeadCount: 8, fileType: 10);
+        ModelInspectionExecutionResult terminal = PinnedDownloadTerminal(
+            entry, kvHeadCount: 8, fileType: 10, declaredContextLength: 1_048_576);
         Assert.IsTrue(GgufCompatibilityInputProjector.TryPrepare(
             ModelHandoff(terminal), terminal, HardwareRunId, HardwareHandoff(),
             out PreparedGgufCompatibilityInput? prepared));
@@ -215,7 +216,9 @@ public sealed class GgufCompatibilityInputProjectorTests
             CompatibilityFreshResourcesInput.Create(
                 CurrentlyAvailableMemory.FromBytes(21UL * 1024 * 1024 * 1024),
                 0, 500_000_000_000UL, now), new HashSet<string>(), now, CancellationToken.None);
-        Assert.AreEqual(CompatibilityScreenState.EstimatedCompatible, ample.Screen.State);
+        Assert.AreEqual(CompatibilityScreenState.EstimatedCompatible, ample.Screen.State,
+            $"Compatibility findings: {string.Join(", ", ample.Screen.Findings.Select(finding => finding.Code))}; " +
+            $"baseline exclusion: {ample.Screen.BaselineExclusionReason}");
         Assert.AreEqual(2_048, ample.Screen.CurrentSetup!.ContextTokens);
         Assert.AreEqual(2_048, CurrentPayload(authority).Gguf!.ContextSize);
 
