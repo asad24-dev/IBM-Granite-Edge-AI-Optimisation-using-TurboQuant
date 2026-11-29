@@ -4,6 +4,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using GraniteEdgeAI.ModelHardwareCompatibility.Core.Application.Presentation;
 using GraniteEdgeAI.Features.ApplicationComposition;
+using ExperimentTelemetry = GraniteEdgeAI.Features.Measurement.ExperimentTelemetry;
 
 namespace GraniteEdgeAI.Features.ModelHardwareCompatibility.Infrastructure;
 
@@ -43,10 +44,12 @@ internal sealed class CompatibilityEvaluationOrchestrator
     {
         ArgumentNullException.ThrowIfNull(optedInEvidence);
         ArgumentNullException.ThrowIfNull(evaluator);
+        ExperimentTelemetry.Record("fit_assessment_started");
         CompatibilityFreshResourcesInput? fresh =
             await CaptureFreshAsync(cancellationToken);
         if (fresh is null)
         {
+            ExperimentTelemetry.Record("fit_assessment_finished", outcome: "FreshResourcesUnavailable");
 #if DEBUG
             WriteCompatibilityDiagnostic(
                 "Granite.Compatibility branch=authority-fresh-resources-unavailable");
@@ -56,13 +59,16 @@ internal sealed class CompatibilityEvaluationOrchestrator
         }
 
         DateTimeOffset evaluatedAtUtc = _timeProvider.GetUtcNow();
-        return await Task.Run(
+        ExperimentTelemetry.Record("fit_resources_captured", availableBytes: fresh.AvailableSystemMemoryBytes);
+        CompatibilityEvaluation result = await Task.Run(
             () => evaluator(
                 fresh,
                 optedInEvidence,
                 evaluatedAtUtc,
                 cancellationToken),
             cancellationToken);
+        ExperimentTelemetry.Record("fit_assessment_finished", outcome: result.Screen.State.ToString());
+        return result;
     }
 
     internal async Task<CompatibilityScreenModel> EvaluateBoundAsync(
@@ -70,11 +76,13 @@ internal sealed class CompatibilityEvaluationOrchestrator
         CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(binder);
+        ExperimentTelemetry.Record("fit_assessment_started");
         CompatibilityFreshResourcesInput? fresh =
             await CaptureFreshAsync(cancellationToken);
         if (fresh is null ||
             !binder(fresh, out CompatibilityProductionInput? input))
         {
+            ExperimentTelemetry.Record("fit_assessment_finished", outcome: "InputUnavailable");
 #if DEBUG
             WriteCompatibilityDiagnostic(
                 $"Granite.Compatibility branch=bound-input-refused freshAvailable={fresh is not null}");
@@ -82,12 +90,15 @@ internal sealed class CompatibilityEvaluationOrchestrator
             return Fallback(cancellationToken);
         }
 
-        return await Task.Run(
+        ExperimentTelemetry.Record("fit_resources_captured", availableBytes: fresh.AvailableSystemMemoryBytes);
+        CompatibilityScreenModel result = await Task.Run(
             () => CompatibilityEngine.Run(
                 input!,
                 _timeProvider,
                 cancellationToken),
             cancellationToken);
+        ExperimentTelemetry.Record("fit_assessment_finished", outcome: result.State.ToString());
+        return result;
     }
 
     private async Task<CompatibilityFreshResourcesInput?> CaptureFreshAsync(

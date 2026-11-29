@@ -10,6 +10,7 @@ using GraniteEdgeAI.GgufRuntime.Contracts.Configuration;
 using GraniteEdgeAI.GgufRuntime.Contracts.Events;
 using GraniteEdgeAI.GgufRuntime.Contracts.Failures;
 using GraniteEdgeAI.GgufRuntime.WorkerClient;
+using ExperimentTelemetry = GraniteEdgeAI.Features.Measurement.ExperimentTelemetry;
 
 namespace GraniteEdgeAI.Features.GgufRuntime.Services;
 
@@ -45,13 +46,19 @@ internal sealed class GgufChatSessionAdapter : IGgufChatSession, IGgufChatTitleS
         {
             try
             {
-                return new RuntimeSession(await client.StartAsync(
+                ExperimentTelemetry.Record("model_load_started", contextTokens: configuration.ContextSize,
+                    modelSha256: configuration.ModelSha256, backend: configuration.Backend.ToString(),
+                    keyCache: configuration.KeyCacheType.ToString(), valueCache: configuration.ValueCacheType.ToString());
+                var runtime = await client.StartAsync(
                     configuration,
                     turns,
-                    cancellationToken).ConfigureAwait(false));
+                    cancellationToken).ConfigureAwait(false);
+                ExperimentTelemetry.Record("model_load_ready", contextTokens: configuration.ContextSize);
+                return new RuntimeSession(runtime);
             }
             catch (Exception exception) when (IsExpectedRuntimeFailure(exception))
             {
+                ExperimentTelemetry.Record("model_load_failed", outcome: exception.GetType().Name);
                 throw TranslateExpectedRuntimeFailure(exception);
             }
         })
@@ -133,6 +140,10 @@ internal sealed class GgufChatSessionAdapter : IGgufChatSession, IGgufChatTitleS
             foregroundOperation = operation;
         }
         bool entered = false;
+        bool firstText = false;
+        bool terminal = false;
+        int promptNumber = ExperimentTelemetry.CurrentPrompt ?? ExperimentTelemetry.NextPrompt();
+        ExperimentTelemetry.Record("generation_requested", prompt: promptNumber);
         try
         {
             await lifecycleGate.WaitAsync(cancellationToken).ConfigureAwait(false);
@@ -151,6 +162,30 @@ internal sealed class GgufChatSessionAdapter : IGgufChatSession, IGgufChatTitleS
             {
                 if (runtimeEvent is ResponseStartedEvent) operation.Started.TrySetResult();
                 if (runtimeEvent is ResponseCompletedEvent or ResponseStoppedEvent) operation.AcceptedTerminal = true;
+                if (runtimeEvent is TextDeltaEvent { Text.Length: > 0 } && !firstText)
+                {
+                    firstText = true;
+                    ExperimentTelemetry.Record("first_response_text", prompt: promptNumber);
+                }
+                if (runtimeEvent is UsageUpdatedEvent usage)
+                    ExperimentTelemetry.Record("usage_updated", prompt: promptNumber,
+                        inputTokens: usage.InputTokenCount, outputTokens: usage.OutputTokenCount,
+                        contextTokens: usage.ContextTokenCount);
+                if (runtimeEvent is ResponseCompletedEvent completedEvent)
+                {
+                    terminal = true;
+                    ExperimentTelemetry.Record("response_completed", prompt: promptNumber, outcome: completedEvent.Reason.ToString());
+                }
+                else if (runtimeEvent is ResponseStoppedEvent)
+                {
+                    terminal = true;
+                    ExperimentTelemetry.Record("response_stopped", prompt: promptNumber);
+                }
+                else if (runtimeEvent is RuntimeFailureEvent)
+                {
+                    terminal = true;
+                    ExperimentTelemetry.Record("response_failed", prompt: promptNumber);
+                }
                 GgufChatEvent? chatEvent = runtimeEvent switch
                 {
                     TextDeltaEvent delta => new GgufChatDelta(delta.Text),
@@ -179,6 +214,7 @@ internal sealed class GgufChatSessionAdapter : IGgufChatSession, IGgufChatTitleS
         }
         finally
         {
+            if (!terminal) ExperimentTelemetry.Record("response_interrupted", prompt: promptNumber);
             lock (foregroundSync)
             {
                 if (ReferenceEquals(foregroundOperation, operation)) foregroundOperation = null;

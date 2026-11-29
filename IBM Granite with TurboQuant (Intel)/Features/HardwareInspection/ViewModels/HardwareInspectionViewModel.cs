@@ -223,6 +223,7 @@ public sealed class HardwareInspectionViewModel
 
     private async Task RunCoreAsync(RunOwner owner)
     {
+        GraniteEdgeAI.Features.Measurement.ExperimentTelemetry.Record("hardware_inspection_started");
         Task progressPump = PumpProgressAsync(owner);
         HardwareInspectionRunResult result;
         try
@@ -246,6 +247,7 @@ public sealed class HardwareInspectionViewModel
                 "HI-OPERATION-FAILED");
         }
 
+        GraniteEdgeAI.Features.Measurement.ExperimentTelemetry.Record("hardware_inspection_finished", outcome: result.Outcome.ToString());
         owner.Progress.Writer.TryComplete();
         try
         {

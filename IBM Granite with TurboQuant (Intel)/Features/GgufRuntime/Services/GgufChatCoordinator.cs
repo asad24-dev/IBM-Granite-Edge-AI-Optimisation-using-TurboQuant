@@ -288,6 +288,7 @@ internal sealed class GgufChatCoordinator : IAsyncDisposable
             titleAttempts.Remove(current.Id);
         }
 
+        using IDisposable measurementPrompt = GraniteEdgeAI.Features.Measurement.ExperimentTelemetry.BeginPrompt();
         try
         {
             current = current.Append(

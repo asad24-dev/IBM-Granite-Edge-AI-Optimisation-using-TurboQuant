@@ -4,6 +4,7 @@ using GraniteEdgeAI.Features.ModelInspection.Runtime;
 using System;
 using System.Threading;
 using System.Threading.Tasks;
+using ExperimentTelemetry = GraniteEdgeAI.Features.Measurement.ExperimentTelemetry;
 
 namespace GraniteEdgeAI.Features.ModelInspection.Services;
 
@@ -45,13 +46,13 @@ internal sealed class ModelInspectionService : IModelInspectionService
         cancellationToken.ThrowIfCancellationRequested();
 
         DateTimeOffset startedAtUtc = timeProvider.GetUtcNow();
-        ModelInspectionProbeResult probeResult = await probe.InspectAsync(
-            request,
-            progress,
-            cancellationToken).ConfigureAwait(false);
-
-        return probeResult.Status switch
+        ExperimentTelemetry.Record("model_inspection_started");
+        try
         {
+            ModelInspectionProbeResult probeResult = await probe.InspectAsync(
+                request, progress, cancellationToken).ConfigureAwait(false);
+            ModelInspectionExecutionResult result = probeResult.Status switch
+            {
             ModelInspectionProbeStatus.Completed =>
                 Complete(probeResult.Evidence!, startedAtUtc),
             ModelInspectionProbeStatus.Cancelled =>
@@ -61,7 +62,20 @@ internal sealed class ModelInspectionService : IModelInspectionService
                     probeResult.Failure!),
             _ => throw new InvalidOperationException(
                 "The model inspection probe returned an unknown terminal state.")
-        };
+            };
+            ExperimentTelemetry.Record("model_inspection_finished", outcome: result.Status.ToString());
+            return result;
+        }
+        catch (OperationCanceledException)
+        {
+            ExperimentTelemetry.Record("model_inspection_finished", outcome: "Cancelled");
+            throw;
+        }
+        catch
+        {
+            ExperimentTelemetry.Record("model_inspection_finished", outcome: "Exception");
+            throw;
+        }
     }
 
     private ModelInspectionExecutionResult Complete(
