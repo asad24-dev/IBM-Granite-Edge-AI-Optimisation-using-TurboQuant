@@ -122,7 +122,7 @@ foreach ($entry in $archives) {
         'granite-atomicbot-extract-' + [Guid]::NewGuid().ToString('N'))
     try {
         Assert-ZipEntriesSafe -ArchivePath $archivePath
-        Expand-Archive -LiteralPath $archivePath -DestinationPath $extractRoot -Force
+        [System.IO.Compression.ZipFile]::ExtractToDirectory($archivePath, $extractRoot)
         $binRoot = Join-Path $extractRoot 'build\bin'
         if (-not (Test-Path -LiteralPath $binRoot -PathType Container)) {
             throw 'atomicbot_archive_layout_invalid'
