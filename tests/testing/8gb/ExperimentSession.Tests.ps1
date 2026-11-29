@@ -8,6 +8,17 @@ function Get-CimInstance { param([string] $ClassName) if ($ClassName -eq 'Win32_
 $script = Join-Path $PSScriptRoot '../../../scripts/testing/8gb/Experiment.ps1'
 $results = Join-Path $directory 'results'
 try {
+    # Exercise real Windows PowerShell -File parameter binding without creating a session.
+    # An absent package or absent run is expected; failing in Join-Path is not.
+    $oldPreference = $ErrorActionPreference
+    $ErrorActionPreference = 'Continue'
+    $defaultOutput = & powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File $script -Action Stop -RunId ('TEST-NO-SESSION-' + [guid]::NewGuid().ToString('N')) 2>&1
+    $defaultExit = $LASTEXITCODE
+    $ErrorActionPreference = $oldPreference
+    $defaultText = $defaultOutput | Out-String
+    if ($defaultExit -eq 0 -or $defaultText -notmatch 'Exactly one installed experiment package|The run session file is missing|Close the experimental Granite app') {
+        throw "Default results path did not reach the expected session checks: $defaultText"
+    }
     & $script -Action Start -RunId TEST-001 -ContextTokens 2048 -ResultsRoot $results
     $marker = Join-Path $directory 'Packages/test-family/LocalState/Granite8gbMeasurement/active-session.json'
     if (-not (Test-Path -LiteralPath $marker)) { throw 'Missing activation marker.' }

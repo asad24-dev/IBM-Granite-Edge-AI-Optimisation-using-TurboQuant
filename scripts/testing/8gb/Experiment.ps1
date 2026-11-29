@@ -5,10 +5,13 @@ param(
     [ValidateSet(2048, 4096)][int] $ContextTokens = 4096,
     [ValidatePattern('^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$')][string] $WorkloadProfile = 'unspecified',
     [ValidatePattern('^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$')][string] $PromptSuiteId = 'unspecified',
-    [string] $ResultsRoot = (Join-Path $PSScriptRoot '../../../experiments/raw-results/8gb-windows-laptop')
+    [string] $ResultsRoot
 )
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
+if (-not $PSBoundParameters.ContainsKey('ResultsRoot')) {
+    $ResultsRoot = Join-Path $PSScriptRoot '../../../experiments/raw-results/8gb-windows-laptop'
+}
 Import-Module (Join-Path $PSScriptRoot 'SessionOwnership.psm1') -Force
 $packages = @(Get-AppxPackage -Name 'GraniteEdgeAI.Asad.Context2048Experiment')
 if ($packages.Count -ne 1 -or [version]$packages[0].Version -ne [version]'1.0.5.2') {
