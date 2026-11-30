@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "run_id": "PILOT-8GB-OBSERVER-OVERHEAD-002",
+  "status": "exploratory_tooling_pilot",
+  "purpose": "Sample observer process during two prompt windows",
+  "device": "Lenovo 82QC, 8 GB Windows laptop",
+  "package_version": "1.0.5.2",
+  "model_sha256_from_app_event": "e60b313fc0ce2a0a2c3903f4399ac61fe1048c38f219bcbd9f7a708e168b8ead",
+  "independent_model_rehash_for_run": false,
+  "requested_context_tokens": 2048,
+  "runtime": "CPU", "key_cache": "F16", "value_cache": "F16",
+  "observations": {"fit_decision": "EstimatedCompatible", "fit_available_bytes": 4175482880, "responses_completed": 2, "snapshot_count": 176, "mean_cadence_seconds": 1.492, "max_gap_seconds": 4.255, "summary_issues": [], "observer_prompt_samples": [6, 9]},
+  "limitations": ["Observer measurements are sampled; the separate capture process also uses resources.", "No observer-off comparison; requested context is not independently verified native-engine state."],
+  "evidence_directory": "experiments/raw-results/8gb-windows-laptop/PILOT-8GB-OBSERVER-OVERHEAD-002/"
+}

@@ -17,6 +17,8 @@ inconclusive attempts.
 
 The two exploratory harness pilots are indexed separately from formal matrix runs: [Pilot 001](runs/PILOT-8GB-HARNESS-Q2-2K-001.run-manifest.json) and [Pilot 002](runs/PILOT-8GB-HARNESS-Q2-2K-002.run-manifest.json). Their observations and limitations are in the [pilot log](../../../docs/testing/8GB-Measurement-Harness-Pilots.md).
 
+The observer resource checks are [overhead pilot 001](runs/PILOT-8GB-OBSERVER-OVERHEAD-001.run-manifest.json) and [overhead pilot 002](runs/PILOT-8GB-OBSERVER-OVERHEAD-002.run-manifest.json), documented in the [overhead pilot log](../../../docs/testing/8GB-Observer-Overhead-Pilots.md).
+
 | Identifier | Meaning |
 | --- | --- |
 | `ENV-8GB-LENOVO-82QC-001` | Initial captured target-device environment |

@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "run_id": "PILOT-8GB-OBSERVER-OVERHEAD-001",
+  "status": "exploratory_tooling_pilot",
+  "purpose": "Initial observer resource check; inference-time observer samples not collected",
+  "device": "Lenovo 82QC, 8 GB Windows laptop",
+  "package_version": "1.0.5.2",
+  "requested_context_tokens": 2048,
+  "observations": {"responses_completed": 2, "snapshot_count": 211, "mean_cadence_seconds": 1.448, "max_gap_seconds": 4.111, "summary_issues": ["process_sample_unavailable"]},
+  "limitations": ["Observer-process measurements were a manual idle check recorded in conversation; no inference-time observer samples were captured.", "Not an observer-off comparison or formal matrix run."],
+  "evidence_directory": "experiments/raw-results/8gb-windows-laptop/PILOT-8GB-OBSERVER-OVERHEAD-001/"
+}
