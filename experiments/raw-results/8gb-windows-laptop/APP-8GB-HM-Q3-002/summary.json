@@ -1,0 +1,225 @@
+﻿{
+    "schemaVersion":  2,
+    "runId":  "APP-8GB-HM-Q3-002",
+    "ownerId":  "62739181-1d6d-4d75-ba20-2fba19d74533",
+    "contextTokens":  4096,
+    "workloadProfile":  "fresh-start-minimal-v1",
+    "promptSuiteId":  "student-baseline-v1",
+    "eventCount":  27,
+    "processSampleRows":  500,
+    "successfulProcessSampleRows":  497,
+    "snapshotCount":  222,
+    "samplingCadenceSeconds":  {
+                                   "intervalCount":  221,
+                                   "minimumSeconds":  1.175,
+                                   "meanSeconds":  1.323,
+                                   "maximumSeconds":  3.135
+                               },
+    "sampledMinimumAvailableBytesWholeSession":  820084736,
+    "sampledTreeCpu":  {
+                           "sampledMeanCpuEquivalentPercent":  51.15,
+                           "sampledPeakCpuEquivalentPercent":  833.14,
+                           "definition":  "Sum of process CPU time divided by elapsed wall time; 100 percent equals one fully occupied logical processor and values can exceed 100."
+                       },
+    "sampledProcessPeaks":  [
+                                {
+                                    "pid":  "8748",
+                                    "processName":  "IBM_Granite_with_TurboQuant__Intel_",
+                                    "startUtc":  "2026-12-01T14:47:13.4372030+00:00",
+                                    "sampledPeakWorkingSetBytes":  312635392,
+                                    "sampledPeakPrivateBytes":  179961856,
+                                    "sampledPeakCpuEquivalentPercent":  64.22
+                                },
+                                {
+                                    "pid":  "13536",
+                                    "processName":  "GraniteEdgeAI.ModelInspection.Worker",
+                                    "startUtc":  "2026-12-01T14:49:01.1322462+00:00",
+                                    "sampledPeakWorkingSetBytes":  74801152,
+                                    "sampledPeakPrivateBytes":  45584384,
+                                    "sampledPeakCpuEquivalentPercent":  6.04
+                                },
+                                {
+                                    "pid":  "12144",
+                                    "processName":  "Taskmgr",
+                                    "startUtc":  "2026-12-01T14:49:54.5044219+00:00",
+                                    "sampledPeakWorkingSetBytes":  145682432,
+                                    "sampledPeakPrivateBytes":  100048896,
+                                    "sampledPeakCpuEquivalentPercent":  12.25
+                                },
+                                {
+                                    "pid":  "1784",
+                                    "processName":  "GraniteEdgeAI.GgufRuntime.Worker",
+                                    "startUtc":  "2026-12-01T14:51:01.8001550+00:00",
+                                    "sampledPeakWorkingSetBytes":  34095104,
+                                    "sampledPeakPrivateBytes":  10469376,
+                                    "sampledPeakCpuEquivalentPercent":  0
+                                },
+                                {
+                                    "pid":  "16116",
+                                    "processName":  "GraniteEdgeAI.GgufRuntime.NativeAdapter",
+                                    "startUtc":  "2026-12-01T14:51:01.9839698+00:00",
+                                    "sampledPeakWorkingSetBytes":  39555072,
+                                    "sampledPeakPrivateBytes":  13885440,
+                                    "sampledPeakCpuEquivalentPercent":  8.72
+                                },
+                                {
+                                    "pid":  "7660",
+                                    "processName":  "conhost",
+                                    "startUtc":  "2026-12-01T14:51:02.0040074+00:00",
+                                    "sampledPeakWorkingSetBytes":  10682368,
+                                    "sampledPeakPrivateBytes":  5582848,
+                                    "sampledPeakCpuEquivalentPercent":  0
+                                },
+                                {
+                                    "pid":  "7068",
+                                    "processName":  "llama-server",
+                                    "startUtc":  "2026-12-01T14:51:02.1062039+00:00",
+                                    "sampledPeakWorkingSetBytes":  2086461440,
+                                    "sampledPeakPrivateBytes":  685170688,
+                                    "sampledPeakCpuEquivalentPercent":  232.88
+                                },
+                                {
+                                    "pid":  "10328",
+                                    "processName":  "conhost",
+                                    "startUtc":  "2026-12-01T14:51:02.2283782+00:00",
+                                    "sampledPeakWorkingSetBytes":  10682368,
+                                    "sampledPeakPrivateBytes":  5578752,
+                                    "sampledPeakCpuEquivalentPercent":  0
+                                },
+                                {
+                                    "pid":  "15824",
+                                    "processName":  "GraniteEdgeAI.GgufRuntime.Worker",
+                                    "startUtc":  "2026-12-01T14:51:06.7794121+00:00",
+                                    "sampledPeakWorkingSetBytes":  37347328,
+                                    "sampledPeakPrivateBytes":  11345920,
+                                    "sampledPeakCpuEquivalentPercent":  12.76
+                                },
+                                {
+                                    "pid":  "10040",
+                                    "processName":  "GraniteEdgeAI.GgufRuntime.NativeAdapter",
+                                    "startUtc":  "2026-12-01T14:51:06.9213700+00:00",
+                                    "sampledPeakWorkingSetBytes":  44879872,
+                                    "sampledPeakPrivateBytes":  15077376,
+                                    "sampledPeakCpuEquivalentPercent":  14.03
+                                },
+                                {
+                                    "pid":  "9812",
+                                    "processName":  "conhost",
+                                    "startUtc":  "2026-12-01T14:51:06.9355016+00:00",
+                                    "sampledPeakWorkingSetBytes":  10792960,
+                                    "sampledPeakPrivateBytes":  5574656,
+                                    "sampledPeakCpuEquivalentPercent":  0
+                                },
+                                {
+                                    "pid":  "1256",
+                                    "processName":  "llama-server",
+                                    "startUtc":  "2026-12-01T14:51:07.0094116+00:00",
+                                    "sampledPeakWorkingSetBytes":  2180558848,
+                                    "sampledPeakPrivateBytes":  765870080,
+                                    "sampledPeakCpuEquivalentPercent":  832.03
+                                },
+                                {
+                                    "pid":  "7436",
+                                    "processName":  "conhost",
+                                    "startUtc":  "2026-12-01T14:51:07.1414804+00:00",
+                                    "sampledPeakWorkingSetBytes":  10797056,
+                                    "sampledPeakPrivateBytes":  5586944,
+                                    "sampledPeakCpuEquivalentPercent":  0
+                                }
+                            ],
+    "stageDurations":  [
+                           {
+                               "start":  "model_inspection_started",
+                               "end":  "model_inspection_finished",
+                               "milliseconds":  9089.48,
+                               "outcome":  "Completed"
+                           },
+                           {
+                               "start":  "hardware_inspection_started",
+                               "end":  "hardware_inspection_finished",
+                               "milliseconds":  3149.31,
+                               "outcome":  "CompletedWithWarnings"
+                           },
+                           {
+                               "start":  "hardware_inspection_started",
+                               "end":  "hardware_inspection_finished",
+                               "milliseconds":  763.45,
+                               "outcome":  "CompletedWithWarnings"
+                           },
+                           {
+                               "start":  "fit_assessment_started",
+                               "end":  "fit_assessment_finished",
+                               "milliseconds":  70.06,
+                               "outcome":  "NoEstimatedSafeConfiguration"
+                           },
+                           {
+                               "start":  "fit_assessment_started",
+                               "end":  "fit_assessment_finished",
+                               "milliseconds":  13.71,
+                               "outcome":  "EstimatedCompatible"
+                           },
+                           {
+                               "start":  "model_load_started",
+                               "end":  "model_load_ready",
+                               "milliseconds":  2883.4,
+                               "outcome":  null
+                           },
+                           {
+                               "start":  "model_load_started",
+                               "end":  "model_load_ready",
+                               "milliseconds":  1592.18,
+                               "outcome":  null
+                           }
+                       ],
+    "promptMeasurements":  [
+                               {
+                                   "prompt":  1,
+                                   "timeToFirstTextMs":  2521.17,
+                                   "totalMs":  5457.21,
+                                   "terminalEvent":  "response_completed",
+                                   "processAttribution":  "single_server_observed",
+                                   "serverIdentities":  [
+                                                            {
+                                                                "pid":  "1256",
+                                                                "startUtc":  "2026-12-01T14:51:07.0094116+00:00"
+                                                            }
+                                                        ],
+                                   "serverProcessRows":  4,
+                                   "sampledMinimumAvailableBytes":  1511976960,
+                                   "sampledPeakServerWorkingSetBytes":  2175606784,
+                                   "sampledPeakServerPrivateBytes":  764878848,
+                                   "sampledPeakServerCpuEquivalentPercent":  672.55
+                               },
+                               {
+                                   "prompt":  2,
+                                   "timeToFirstTextMs":  4099.7,
+                                   "totalMs":  9042.75,
+                                   "terminalEvent":  "response_completed",
+                                   "processAttribution":  "single_server_observed",
+                                   "serverIdentities":  [
+                                                            {
+                                                                "pid":  "1256",
+                                                                "startUtc":  "2026-12-01T14:51:07.0094116+00:00"
+                                                            }
+                                                        ],
+                                   "serverProcessRows":  6,
+                                   "sampledMinimumAvailableBytes":  1501077504,
+                                   "sampledPeakServerWorkingSetBytes":  2180558848,
+                                   "sampledPeakServerPrivateBytes":  765870080,
+                                   "sampledPeakServerCpuEquivalentPercent":  800.36
+                               }
+                           ],
+    "monitorStatus":  "sampler_exited",
+    "appTerminationObservation":  "root_exited",
+    "loggingErrorPresent":  false,
+    "issues":  [
+                   "process_sample_unavailable"
+               ],
+    "limitations":  [
+                        "Sampled peaks can miss short spikes.",
+                        "Runtime context is the requested configuration, not independent native-engine verification.",
+                        "Process CPU is sampled CPU-time usage; 100 percent equals one logical processor and values may exceed 100.",
+                        "Whole-session minimum available memory is not an inference-only measurement.",
+                        "Review missing or interrupted events before interpreting results."
+                    ]
+}

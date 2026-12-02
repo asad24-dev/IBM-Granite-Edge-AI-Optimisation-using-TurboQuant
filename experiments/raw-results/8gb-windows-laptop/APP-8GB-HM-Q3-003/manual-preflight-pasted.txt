@@ -1,0 +1,6 @@
+PowerShell output pasted by user for APP-8GB-HM-Q3-003:
+LastBootUpTime: 2026-12-01 2:43:02 PM
+C drive Used: 116645941248 bytes; Free: 9001771008 bytes
+Largest processes (WorkingSetMiB): MsMpEng 294.4; SearchHost 238.8; explorer 206.6; TextInputHost 185.3; MicrosoftSecurityApp 182.6; PhoneExperienceHost 150.7; Notepad 144.3; dwm 141.4; StartMenuExperienceHost 133.9; SystemSettings 116.6.
+Q3_K_M SHA256: BB684177D546A2C6D3AEC9CC591FC8FA75D9C16A27E798CBB2400FE52D9B7E29
+This is a concise transcription of the pasted output, not an original terminal export.

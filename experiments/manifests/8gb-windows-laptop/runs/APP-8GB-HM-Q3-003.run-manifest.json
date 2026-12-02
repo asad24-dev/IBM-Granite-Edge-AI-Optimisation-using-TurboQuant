@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0",
+  "campaign_id": "8GB-WINDOWS-LAPTOP-v1",
+  "run_id": "APP-8GB-HM-Q3-003",
+  "status": "blocked-before-inference",
+  "purpose": "Observe Q3_K_M / 4K fit on the Lenovo 82QC after power-on.",
+  "environment_id": "ENV-8GB-LENOVO-82QC-001",
+  "package": "GraniteEdgeAI.Asad.Context2048Experiment 1.0.5.2 x64",
+  "model": {"filename": "granite-4.0-h-micro-Q3_K_M.gguf", "sha256": "BB684177D546A2C6D3AEC9CC591FC8FA75D9C16A27E798CBB2400FE52D9B7E29", "hash_evidence": "Matched in pasted PowerShell output and app events."},
+  "controls": {"context_tokens": 4096, "runtime": "llama.cpp CPU", "workload_profile": "fresh-start-minimal-v1", "note": "Powered on 2 December after shutdown on 1 December; reported Windows boot time was 1 December 14:43:02. Three assessments occurred in one session."},
+  "result": {"date": "2026-12-02", "fit_decisions": ["NoEstimatedSafeConfiguration", "NoEstimatedSafeConfiguration", "NoEstimatedSafeConfiguration"], "fit_available_bytes": [3604811776, 3601379328, 3558002688], "chat": "Not attempted; fit blocked before model load.", "hardware_inspection": "CompletedWithWarnings; details not captured", "snapshot_count": 149, "sampling_mean_seconds": 1.243, "sampling_max_seconds": 1.46, "summary_issues": ["process_sample_unavailable"]},
+  "limitations": ["Three checks are not independent sessions.", "Windows boot time predates power-on; an explicit fresh Windows restart was not established.", "No inference memory or response timing was collected."],
+  "evidence_directory": "experiments/raw-results/8gb-windows-laptop/APP-8GB-HM-Q3-003/"
+}
