@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0",
+  "campaign_id": "8GB-WINDOWS-LAPTOP-v1",
+  "run_id": "APP-8GB-HM-Q3-004",
+  "status": "completed-two-turn-chat",
+  "purpose": "Fresh Windows Restart Q3_K_M / 4K session with fixed two-turn prompts and instrumented fit, timing and memory evidence.",
+  "environment_id": "ENV-8GB-LENOVO-82QC-001",
+  "package": "GraniteEdgeAI.Asad.Context2048Experiment 1.0.5.2 x64",
+  "model": {"filename": "granite-4.0-h-micro-Q3_K_M.gguf", "sha256_expected": "BB684177D546A2C6D3AEC9CC591FC8FA75D9C16A27E798CBB2400FE52D9B7E29", "pre_run_hash": "Matched in pasted PowerShell output."},
+  "controls": {"context_tokens": 4096, "runtime": "llama.cpp CPU", "key_cache": "F16", "value_cache": "F16", "workload_profile": "fresh-start-minimal-v1", "prompt_suite_id": "student-baseline-v1", "prompts": ["Explain what a computer processor does in two short sentences.", "What is one difference between a processor and memory?"], "background_state": "Use Windows Restart, close unnecessary applications before observer start, close command window after launching app, and retain the initial fit decision without changing workload."},
+  "result": {"date": "2026-12-02", "last_boot_local": "2026-12-02 11:23:17", "manual_preflight_at_local": "2026-12-02 11:26:18", "manual_preflight_free_physical_kib": 3689092, "disk_free_bytes": 9074188288, "fit_decision": "EstimatedCompatible", "fit_available_bytes": 3805896704, "hardware_inspection": "CompletedWithWarnings; details not captured", "chat": "Both fixed prompts completed.", "first_text_ms": [2189.88, 2749.59], "completion_ms": [4274.85, 6712.02], "server_peak_working_set_sampled_bytes": [2175602688, 2180562944], "prompt_min_available_sampled_bytes": [1878323200, 1865621504], "snapshot_count": 97, "sampling_mean_seconds": 1.251, "sampling_max_seconds": 1.432, "summary_issues": []},
+  "limitations": ["Sampled peaks can miss spikes.", "Runtime event records requested context, not independently verified native-engine state.", "A blocked fit is a result before inference, not an inference failure."],
+  "evidence_directory": "experiments/raw-results/8gb-windows-laptop/APP-8GB-HM-Q3-004/"
+}

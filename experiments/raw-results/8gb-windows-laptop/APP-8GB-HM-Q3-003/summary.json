@@ -1,0 +1,110 @@
+﻿{
+    "schemaVersion":  2,
+    "runId":  "APP-8GB-HM-Q3-003",
+    "ownerId":  "83e69ede-4262-45f7-8532-a9536006ce07",
+    "contextTokens":  4096,
+    "workloadProfile":  "fresh-start-minimal-v1",
+    "promptSuiteId":  "student-baseline-v1",
+    "eventCount":  21,
+    "processSampleRows":  174,
+    "successfulProcessSampleRows":  171,
+    "snapshotCount":  149,
+    "samplingCadenceSeconds":  {
+                                   "intervalCount":  148,
+                                   "minimumSeconds":  1.16,
+                                   "meanSeconds":  1.243,
+                                   "maximumSeconds":  1.46
+                               },
+    "sampledMinimumAvailableBytesWholeSession":  3344007168,
+    "sampledTreeCpu":  {
+                           "sampledMeanCpuEquivalentPercent":  7.46,
+                           "sampledPeakCpuEquivalentPercent":  27.63,
+                           "definition":  "Sum of process CPU time divided by elapsed wall time; 100 percent equals one fully occupied logical processor and values can exceed 100."
+                       },
+    "sampledProcessPeaks":  [
+                                {
+                                    "pid":  "10884",
+                                    "processName":  "IBM_Granite_with_TurboQuant__Intel_",
+                                    "startUtc":  "2026-12-02T11:12:46.5155875+00:00",
+                                    "sampledPeakWorkingSetBytes":  309264384,
+                                    "sampledPeakPrivateBytes":  187744256,
+                                    "sampledPeakCpuEquivalentPercent":  27.63
+                                },
+                                {
+                                    "pid":  "13504",
+                                    "processName":  "GraniteEdgeAI.ModelInspection.Worker",
+                                    "startUtc":  "2026-12-02T11:13:17.8083439+00:00",
+                                    "sampledPeakWorkingSetBytes":  50094080,
+                                    "sampledPeakPrivateBytes":  19931136,
+                                    "sampledPeakCpuEquivalentPercent":  10.07
+                                },
+                                {
+                                    "pid":  "3028",
+                                    "processName":  "Taskmgr",
+                                    "startUtc":  "2026-12-02T11:14:55.1846346+00:00",
+                                    "sampledPeakWorkingSetBytes":  142786560,
+                                    "sampledPeakPrivateBytes":  98078720,
+                                    "sampledPeakCpuEquivalentPercent":  14.91
+                                }
+                            ],
+    "stageDurations":  [
+                           {
+                               "start":  "model_inspection_started",
+                               "end":  "model_inspection_finished",
+                               "milliseconds":  4598.18,
+                               "outcome":  "Completed"
+                           },
+                           {
+                               "start":  "hardware_inspection_started",
+                               "end":  "hardware_inspection_finished",
+                               "milliseconds":  2875.31,
+                               "outcome":  "CompletedWithWarnings"
+                           },
+                           {
+                               "start":  "hardware_inspection_started",
+                               "end":  "hardware_inspection_finished",
+                               "milliseconds":  695.61,
+                               "outcome":  "CompletedWithWarnings"
+                           },
+                           {
+                               "start":  "hardware_inspection_started",
+                               "end":  "hardware_inspection_finished",
+                               "milliseconds":  670,
+                               "outcome":  "CompletedWithWarnings"
+                           },
+                           {
+                               "start":  "fit_assessment_started",
+                               "end":  "fit_assessment_finished",
+                               "milliseconds":  69.77,
+                               "outcome":  "NoEstimatedSafeConfiguration"
+                           },
+                           {
+                               "start":  "fit_assessment_started",
+                               "end":  "fit_assessment_finished",
+                               "milliseconds":  31.26,
+                               "outcome":  "NoEstimatedSafeConfiguration"
+                           },
+                           {
+                               "start":  "fit_assessment_started",
+                               "end":  "fit_assessment_finished",
+                               "milliseconds":  13.16,
+                               "outcome":  "NoEstimatedSafeConfiguration"
+                           }
+                       ],
+    "promptMeasurements":  [
+
+                           ],
+    "monitorStatus":  "sampler_exited",
+    "appTerminationObservation":  "root_exited",
+    "loggingErrorPresent":  false,
+    "issues":  [
+                   "process_sample_unavailable"
+               ],
+    "limitations":  [
+                        "Sampled peaks can miss short spikes.",
+                        "Runtime context is the requested configuration, not independent native-engine verification.",
+                        "Process CPU is sampled CPU-time usage; 100 percent equals one logical processor and values may exceed 100.",
+                        "Whole-session minimum available memory is not an inference-only measurement.",
+                        "Review missing or interrupted events before interpreting results."
+                    ]
+}

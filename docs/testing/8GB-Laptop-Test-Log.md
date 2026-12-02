@@ -260,6 +260,24 @@ backend/cache/context, load result, time to first response where available,
 generation speed where available, process/system memory, response observation,
 stability, and full errors.
 
+## APP-8GB-HM-Q3-002 — instrumented Q3_K_M / 4K session
+
+On 1 December 2026, the experimental 1.0.5.2 package inspected the Q3_K_M model on the Lenovo 82QC. The pre-run Q3 hash was confirmed to match, and the app recorded the expected hash; the command output was not saved. Hardware inspection completed with unspecified warnings. The first fit assessment was blocked with 3,675,492,352 bytes available. After PowerShell was closed and inspection repeated, the fit assessment passed with 3,789,643,776 bytes available. The screenshot shows 4,096 tokens and the CPU route; the runtime request recorded F16 cache.
+
+Both fixed prompts completed. Time to first text was 2.52 and 4.10 seconds; completion was 5.46 and 9.04 seconds. Sampled peak server working set during the two prompt windows was 2,175,606,784 and 2,180,558,848 bytes; sampled minima for available system memory were 1,511,976,960 and 1,501,077,504 bytes. The sampler averaged 1.323 seconds between snapshots, with a maximum gap of 3.135 seconds. The summary flagged `process_sample_unavailable` during process exits.
+
+This is one instrumented session with a blocked fit followed by a successful two-turn chat after the background workload changed. It is not an unchanged-condition repeat or proof of stability. See `experiments/manifests/8gb-windows-laptop/runs/APP-8GB-HM-Q3-002.run-manifest.json` and the corresponding raw-results folder.
+
+## APP-8GB-HM-Q3-003 — Q3/4K fit blocked
+
+On 2 December 2026, the expected Q3 model hash was confirmed in pasted PowerShell output and app events. Three fit assessments in one session returned `NoEstimatedSafeConfiguration`, with 3,604,811,776; 3,601,379,328; and 3,558,002,688 bytes available. The model did not load and chat was not attempted. The machine was powered on after shutdown the previous day; Windows reported last boot on 1 December at 14:43:02. The screenshot showed a 141 MB shortfall. These are three checks, not three independent sessions. Hardware inspection recorded `CompletedWithWarnings` without warning details; the observer summary flagged `process_sample_unavailable`.
+
+## APP-8GB-HM-Q3-004 — Q3/4K two-turn chat after Restart
+
+On 2 December 2026, pasted preflight reported Windows last boot at 11:23:17 and the expected Q3 SHA-256. The first fit assessment passed with 3,805,896,704 bytes available. The app recorded a 4,096-token CPU/F16 runtime request and both fixed prompts completed. Time to first text was 2.19 and 2.75 seconds; completion time was 4.27 and 6.71 seconds. Sampled peak server working set in the prompt windows was 2,175,602,688 and 2,180,562,944 bytes; sampled minimum available system memory was 1,878,323,200 and 1,865,621,504 bytes. The observer captured 97 snapshots, mean cadence 1.251 seconds, and reported no summary issues. Hardware inspection completed with unspecified warnings. This is one session, not proof of stability.
+
+For both runs, see their manifests and `experiments/raw-results/8gb-windows-laptop/` folders. Comparisons must account for differing available memory and starting conditions; sampled memory can miss peaks.
+
 ## Run template
 
 ### RUN-<ID> — <model/configuration>
