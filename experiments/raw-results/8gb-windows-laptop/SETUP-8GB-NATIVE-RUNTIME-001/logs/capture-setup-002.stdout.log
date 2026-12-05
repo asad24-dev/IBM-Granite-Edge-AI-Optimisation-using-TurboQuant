@@ -1,0 +1,5 @@
+Waiting for live Q2/Q3 CPU chats at 2048 and 4096. No diagnostic inference is started by Capture.
+Captured Q2 / 4096: threads=8, batch=128, flash-attn=off.
+Captured Q3 / 4096: threads=8, batch=128, flash-attn=off.
+Captured Q3 / 2048: threads=8, batch=128, flash-attn=off.
+All four live profiles captured. Close Granite before running diagnostics.

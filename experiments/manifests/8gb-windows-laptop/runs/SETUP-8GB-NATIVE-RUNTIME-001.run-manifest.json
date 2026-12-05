@@ -1,0 +1,112 @@
+{
+  "schema_version": "1.0",
+  "campaign_id": "8GB-WINDOWS-LAPTOP-v1",
+  "run_id": "SETUP-8GB-NATIVE-RUNTIME-001",
+  "status": "completed-settings-capture",
+  "classification": "setup-verification-not-native-allocation-measurement",
+  "date": "2026-12-05",
+  "environment_id": "ENV-8GB-LENOVO-82QC-001",
+  "purpose": "Freeze the actual command lines and verified runtime/model files for a subsequent standalone allocation diagnostic.",
+  "application_package": {
+    "name": "GraniteEdgeAI.Asad.Context2048Experiment",
+    "version": "1.0.5.2"
+  },
+  "runtime": {
+    "inventory": "prepared.json",
+    "source_commit": "519f0c594a8e31467d2e2f2cf17054c9e7e11536",
+    "server_sha256": "D7629CEDF44EFA2F0ED0B7A5E700B4A05B890728F18C436979E0770D1CF09917",
+    "version_output": "version: 1 (519f0c5); built with MSVC 19.44.35228.0 for Windows AMD64",
+    "source_folder": "GgufRuntime/Native/Cpu",
+    "all_staged_files_matched_source_hashes": true
+  },
+  "models": {
+    "Q2": {
+      "sha256": "E60B313FC0CE2A0A2C3903F4399AC61FE1048C38F219BCBD9F7A708E168B8EAD",
+      "bytes": 1226247840
+    },
+    "Q3": {
+      "sha256": "BB684177D546A2C6D3AEC9CC591FC8FA75D9C16A27E798CBB2400FE52D9B7E29",
+      "bytes": 1555472032
+    }
+  },
+  "common_arguments": {
+    "cache_ram": 0,
+    "offline": true,
+    "no_ui": true,
+    "no_context_shift": true,
+    "flash_attention": "off",
+    "host": "127.0.0.1",
+    "fit": "off",
+    "key_cache": "f16",
+    "batch_size": 128,
+    "parallel": 1,
+    "value_cache": "f16",
+    "gpu_layers": 0,
+    "threads": 8
+  },
+  "profiles": [
+    {
+      "model": "Q2",
+      "context_tokens": 2048,
+      "captured_utc": "2026-12-05T13:31:29.4710559+00:00",
+      "model_sha256": "E60B313FC0CE2A0A2C3903F4399AC61FE1048C38F219BCBD9F7A708E168B8EAD",
+      "server_sha256": "D7629CEDF44EFA2F0ED0B7A5E700B4A05B890728F18C436979E0770D1CF09917",
+      "process_id": 23520,
+      "raw_settings_file": "captured-settings/Q2-2048.json"
+    },
+    {
+      "model": "Q2",
+      "context_tokens": 4096,
+      "captured_utc": "2026-12-05T15:01:52.9963724+00:00",
+      "model_sha256": "E60B313FC0CE2A0A2C3903F4399AC61FE1048C38F219BCBD9F7A708E168B8EAD",
+      "server_sha256": "D7629CEDF44EFA2F0ED0B7A5E700B4A05B890728F18C436979E0770D1CF09917",
+      "process_id": 7688,
+      "raw_settings_file": "captured-settings/Q2-4096.json"
+    },
+    {
+      "model": "Q3",
+      "context_tokens": 2048,
+      "captured_utc": "2026-12-05T15:10:55.8790379+00:00",
+      "model_sha256": "BB684177D546A2C6D3AEC9CC591FC8FA75D9C16A27E798CBB2400FE52D9B7E29",
+      "server_sha256": "D7629CEDF44EFA2F0ED0B7A5E700B4A05B890728F18C436979E0770D1CF09917",
+      "process_id": 18040,
+      "raw_settings_file": "captured-settings/Q3-2048.json"
+    },
+    {
+      "model": "Q3",
+      "context_tokens": 4096,
+      "captured_utc": "2026-12-05T15:07:09.2400247+00:00",
+      "model_sha256": "BB684177D546A2C6D3AEC9CC591FC8FA75D9C16A27E798CBB2400FE52D9B7E29",
+      "server_sha256": "D7629CEDF44EFA2F0ED0B7A5E700B4A05B890728F18C436979E0770D1CF09917",
+      "process_id": 14112,
+      "raw_settings_file": "captured-settings/Q3-4096.json"
+    }
+  ],
+  "setup_sequence": [
+    "Q2/2048: initial fit blocked; chat became ready after VS Code was closed.",
+    "Q2/4096, Q3/4096 and Q3/2048: chat became ready on the first attempt after unnecessary applications were closed."
+  ],
+  "validation": [
+    "Model SHA-256 checks matched the existing pinned Q2 and Q3 records.",
+    "All staged CPU runtime files matched the originals.",
+    "The staged server --version command completed without a model.",
+    "All four live server command lines were captured and their executable/model hashes checked.",
+    "Remaining command-line settings agree across profiles after excluding model path, context and ephemeral port."
+  ],
+  "user_prompts_sent": 0,
+  "native_allocation_measurements": "not-started",
+  "inference_timings": "not-measured",
+  "prototype": {
+    "current_sha256": "B18425A2C7723F3FD36E722CAE6E776C5AFC5E12FB084EAE06366785807BC836",
+    "included_in_pr": false,
+    "status": "local-only; six-run inference path not piloted",
+    "preparation_record_script_hash": "prepared.json identifies an earlier script revision; it is retained unchanged."
+  },
+  "limitations": [
+    "Setup sessions changed workload and did not use a controlled restart procedure.",
+    "Command lines establish requested native settings; buffer allocation logs and effective runtime allocation are still to be measured.",
+    "No latency, quality, memory-minimum or repeatability claim is made.",
+    "No --n-ubatch override is present in the captured arguments; the native effective value remains to be recorded."
+  ],
+  "evidence_directory": "experiments/raw-results/8gb-windows-laptop/SETUP-8GB-NATIVE-RUNTIME-001/"
+}

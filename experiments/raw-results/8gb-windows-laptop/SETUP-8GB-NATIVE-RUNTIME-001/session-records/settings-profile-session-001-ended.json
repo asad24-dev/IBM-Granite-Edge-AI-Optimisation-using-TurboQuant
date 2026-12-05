@@ -1,0 +1,10 @@
+{
+  "endedUtc": "2026-12-05T15:09:07.0006974+00:00",
+  "session": {
+    "schemaVersion": 1,
+    "runId": "SETUP-NATIVE-Q2-4K-001",
+    "ownerId": "5df2baf4-7fde-4db6-85b0-21de532c4c3f",
+    "contextTokens": 4096,
+    "createdUtc": "2026-12-05T14:59:53.4072816+00:00"
+  }
+}
