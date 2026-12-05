@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "campaign_id": "8GB-WINDOWS-LAPTOP-v1",
+  "run_id": "DEMO-8GB-Q2-2K-001",
+  "status": "completed-demo-two-responses",
+  "classification": "demonstration-not-controlled-matrix-run",
+  "captured_date": "2026-11-29",
+  "record_added_date": "2026-12-05",
+  "environment_id": "ENV-8GB-LENOVO-82QC-001",
+  "package_version": "1.0.5.2",
+  "model": {
+    "filename": "granite-4.0-h-micro-Q2_K.gguf",
+    "sha256_from_app_event": "e60b313fc0ce2a0a2c3903f4399ac61fe1048c38f219bcbd9f7a708e168b8ead",
+    "independent_model_rehash_for_demo": false
+  },
+  "controls": {
+    "value_cache": "F16",
+    "requested_context_tokens": 2048,
+    "key_cache": "F16",
+    "prompt_suite": "demo-v1",
+    "runtime": "CPU",
+    "workload_profile": "demo-v1"
+  },
+  "observations": {
+    "fit_decisions": [
+      "NoEstimatedSafeConfiguration",
+      "EstimatedCompatible"
+    ],
+    "snapshot_count": 561,
+    "prompt_completion_ms": [
+      12134.04,
+      14214.29
+    ],
+    "sampling_mean_seconds": 1.616,
+    "sampling_max_seconds": 2.71,
+    "summary_issues": [
+      "process_sample_unavailable"
+    ],
+    "prompt_first_text_ms": [
+      4413,
+      7615.29
+    ],
+    "completed_responses": 2,
+    "whole_session_min_available_bytes": 442970112,
+    "model_load_sequences": 6
+  },
+  "limitations": [
+    "Demo workload, not a controlled or independent repeatability run.",
+    "Prompt wording and answer contents are not stored in telemetry; no quality score is assigned.",
+    "Six model-load sequences and different server identities occurred; no lifecycle cause is assigned.",
+    "Whole-session minimum is not inference-only; process-tree samples include Task Manager.",
+    "Sampled peaks can miss spikes; requested context does not independently establish native allocations."
+  ],
+  "evidence_directory": "experiments/raw-results/8gb-windows-laptop/DEMO-8GB-Q2-2K-001/"
+}

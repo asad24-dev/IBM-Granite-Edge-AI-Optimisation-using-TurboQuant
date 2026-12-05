@@ -1,0 +1,8 @@
+{
+  "capturePid": 22924,
+  "startedUtc": "2026-12-05T14:59:53.4780145+00:00",
+  "script": "C:\\Users\\Asad\\OneDrive\\Me\\granite-native-diagnostics.local\\Invoke-NativeMemoryStudy.ps1",
+  "stdout": "C:\\Users\\Asad\\OneDrive\\Me\\granite-native-diagnostics.local\\capture-setup-002.stdout.log",
+  "stderr": "C:\\Users\\Asad\\OneDrive\\Me\\granite-native-diagnostics.local\\capture-setup-002.stderr.log",
+  "deadlineSeconds": 1800
+}

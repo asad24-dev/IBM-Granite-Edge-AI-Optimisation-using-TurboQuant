@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "campaign_id": "8GB-WINDOWS-LAPTOP-v1",
+  "run_id": "NATIVE-8GB-ALLOC-PILOT-001",
+  "status": "planned-not-run",
+  "classification": "native-diagnostic-tooling-pilot",
+  "environment_id": "ENV-8GB-LENOVO-82QC-001",
+  "purpose": "Validate native allocation logs, token-counted requests, memory sampling and process cleanup on Q2/2048 before the remaining profiles.",
+  "created_date": "2026-12-05",
+  "setup_record": "SETUP-8GB-NATIVE-RUNTIME-001",
+  "model": {
+    "bytes": 1226247840,
+    "filename": "granite-4.0-h-micro-Q2_K.gguf",
+    "sha256": "E60B313FC0CE2A0A2C3903F4399AC61FE1048C38F219BCBD9F7A708E168B8EAD"
+  },
+  "runtime": {
+    "threads": 8,
+    "batch_size": 128,
+    "cache": "F16",
+    "source_commit": "519f0c594a8e31467d2e2f2cf17054c9e7e11536",
+    "backend": "CPU",
+    "server_sha256": "D7629CEDF44EFA2F0ED0B7A5E700B4A05B890728F18C436979E0770D1CF09917",
+    "package_version": "1.0.5.2",
+    "context_tokens": 2048,
+    "flash_attention": "off"
+  },
+  "procedure": {
+    "prompt_cache": false,
+    "short_prompt": "Explain what a computer network is in three sentences.",
+    "available_memory_stop_mib": 512,
+    "temperature": 0,
+    "endpoint": "/completion",
+    "short_and_long_requests_independent": true,
+    "startup_deadline_seconds": 30,
+    "short_max_generated_tokens": 128,
+    "seed": 42,
+    "prompt_deadline_seconds": 120,
+    "long_prompt": "Synthetic practice notes repeated to 75-80% of context, counted through /tokenize with special tokens; request and tokenizer counts checked.",
+    "cache_state": "Not assumed cold; preparation reads and run order must be recorded.",
+    "long_max_generated_tokens": 32,
+    "sample_interval_seconds": 1,
+    "start_condition": "Windows Restart after settings capture; three-minute settling period; Granite, VS Code and browsers closed; one PowerShell launcher remains."
+  },
+  "tool": {
+    "included_in_pr": false,
+    "status": "local prototype; syntax, parsing, memory API and runtime version checked; inference path unpiloted",
+    "sha256": "B18425A2C7723F3FD36E722CAE6E776C5AFC5E12FB084EAE06366785807BC836"
+  },
+  "outcome": null,
+  "measurements": null,
+  "limitations": [
+    "The stop rules are provisional diagnostic controls, not validated deployment thresholds.",
+    "Native allocated buffers, resident working set and private committed bytes must be interpreted separately.",
+    "This direct engine run does not measure full application overhead."
+  ],
+  "expected_evidence_directory": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-ALLOC-PILOT-001/"
+}

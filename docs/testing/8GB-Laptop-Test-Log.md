@@ -278,6 +278,44 @@ On 2 December 2026, pasted preflight reported Windows last boot at 11:23:17 and 
 
 For both runs, see their manifests and `experiments/raw-results/8gb-windows-laptop/` folders. Comparisons must account for differing available memory and starting conditions; sampled memory can miss peaks.
 
+### DEMO-8GB-Q2-2K-001 — progress demonstration
+
+The 29 November 2026 demonstration used experimental package 1.0.5.2 with
+Q2_K, requested 2,048-token context, CPU and F16 cache. Its existing harness
+session recorded an initial blocked fit followed by a compatible fit and two
+completed responses. First response text took 4.413 and 7.615 seconds;
+completion took 12.134 and 14.214 seconds. The observer recorded 561 snapshots
+with a mean interval of 1.616 seconds and reported `process_sample_unavailable`.
+
+This retrospective index entry preserves the original demo exports. Six load
+sequences occurred, and the process tree includes Task Manager. The run is
+not a controlled matrix result or an independent repeatability session. No
+answer-quality score is inferred from completion events. See the
+[manifest](../../experiments/manifests/8gb-windows-laptop/runs/DEMO-8GB-Q2-2K-001.run-manifest.json)
+and [raw evidence](../../experiments/raw-results/8gb-windows-laptop/DEMO-8GB-Q2-2K-001/README.md).
+
+### SETUP-8GB-NATIVE-RUNTIME-001 — verified runtime and live settings
+
+On 5 December 2026, both model hashes matched the pinned Q2_K and Q3_K_M
+files, and all staged CPU runtime files matched package 1.0.5.2. The staged
+server's version command identified AtomicBot commit `519f0c5`. Live server
+command lines were captured for Q2/2K, Q2/4K, Q3/4K and Q3/2K. All use CPU,
+F16 key/value cache, 8 threads, batch 128 and flash attention off. Aside from
+model, context and port, the captured arguments match.
+
+The initial Q2/2K fit was blocked before VS Code was closed; chat then became
+ready. The other three setup profiles reached chat on their first attempt
+after unnecessary applications were closed. No user prompts were sent for
+the captures. This verifies setup and requested native arguments, not actual
+buffer allocation, performance or repeated stability. See the
+[manifest](../../experiments/manifests/8gb-windows-laptop/runs/SETUP-8GB-NATIVE-RUNTIME-001.run-manifest.json)
+and [raw evidence](../../experiments/raw-results/8gb-windows-laptop/SETUP-8GB-NATIVE-RUNTIME-001/README.md).
+
+`NATIVE-8GB-ALLOC-PILOT-001` is registered as planned, not run. Its first
+Q2/2K diagnostic will check allocation logs, token-counted requests, memory
+sampling and process cleanup before further profiles. No native allocation
+measurements have been added to this log.
+
 ## Run template
 
 ### RUN-<ID> — <model/configuration>

@@ -23,6 +23,12 @@ The two exploratory harness pilots are indexed separately from formal matrix run
 
 The observer resource checks are [overhead pilot 001](runs/PILOT-8GB-OBSERVER-OVERHEAD-001.run-manifest.json) and [overhead pilot 002](runs/PILOT-8GB-OBSERVER-OVERHEAD-002.run-manifest.json), documented in the [overhead pilot log](../../../docs/testing/8GB-Observer-Overhead-Pilots.md).
 
+The [recorded demonstration](runs/DEMO-8GB-Q2-2K-001.run-manifest.json) is indexed
+separately from controlled experiments. The [native-runtime setup record](runs/SETUP-8GB-NATIVE-RUNTIME-001.run-manifest.json)
+preserves model/runtime verification and four live settings captures. The first
+[standalone allocation pilot](runs/NATIVE-8GB-ALLOC-PILOT-001.run-manifest.json)
+is planned, not run; no allocation results are recorded yet.
+
 | Identifier | Meaning |
 | --- | --- |
 | `ENV-8GB-LENOVO-82QC-001` | Initial captured target-device environment |
