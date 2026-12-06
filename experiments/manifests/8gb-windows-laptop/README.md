@@ -30,7 +30,9 @@ preserves model/runtime verification and four live settings captures. The first
 completed its requests but did not capture the allocation breakdown. Its
 original results and exact script are preserved. The next
 [startup-only logging pilot](runs/NATIVE-8GB-ALLOC-PILOT-002.run-manifest.json)
-is planned, not run.
+completed successfully for Q2/2K. Its trace log records model, KV, recurrent,
+compute and output buffers. Generation-time peaks and the other native
+profiles remain unmeasured in this allocation series.
 
 | Identifier | Meaning |
 | --- | --- |

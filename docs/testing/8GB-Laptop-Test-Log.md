@@ -330,9 +330,43 @@ and [unchanged exports](../../experiments/raw-results/8gb-windows-laptop/NATIVE-
 
 The corrected experimental tool enables trace logging, records termination
 metadata, qualifies generation rates, flags incomplete allocation extraction
-and supports startup-only checks. Model-free tests pass locally; the revised
-target-device inference path is not yet validated. `NATIVE-8GB-ALLOC-PILOT-002`
-is planned as a startup-only Q2/2K allocation-log check.
+and supports startup-only checks. Its model-free tests passed locally; the
+startup-only target-device check is recorded below. The corrected prompt
+handling and other profiles have not yet been exercised on the target device.
+
+### NATIVE-8GB-ALLOC-PILOT-002 — successful Q2/2K allocation logging
+
+On 6 December 2026, the versioned tool completed a startup-only diagnostic
+using the existing 1.0.5.2 CPU runtime. Trace verbosity 4 exposed the model,
+KV, recurrent and compute allocations, which matched the four extracted
+summary fields. Health readiness took 1.787 seconds. No user prompts were
+sent, normal native warmup remained enabled, and the server was cleaned up.
+
+| Native-reported buffer | MiB |
+| --- | ---: |
+| Memory-mapped model tensors | 1,166.03 |
+| KV cache | 16.00 (K 8.00; V 8.00) |
+| Recurrent state | 73.79 (R 1.79; S 72.00) |
+| Compute working space | 37.50 |
+| Output buffer | 0.38 |
+
+The output buffer and subdivisions are retained in the raw log and manifest;
+the current automatic CSV has four component columns. The log additionally
+reports an auxiliary token-to-piece cache, V-cache padding and enabled
+checkpoint capacity. It does not enumerate every host allocation or measure
+checkpoint growth during user requests.
+
+Three startup snapshots recorded a minimum of 2,004,926,464 available bytes.
+At readiness, working set was 1,374,470,144 bytes and private memory was
+263,499,776 bytes. Buffer totals, resident pages and private committed bytes
+are different quantities; they are not added into a physical-RAM requirement.
+Boot-to-session time was 143.828 seconds, shorter than the planned 180-second
+settling interval. Cache state was not verified cold. These observations
+support the predicted KV and recurrent sizes for this exact profile, without
+establishing generation peaks, application overhead or minimum RAM.
+
+See the [completed manifest](../../experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-ALLOC-PILOT-002.run-manifest.json)
+and [raw evidence](../../experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-ALLOC-PILOT-002/README.md).
 
 ## Run template
 

@@ -14,8 +14,10 @@ allocation messages. Its exact source is retained with that pilot's evidence.
 This revision adds trace logging (`--log-verbosity 4`), termination metadata,
 generation-rate qualification and an explicit incomplete-allocation outcome.
 It also removes machine-specific defaults and provides `-StartupOnly`.
-The updated inference path remains unvalidated until the next target-device
-pilot. Passing the model-free tests is not an allocation-study result.
+Pilot `NATIVE-8GB-ALLOC-PILOT-002` subsequently confirmed startup-only logging
+and extraction on Q2/2K with the versioned tool. The corrected prompt path,
+other profiles and generation-time allocations remain unvalidated. Passing
+the model-free tests alone is not an allocation-study result.
 
 ## Inputs and local outputs
 
@@ -63,7 +65,8 @@ System cache bytes do not identify model-file residency. Working set and
 private bytes must not be added as separate physical allocations.
 
 `StartupOnly` waits for health readiness, records the loaded process and stops
-the owned server without sending prompts. It is the next logging check.
+the owned server without sending prompts. Pilot 002 validated this mode for
+Q2/2K; normal native warmup still runs.
 Without it, the script sends fixed short and token-counted near-full-context
 requests. These are raw `/completion` diagnostics, not the app's chat-template
 or quality evaluation. Prompt and answer bodies are not retained.
