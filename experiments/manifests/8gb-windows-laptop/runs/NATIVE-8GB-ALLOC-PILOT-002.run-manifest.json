@@ -1,0 +1,53 @@
+{
+  "runtime": {
+    "threads": 8,
+    "batch_size": 128,
+    "cache": "F16",
+    "source_commit": "519f0c594a8e31467d2e2f2cf17054c9e7e11536",
+    "backend": "CPU",
+    "server_sha256": "D7629CEDF44EFA2F0ED0B7A5E700B4A05B890728F18C436979E0770D1CF09917",
+    "package_version": "1.0.5.2",
+    "context_tokens": 2048,
+    "flash_attention": "off"
+  },
+  "schema_version": "1.0",
+  "purpose": "Confirm trace logging exposes the four native allocation components before repeating long requests or extending context.",
+  "environment_id": "ENV-8GB-LENOVO-82QC-001",
+  "status": "planned-not-run",
+  "campaign_id": "8GB-WINDOWS-LAPTOP-v1",
+  "model": {
+    "bytes": 1226247840,
+    "filename": "granite-4.0-h-micro-Q2_K.gguf",
+    "sha256": "E60B313FC0CE2A0A2C3903F4399AC61FE1048C38F219BCBD9F7A708E168B8EAD"
+  },
+  "outcome": null,
+  "created_date": "2026-12-06",
+  "expected_evidence_directory": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-ALLOC-PILOT-002/",
+  "run_id": "NATIVE-8GB-ALLOC-PILOT-002",
+  "classification": "startup-only-allocation-logging-pilot",
+  "acceptance": [
+    "Native server reaches /health readiness.",
+    "Raw logs expose weights, KV, recurrent-state and compute allocations, or retain ambiguity for review.",
+    "Samples and runtime arguments are recorded.",
+    "Owned server exits and original pilot files remain unchanged."
+  ],
+  "tool": {
+    "path": "experiments/scripts/8gb-windows-laptop/Invoke-NativeMemoryStudy.ps1",
+    "target_device_startup_mode": "not-yet-run",
+    "model_free_tests": "passed locally",
+    "sha256": "83FE4B8D6346D0F9F7806C23FA80C0BF680F1C13EC8FFA12FA3CE1343D8A8B6E"
+  },
+  "measurements": null,
+  "procedure": {
+    "sample_interval_seconds": 1,
+    "settling_minutes": 3,
+    "workload": "Granite, VS Code and browsers closed; PowerShell launcher remains",
+    "fresh_restart_after_script_preparation": true,
+    "available_memory_stop_mib": 512,
+    "native_log_verbosity": 4,
+    "startup_deadline_seconds": 30,
+    "startup_only": true,
+    "user_prompts": 0,
+    "cache_state": "Not assumed cold"
+  }
+}

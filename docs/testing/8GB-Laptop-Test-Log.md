@@ -311,10 +311,28 @@ buffer allocation, performance or repeated stability. See the
 [manifest](../../experiments/manifests/8gb-windows-laptop/runs/SETUP-8GB-NATIVE-RUNTIME-001.run-manifest.json)
 and [raw evidence](../../experiments/raw-results/8gb-windows-laptop/SETUP-8GB-NATIVE-RUNTIME-001/README.md).
 
-`NATIVE-8GB-ALLOC-PILOT-001` is registered as planned, not run. Its first
-Q2/2K diagnostic will check allocation logs, token-counted requests, memory
-sampling and process cleanup before further profiles. No native allocation
-measurements have been added to this log.
+### NATIVE-8GB-ALLOC-PILOT-001 — requests completed; allocation capture incomplete
+
+On 6 December 2026, the Q2/2K standalone diagnostic completed both requests
+after Windows Restart. Health readiness took 2.081 seconds. The short request
+predicted 128 tokens at 10.188 tokens/s. The long request processed 1,631 input
+tokens in 88.307 seconds, matching its tokenizer count, but its one-token
+generation timing is unsuitable for a generation-rate comparison.
+
+The observer recorded 101 samples at a mean interval of 1.044 seconds, maximum
+1.108 seconds. Minimum sampled available memory was 1,781,313,536 bytes; peak
+sampled server working set was 1,497,088,000 bytes. No server remained at review.
+Default log verbosity omitted the four allocation components, so their null
+summary fields are not zero. The raw log additionally reports 73.794 MiB
+checkpoints and V-cache padding; their allocation implications remain under
+investigation. See the [manifest](../../experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-ALLOC-PILOT-001.run-manifest.json)
+and [unchanged exports](../../experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-ALLOC-PILOT-001/README.md).
+
+The corrected experimental tool enables trace logging, records termination
+metadata, qualifies generation rates, flags incomplete allocation extraction
+and supports startup-only checks. Model-free tests pass locally; the revised
+target-device inference path is not yet validated. `NATIVE-8GB-ALLOC-PILOT-002`
+is planned as a startup-only Q2/2K allocation-log check.
 
 ## Run template
 

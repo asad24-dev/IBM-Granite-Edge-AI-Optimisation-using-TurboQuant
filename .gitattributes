@@ -7,6 +7,8 @@
 scripts/testing/workbook05/requirements.phase3-bootstrap.in text eol=lf
 scripts/testing/workbook05/requirements.phase3-bootstrap.txt text eol=lf
 *.ps1 text eol=crlf
+experiments/scripts/8gb-windows-laptop/*.ps1 text eol=lf
+tests/testing/8gb/NativeMemoryStudy.Tests.ps1 text eol=lf
 
 # Release checksums are defined over canonical Git blobs. Keep exported archives
 # and fresh checkouts byte-identical to those LF-normalized text blobs.
