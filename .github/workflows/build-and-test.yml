@@ -36,6 +36,24 @@ env:
   TEST_RESULTS_DIRECTORY: 'TestResults/UnitTests'
 
 jobs:
+  native-diagnostic-tests:
+    name: Test native diagnostic controls without models
+    runs-on: windows-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: .
+    steps:
+      - name: Check out diagnostic tool and tests
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+        with:
+          sparse-checkout: |
+            experiments/scripts/8gb-windows-laptop
+            tests/testing/8gb
+      - name: Test configuration guards, monitoring and process cleanup
+        run: ./tests/testing/8gb/NativeMemoryStudy.Tests.ps1
+
   build-and-test:
     # Keep this name stable. It will later be selected as a required
     # status check for the protected main branch.

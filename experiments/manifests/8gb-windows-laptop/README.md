@@ -27,7 +27,10 @@ The [recorded demonstration](runs/DEMO-8GB-Q2-2K-001.run-manifest.json) is index
 separately from controlled experiments. The [native-runtime setup record](runs/SETUP-8GB-NATIVE-RUNTIME-001.run-manifest.json)
 preserves model/runtime verification and four live settings captures. The first
 [standalone allocation pilot](runs/NATIVE-8GB-ALLOC-PILOT-001.run-manifest.json)
-is planned, not run; no allocation results are recorded yet.
+completed its requests but did not capture the allocation breakdown. Its
+original results and exact script are preserved. The next
+[startup-only logging pilot](runs/NATIVE-8GB-ALLOC-PILOT-002.run-manifest.json)
+is planned, not run.
 
 | Identifier | Meaning |
 | --- | --- |

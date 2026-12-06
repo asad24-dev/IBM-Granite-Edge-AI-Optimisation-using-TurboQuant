@@ -1,0 +1,15 @@
+{
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 11,
+    "prompt_ms": 554.973,
+    "prompt_per_token_ms": 50.452090909090906,
+    "prompt_per_second": 19.820784074180185,
+    "predicted_n": 128,
+    "predicted_ms": 12563.478,
+    "predicted_per_token_ms": 98.152171875,
+    "predicted_per_second": 10.188261562602332
+  },
+  "tokensEvaluated": 11,
+  "tokensPredicted": 128
+}
