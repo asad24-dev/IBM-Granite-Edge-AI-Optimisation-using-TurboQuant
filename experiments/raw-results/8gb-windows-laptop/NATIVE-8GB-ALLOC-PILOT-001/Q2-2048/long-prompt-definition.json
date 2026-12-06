@@ -1,0 +1,10 @@
+{
+  "tokenizerEndpoint": "/tokenize",
+  "nPredict": 32,
+  "prefix": "Read the following practice notes, then write one short summary sentence. ",
+  "countedTokens": 1631,
+  "repeatedUnit": "A computer network connects devices so they can exchange information. ",
+  "targetTokens": 1638,
+  "addSpecial": true,
+  "repetitions": 147
+}

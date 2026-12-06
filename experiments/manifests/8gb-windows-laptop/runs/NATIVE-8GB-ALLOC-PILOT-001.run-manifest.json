@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "campaign_id": "8GB-WINDOWS-LAPTOP-v1",
   "run_id": "NATIVE-8GB-ALLOC-PILOT-001",
-  "status": "planned-not-run",
+  "status": "completed-inference-allocation-incomplete",
   "classification": "native-diagnostic-tooling-pilot",
   "environment_id": "ENV-8GB-LENOVO-82QC-001",
   "purpose": "Validate native allocation logs, token-counted requests, memory sampling and process cleanup on Q2/2048 before the remaining profiles.",
@@ -42,16 +42,65 @@
     "start_condition": "Windows Restart after settings capture; three-minute settling period; Granite, VS Code and browsers closed; one PowerShell launcher remains."
   },
   "tool": {
-    "included_in_pr": false,
-    "status": "local prototype; syntax, parsing, memory API and runtime version checked; inference path unpiloted",
-    "sha256": "B18425A2C7723F3FD36E722CAE6E776C5AFC5E12FB084EAE06366785807BC836"
+    "included_in_pr": true,
+    "status": "Original local prototype; requests, sampling and cleanup observed; allocation messages omitted at default verbosity 3.",
+    "sha256": "B18425A2C7723F3FD36E722CAE6E776C5AFC5E12FB084EAE06366785807BC836",
+    "source_snapshot": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-ALLOC-PILOT-001/provenance/prototype-used.ps1"
   },
-  "outcome": null,
-  "measurements": null,
+  "outcome": {
+    "server_cleanup": "No llama-server process remained at review",
+    "long_generation_rate": "Unusable: one predicted token and 0.001 ms; original raw value retained",
+    "allocation_capture": "Incomplete: weights, KV, recurrent and compute lines absent",
+    "request_execution": "Both requests completed",
+    "stop_rule": "No sampled value below 512 MiB"
+  },
+  "measurements": {
+    "profile": "Q2-2048",
+    "model": "Q2",
+    "context": 2048,
+    "outcome": "completed",
+    "reason": null,
+    "loadReadySeconds": 2.0814626,
+    "availableBeforeBytes": 3279269888,
+    "availableAfterBytes": 3746574336,
+    "afterLoadWorkingSetBytes": 1374441472,
+    "afterLoadPrivateBytes": 263577600,
+    "afterLongWorkingSetBytes": 1497088000,
+    "afterLongPrivateBytes": 357703680,
+    "minimumSampledAvailableBytes": 1781313536.0,
+    "weightsMiB": null,
+    "kvMiB": null,
+    "recurrentMiB": null,
+    "computeMiB": null,
+    "shortPromptTokens": 11,
+    "shortGeneratedTokens": 128,
+    "shortPromptTokensPerSecond": 19.820784074180185,
+    "shortGenerationTokensPerSecond": 10.188261562602332,
+    "longPromptTokens": 1631,
+    "longGeneratedTokens": 1,
+    "longPromptTokensPerSecond": 18.46965761954288,
+    "longGenerationTokensPerSecond": 1000000.0
+  },
   "limitations": [
     "The stop rules are provisional diagnostic controls, not validated deployment thresholds.",
     "Native allocated buffers, resident working set and private committed bytes must be interpreted separately.",
-    "This direct engine run does not measure full application overhead."
+    "This direct engine run does not measure full application overhead.",
+    "Default verbosity hid allocation messages. Null component fields are not zero.",
+    "Log reports 73.794 MiB checkpoints and V-cache padding; neither establishes total recurrent or KV allocation.",
+    "Long-prompt termination metadata was not retained; no definite termination cause is assigned."
   ],
-  "expected_evidence_directory": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-ALLOC-PILOT-001/"
+  "expected_evidence_directory": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-ALLOC-PILOT-001/",
+  "captured_date": "2026-12-06",
+  "evidence_directory": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-ALLOC-PILOT-001/",
+  "observed_environment": {
+    "last_boot_utc": "2026-12-06T10:23:50.5+00:00",
+    "observer_sampled_peak_working_set_bytes": 202436608,
+    "sampled_peak_private_bytes": 357703680,
+    "sample_count": 101,
+    "script_sha256": "B18425A2C7723F3FD36E722CAE6E776C5AFC5E12FB084EAE06366785807BC836",
+    "started_utc": "2026-12-06T10:29:19.6229364+00:00",
+    "max_sample_seconds": 1.1084094,
+    "sampled_peak_working_set_bytes": 1497088000,
+    "mean_sample_seconds": 1.044351533
+  }
 }
