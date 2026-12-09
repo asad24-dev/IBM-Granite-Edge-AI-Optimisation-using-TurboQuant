@@ -1,0 +1,336 @@
+{
+  "safetyFloorMiB": 512,
+  "seed": 42,
+  "scriptSha256": "83FE4B8D6346D0F9F7806C23FA80C0BF680F1C13EC8FFA12FA3CE1343D8A8B6E",
+  "mode": "startup-only",
+  "startedUtc": "2026-12-06T16:41:29.3283734+00:00",
+  "startupDeadlineSeconds": 30,
+  "os": {
+    "Caption": "Microsoft Windows 11 Home",
+    "Version": "10.0.22631",
+    "BuildNumber": "22631",
+    "LastBootUpTime": "2026-12-06T16:39:05.5+00:00"
+  },
+  "processes": [
+    {
+      "ProcessName": "MsMpEng",
+      "Id": 5296,
+      "WorkingSet64": 313159680
+    },
+    {
+      "ProcessName": "SearchHost",
+      "Id": 11052,
+      "WorkingSet64": 270778368
+    },
+    {
+      "ProcessName": "explorer",
+      "Id": 9220,
+      "WorkingSet64": 222404608
+    },
+    {
+      "ProcessName": "MicrosoftSecurityApp",
+      "Id": 14132,
+      "WorkingSet64": 204013568
+    },
+    {
+      "ProcessName": "TextInputHost",
+      "Id": 14212,
+      "WorkingSet64": 195637248
+    },
+    {
+      "ProcessName": "pwsh",
+      "Id": 6400,
+      "WorkingSet64": 185253888
+    },
+    {
+      "ProcessName": "PhoneExperienceHost",
+      "Id": 13068,
+      "WorkingSet64": 176603136
+    },
+    {
+      "ProcessName": "dwm",
+      "Id": 2080,
+      "WorkingSet64": 156762112
+    },
+    {
+      "ProcessName": "StartMenuExperienceHost",
+      "Id": 11044,
+      "WorkingSet64": 145866752
+    },
+    {
+      "ProcessName": "ShellExperienceHost",
+      "Id": 14976,
+      "WorkingSet64": 116449280
+    },
+    {
+      "ProcessName": "WindowsTerminal",
+      "Id": 16180,
+      "WorkingSet64": 105701376
+    },
+    {
+      "ProcessName": "mcafee-security",
+      "Id": 8344,
+      "WorkingSet64": 103227392
+    },
+    {
+      "ProcessName": "LockApp",
+      "Id": 10032,
+      "WorkingSet64": 93134848
+    },
+    {
+      "ProcessName": "powershell",
+      "Id": 1976,
+      "WorkingSet64": 79224832
+    },
+    {
+      "ProcessName": "OneDrive",
+      "Id": 13736,
+      "WorkingSet64": 78016512
+    }
+  ],
+  "scope": "Native engine diagnostic. No app telemetry, app overhead or admission-check validation.",
+  "preparation": {
+    "packageRoot": "C:\\Program Files\\WindowsApps\\GraniteEdgeAI.Asad.Context2048Experiment_1.0.5.2_x64__mzyd3a5swg3k4",
+    "packageVersion": "1.0.5.2",
+    "schema": 1,
+    "scriptSha256": "1D1396CAD1DCF5B49D9202D45DEB46B7EAF9FCA10568E505E52748B433D1C095",
+    "models": {
+      "Q2": {
+        "bytes": 1226247840,
+        "lastWriteUtc": "2026-10-20T13:17:06.3915763Z",
+        "sha256": "E60B313FC0CE2A0A2C3903F4399AC61FE1048C38F219BCBD9F7A708E168B8EAD",
+        "path": "C:\\Users\\Asad\\AppData\\Local\\Packages\\488d3892-c214-40c5-9a6a-1154c1e69fff_gqahnnh6hk88w\\LocalState\\GraniteEdgeAI\\Models\\Models\\granite-4.0-h-micro-Q2_K.gguf"
+      },
+      "Q3": {
+        "bytes": 1555472032,
+        "lastWriteUtc": "2026-11-21T18:44:20.8150314Z",
+        "sha256": "BB684177D546A2C6D3AEC9CC591FC8FA75D9C16A27E798CBB2400FE52D9B7E29",
+        "path": "C:\\Users\\Asad\\AppData\\Local\\Packages\\GraniteEdgeAI.Asad.Context2048Experiment_mzyd3a5swg3k4\\LocalState\\GraniteEdgeAI\\Models\\Models\\granite-4.0-h-micro-Q3_K_M.gguf"
+      }
+    },
+    "sourceCommit": "519f0c594a8e31467d2e2f2cf17054c9e7e11536",
+    "runtimeFiles": [
+      {
+        "source": "C:\\Program Files\\WindowsApps\\GraniteEdgeAI.Asad.Context2048Experiment_1.0.5.2_x64__mzyd3a5swg3k4\\GgufRuntime\\Native\\Cpu\\ggml-base.dll",
+        "bytes": 684544,
+        "sha256": "06FACAEBF58C5178735B7747A1B38DEF0ADE58D8B604B9D1A9AE036384026217",
+        "name": "ggml-base.dll",
+        "staged": "C:\\Users\\Asad\\OneDrive\\Me\\granite-native-diagnostics.local\\runtime-cpu\\ggml-base.dll"
+      },
+      {
+        "source": "C:\\Program Files\\WindowsApps\\GraniteEdgeAI.Asad.Context2048Experiment_1.0.5.2_x64__mzyd3a5swg3k4\\GgufRuntime\\Native\\Cpu\\ggml-cpu-alderlake.dll",
+        "bytes": 894464,
+        "sha256": "6C24EF9A6910698FC111644B934E741D3C0D1C37386ED6DA6CA3279C2BC2E5E9",
+        "name": "ggml-cpu-alderlake.dll",
+        "staged": "C:\\Users\\Asad\\OneDrive\\Me\\granite-native-diagnostics.local\\runtime-cpu\\ggml-cpu-alderlake.dll"
+      },
+      {
+        "source": "C:\\Program Files\\WindowsApps\\GraniteEdgeAI.Asad.Context2048Experiment_1.0.5.2_x64__mzyd3a5swg3k4\\GgufRuntime\\Native\\Cpu\\ggml-cpu-cannonlake.dll",
+        "bytes": 998400,
+        "sha256": "C33BD3E48E1681E60AD7A124E177B3D8AFB9A4D726E4E766820E500125A5F0A1",
+        "name": "ggml-cpu-cannonlake.dll",
+        "staged": "C:\\Users\\Asad\\OneDrive\\Me\\granite-native-diagnostics.local\\runtime-cpu\\ggml-cpu-cannonlake.dll"
+      },
+      {
+        "source": "C:\\Program Files\\WindowsApps\\GraniteEdgeAI.Asad.Context2048Experiment_1.0.5.2_x64__mzyd3a5swg3k4\\GgufRuntime\\Native\\Cpu\\ggml-cpu-cascadelake.dll",
+        "bytes": 997376,
+        "sha256": "2F4D274DF698BEE5F963111A17344D6E1F511D1CC4E136BF556113887F538596",
+        "name": "ggml-cpu-cascadelake.dll",
+        "staged": "C:\\Users\\Asad\\OneDrive\\Me\\granite-native-diagnostics.local\\runtime-cpu\\ggml-cpu-cascadelake.dll"
+      },
+      {
+        "source": "C:\\Program Files\\WindowsApps\\GraniteEdgeAI.Asad.Context2048Experiment_1.0.5.2_x64__mzyd3a5swg3k4\\GgufRuntime\\Native\\Cpu\\ggml-cpu-haswell.dll",
+        "bytes": 896000,
+        "sha256": "032B0EE79134E08A8CB8EABD5F24389212F6507DDD787B34BC1465C8C5471D91",
+        "name": "ggml-cpu-haswell.dll",
+        "staged": "C:\\Users\\Asad\\OneDrive\\Me\\granite-native-diagnostics.local\\runtime-cpu\\ggml-cpu-haswell.dll"
+      },
+      {
+        "source": "C:\\Program Files\\WindowsApps\\GraniteEdgeAI.Asad.Context2048Experiment_1.0.5.2_x64__mzyd3a5swg3k4\\GgufRuntime\\Native\\Cpu\\ggml-cpu-icelake.dll",
+        "bytes": 997376,
+        "sha256": "380B22746796E26DA54DE6A7F3D516EB8B223FB1305AC38199E85A9966D4C541",
+        "name": "ggml-cpu-icelake.dll",
+        "staged": "C:\\Users\\Asad\\OneDrive\\Me\\granite-native-diagnostics.local\\runtime-cpu\\ggml-cpu-icelake.dll"
+      },
+      {
+        "source": "C:\\Program Files\\WindowsApps\\GraniteEdgeAI.Asad.Context2048Experiment_1.0.5.2_x64__mzyd3a5swg3k4\\GgufRuntime\\Native\\Cpu\\ggml-cpu-sandybridge.dll",
+        "bytes": 839168,
+        "sha256": "FA794AA2A87C3558CD016B3E2FFC029AA3F12A55F916115886B38D3757F79A42",
+        "name": "ggml-cpu-sandybridge.dll",
+        "staged": "C:\\Users\\Asad\\OneDrive\\Me\\granite-native-diagnostics.local\\runtime-cpu\\ggml-cpu-sandybridge.dll"
+      },
+      {
+        "source": "C:\\Program Files\\WindowsApps\\GraniteEdgeAI.Asad.Context2048Experiment_1.0.5.2_x64__mzyd3a5swg3k4\\GgufRuntime\\Native\\Cpu\\ggml-cpu-skylakex.dll",
+        "bytes": 998400,
+        "sha256": "9953A96E8A8390636CC96A247F081A4A813843FEA8405EB8BF466CE7215CC8FC",
+        "name": "ggml-cpu-skylakex.dll",
+        "staged": "C:\\Users\\Asad\\OneDrive\\Me\\granite-native-diagnostics.local\\runtime-cpu\\ggml-cpu-skylakex.dll"
+      },
+      {
+        "source": "C:\\Program Files\\WindowsApps\\GraniteEdgeAI.Asad.Context2048Experiment_1.0.5.2_x64__mzyd3a5swg3k4\\GgufRuntime\\Native\\Cpu\\ggml-cpu-sse42.dll",
+        "bytes": 758784,
+        "sha256": "04D9CB2F00C2BE9CFA728E2C1D7CD78C99FFCCCB83FCCB7B4D7FF10844CFDD03",
+        "name": "ggml-cpu-sse42.dll",
+        "staged": "C:\\Users\\Asad\\OneDrive\\Me\\granite-native-diagnostics.local\\runtime-cpu\\ggml-cpu-sse42.dll"
+      },
+      {
+        "source": "C:\\Program Files\\WindowsApps\\GraniteEdgeAI.Asad.Context2048Experiment_1.0.5.2_x64__mzyd3a5swg3k4\\GgufRuntime\\Native\\Cpu\\ggml-cpu-x64.dll",
+        "bytes": 760832,
+        "sha256": "C549F4EBD163C8BEDB6A081B27472E20C494093321C064C352A3839C6700C09F",
+        "name": "ggml-cpu-x64.dll",
+        "staged": "C:\\Users\\Asad\\OneDrive\\Me\\granite-native-diagnostics.local\\runtime-cpu\\ggml-cpu-x64.dll"
+      },
+      {
+        "source": "C:\\Program Files\\WindowsApps\\GraniteEdgeAI.Asad.Context2048Experiment_1.0.5.2_x64__mzyd3a5swg3k4\\GgufRuntime\\Native\\Cpu\\ggml.dll",
+        "bytes": 66560,
+        "sha256": "5E10680BE91CD5A2748D90FB56C56C29FBAB1B8F5587BEAEDA23AE53C5A4F07D",
+        "name": "ggml.dll",
+        "staged": "C:\\Users\\Asad\\OneDrive\\Me\\granite-native-diagnostics.local\\runtime-cpu\\ggml.dll"
+      },
+      {
+        "source": "C:\\Program Files\\WindowsApps\\GraniteEdgeAI.Asad.Context2048Experiment_1.0.5.2_x64__mzyd3a5swg3k4\\GgufRuntime\\Native\\Cpu\\LICENSE",
+        "bytes": 1099,
+        "sha256": "BCD8EC749126D45CB06737D0690295D73DF4B6E7E194205BCF91190368F27285",
+        "name": "LICENSE",
+        "staged": "C:\\Users\\Asad\\OneDrive\\Me\\granite-native-diagnostics.local\\runtime-cpu\\LICENSE"
+      },
+      {
+        "source": "C:\\Program Files\\WindowsApps\\GraniteEdgeAI.Asad.Context2048Experiment_1.0.5.2_x64__mzyd3a5swg3k4\\GgufRuntime\\Native\\Cpu\\llama-common.dll",
+        "bytes": 9086976,
+        "sha256": "B715E90D25EA63A554245EB485D6F869F59CD6ED0B6DF236E3DA52AB3DBEB6F7",
+        "name": "llama-common.dll",
+        "staged": "C:\\Users\\Asad\\OneDrive\\Me\\granite-native-diagnostics.local\\runtime-cpu\\llama-common.dll"
+      },
+      {
+        "source": "C:\\Program Files\\WindowsApps\\GraniteEdgeAI.Asad.Context2048Experiment_1.0.5.2_x64__mzyd3a5swg3k4\\GgufRuntime\\Native\\Cpu\\llama-quantize-impl.dll",
+        "bytes": 331264,
+        "sha256": "A51B4B9371043E4FD8C88B320B38B9127A562DC4EBFF025E75483EE3C789A6F2",
+        "name": "llama-quantize-impl.dll",
+        "staged": "C:\\Users\\Asad\\OneDrive\\Me\\granite-native-diagnostics.local\\runtime-cpu\\llama-quantize-impl.dll"
+      },
+      {
+        "source": "C:\\Program Files\\WindowsApps\\GraniteEdgeAI.Asad.Context2048Experiment_1.0.5.2_x64__mzyd3a5swg3k4\\GgufRuntime\\Native\\Cpu\\llama-quantize.exe",
+        "bytes": 10752,
+        "sha256": "0A17247D4807B520532DF54F96ED73F3CF6FA921F879D8D465B44541B41D36E3",
+        "name": "llama-quantize.exe",
+        "staged": "C:\\Users\\Asad\\OneDrive\\Me\\granite-native-diagnostics.local\\runtime-cpu\\llama-quantize.exe"
+      },
+      {
+        "source": "C:\\Program Files\\WindowsApps\\GraniteEdgeAI.Asad.Context2048Experiment_1.0.5.2_x64__mzyd3a5swg3k4\\GgufRuntime\\Native\\Cpu\\llama-server-impl.dll",
+        "bytes": 6374912,
+        "sha256": "3AAE6B0FD8DBC42A400923602437A4F00885DE40BF72ABE2430B3D8FD5356767",
+        "name": "llama-server-impl.dll",
+        "staged": "C:\\Users\\Asad\\OneDrive\\Me\\granite-native-diagnostics.local\\runtime-cpu\\llama-server-impl.dll"
+      },
+      {
+        "source": "C:\\Program Files\\WindowsApps\\GraniteEdgeAI.Asad.Context2048Experiment_1.0.5.2_x64__mzyd3a5swg3k4\\GgufRuntime\\Native\\Cpu\\llama-server.exe",
+        "bytes": 10752,
+        "sha256": "D7629CEDF44EFA2F0ED0B7A5E700B4A05B890728F18C436979E0770D1CF09917",
+        "name": "llama-server.exe",
+        "staged": "C:\\Users\\Asad\\OneDrive\\Me\\granite-native-diagnostics.local\\runtime-cpu\\llama-server.exe"
+      },
+      {
+        "source": "C:\\Program Files\\WindowsApps\\GraniteEdgeAI.Asad.Context2048Experiment_1.0.5.2_x64__mzyd3a5swg3k4\\GgufRuntime\\Native\\Cpu\\llama.dll",
+        "bytes": 2382848,
+        "sha256": "9CB8142E207CC8B9FFF8BF79DACA4DC56367643CC615034DB5836DAF4E8168FC",
+        "name": "llama.dll",
+        "staged": "C:\\Users\\Asad\\OneDrive\\Me\\granite-native-diagnostics.local\\runtime-cpu\\llama.dll"
+      },
+      {
+        "source": "C:\\Program Files\\WindowsApps\\GraniteEdgeAI.Asad.Context2048Experiment_1.0.5.2_x64__mzyd3a5swg3k4\\GgufRuntime\\Native\\Cpu\\mtmd.dll",
+        "bytes": 981504,
+        "sha256": "64B22BAD7A09EC2C160C24100D536EC355734D1A9137D66635ADD730D57E1F46",
+        "name": "mtmd.dll",
+        "staged": "C:\\Users\\Asad\\OneDrive\\Me\\granite-native-diagnostics.local\\runtime-cpu\\mtmd.dll"
+      }
+    ],
+    "preparedUtc": "2026-12-05T13:23:30.6778424+00:00"
+  },
+  "cacheCondition": "Not verified cold. Hashes checked during preparation; model metadata only checked at run start. Order and prior accesses recorded.",
+  "temperature": 0,
+  "diagnosticLogVerbosity": 4,
+  "cpu": [
+    {
+      "Name": "12th Gen Intel(R) Core(TM) i3-1215U",
+      "NumberOfCores": 6,
+      "NumberOfLogicalProcessors": 8
+    }
+  ],
+  "sessionId": "NATIVE-8GB-ALLOC-PILOT-002",
+  "profiles": [
+    {
+      "id": "Q2-2048",
+      "model": "Q2",
+      "context": 2048,
+      "captureFile": "C:\\Users\\Asad\\OneDrive\\Me\\granite-native-diagnostics.local\\captured-settings\\Q2-2048.json",
+      "capture": {
+        "context": 2048,
+        "processId": 23520,
+        "options": {
+          "--fit": "off",
+          "--cache-ram": "0",
+          "--flash-attn": "off",
+          "--no-ui": true,
+          "--host": "127.0.0.1",
+          "--ctx-size": "2048",
+          "--batch-size": "128",
+          "--cache-type-k": "f16",
+          "--model": "C:\\Users\\Asad\\AppData\\Local\\Packages\\488d3892-c214-40c5-9a6a-1154c1e69fff_gqahnnh6hk88w\\LocalState\\GraniteEdgeAI\\Models\\Models\\granite-4.0-h-micro-Q2_K.gguf",
+          "--cache-type-v": "f16",
+          "--no-context-shift": true,
+          "--n-gpu-layers": "0",
+          "--parallel": "1",
+          "--port": "59904",
+          "--threads": "8",
+          "--offline": true
+        },
+        "serverSha256": "D7629CEDF44EFA2F0ED0B7A5E700B4A05B890728F18C436979E0770D1CF09917",
+        "executable": "C:\\Program Files\\WindowsApps\\GraniteEdgeAI.Asad.Context2048Experiment_1.0.5.2_x64__mzyd3a5swg3k4\\GgufRuntime\\Native\\Cpu\\llama-server.exe",
+        "commandLine": "\"C:\\Program Files\\WindowsApps\\GraniteEdgeAI.Asad.Context2048Experiment_1.0.5.2_x64__mzyd3a5swg3k4\\GgufRuntime\\Native\\Cpu\\llama-server.exe\" --host 127.0.0.1 --port 59904 --no-ui --no-context-shift --model C:\\Users\\Asad\\AppData\\Local\\Packages\\488d3892-c214-40c5-9a6a-1154c1e69fff_gqahnnh6hk88w\\LocalState\\GraniteEdgeAI\\Models\\Models\\granite-4.0-h-micro-Q2_K.gguf --ctx-size 2048 --cache-type-k f16 --cache-type-v f16 --n-gpu-layers 0 --threads 8 --batch-size 128 --flash-attn off --parallel 1 --cache-ram 0 --fit off --offline",
+        "capturedUtc": "2026-12-05T13:31:29.4710559+00:00",
+        "model": "Q2",
+        "arguments": [
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "59904",
+          "--no-ui",
+          "--no-context-shift",
+          "--model",
+          "C:\\Users\\Asad\\AppData\\Local\\Packages\\488d3892-c214-40c5-9a6a-1154c1e69fff_gqahnnh6hk88w\\LocalState\\GraniteEdgeAI\\Models\\Models\\granite-4.0-h-micro-Q2_K.gguf",
+          "--ctx-size",
+          "2048",
+          "--cache-type-k",
+          "f16",
+          "--cache-type-v",
+          "f16",
+          "--n-gpu-layers",
+          "0",
+          "--threads",
+          "8",
+          "--batch-size",
+          "128",
+          "--flash-attn",
+          "off",
+          "--parallel",
+          "1",
+          "--cache-ram",
+          "0",
+          "--fit",
+          "off",
+          "--offline"
+        ],
+        "modelSha256": "E60B313FC0CE2A0A2C3903F4399AC61FE1048C38F219BCBD9F7A708E168B8EAD"
+      }
+    }
+  ],
+  "promptDeadlineSeconds": 120,
+  "shortPrompt": "Explain what a computer network is in three sentences.",
+  "requestedSampleSeconds": 1,
+  "endpoint": "/completion",
+  "disk": {
+    "Used": 118634774528,
+    "Free": 7012937728
+  },
+  "longPromptTarget": "80% of context, counted by /tokenize including special tokens; independent request"
+}

@@ -1,0 +1,80 @@
+{
+  "run_id": "NATIVE-8GB-REQUEST-PILOT-005",
+  "source_manifest": "experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-REQUEST-PILOT-005.run-manifest.json",
+  "source_samples": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-REQUEST-PILOT-005/Q2-2048/samples.jsonl",
+  "sample_count": 123,
+  "sampling": {
+    "minimum_interval_seconds": 0.05997660000000016,
+    "maximum_interval_seconds": 1.3031205999999997,
+    "interval_basis": "Monotonic elapsedSeconds differences, including forced snapshots",
+    "mean_interval_seconds": 1.0305541032786885,
+    "sample_count": 123
+  },
+  "phase_statistics": [
+    {
+      "phase": "after_long",
+      "sample_count": 1,
+      "first_utc": "2026-12-09T13:06:55.3724644+00:00",
+      "last_utc": "2026-12-09T13:06:55.3724644+00:00",
+      "minimum_available_bytes": 2015539200.0,
+      "maximum_working_set_bytes": 1490567168.0,
+      "maximum_private_bytes": 357879808.0
+    },
+    {
+      "phase": "after_short",
+      "sample_count": 1,
+      "first_utc": "2026-12-09T13:05:03.6421147+00:00",
+      "last_utc": "2026-12-09T13:05:03.6421147+00:00",
+      "minimum_available_bytes": 2199228416.0,
+      "maximum_working_set_bytes": 1455407104.0,
+      "maximum_private_bytes": 342556672.0
+    },
+    {
+      "phase": "before_start",
+      "sample_count": 1,
+      "first_utc": "2026-12-09T13:04:49.6432666+00:00",
+      "last_utc": "2026-12-09T13:04:49.6432666+00:00",
+      "minimum_available_bytes": 3471339520.0,
+      "maximum_working_set_bytes": null,
+      "maximum_private_bytes": null
+    },
+    {
+      "phase": "load",
+      "sample_count": 2,
+      "first_utc": "2026-12-09T13:04:50.7024474+00:00",
+      "last_utc": "2026-12-09T13:04:51.6845190+00:00",
+      "minimum_available_bytes": 2045186048.0,
+      "maximum_working_set_bytes": 1374580736.0,
+      "maximum_private_bytes": 263680000.0
+    },
+    {
+      "phase": "long_prompt",
+      "sample_count": 106,
+      "first_utc": "2026-12-09T13:05:04.4717247+00:00",
+      "last_utc": "2026-12-09T13:06:54.6242184+00:00",
+      "minimum_available_bytes": 1634963456.0,
+      "maximum_working_set_bytes": 1490567168.0,
+      "maximum_private_bytes": 357879808.0
+    },
+    {
+      "phase": "short_prompt",
+      "sample_count": 12,
+      "first_utc": "2026-12-09T13:04:51.7444967+00:00",
+      "last_utc": "2026-12-09T13:05:03.0493995+00:00",
+      "minimum_available_bytes": 1980088320.0,
+      "maximum_working_set_bytes": 1455304704.0,
+      "maximum_private_bytes": 342556672.0
+    }
+  ],
+  "after_load_to_after_long_growth_bytes": {
+    "private": 94199808,
+    "working_set": 115986432
+  },
+  "interpretation": "Process snapshots and sampled peaks are distinct from native buffer allocations. Differences do not identify individual allocation causes.",
+  "processing": "Phase grouping and extrema from raw samples; monotonic intervals; snapshot differences from raw summary; MiB = bytes / 1048576",
+  "limitations": [
+    "Synthetic independent requests, not accumulated chat or app quality evaluation.",
+    "No per-token streaming timestamps or exact separate prefill/decode memory phases.",
+    "One run and sampled peaks do not establish a deployment memory threshold."
+  ]
+}

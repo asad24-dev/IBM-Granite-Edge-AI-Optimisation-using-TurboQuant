@@ -8,6 +8,8 @@ param(
     [ValidateRange(10,1800)][int]$CaptureSeconds = 600,
     [switch]$RequireFreshRestart,
     [switch]$StartupOnly,
+    [ValidateRange(10,1800)][int]$LongPromptDeadlineSeconds = 180,
+    [ValidateSet('notes-summary','notes-explanation')][string]$LongPromptWorkload = 'notes-summary',
     [Parameter(Mandatory)][string]$WorkRoot,
     [string]$ResultsRoot,
     [string]$PackageRoot,
@@ -154,6 +156,61 @@ function Assert-CpuOptions($Options) {
     foreach($key in @('--threads','--batch-size')){if([int]$Options[$key] -lt 1){throw "Invalid $key"}}
     if($Options['--flash-attn'] -notin @('on','off')){throw 'Flash-attention setting missing.'}
 }
+function Read-NativeAllocations([string[]]$Lines) {
+    # These are named allocations reported by the pinned CPU backend, not
+    # a complete account of physical RAM. Keep absent REPACK distinct from zero.
+    $patterns=[ordered]@{
+        weightsMiB='(?:CPU_Mapped|CPU)\s+model buffer size'
+        kvMiB='CPU\s+KV buffer size'
+        recurrentMiB='CPU\s+RS buffer size'
+        computeMiB='CPU\s+compute buffer size'
+        outputMiB='CPU\s+output buffer size'
+        repackMiB='CPU_REPACK\s+model buffer size'
+    }
+    $values=[ordered]@{};$statuses=[ordered]@{}
+    $issues=[Collections.Generic.List[string]]::new()
+    foreach($field in $patterns.Keys){
+        $pattern='\b'+$patterns[$field]+'\s*=\s*([0-9.]+)\s*MiB\b'
+        $matchesFound=@(foreach($line in $Lines){
+            if($line -match $pattern){[double]::Parse($Matches[1],[Globalization.CultureInfo]::InvariantCulture)}
+        })
+        $values[$field]=$null
+        if($matchesFound.Count -eq 1){
+            $values[$field]=$matchesFound[0];$statuses[$field]='reported'
+        }elseif($matchesFound.Count -gt 1){
+            $statuses[$field]='ambiguous';$issues.Add($field+': multiple allocation lines')
+        }elseif($field -eq 'repackMiB'){
+            $statuses[$field]='not-reported'
+        }else{
+            $statuses[$field]='missing';$issues.Add($field+': allocation line missing')
+        }
+    }
+    foreach($line in $Lines){
+        if($line -notmatch 'buffer size\s*='){continue}
+        $known=$false
+        foreach($pattern in $patterns.Values){
+            if($line -match ('\b'+$pattern+'\s*=\s*[0-9.]+\s*MiB\b')){$known=$true;break}
+        }
+        if(-not $known){$issues.Add('Unrecognised buffer allocation: '+$line.Trim())}
+    }
+    return @{values=$values;componentStatus=$statuses;issues=$issues.ToArray();
+        allocationCaptureStatus=$(if($issues.Count -eq 0){'reported-components-extracted'}else{'incomplete-needs-review'})}
+}
+function Get-LongPromptSpec([string]$Workload) {
+    $spec=@{prefix='Read the following practice notes, then write one short summary sentence. ';
+        repeatedUnit='A computer network connects devices so they can exchange information. ';
+        suffix='';outputTokenLimit=32;minimumDecodeTokens=0}
+    switch($Workload){
+        'notes-summary' { }
+        'notes-explanation' {
+            $spec.prefix="Reference notes:`n"
+            $spec.suffix="`n`nUsing the notes above, explain how two students can share a file over a computer network. Describe the sender, receiver and connection in at least four sentences.`n`nExplanation: A computer network"
+            $spec.outputTokenLimit=128;$spec.minimumDecodeTokens=32
+        }
+        default { throw 'Unsupported long-prompt workload.' }
+    }
+    return $spec
+}
 if($Action -eq 'Capture') {
     $deadline=[DateTimeOffset]::UtcNow.AddSeconds($CaptureSeconds)
     $seen=[Collections.Generic.HashSet[string]]::new()
@@ -262,14 +319,15 @@ $sessionRoot=Join-Path $ResultsRoot $SessionId
 if(Test-Path -LiteralPath $sessionRoot){throw 'Session already exists; nothing overwritten.'}
 [IO.Directory]::CreateDirectory($sessionRoot) | Out-Null
 $self=[Diagnostics.Process]::GetCurrentProcess()
+$longPromptSpec=Get-LongPromptSpec $LongPromptWorkload
 Write-NewJson @{sessionId=$SessionId;startedUtc=[DateTimeOffset]::UtcNow.ToString('o');scriptSha256=(Get-Hash $PSCommandPath);
     preparation=$config;profiles=$selected;os=($os | Select-Object Caption,Version,BuildNumber,LastBootUpTime);
     cpu=@(Get-CimInstance Win32_Processor | Select-Object Name,NumberOfCores,NumberOfLogicalProcessors);
     disk=(Get-PSDrive C | Select-Object Used,Free);processes=@(Get-Process | Sort-Object WorkingSet64 -Descending | Select-Object -First 15 ProcessName,Id,WorkingSet64);
-    safetyFloorMiB=512;startupDeadlineSeconds=30;promptDeadlineSeconds=120;requestedSampleSeconds=1;
+    safetyFloorMiB=512;startupDeadlineSeconds=30;shortPromptDeadlineSeconds=120;longPromptDeadlineSeconds=$LongPromptDeadlineSeconds;tokenizerDeadlineSeconds=30;requestedSampleSeconds=1;
     mode=$(if($StartupOnly){'startup-only'}else{'short-and-long-prompts'});diagnosticLogVerbosity=4;
     cacheCondition='Not verified cold. Hashes checked during preparation; model metadata only checked at run start. Order and prior accesses recorded.';
-    shortPrompt='Explain what a computer network is in three sentences.';temperature=0;seed=42;
+    shortPrompt='Explain what a computer network is in three sentences.';shortOutputTokenLimit=128;longOutputTokenLimit=$longPromptSpec.outputTokenLimit;longPromptWorkload=$LongPromptWorkload;longMinimumDecodeTokens=$longPromptSpec.minimumDecodeTokens;temperature=0;seed=42;
     endpoint='/completion';longPromptTarget='80% of context, counted by /tokenize including special tokens; independent request';
     scope='Native engine diagnostic. No app telemetry, app overhead or admission-check validation.'} (Join-Path $sessionRoot 'environment.json')
 $results=[Collections.Generic.List[object]]::new()
@@ -317,7 +375,7 @@ function Request-Json([string]$Path,$Body,[double]$Seconds=120){
     }finally{$cancel.Cancel();$cancel.Dispose();if($content){$content.Dispose()};if($response){$response.Dispose()}}
 }
 function Token-Count([string]$Text){
-    $tokenized=Request-Json '/tokenize' @{content=$Text;add_special=$true} 120
+    $tokenized=Request-Json '/tokenize' @{content=$Text;add_special=$true} 30
     if(-not $tokenized.ContainsKey('tokens') -or $tokenized.tokens -isnot [array]){throw 'token_count_unavailable'}
     return $tokenized.tokens.Count
 }
@@ -328,10 +386,12 @@ foreach($profile in $selected){
     $script:samples=[IO.StreamWriter]::new([IO.File]::Open((Join-Path $runRoot 'samples.jsonl'),[IO.FileMode]::CreateNew,[IO.FileAccess]::Write,[IO.FileShare]::Read),[Text.UTF8Encoding]::new($false));$script:samples.AutoFlush=$true
     $row=[ordered]@{profile=$profile.id;model=$profile.model;context=$profile.context;outcome='incomplete';reason=$null;loadReadySeconds=$null;
         availableBeforeBytes=$null;availableAfterBytes=$null;afterLoadWorkingSetBytes=$null;afterLoadPrivateBytes=$null;
-        afterLongWorkingSetBytes=$null;afterLongPrivateBytes=$null;minimumSampledAvailableBytes=$null;weightsMiB=$null;kvMiB=$null;recurrentMiB=$null;computeMiB=$null;
+        afterShortWorkingSetBytes=$null;afterShortPrivateBytes=$null;afterLongWorkingSetBytes=$null;afterLongPrivateBytes=$null;minimumSampledAvailableBytes=$null;weightsMiB=$null;kvMiB=$null;recurrentMiB=$null;computeMiB=$null;outputMiB=$null;repackMiB=$null;
+        shortRequestWallSeconds=$null;longRequestWallSeconds=$null;
+        longPromptWorkload=$LongPromptWorkload;longOutputTokenLimit=$longPromptSpec.outputTokenLimit;longDecodeCoverageStatus='not-assessed';
         shortPromptTokens=$null;shortGeneratedTokens=$null;shortPromptTokensPerSecond=$null;shortGenerationTokensPerSecond=$null;
         longPromptTokens=$null;longGeneratedTokens=$null;longPromptTokensPerSecond=$null;longGenerationTokensPerSecond=$null;
-        allocationCaptureStatus='pending';shortGenerationRateStatus='pending';longGenerationRateStatus='pending'}
+        allocationCaptureStatus='pending';allocationCaptureIssues=$null;repackCaptureStatus='pending';shortGenerationRateStatus='pending';longGenerationRateStatus='pending'}
     $handler=[Net.Http.SocketsHttpHandler]::new();$handler.UseProxy=$false;$handler.AllowAutoRedirect=$false
     $client=[Net.Http.HttpClient]::new($handler);$client.Timeout=[Threading.Timeout]::InfiniteTimeSpan
     try{
@@ -367,32 +427,43 @@ foreach($profile in $selected){
         $row.loadReadySeconds=$script:clock.Elapsed.TotalSeconds-$loadStart
         $afterLoad=Sample-Now -Force;$row.afterLoadWorkingSetBytes=$afterLoad.workingSetBytes;$row.afterLoadPrivateBytes=$afterLoad.privateBytes
         if(-not $StartupOnly){
+        $shortText='Explain what a computer network is in three sentences.'
+        $script:phase='count_short_prompt';$shortCount=Token-Count $shortText
+        if($shortCount -le 0 -or $shortCount+128 -ge $profile.context){throw 'short_prompt_token_budget_invalid'}
+        Write-NewJson @{prompt=$shortText;countedTokens=$shortCount;tokenizerEndpoint='/tokenize';addSpecial=$true;nPredict=128;deadlineSeconds=120} (Join-Path $runRoot 'short-prompt-definition.json')
         $script:phase='short_prompt'
-        $short=Request-Json '/completion' @{prompt='Explain what a computer network is in three sentences.';n_predict=128;temperature=0;seed=42;stream=$false;cache_prompt=$false} 120
+        Sample-Now -Force | Out-Null;$shortStart=$script:clock.Elapsed.TotalSeconds
+        $short=Request-Json '/completion' @{prompt=$shortText;n_predict=128;temperature=0;seed=42;stream=$false;cache_prompt=$false} 120
+        $row.shortRequestWallSeconds=$script:clock.Elapsed.TotalSeconds-$shortStart
         if(-not $short.ContainsKey('timings')){throw 'short_timings_unavailable'}
-        $shortRecord=@{timings=$short.timings;tokensEvaluated=$short.tokens_evaluated;tokensPredicted=$short.tokens_predicted}
+        $shortRecord=@{timings=$short.timings;tokensEvaluated=$short.tokens_evaluated;tokensPredicted=$short.tokens_predicted;countedInputTokens=$shortCount;requestWallSeconds=$row.shortRequestWallSeconds}
         foreach($key in @('stop_type','stopped_eos','stopped_word','stopped_limit','truncated')){if($short.ContainsKey($key)){$shortRecord[$key]=$short[$key]}}
         Write-NewJson $shortRecord (Join-Path $runRoot 'short-timings.json')
+        if([int]$short.tokens_evaluated -ne $shortCount){throw 'Short prompt server token count differs from the tokenizer count; review before comparing.'}
         $row.shortPromptTokens=$short.timings.prompt_n;$row.shortGeneratedTokens=$short.timings.predicted_n
         $row.shortPromptTokensPerSecond=$short.timings.prompt_per_second;$row.shortGenerationTokensPerSecond=$short.timings.predicted_per_second
         $row.shortGenerationRateStatus='multi-token-measurement'
         if([int]$short.timings.predicted_n -le 1 -or [double]$short.timings.predicted_ms -le 0.1){
             $row.shortGenerationTokensPerSecond=$null;$row.shortGenerationRateStatus='insufficient-tokens-or-timing-resolution'
         }
+        $script:phase='after_short';$afterShort=Sample-Now -Force
+        $row.afterShortWorkingSetBytes=$afterShort.workingSetBytes;$row.afterShortPrivateBytes=$afterShort.privateBytes
         $script:phase='count_long_prompt';$target=[int][math]::Floor($profile.context*0.8)
-        $unit='A computer network connects devices so they can exchange information. ';$prefix='Read the following practice notes, then write one short summary sentence. '
-        $low=0;$high=$target;$bestText=$prefix;$bestCount=Token-Count $prefix
+        $unit=$longPromptSpec.repeatedUnit;$prefix=$longPromptSpec.prefix;$suffix=$longPromptSpec.suffix
+        $low=0;$high=$target;$bestText=$prefix+$suffix;$bestCount=Token-Count $bestText
         while($low -le $high){
-            $middle=[int][math]::Floor(($low+$high)/2);$text=$prefix+($unit*$middle);$count=Token-Count $text
+            $middle=[int][math]::Floor(($low+$high)/2);$text=$prefix+($unit*$middle)+$suffix;$count=Token-Count $text
             if($count -le $target){$bestText=$text;$bestCount=$count;$low=$middle+1}else{$high=$middle-1}
         }
-        if($bestCount -lt [math]::Floor($profile.context*0.75) -or $bestCount+32 -ge $profile.context){throw 'long_prompt_token_budget_invalid'}
+        if($bestCount -lt [math]::Floor($profile.context*0.75) -or $bestCount+$longPromptSpec.outputTokenLimit -ge $profile.context){throw 'long_prompt_token_budget_invalid'}
         Write-NewJson @{targetTokens=$target;countedTokens=$bestCount;tokenizerEndpoint='/tokenize';addSpecial=$true;
-            prefix=$prefix;repeatedUnit=$unit;repetitions=($high);nPredict=32} (Join-Path $runRoot 'long-prompt-definition.json')
+            prefix=$prefix;repeatedUnit=$unit;suffix=$suffix;repetitions=($high);nPredict=$longPromptSpec.outputTokenLimit;workload=$LongPromptWorkload;minimumDecodeTokens=$longPromptSpec.minimumDecodeTokens;deadlineSeconds=$LongPromptDeadlineSeconds} (Join-Path $runRoot 'long-prompt-definition.json')
         $script:phase='long_prompt'
-        $long=Request-Json '/completion' @{prompt=$bestText;n_predict=32;temperature=0;seed=42;stream=$false;cache_prompt=$false} 120
+        Sample-Now -Force | Out-Null;$longStart=$script:clock.Elapsed.TotalSeconds
+        $long=Request-Json '/completion' @{prompt=$bestText;n_predict=$longPromptSpec.outputTokenLimit;temperature=0;seed=42;stream=$false;cache_prompt=$false} $LongPromptDeadlineSeconds
+        $row.longRequestWallSeconds=$script:clock.Elapsed.TotalSeconds-$longStart
         if(-not $long.ContainsKey('timings')){throw 'long_timings_unavailable'}
-        $longRecord=@{timings=$long.timings;tokensEvaluated=$long.tokens_evaluated;tokensPredicted=$long.tokens_predicted;countedInputTokens=$bestCount}
+        $longRecord=@{timings=$long.timings;tokensEvaluated=$long.tokens_evaluated;tokensPredicted=$long.tokens_predicted;countedInputTokens=$bestCount;requestWallSeconds=$row.longRequestWallSeconds}
         foreach($key in @('stop_type','stopped_eos','stopped_word','stopped_limit','truncated')){if($long.ContainsKey($key)){$longRecord[$key]=$long[$key]}}
         Write-NewJson $longRecord (Join-Path $runRoot 'long-timings.json')
         if([int]$long.tokens_evaluated -ne $bestCount){throw 'Long prompt server token count differs from the tokenizer count; review before comparing.'}
@@ -402,10 +473,17 @@ foreach($profile in $selected){
         if([int]$long.timings.predicted_n -le 1 -or [double]$long.timings.predicted_ms -le 0.1){
             $row.longGenerationTokensPerSecond=$null;$row.longGenerationRateStatus='insufficient-tokens-or-timing-resolution'
         }
+        if($longPromptSpec.minimumDecodeTokens -gt 0){
+            $row.longDecodeCoverageStatus=if([int]$long.timings.predicted_n -ge $longPromptSpec.minimumDecodeTokens -and [double]$long.timings.predicted_ms -gt 0.1){'met'}else{'insufficient-output-or-timing-resolution'}
+        }
         $script:phase='after_long';$afterLong=Sample-Now -Force
         $row.afterLongWorkingSetBytes=$afterLong.workingSetBytes;$row.afterLongPrivateBytes=$afterLong.privateBytes
         }
         $row.outcome='completed'
+        if($row.longDecodeCoverageStatus -eq 'insufficient-output-or-timing-resolution'){
+            $row.outcome='completed-decode-coverage-insufficient'
+            $row.reason='Requests completed, but long-input decode coverage did not reach the planned minimum tokens and timing resolution.'
+        }
     }catch{
         $row.reason=$_.Exception.Message
         $row.outcome=if($row.reason -match 'memory_floor'){'stopped-low-memory'}elseif($row.reason -match 'deadline|canceled|cancelled'){'stopped-deadline'}else{'failed'}
@@ -418,15 +496,13 @@ foreach($profile in $selected){
         $lines=@(foreach($log in @('stdout.log','stderr.log')){if(Test-Path -LiteralPath (Join-Path $runRoot $log)){Get-Content -LiteralPath (Join-Path $runRoot $log)}})
         $evidence=@($lines | Where-Object {$_ -match 'buffer size|\bKV\b|\bRS\b|compute|mmap|n_ctx|n_batch|n_ubatch|flash_attn|warning|error|checkpoint|padding'})
         $evidence | Set-Content -LiteralPath (Join-Path $runRoot 'allocation-lines.txt') -Encoding utf8
-        foreach($component in @(@('weightsMiB','(?:CPU_Mapped|CPU) model buffer size'),@('kvMiB','CPU KV buffer size'),@('recurrentMiB','CPU RS buffer size'),@('computeMiB','CPU compute buffer size'))){
-            $matchesFound=@(foreach($line in $lines){if($line -match ($component[1]+'\s*=\s*([0-9.]+)\s*MiB')){[double]::Parse($Matches[1],[Globalization.CultureInfo]::InvariantCulture)}})
-            # Multiple or missing entries require manual interpretation; never silently use zero or sum duplicates.
-            if($matchesFound.Count -eq 1){$row[$component[0]]=$matchesFound[0]}
-        }
-        $missing=@(@('weightsMiB','kvMiB','recurrentMiB','computeMiB') | Where-Object {$null -eq $row[$_]})
-        $row.allocationCaptureStatus=if($missing.Count -eq 0){'four-components-extracted'}else{'incomplete-needs-review'}
-        if($row.outcome -eq 'completed' -and $missing.Count -gt 0){
-            $row.outcome='completed-inference-allocation-incomplete';$row.reason='Missing or ambiguous allocation lines: '+($missing -join ', ')
+        $allocations=Read-NativeAllocations $lines
+        foreach($field in $allocations.values.Keys){$row[$field]=$allocations.values[$field]}
+        $row.allocationCaptureStatus=$allocations.allocationCaptureStatus
+        $row.allocationCaptureIssues=if($allocations.issues.Count){$allocations.issues -join '; '}else{$null}
+        $row.repackCaptureStatus=$allocations.componentStatus.repackMiB
+        if($row.outcome -eq 'completed' -and $allocations.issues.Count -gt 0){
+            $row.outcome='completed-inference-allocation-incomplete';$row.reason=$row.allocationCaptureIssues
         }
         Write-NewJson $row (Join-Path $runRoot 'summary.json')
         $results.Add([pscustomobject]$row)

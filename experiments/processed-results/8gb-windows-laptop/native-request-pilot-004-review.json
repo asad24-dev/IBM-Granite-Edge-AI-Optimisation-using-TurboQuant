@@ -1,0 +1,89 @@
+{
+  "run_id": "NATIVE-8GB-REQUEST-PILOT-004",
+  "source_manifest": "experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-REQUEST-PILOT-004.run-manifest.json",
+  "source_samples": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-REQUEST-PILOT-004/Q2-2048/samples.jsonl",
+  "sample_count": 110,
+  "intervals": {
+    "mean_interval_seconds": 1.012701766055046,
+    "sample_count": 110,
+    "interval_basis": "Consecutive per-profile monotonic elapsedSeconds, including forced snapshots",
+    "maximum_interval_seconds": 1.1039474999999968,
+    "minimum_interval_seconds": 0.03927720000000079
+  },
+  "phase_statistics": [
+    {
+      "phase": "after_long",
+      "sample_count": 1,
+      "first_utc": "2026-12-09T12:38:55.1282181+00:00",
+      "last_utc": "2026-12-09T12:38:55.1282181+00:00",
+      "minimum_available_bytes": 2417524736.0,
+      "maximum_working_set_bytes": 1497059328.0,
+      "maximum_private_bytes": 357711872.0
+    },
+    {
+      "phase": "after_short",
+      "sample_count": 1,
+      "first_utc": "2026-12-09T12:37:22.8140717+00:00",
+      "last_utc": "2026-12-09T12:37:22.8140717+00:00",
+      "minimum_available_bytes": 2152402944.0,
+      "maximum_working_set_bytes": 1455362048.0,
+      "maximum_private_bytes": 342532096.0
+    },
+    {
+      "phase": "before_start",
+      "sample_count": 1,
+      "first_utc": "2026-12-09T12:37:04.7409470+00:00",
+      "last_utc": "2026-12-09T12:37:04.7409470+00:00",
+      "minimum_available_bytes": 3309092864.0,
+      "maximum_working_set_bytes": null,
+      "maximum_private_bytes": null
+    },
+    {
+      "phase": "count_long_prompt",
+      "sample_count": 1,
+      "first_utc": "2026-12-09T12:37:23.8489196+00:00",
+      "last_utc": "2026-12-09T12:37:23.8489196+00:00",
+      "minimum_available_bytes": 2114793472.0,
+      "maximum_working_set_bytes": 1456336896.0,
+      "maximum_private_bytes": 343556096.0
+    },
+    {
+      "phase": "load",
+      "sample_count": 2,
+      "first_utc": "2026-12-09T12:37:05.8069139+00:00",
+      "last_utc": "2026-12-09T12:37:06.8976735+00:00",
+      "minimum_available_bytes": 2019414016.0,
+      "maximum_working_set_bytes": 1374543872.0,
+      "maximum_private_bytes": 263655424.0
+    },
+    {
+      "phase": "long_prompt",
+      "sample_count": 88,
+      "first_utc": "2026-12-09T12:37:23.8881422+00:00",
+      "last_utc": "2026-12-09T12:38:55.0467300+00:00",
+      "minimum_available_bytes": 2114740224.0,
+      "maximum_working_set_bytes": 1495851008.0,
+      "maximum_private_bytes": 356499456.0
+    },
+    {
+      "phase": "short_prompt",
+      "sample_count": 16,
+      "first_utc": "2026-12-09T12:37:06.9701716+00:00",
+      "last_utc": "2026-12-09T12:37:22.3499234+00:00",
+      "minimum_available_bytes": 1926156288.0,
+      "maximum_working_set_bytes": 1455259648.0,
+      "maximum_private_bytes": 342532096.0
+    }
+  ],
+  "after_load_to_after_long_growth_bytes": {
+    "private": 94056448,
+    "working_set": 122515456
+  },
+  "growth_interpretation": "Observed process differences, not additive physical allocations or a checkpoint-only causal measurement",
+  "processing": "Phase grouping and maxima from raw JSONL; intervals from monotonic elapsedSeconds; snapshot differences from raw summary; MiB = bytes / 1048576",
+  "limitations": [
+    "Independent requests rather than accumulating chat.",
+    "Long output was EOS after one token; no sustained long-input decode rate.",
+    "Sampled peaks can miss brief transients."
+  ]
+}

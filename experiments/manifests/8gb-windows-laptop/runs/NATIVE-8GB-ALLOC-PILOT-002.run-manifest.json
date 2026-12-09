@@ -13,14 +13,21 @@
   "schema_version": "1.0",
   "purpose": "Confirm trace logging exposes the four native allocation components before repeating long requests or extending context.",
   "environment_id": "ENV-8GB-LENOVO-82QC-001",
-  "status": "planned-not-run",
+  "status": "completed-startup-allocation-capture",
   "campaign_id": "8GB-WINDOWS-LAPTOP-v1",
   "model": {
     "bytes": 1226247840,
     "filename": "granite-4.0-h-micro-Q2_K.gguf",
     "sha256": "E60B313FC0CE2A0A2C3903F4399AC61FE1048C38F219BCBD9F7A708E168B8EAD"
   },
-  "outcome": null,
+  "outcome": {
+    "server_cleanup_verified_at_review": true,
+    "memory_stop_triggered": false,
+    "interpretation": "Successful startup and allocation logging for this exact native configuration; no application build or release was produced.",
+    "user_prompts_sent": 0,
+    "four_component_extraction": "passed",
+    "health_ready": true
+  },
   "created_date": "2026-12-06",
   "expected_evidence_directory": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-ALLOC-PILOT-002/",
   "run_id": "NATIVE-8GB-ALLOC-PILOT-002",
@@ -33,11 +40,58 @@
   ],
   "tool": {
     "path": "experiments/scripts/8gb-windows-laptop/Invoke-NativeMemoryStudy.ps1",
-    "target_device_startup_mode": "not-yet-run",
+    "target_device_startup_mode": "passed for Q2/2048; prompt path and other profiles not exercised",
     "model_free_tests": "passed locally",
-    "sha256": "83FE4B8D6346D0F9F7806C23FA80C0BF680F1C13EC8FFA12FA3CE1343D8A8B6E"
+    "sha256": "83FE4B8D6346D0F9F7806C23FA80C0BF680F1C13EC8FFA12FA3CE1343D8A8B6E",
+    "source_revision": "cde1688e08e7ba852a142e7104c21ef09e2fff74"
   },
-  "measurements": null,
+  "measurements": {
+    "source_log": "Q2-2048/stderr.log",
+    "native_effective_settings": {
+      "kv_layers": 4,
+      "microbatch_tokens": 128,
+      "kv_cells": 2048,
+      "context_tokens": 2048,
+      "batch_tokens": 128,
+      "flash_attention": "disabled"
+    },
+    "manual_log_extraction": "Output buffer, component subdivisions and auxiliary-cache observations are read from the preserved native log; the current CSV has four component columns.",
+    "additional_log_observations": {
+      "context_checkpoint_maximum": 32,
+      "special_tokens_cache_entries": 96,
+      "normal_native_warmup": true,
+      "token_to_piece_cache": {
+        "value": 0.6152,
+        "unit_as_logged": "MB",
+        "scope": "One auxiliary tokenizer cache, not the entire tokenizer or host overhead"
+      },
+      "context_checkpoint_min_spacing": 256,
+      "v_cache_padding": 512
+    },
+    "automatic_summary": "Q2-2048/summary.json",
+    "process_snapshots": {
+      "minimum_sampled_available_bytes": 2004926464.0,
+      "working_set_at_readiness_bytes": 1374470144,
+      "available_after_cleanup_bytes": 3392221184,
+      "scope": "Three startup snapshots, not generation peaks or a complete memory census",
+      "private_bytes_at_readiness": 263499776,
+      "available_before_bytes": 3369865216,
+      "sample_count": 3
+    },
+    "native_reported_allocations_mib": {
+      "recurrent_total": 73.79,
+      "recurrent_r": 1.79,
+      "main_buffer_sum_rounded": 1293.7,
+      "compute": 37.5,
+      "attention_value": 8.0,
+      "mapped_model_tensors": 1166.03,
+      "attention_kv_total": 16.0,
+      "recurrent_s": 72.0,
+      "output": 0.38,
+      "attention_key": 8.0
+    },
+    "load_ready_seconds": 1.7870502
+  },
   "procedure": {
     "sample_interval_seconds": 1,
     "settling_minutes": 3,
@@ -49,5 +103,26 @@
     "startup_only": true,
     "user_prompts": 0,
     "cache_state": "Not assumed cold"
-  }
+  },
+  "captured_date": "2026-12-06",
+  "observed_environment": {
+    "cache_state": "Not verified cold. Hashes checked during preparation; model metadata only checked at run start. Order and prior accesses recorded.",
+    "started_utc": "2026-12-06T16:41:29.3283734+00:00",
+    "last_boot_utc": "2026-12-06T16:39:05.5+00:00",
+    "mode": "startup-only",
+    "seconds_from_boot_to_session_start": 143.828,
+    "script_sha256": "83FE4B8D6346D0F9F7806C23FA80C0BF680F1C13EC8FFA12FA3CE1343D8A8B6E"
+  },
+  "procedure_deviations": [
+    "The recorded boot-to-session interval was 143.828 seconds rather than the planned 180 seconds. Allocated buffer sizes are reported without treating the startup timing as a controlled cold-load benchmark."
+  ],
+  "limitations": [
+    "Backend buffer sizes are native-reported allocations, not independently measured total physical RAM.",
+    "Working set and private committed memory are distinct and must not be added.",
+    "Generation-time checkpoint copies and longer-conversation peaks were not exercised.",
+    "This standalone run excludes the packaged UI and its worker processes.",
+    "Only one Q2/2048 startup run; no repeatability, minimum-RAM or quality claim.",
+    "The captured native maximum-context metadata is not a practical-context recommendation for this device."
+  ],
+  "evidence_directory": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-ALLOC-PILOT-002/"
 }

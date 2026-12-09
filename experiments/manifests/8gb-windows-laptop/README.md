@@ -30,7 +30,55 @@ preserves model/runtime verification and four live settings captures. The first
 completed its requests but did not capture the allocation breakdown. Its
 original results and exact script are preserved. The next
 [startup-only logging pilot](runs/NATIVE-8GB-ALLOC-PILOT-002.run-manifest.json)
-is planned, not run.
+completed successfully for Q2/2K. Its trace log records model, KV, recurrent,
+compute and output buffers. That startup-only pilot did not measure
+generation-time peaks or the other native profiles.
+
+The [startup allocation comparison](runs/NATIVE-8GB-ALLOC-STARTUP-003.run-manifest.json)
+completed for Q2/Q3 at 2K and 4K on 9 December 2026. Its
+[comparison table and calculations](../../processed-results/8gb-windows-laptop/native-startup-allocation-comparison.md)
+record the measured buffers, including Q3's additional CPU_REPACK allocation.
+Request-time growth and full-app overhead remain separate measurements.
+
+The [Q2/2K request-time pilot](runs/NATIVE-8GB-REQUEST-PILOT-004.run-manifest.json)
+completed on 9 December 2026. Both token-counted requests finished; the short
+request reached 128 predicted tokens and the long request returned EOS after
+one predicted token. Its [protocol](../../protocols/8gb-windows-laptop/native-request-time-pilot.md)
+and [raw evidence notes](../../raw-results/8gb-windows-laptop/NATIVE-8GB-REQUEST-PILOT-004/README.md)
+separate long-prefill measurements from sustained generation and document
+checkpoint activity before extending to other profiles.
+
+The [long-input decode coverage pilot](runs/NATIVE-8GB-REQUEST-PILOT-005.run-manifest.json)
+completed on 9 December 2026. Its [separate workload](../../protocols/8gb-windows-laptop/native-long-input-decode-pilot.md)
+processed 1,635 input tokens and predicted 128 tokens, meeting the declared
+32-token decode coverage threshold. The [raw evidence notes](../../raw-results/8gb-windows-laptop/NATIVE-8GB-REQUEST-PILOT-005/README.md)
+record timings, memory samples and checkpoint behaviour without treating the
+single run as a quality, reliability or deployment-memory result.
+
+The [Q2/4K request profile check](runs/NATIVE-8GB-REQUEST-Q2-4K-006.run-manifest.json)
+completed on 9 December 2026 with 3,274 long-input tokens and 128 predicted
+tokens. Its [protocol](../../protocols/8gb-windows-laptop/native-q2-4k-request-check.md)
+used the validated explanation workload and predeclared 360-second deadline.
+The [Q2 request comparison](../../processed-results/8gb-windows-laptop/native-q2-request-profile-comparison.md)
+retains both request lengths and starting-memory differences. The diagnostic
+script was unchanged from pilot 005.
+
+The [Q3/2K request profile check](runs/NATIVE-8GB-REQUEST-Q3-2K-007.run-manifest.json)
+completed on 9 December 2026 with 1,635 long-input and 90 predicted tokens,
+ending at EOS with decode coverage met. Its
+[protocol](../../protocols/8gb-windows-laptop/native-q3-2k-request-check.md)
+retained the Q2/2K workload and settings. The
+[raw evidence notes](../../raw-results/8gb-windows-laptop/NATIVE-8GB-REQUEST-Q3-2K-007/README.md)
+record actual output lengths and the explicit 352.12 MiB REPACK buffer.
+
+The [Q3/4K request profile check](runs/NATIVE-8GB-REQUEST-Q3-4K-008.run-manifest.json)
+completed on 9 December 2026 with 3,274 long-input and 122 predicted tokens,
+ending at EOS with decode coverage met. Its
+[protocol](../../protocols/8gb-windows-laptop/native-q3-4k-request-check.md)
+used the same explanation workload and predeclared 360-second 4K deadline.
+The [initial four-profile comparison](../../processed-results/8gb-windows-laptop/native-request-four-profile-comparison.md)
+now records all four native observations, their allocation components,
+different output lengths and the limits of the comparison.
 
 | Identifier | Meaning |
 | --- | --- |

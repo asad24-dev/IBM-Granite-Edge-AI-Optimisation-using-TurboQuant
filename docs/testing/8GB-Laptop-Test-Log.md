@@ -330,9 +330,265 @@ and [unchanged exports](../../experiments/raw-results/8gb-windows-laptop/NATIVE-
 
 The corrected experimental tool enables trace logging, records termination
 metadata, qualifies generation rates, flags incomplete allocation extraction
-and supports startup-only checks. Model-free tests pass locally; the revised
-target-device inference path is not yet validated. `NATIVE-8GB-ALLOC-PILOT-002`
-is planned as a startup-only Q2/2K allocation-log check.
+and supports startup-only checks. Its model-free tests passed locally; the
+startup-only target-device check is recorded below. The corrected prompt
+handling and other profiles have not yet been exercised on the target device.
+
+### NATIVE-8GB-ALLOC-PILOT-002 — successful Q2/2K allocation logging
+
+On 6 December 2026, the versioned tool completed a startup-only diagnostic
+using the existing 1.0.5.2 CPU runtime. Trace verbosity 4 exposed the model,
+KV, recurrent and compute allocations, which matched the four extracted
+summary fields. Health readiness took 1.787 seconds. No user prompts were
+sent, normal native warmup remained enabled, and the server was cleaned up.
+
+| Native-reported buffer | MiB |
+| --- | ---: |
+| Memory-mapped model tensors | 1,166.03 |
+| KV cache | 16.00 (K 8.00; V 8.00) |
+| Recurrent state | 73.79 (R 1.79; S 72.00) |
+| Compute working space | 37.50 |
+| Output buffer | 0.38 |
+
+The output buffer and subdivisions are retained in the raw log and manifest;
+the current automatic CSV has four component columns. The log additionally
+reports an auxiliary token-to-piece cache, V-cache padding and enabled
+checkpoint capacity. It does not enumerate every host allocation or measure
+checkpoint growth during user requests.
+
+Three startup snapshots recorded a minimum of 2,004,926,464 available bytes.
+At readiness, working set was 1,374,470,144 bytes and private memory was
+263,499,776 bytes. Buffer totals, resident pages and private committed bytes
+are different quantities; they are not added into a physical-RAM requirement.
+Boot-to-session time was 143.828 seconds, shorter than the planned 180-second
+settling interval. Cache state was not verified cold. These observations
+support the predicted KV and recurrent sizes for this exact profile, without
+establishing generation peaks, application overhead or minimum RAM.
+
+See the [completed manifest](../../experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-ALLOC-PILOT-002.run-manifest.json)
+and [raw evidence](../../experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-ALLOC-PILOT-002/README.md).
+
+### NATIVE-8GB-ALLOC-STARTUP-003 — four-profile startup comparison
+
+On 9 December 2026, the standalone diagnostic completed Q2/2K, Q2/4K,
+Q3/2K and Q3/4K sequentially after Windows Restart. The session began
+about 274.9 seconds after boot. CPU, F16 K/V, eight threads,
+batch/microbatch 128, flash attention off and one slot were retained.
+Normal internal warmup ran; no user requests were sent.
+
+All four automatic allocation fields matched their raw native logs.
+Q2/2K reproduced pilot 002's buffer values. Across both quantisations,
+KV grew from 16 to 32 MiB and compute from 37.50 to 70.50 MiB at 4K;
+base recurrent memory stayed at 73.79 MiB. The combined reported-buffer
+increase was 49 MiB, rather than the KV increase alone.
+
+Q3 additionally reported a 352.12 MiB CPU_REPACK model buffer. The
+automatic summary omits this buffer and the 0.38 MiB output buffer, so
+the reviewed manifest and comparison extract them separately without
+changing the original exports. At matching context, Q3's reported sum
+was 666.09 MiB above Q2's, including mapped tensors and REPACK.
+
+All four servers reached readiness, no sampled memory-floor stop occurred,
+and no native server remained at review. Two or three snapshots per
+profile cannot establish generation peaks. Sequential file caching and
+different starting RAM prevent a controlled cold-load timing comparison.
+This run measures native startup allocations, not full-app admission,
+answer quality or the chat repeatability matrix.
+
+See the [completed manifest](../../experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-ALLOC-STARTUP-003.run-manifest.json),
+[unchanged evidence](../../experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-ALLOC-STARTUP-003/README.md)
+and [component comparison](../../experiments/processed-results/8gb-windows-laptop/native-startup-allocation-comparison.md).
+
+### Native diagnostic parser update — offline validation
+
+On 9 December 2026, the diagnostic script was updated to include output
+and CPU_REPACK buffers in future summaries. The four original startup
+logs remain unchanged. No new model or packaged-app run was performed.
+
+Model-free tests passed for all four source-derived buffer fixtures,
+including Q3's 352.12 MiB REPACK allocation and each 0.38 MiB output
+buffer. Tests also covered missing output, duplicate REPACK, conflicting
+KV lines, unfamiliar allocations and locale-independent decimal parsing.
+Existing configuration guards, memory-floor, deadline and owned-process
+cleanup checks also passed. These tests validate extraction and guards;
+they do not validate the updated request-time path on the target device.
+
+The [fixture provenance](../../tests/testing/8gb/fixtures/native-allocations/provenance.json)
+identifies the original logs. The [offline replay record](../../experiments/processed-results/8gb-windows-laptop/native-startup-parser-validation.json)
+compares the parser with the reviewed allocation values from session 003.
+
+### NATIVE-8GB-REQUEST-PILOT-004 — Q2/2K request-time measurements
+
+On 9 December 2026, both planned independent native requests completed after
+Windows Restart, with the planned script hash and CPU/F16 settings. The
+session began 415.135 seconds after boot. Short and long tokenizer counts
+matched the completion endpoint: 11 and 1,631 input tokens respectively.
+
+The short request predicted 128 tokens, reached the output limit and took
+15.762 seconds wall time. Native generation reported 8.393 tokens/second.
+The long request took 91.209 seconds, including 91.158 seconds of prefill,
+then returned EOS after one predicted token. Its qualified generation rate
+is null; the raw sub-resolution million-token/second figure is not a useful
+sustained-generation measurement. Neither response was marked truncated.
+
+Working set increased from 1,310.87 MiB after load to 1,387.94 MiB after the
+short request and 1,427.71 MiB after the long request. Private memory was
+251.44, 326.66 and 341.14 MiB at those snapshots. The log records a 73.794 MiB
+checkpoint created for the short request, invalidated before the long input,
+and replaced near the end of long prefill. These observations do not assign
+all process growth to checkpoints or establish accumulated-chat memory.
+
+All 110 samples were retained. Mean monotonic interval was 1.013 seconds,
+maximum 1.104 seconds; the minimum sampled available RAM was 1.794 GiB.
+Startup allocations matched session 003, including output 0.38 MiB and
+REPACK not reported. No timeout or sampled low-memory stop occurred, and
+no native server remained at review.
+
+This validates the revised request measurement path and long-prefill
+sampling for one Q2/2K run. Sustained generation with a long input,
+full-app/browser overhead, quality and deployment thresholds remain outside
+the result. All 13 original exports are preserved unchanged with checksums.
+
+See the [completed manifest](../../experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-REQUEST-PILOT-004.run-manifest.json),
+[raw evidence](../../experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-REQUEST-PILOT-004/README.md)
+and [phase review](../../experiments/processed-results/8gb-windows-laptop/native-request-pilot-004-review.json).
+
+### NATIVE-8GB-REQUEST-PILOT-005 — long-input decode coverage met
+
+On 9 December 2026, both independent Q2/2K requests completed with the
+planned `notes-explanation` workload, CPU/F16 settings and script hash.
+The session began 239.206 seconds after Windows boot. The long input's
+1,635-token count included the suffix and matched the completion endpoint.
+
+Both requests predicted 128 tokens and stopped at their output caps without
+reported truncation. Short request wall time was 11.816 seconds. The long
+request took 110.851 seconds: 91.981 seconds of native prefill and 18.844
+seconds of native generation, reporting 6.793 tokens/second for generation.
+This exceeded the predeclared 32-token decode coverage minimum, unlike
+pilot 004's one-token EOS. The changed wording and output cap make this a
+coverage probe, not a one-variable comparison between the two pilots.
+
+Working set at after-load, after-short and after-long snapshots was
+1,310.90, 1,387.98 and 1,421.52 MiB; private bytes were 251.46, 326.69 and
+341.30 MiB. The native log records a 73.794 MiB checkpoint for the short
+request, its invalidation and a replacement near the end of long prefill.
+These observations do not isolate all allocation causes or establish
+accumulated-conversation memory.
+
+All 123 samples were retained. Mean monotonic interval was 1.031 seconds,
+maximum 1.303 seconds; minimum sampled available RAM was 1.523 GiB. Startup
+buffers matched the earlier Q2/2K reference. No deadline or sampled
+low-memory stop occurred and no native server remained at review.
+
+All 13 original exports are preserved unchanged with checksums. This run
+provides initial long-input generation coverage and request measurements,
+not a quality, repeatability, app admission or minimum-RAM conclusion.
+See the [completed manifest](../../experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-REQUEST-PILOT-005.run-manifest.json),
+[raw evidence notes](../../experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-REQUEST-PILOT-005/README.md)
+and [phase review](../../experiments/processed-results/8gb-windows-laptop/native-request-pilot-005-review.json).
+
+### NATIVE-8GB-REQUEST-Q2-4K-006 — Q2/4K request profile completed
+
+On 9 December 2026, Q2/4K completed both independent native requests using
+the unchanged pilot-005 script and `notes-explanation` workload. CPU, F16
+K/V, eight threads, batch/microbatch 128, flash attention off and one slot
+were retained. The session began 380.841 seconds after Windows boot.
+
+The short input contained 11 tokens and the long input 3,274; both counts
+matched the tokenizer. Both predicted 128 tokens and stopped at their
+output caps with no reported truncation. Wall durations were 10.405 seconds
+and 188.213 seconds respectively. Long prefill took 176.129 seconds and
+generation 12.021 seconds, reporting 10.648 tokens/second. Decode coverage
+was met within the predeclared 360-second long-request deadline.
+
+Startup allocations matched the Q2/4K reference: mapped weights 1,166.03 MiB,
+KV 32 MiB, base recurrent 73.79 MiB, compute 70.50 MiB and output 0.38 MiB,
+with REPACK not reported. After-load/short/long working sets were 1,328.02,
+1,405.11 and 1,479.57 MiB; private bytes were 300.74, 376.03 and 402.23 MiB.
+The log records a short-request checkpoint, invalidation and replacement
+near the end of long prefill, each reporting 73.794 MiB.
+
+There were 197 samples, mean monotonic interval 1.030 seconds and maximum
+1.091 seconds. Minimum sampled available memory was 1.832 GiB. No timeout
+or sampled low-memory stop occurred and no native server remained at review.
+All 13 original exports are preserved unchanged with checksums.
+
+This is one complete-profile measurement; context and long-input length
+both increased relative to 2K. Background variation and single-run timing
+differences do not establish a context-caused speed benefit. The result
+does not calibrate app admission or assess quality, browser workload or
+repeatability. See the [completed manifest](../../experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-REQUEST-Q2-4K-006.run-manifest.json),
+[raw evidence](../../experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-REQUEST-Q2-4K-006/README.md)
+and [Q2 profile comparison](../../experiments/processed-results/8gb-windows-laptop/native-q2-request-profile-comparison.md).
+
+### NATIVE-8GB-REQUEST-Q3-2K-007 — Q3/2K request profile completed
+
+On 9 December 2026, both independent Q3/2K requests completed using the
+unchanged E2A87587 diagnostic and planned explanation workload. CPU/F16,
+eight threads, batch/microbatch 128, flash attention off and one slot were
+retained. The session began 459.386 seconds after Windows boot.
+
+Both tokenizer counts matched the completion endpoint: 11 short-input and
+1,635 long-input tokens. Short output ended at EOS after 82 predicted tokens
+in 7.123 seconds wall time. Long output ended at EOS after 90 predicted
+tokens in 121.743 seconds, including 107.200 seconds of prefill and 14.483
+seconds of generation. Long generation reported 6.214 tokens/second and
+met the declared 32-token coverage minimum. Neither response was marked
+truncated. Output lengths differ from Q2's capped 128-token results.
+
+Native startup allocations matched the Q3/2K reference, including the
+352.12 MiB REPACK buffer, 1,480.00 MiB mapped tensors, 16 MiB KV,
+73.79 MiB base recurrent state, 37.50 MiB compute and 0.38 MiB output.
+After-load/short/long working sets were 1,976.99, 2,053.95 and 2,093.84 MiB;
+private bytes were 604.97, 680.20 and 694.66 MiB. Checkpoint messages showed
+a 73.794 MiB creation, invalidation and replacement across the two requests,
+not 32 observed copies or accumulated-conversation testing.
+
+All 130 samples were retained. Mean monotonic interval was 1.028 seconds,
+maximum 1.690 seconds and minimum sampled available RAM 1.483 GiB. No
+deadline or sampled low-memory stop occurred; no native server remained at
+review. All 13 original exports are preserved unchanged with checksums.
+
+This records initial native Q3/2K generation coverage and memory use. It
+does not establish answer quality, matched-output speed, repeated stability,
+browser behaviour, app admission accuracy or minimum RAM. See the
+[completed manifest](../../experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-REQUEST-Q3-2K-007.run-manifest.json),
+[raw evidence notes](../../experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-REQUEST-Q3-2K-007/README.md)
+and [phase review](../../experiments/processed-results/8gb-windows-laptop/native-request-q3-2k-007-review.json).
+
+### NATIVE-8GB-REQUEST-Q3-4K-008 — initial native request set completed
+
+On 9 December 2026, both independent Q3/4K requests completed using the
+unchanged E2A87587 diagnostic and planned explanation workload. CPU/F16,
+eight threads, batch/microbatch 128, flash attention off and one slot were
+retained. The session began 425.492 seconds after Windows boot.
+
+Both tokenizer counts matched the completion endpoint: 11 short-input and
+3,274 long-input tokens. Short output ended at EOS after 82 predicted tokens
+in 7.606 seconds wall time. Long output ended at EOS after 122 predicted
+tokens in 236.523 seconds, including 221.398 seconds of prefill and 15.095
+seconds of generation. Long generation reported 8.082 tokens/second, meeting
+the 32-token coverage minimum within the 360-second deadline. Neither
+response was marked truncated.
+
+Native startup buffers matched the Q3/4K reference: mapped weights
+1,480.00 MiB, REPACK 352.12 MiB, KV 32 MiB, base recurrent 73.79 MiB,
+compute 70.50 MiB and output 0.38 MiB. After-load/short/long working sets
+were 1,994.48, 2,071.22 and 2,145.78 MiB; private bytes were 654.36, 729.59
+and 755.77 MiB. Checkpoint messages showed a 73.794 MiB creation,
+invalidation and replacement across the independent requests.
+
+All 240 samples were retained. Mean monotonic interval was 1.039 seconds,
+maximum 1.752 seconds and minimum sampled available RAM 1.368 GiB. No
+deadline or sampled low-memory stop occurred; no native server remained
+at review. All 13 original exports are preserved unchanged with checksums.
+
+This completes one native request observation per Q2/Q3 and 2K/4K profile,
+with all four meeting decode coverage. It does not establish the repeated
+packaged-app matrix, answer quality, accumulated-chat memory, browser support
+or a minimum-RAM policy. See the [completed manifest](../../experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-REQUEST-Q3-4K-008.run-manifest.json),
+[raw evidence notes](../../experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-REQUEST-Q3-4K-008/README.md)
+and [four-profile comparison](../../experiments/processed-results/8gb-windows-laptop/native-request-four-profile-comparison.md).
 
 ## Run template
 

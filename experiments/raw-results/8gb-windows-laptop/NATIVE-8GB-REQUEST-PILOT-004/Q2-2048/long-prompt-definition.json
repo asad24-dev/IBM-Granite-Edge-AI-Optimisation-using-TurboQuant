@@ -1,0 +1,11 @@
+{
+  "repeatedUnit": "A computer network connects devices so they can exchange information. ",
+  "addSpecial": true,
+  "targetTokens": 1638,
+  "nPredict": 32,
+  "countedTokens": 1631,
+  "repetitions": 147,
+  "prefix": "Read the following practice notes, then write one short summary sentence. ",
+  "tokenizerEndpoint": "/tokenize",
+  "deadlineSeconds": 180
+}
