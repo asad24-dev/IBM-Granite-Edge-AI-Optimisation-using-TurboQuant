@@ -521,6 +521,41 @@ repeatability. See the [completed manifest](../../experiments/manifests/8gb-wind
 [raw evidence](../../experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-REQUEST-Q2-4K-006/README.md)
 and [Q2 profile comparison](../../experiments/processed-results/8gb-windows-laptop/native-q2-request-profile-comparison.md).
 
+### NATIVE-8GB-REQUEST-Q3-2K-007 — Q3/2K request profile completed
+
+On 9 December 2026, both independent Q3/2K requests completed using the
+unchanged E2A87587 diagnostic and planned explanation workload. CPU/F16,
+eight threads, batch/microbatch 128, flash attention off and one slot were
+retained. The session began 459.386 seconds after Windows boot.
+
+Both tokenizer counts matched the completion endpoint: 11 short-input and
+1,635 long-input tokens. Short output ended at EOS after 82 predicted tokens
+in 7.123 seconds wall time. Long output ended at EOS after 90 predicted
+tokens in 121.743 seconds, including 107.200 seconds of prefill and 14.483
+seconds of generation. Long generation reported 6.214 tokens/second and
+met the declared 32-token coverage minimum. Neither response was marked
+truncated. Output lengths differ from Q2's capped 128-token results.
+
+Native startup allocations matched the Q3/2K reference, including the
+352.12 MiB REPACK buffer, 1,480.00 MiB mapped tensors, 16 MiB KV,
+73.79 MiB base recurrent state, 37.50 MiB compute and 0.38 MiB output.
+After-load/short/long working sets were 1,976.99, 2,053.95 and 2,093.84 MiB;
+private bytes were 604.97, 680.20 and 694.66 MiB. Checkpoint messages showed
+a 73.794 MiB creation, invalidation and replacement across the two requests,
+not 32 observed copies or accumulated-conversation testing.
+
+All 130 samples were retained. Mean monotonic interval was 1.028 seconds,
+maximum 1.690 seconds and minimum sampled available RAM 1.483 GiB. No
+deadline or sampled low-memory stop occurred; no native server remained at
+review. All 13 original exports are preserved unchanged with checksums.
+
+This records initial native Q3/2K generation coverage and memory use. It
+does not establish answer quality, matched-output speed, repeated stability,
+browser behaviour, app admission accuracy or minimum RAM. See the
+[completed manifest](../../experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-REQUEST-Q3-2K-007.run-manifest.json),
+[raw evidence notes](../../experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-REQUEST-Q3-2K-007/README.md)
+and [phase review](../../experiments/processed-results/8gb-windows-laptop/native-request-q3-2k-007-review.json).
+
 ## Run template
 
 ### RUN-<ID> — <model/configuration>

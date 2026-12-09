@@ -1,0 +1,205 @@
+{
+  "schema_version": "1.0",
+  "run_id": "NATIVE-8GB-REQUEST-Q3-2K-007",
+  "campaign_id": "8GB-WINDOWS-LAPTOP-v1",
+  "environment_id": "ENV-8GB-LENOVO-82QC-001",
+  "created_date": "2026-12-09",
+  "status": "completed-request-profile-check",
+  "classification": "native-q3-2048-request-profile-check",
+  "purpose": "Measure Q3_K_M at 2048 context with the same short and long explanation workload used for Q2/2048, including native REPACK allocation and request-time memory.",
+  "protocol_path": "experiments/protocols/8gb-windows-laptop/native-q3-2k-request-check.md",
+  "tool": {
+    "sha256": "E2A87587A70EAA7DF1C398C6C75BB50D954D38D22D6E3DCEC739749CD85431BE",
+    "source_state": "Executed E2A87587 revision now versioned at source_revision; original executed SHA-256 retained",
+    "path": "experiments/scripts/8gb-windows-laptop/Invoke-NativeMemoryStudy.ps1",
+    "model_free_tests": "Previously passed for this unchanged revision, including Q3 allocation fixtures, workload, tokenizer and cleanup checks",
+    "target_device_request_path": "Q3/2048 short and long requests completed with EOS after 82 and 90 predicted tokens; long decode coverage met",
+    "source_revision": "979e733e789d925d0b676c750eabf2b5bd87819b"
+  },
+  "model": {
+    "sha256": "BB684177D546A2C6D3AEC9CC591FC8FA75D9C16A27E798CBB2400FE52D9B7E29",
+    "bytes": 1555472032,
+    "filename": "granite-4.0-h-micro-Q3_K_M.gguf"
+  },
+  "runtime": {
+    "package_version": "1.0.5.2",
+    "source_commit": "519f0c594a8e31467d2e2f2cf17054c9e7e11536",
+    "server_sha256": "D7629CEDF44EFA2F0ED0B7A5E700B4A05B890728F18C436979E0770D1CF09917",
+    "backend": "CPU",
+    "profile": "Q3-2048",
+    "context_tokens": 2048,
+    "cache": "F16 K and V",
+    "threads": 8,
+    "batch_size": 128,
+    "flash_attention": "off",
+    "parallel_slots": 1,
+    "normal_native_warmup": true,
+    "native_log_verbosity": 4
+  },
+  "requests": {
+    "long": {
+      "prefix": "Reference notes:\n",
+      "output_token_limit": 128,
+      "repetitions": 145,
+      "workload": "notes-explanation",
+      "repeated_unit": "A computer network connects devices so they can exchange information. ",
+      "input_guard": "Tokenize prefix, repetitions and suffix together; actual input plus 128 must remain below 2048",
+      "normal_eos_behaviour": true,
+      "minimum_input_tokens": 1536,
+      "actual_input_tokens": 1635,
+      "minimum_generation_ms_exclusive": 0.1,
+      "target_input_tokens": 1638,
+      "minimum_predicted_tokens_for_coverage": 32,
+      "deadline_seconds": 180,
+      "suffix": "\n\nUsing the notes above, explain how two students can share a file over a computer network. Describe the sender, receiver and connection in at least four sentences.\n\nExplanation: A computer network",
+      "deadline_basis": "Use the same 180-second 2K request cap as Q2/2048 pilot 005, which completed in 110.851 seconds with 1635 input and 128 predicted tokens. Q3 speed is not assumed identical; a deadline stop is retained without retry."
+    },
+    "endpoint": "/completion",
+    "temperature": 0,
+    "cache_prompt": false,
+    "relationship": "Independent short and long requests in one server process; no chat template",
+    "tokenizer": {
+      "endpoint": "/tokenize",
+      "add_special": true,
+      "input_count_check": "The completion endpoint must report the same evaluated input count; otherwise preserve evidence and stop."
+    },
+    "seed": 42,
+    "short": {
+      "prompt": "Explain what a computer network is in three sentences.",
+      "actual_input_tokens": 11,
+      "input_guard": "Count input using the native tokenizer; input plus 128 must remain below 2048",
+      "output_token_limit": 128,
+      "deadline_seconds": 120
+    },
+    "stream": false
+  },
+  "procedure": {
+    "restart_after_final_script_preparation": true,
+    "settling_seconds": 180,
+    "workload": "Granite, app observers, VS Code and browsers closed; keep one ordinary PowerShell 7 terminal throughout",
+    "startup_only": false,
+    "startup_deadline_seconds": 30,
+    "each_tokenizer_request_deadline_seconds": 30,
+    "sample_interval_seconds": 1,
+    "available_memory_stop_mib": 512,
+    "long_prompt_deadline_parameter_seconds": 180,
+    "cache_state": "Not verified cold; no rehash of whole model weights during measurement",
+    "model_integrity": "Previously verified hash with unchanged size and last-write metadata checked at run start",
+    "stop_rule": "Retain any failure, timeout, low-memory stop, token mismatch or incomplete extraction without automatic retry"
+  },
+  "comparisons": {
+    "startup_reference": "Q3-2048 from NATIVE-8GB-ALLOC-STARTUP-003",
+    "request_reference": "NATIVE-8GB-REQUEST-PILOT-005",
+    "expected_startup_buffers_mib": {
+      "kv": 16,
+      "mapped": 1480.0,
+      "recurrent": 73.79,
+      "repack": 352.12,
+      "compute": 37.5,
+      "output": 0.38
+    },
+    "interpretation": "Same base model architecture with different weight quantisation. Same context, synthetic input definition, output caps and request settings as Q2/2K; actual token counts, stops and starting memory must be checked. No intrinsic quality or causal speed conclusion from one run."
+  },
+  "acceptance": [
+    "Verify exact prepared Q3 model and native runtime identities and effective 2048-token context",
+    "Retain full original logs, prompt definitions, memory samples, timings and stop metadata",
+    "Verify actual token counts and bounded 1536-to-1638-token long input plus 128-token output allowance",
+    "Extract REPACK and output explicitly and compare all startup buffers with the Q3/2K native reference",
+    "Report decode coverage met only for at least 32 predicted long-output tokens and generation time above 0.1 ms",
+    "Preserve deadline, low-memory, early EOS or insufficient-coverage outcomes without automatic retry",
+    "Verify cleanup of the owned server; do not change app admission or memory reserve"
+  ],
+  "limitations": [
+    "One native Q3 profile check, not answer-quality or repeated-stability evidence",
+    "Higher weight precision does not establish better answer quality without evaluation",
+    "Different starting memory and background activity can affect comparisons",
+    "Native allocations, working set and private bytes remain different measures",
+    "Whole-request samples do not isolate decode/prefill memory exactly and can miss brief peaks",
+    "No packaged UI, session overlap, browser workload or calibrated minimum RAM"
+  ],
+  "expected_evidence_directory": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-REQUEST-Q3-2K-007/",
+  "measurements": {
+    "source_summary": "Q3-2048/summary.json",
+    "source_samples": "Q3-2048/samples.jsonl",
+    "source_log": "Q3-2048/stderr.log",
+    "native_buffers_mib": {
+      "repack_status": "reported",
+      "recurrent": 73.79,
+      "repack": 352.12,
+      "mapped": 1480.0,
+      "compute": 37.5,
+      "kv": 16.0,
+      "output": 0.38
+    },
+    "startup_health_ready_seconds": 2.6871143,
+    "short": {
+      "request_wall_seconds": 7.122844599999999,
+      "stop_type": "eos",
+      "input_tokens": 11,
+      "generation_tokens_per_second": 12.409809439809093,
+      "generation_ms": 6607.676,
+      "truncated": false,
+      "predicted_tokens": 82,
+      "prefill_ms": 489.816
+    },
+    "long": {
+      "decode_coverage": "met",
+      "request_wall_seconds": 121.7430789,
+      "prefill_ms": 107199.567,
+      "generation_ms": 14483.313,
+      "predicted_tokens": 90,
+      "stop_type": "eos",
+      "input_tokens": 1635,
+      "generation_tokens_per_second": 6.21404784941125,
+      "truncated": false
+    },
+    "memory_bytes": {
+      "after_short_private": 713244672,
+      "available_before": 3505184768,
+      "maximum_observed_process_peak_working_set": 2195546112.0,
+      "after_long_working_set": 2195546112,
+      "after_short_working_set": 2153721856,
+      "after_load_private": 634359808,
+      "minimum_sampled_available": 1592508416.0,
+      "maximum_sampled_private": 728408064.0,
+      "available_after_cleanup": 3828326400,
+      "maximum_sampled_working_set": 2195546112.0,
+      "after_load_working_set": 2073022464,
+      "after_long_private": 728408064
+    },
+    "sampling": {
+      "interval_basis": "Monotonic elapsedSeconds differences, including forced snapshots",
+      "maximum_interval_seconds": 1.6904227000000003,
+      "sample_count": 130,
+      "minimum_interval_seconds": 0.021127499999999966,
+      "mean_interval_seconds": 1.0279910286821705
+    },
+    "checkpoints": {
+      "creation_messages": 2,
+      "size_per_message_mib": 73.794,
+      "configured_maximum": 32,
+      "interpretation": "Short-request checkpoint, invalidation before long request, replacement at 1507 input tokens. Not 32 observed copies.",
+      "invalidation_messages": 1
+    }
+  },
+  "outcome": {
+    "completed_requests": 2,
+    "decode_coverage": "met",
+    "token_counts_match": true,
+    "startup_buffers_match_session_003_q3_2048": true,
+    "allocation_capture_status": "reported-components-extracted",
+    "deadline_stop": false,
+    "sampled_low_memory_stop": false,
+    "native_server_absent_at_review": true,
+    "interpretation": "Q3/2048 completed both requests with normal EOS, usable long-input decode coverage and explicit REPACK measurement. Actual output lengths differ from Q2, so whole-request times are not matched-output comparisons."
+  },
+  "captured_date": "2026-12-09",
+  "observed_environment": {
+    "started_utc": "2026-12-09T15:24:58.8856739+00:00",
+    "last_boot_utc": "2026-12-09T15:17:19.5+00:00",
+    "boot_to_start_seconds": 459.3856739,
+    "executed_script_sha256": "E2A87587A70EAA7DF1C398C6C75BB50D954D38D22D6E3DCEC739749CD85431BE",
+    "cache_state": "Not verified cold. Hashes checked during preparation; model metadata only checked at run start. Order and prior accesses recorded."
+  },
+  "evidence_directory": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-REQUEST-Q3-2K-007/"
+}
