@@ -368,6 +368,37 @@ establishing generation peaks, application overhead or minimum RAM.
 See the [completed manifest](../../experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-ALLOC-PILOT-002.run-manifest.json)
 and [raw evidence](../../experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-ALLOC-PILOT-002/README.md).
 
+### NATIVE-8GB-ALLOC-STARTUP-003 — four-profile startup comparison
+
+On 9 December 2026, the standalone diagnostic completed Q2/2K, Q2/4K,
+Q3/2K and Q3/4K sequentially after Windows Restart. The session began
+about 274.9 seconds after boot. CPU, F16 K/V, eight threads,
+batch/microbatch 128, flash attention off and one slot were retained.
+Normal internal warmup ran; no user requests were sent.
+
+All four automatic allocation fields matched their raw native logs.
+Q2/2K reproduced pilot 002's buffer values. Across both quantisations,
+KV grew from 16 to 32 MiB and compute from 37.50 to 70.50 MiB at 4K;
+base recurrent memory stayed at 73.79 MiB. The combined reported-buffer
+increase was 49 MiB, rather than the KV increase alone.
+
+Q3 additionally reported a 352.12 MiB CPU_REPACK model buffer. The
+automatic summary omits this buffer and the 0.38 MiB output buffer, so
+the reviewed manifest and comparison extract them separately without
+changing the original exports. At matching context, Q3's reported sum
+was 666.09 MiB above Q2's, including mapped tensors and REPACK.
+
+All four servers reached readiness, no sampled memory-floor stop occurred,
+and no native server remained at review. Two or three snapshots per
+profile cannot establish generation peaks. Sequential file caching and
+different starting RAM prevent a controlled cold-load timing comparison.
+This run measures native startup allocations, not full-app admission,
+answer quality or the chat repeatability matrix.
+
+See the [completed manifest](../../experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-ALLOC-STARTUP-003.run-manifest.json),
+[unchanged evidence](../../experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-ALLOC-STARTUP-003/README.md)
+and [component comparison](../../experiments/processed-results/8gb-windows-laptop/native-startup-allocation-comparison.md).
+
 ## Run template
 
 ### RUN-<ID> — <model/configuration>

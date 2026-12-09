@@ -1,0 +1,219 @@
+{
+  "schema_version": "1.0",
+  "run_id": "NATIVE-8GB-ALLOC-STARTUP-003",
+  "campaign_id": "8GB-WINDOWS-LAPTOP-v1",
+  "environment_id": "ENV-8GB-LENOVO-82QC-001",
+  "created_date": "2026-12-06",
+  "status": "completed-startup-allocation-comparison",
+  "classification": "native-startup-allocation-comparison",
+  "purpose": "Compare startup buffer allocations across the four Q2/Q3 and 2K/4K profiles, including a same-session Q2/2K reference after the successful logging pilot.",
+  "tool": {
+    "path": "experiments/scripts/8gb-windows-laptop/Invoke-NativeMemoryStudy.ps1",
+    "sha256": "83FE4B8D6346D0F9F7806C23FA80C0BF680F1C13EC8FFA12FA3CE1343D8A8B6E",
+    "source_revision": "cde1688e08e7ba852a142e7104c21ef09e2fff74"
+  },
+  "models": {
+    "Q2": {
+      "filename": "granite-4.0-h-micro-Q2_K.gguf",
+      "sha256": "E60B313FC0CE2A0A2C3903F4399AC61FE1048C38F219BCBD9F7A708E168B8EAD"
+    },
+    "Q3": {
+      "filename": "granite-4.0-h-micro-Q3_K_M.gguf",
+      "sha256": "BB684177D546A2C6D3AEC9CC591FC8FA75D9C16A27E798CBB2400FE52D9B7E29"
+    }
+  },
+  "runtime": {
+    "package_version": "1.0.5.2",
+    "source_commit": "519f0c594a8e31467d2e2f2cf17054c9e7e11536",
+    "server_sha256": "D7629CEDF44EFA2F0ED0B7A5E700B4A05B890728F18C436979E0770D1CF09917",
+    "backend": "CPU",
+    "cache": "F16 K and V",
+    "threads": 8,
+    "batch_size": 128,
+    "flash_attention": "off",
+    "parallel_slots": 1,
+    "native_log_verbosity": 4
+  },
+  "procedure": {
+    "profile_order": [
+      "Q2-2048",
+      "Q2-4096",
+      "Q3-2048",
+      "Q3-4096"
+    ],
+    "startup_only": true,
+    "normal_native_warmup": true,
+    "user_prompts": 0,
+    "restart_before_session": true,
+    "settling_seconds_before_session": 180,
+    "workload": "Close Granite, observer, VS Code and browsers; retain one ordinary PowerShell 7 terminal throughout the sequence.",
+    "sample_interval_seconds": 1,
+    "startup_deadline_seconds": 30,
+    "available_memory_stop_mib": 512,
+    "cache_state": "Not verified cold. Sequential order is retained; later launches may benefit from file caching.",
+    "stop_rule": "On any failed or allocation-incomplete profile, stop and review the retained results before further execution; no automatic retry.",
+    "model_integrity": "Use the previously hash-verified prepared models. The frozen tool verifies unchanged size and last-write metadata at run start, rather than rehashing weights during measurement."
+  },
+  "comparisons": {
+    "context_effect": "Q2-2048 versus Q2-4096, and Q3-2048 versus Q3-4096",
+    "quantisation_effect": "Q2 versus Q3 at each matching context; both files represent the same base model architecture",
+    "reference_check": "Compare the new Q2-2048 native buffer values with NATIVE-8GB-ALLOC-PILOT-002; starting RAM and readiness timing need not match.",
+    "calculated_f16_kv_mib": {
+      "2048": 16,
+      "4096": 32
+    },
+    "calculation": "attention_layers * context * kv_heads * head_dimension * key_and_value * bytes_per_F16 / 1048576 = 4 * context * 8 * 64 * 2 * 2 / 1048576",
+    "recurrent_hypothesis": "The 73.79 MiB base recurrent buffer observed at Q2/2048 may remain unchanged for these single-slot profiles; verify each native log.",
+    "other_buffers": "Extract mapped model, compute and output sizes from each log rather than assuming they are fixed."
+  },
+  "acceptance": [
+    "Retain command, environment, samples, native logs and outcome for every attempted profile.",
+    "Check effective context, F16 cache, batch/microbatch, threads and backend against the planned settings.",
+    "Compare all four automatically extracted fields with the raw logs; separately read the output buffer and relevant warnings.",
+    "Record each owned server's cleanup and any stop or missing measurement.",
+    "Preserve original files and complete the manifest only after reviewing actual results."
+  ],
+  "limitations": [
+    "This is a startup allocation comparison, not the full prompt, quality or reliability matrix.",
+    "Native buffer allocations, working set and private committed bytes are different measures.",
+    "Short startup sampling can miss transient peaks.",
+    "Sequential launches do not provide controlled cold-load timing comparisons.",
+    "Generation checkpoints, full application overhead and browser workload are not exercised.",
+    "The original automatic summary omits CPU_REPACK and output buffers; use the reviewed manifest and comparison for these fields."
+  ],
+  "expected_evidence_directory": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-ALLOC-STARTUP-003/",
+  "measurements": [
+    {
+      "profile": "Q2-2048",
+      "outcome": "completed",
+      "automatic_allocation_capture_status": "four-components-extracted",
+      "native_allocations_mib": {
+        "compute": 37.5,
+        "output": 0.38,
+        "repack": null,
+        "kv": 16.0,
+        "mapped": 1166.03,
+        "recurrent": 73.79
+      },
+      "reported_buffer_sum_rounded_mib": 1293.7,
+      "repack_status": "No CPU_REPACK buffer line in this log; not an independently measured zero",
+      "ready_seconds": 1.8221945,
+      "available_before_bytes": 3585802240,
+      "minimum_sampled_available_bytes": 2190585856.0,
+      "available_after_cleanup_bytes": 3556683776,
+      "working_set_at_readiness_bytes": 1374646272,
+      "private_bytes_at_readiness": 263671808,
+      "sample_count": 3,
+      "source_log": "Q2-2048/stderr.log",
+      "source_summary": "Q2-2048/summary.json"
+    },
+    {
+      "profile": "Q2-4096",
+      "outcome": "completed",
+      "automatic_allocation_capture_status": "four-components-extracted",
+      "native_allocations_mib": {
+        "compute": 70.5,
+        "output": 0.38,
+        "repack": null,
+        "kv": 32.0,
+        "mapped": 1166.03,
+        "recurrent": 73.79
+      },
+      "reported_buffer_sum_rounded_mib": 1342.7,
+      "repack_status": "No CPU_REPACK buffer line in this log; not an independently measured zero",
+      "ready_seconds": 0.9282164,
+      "available_before_bytes": 3553435648,
+      "minimum_sampled_available_bytes": 2171809792.0,
+      "available_after_cleanup_bytes": 3554332672,
+      "working_set_at_readiness_bytes": 1392427008,
+      "private_bytes_at_readiness": 315146240,
+      "sample_count": 2,
+      "source_log": "Q2-4096/stderr.log",
+      "source_summary": "Q2-4096/summary.json"
+    },
+    {
+      "profile": "Q3-2048",
+      "outcome": "completed",
+      "automatic_allocation_capture_status": "four-components-extracted",
+      "native_allocations_mib": {
+        "compute": 37.5,
+        "output": 0.38,
+        "repack": 352.12,
+        "kv": 16.0,
+        "mapped": 1480.0,
+        "recurrent": 73.79
+      },
+      "reported_buffer_sum_rounded_mib": 1959.79,
+      "repack_status": "Additional buffer reported in native log; absent from original automatic summary",
+      "ready_seconds": 2.4621891,
+      "available_before_bytes": 3568103424,
+      "minimum_sampled_available_bytes": 1683927040.0,
+      "available_after_cleanup_bytes": 3770654720,
+      "working_set_at_readiness_bytes": 2073001984,
+      "private_bytes_at_readiness": 634429440,
+      "sample_count": 3,
+      "source_log": "Q3-2048/stderr.log",
+      "source_summary": "Q3-2048/summary.json"
+    },
+    {
+      "profile": "Q3-4096",
+      "outcome": "completed",
+      "automatic_allocation_capture_status": "four-components-extracted",
+      "native_allocations_mib": {
+        "compute": 70.5,
+        "output": 0.38,
+        "repack": 352.12,
+        "kv": 32.0,
+        "mapped": 1480.0,
+        "recurrent": 73.79
+      },
+      "reported_buffer_sum_rounded_mib": 2008.79,
+      "repack_status": "Additional buffer reported in native log; absent from original automatic summary",
+      "ready_seconds": 1.2558768999999999,
+      "available_before_bytes": 3801419776,
+      "minimum_sampled_available_bytes": 1716953088.0,
+      "available_after_cleanup_bytes": 3797700608,
+      "working_set_at_readiness_bytes": 2090934272,
+      "private_bytes_at_readiness": 685899776,
+      "sample_count": 3,
+      "source_log": "Q3-4096/stderr.log",
+      "source_summary": "Q3-4096/summary.json"
+    }
+  ],
+  "outcome": {
+    "completed_profiles": 4,
+    "user_prompts": 0,
+    "all_four_automatic_fields_match_logs": true,
+    "f16_kv_formula_matches_all_profiles": true,
+    "context_4k_minus_2k_mib": {
+      "compute": 33,
+      "reported_sum": 49,
+      "kv": 16
+    },
+    "q3_minus_q2_same_context_mib": {
+      "reported_sum": 666.09,
+      "additional_repack_reported_for_q3": 352.12,
+      "mapped": 313.97
+    },
+    "base_recurrent_mib_all_profiles": 73.79,
+    "q2_2048_buffers_match_pilot_002": true,
+    "memory_stop_triggered": false,
+    "native_server_absent_at_review": true,
+    "interpretation": "All four native startup profiles completed. Q3 adds a CPU_REPACK buffer not included in the original automatic summary. No prompt, full-app admission, quality or deployment-memory limit was measured."
+  },
+  "captured_date": "2026-12-09",
+  "observed_environment": {
+    "started_utc": "2026-12-09T11:56:45.4018231+00:00",
+    "last_boot_utc": "2026-12-09T11:52:10.5+00:00",
+    "boot_to_start_seconds": 274.9018231,
+    "cache_state": "Not verified cold. Hashes checked during preparation; model metadata only checked at run start. Order and prior accesses recorded.",
+    "sample_counts": [
+      3,
+      2,
+      3,
+      3
+    ]
+  },
+  "manual_extraction": "Mapped/KV/recurrent/compute summary values verified against raw logs. Output and CPU_REPACK sizes extracted separately from native logs; original summaries unchanged. Absence of a REPACK line is labelled not-reported.",
+  "evidence_directory": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-ALLOC-STARTUP-003/"
+}
