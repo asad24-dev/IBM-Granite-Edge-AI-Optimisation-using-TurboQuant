@@ -1,0 +1,19 @@
+{
+  "validation_date": "2026-12-09",
+  "kind": "offline-pilot-preparation",
+  "planned_run_id": "NATIVE-8GB-REQUEST-PILOT-005",
+  "status": "passed",
+  "script_path": "experiments/scripts/8gb-windows-laptop/Invoke-NativeMemoryStudy.ps1",
+  "script_sha256": "E2A87587A70EAA7DF1C398C6C75BB50D954D38D22D6E3DCEC739749CD85431BE",
+  "test_path": "tests/testing/8gb/NativeMemoryStudy.Tests.ps1",
+  "test_sha256": "896E276894AE083B790511FEB1D23B5F33F919919BACE3FDB462636DE5295D22",
+  "model_free_tests": "Passed, including long-workload definitions and preservation of original summary workload",
+  "manifest_contract": "Prefix, repeated unit, suffix, token cap and minimum coverage match the implementation",
+  "maximum_planned_input_plus_output_tokens": 1766,
+  "context_tokens": 2048,
+  "saved_log_replay": "All four session-003 logs parsed successfully",
+  "models_loaded": 0,
+  "limitations": "Offline validation does not establish that the new prompt will produce enough tokens.",
+  "source_revision": "979e733e789d925d0b676c750eabf2b5bd87819b",
+  "target_run_status_at_validation": "planned-not-run"
+}

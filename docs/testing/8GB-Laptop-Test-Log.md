@@ -453,6 +453,40 @@ See the [completed manifest](../../experiments/manifests/8gb-windows-laptop/runs
 [raw evidence](../../experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-REQUEST-PILOT-004/README.md)
 and [phase review](../../experiments/processed-results/8gb-windows-laptop/native-request-pilot-004-review.json).
 
+### NATIVE-8GB-REQUEST-PILOT-005 — long-input decode coverage met
+
+On 9 December 2026, both independent Q2/2K requests completed with the
+planned `notes-explanation` workload, CPU/F16 settings and script hash.
+The session began 239.206 seconds after Windows boot. The long input's
+1,635-token count included the suffix and matched the completion endpoint.
+
+Both requests predicted 128 tokens and stopped at their output caps without
+reported truncation. Short request wall time was 11.816 seconds. The long
+request took 110.851 seconds: 91.981 seconds of native prefill and 18.844
+seconds of native generation, reporting 6.793 tokens/second for generation.
+This exceeded the predeclared 32-token decode coverage minimum, unlike
+pilot 004's one-token EOS. The changed wording and output cap make this a
+coverage probe, not a one-variable comparison between the two pilots.
+
+Working set at after-load, after-short and after-long snapshots was
+1,310.90, 1,387.98 and 1,421.52 MiB; private bytes were 251.46, 326.69 and
+341.30 MiB. The native log records a 73.794 MiB checkpoint for the short
+request, its invalidation and a replacement near the end of long prefill.
+These observations do not isolate all allocation causes or establish
+accumulated-conversation memory.
+
+All 123 samples were retained. Mean monotonic interval was 1.031 seconds,
+maximum 1.303 seconds; minimum sampled available RAM was 1.523 GiB. Startup
+buffers matched the earlier Q2/2K reference. No deadline or sampled
+low-memory stop occurred and no native server remained at review.
+
+All 13 original exports are preserved unchanged with checksums. This run
+provides initial long-input generation coverage and request measurements,
+not a quality, repeatability, app admission or minimum-RAM conclusion.
+See the [completed manifest](../../experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-REQUEST-PILOT-005.run-manifest.json),
+[raw evidence notes](../../experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-REQUEST-PILOT-005/README.md)
+and [phase review](../../experiments/processed-results/8gb-windows-laptop/native-request-pilot-005-review.json).
+
 ## Run template
 
 ### RUN-<ID> — <model/configuration>

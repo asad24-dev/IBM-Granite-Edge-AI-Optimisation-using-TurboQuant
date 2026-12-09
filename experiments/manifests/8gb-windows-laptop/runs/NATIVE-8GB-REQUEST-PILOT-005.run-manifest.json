@@ -1,0 +1,193 @@
+{
+  "schema_version": "1.0",
+  "run_id": "NATIVE-8GB-REQUEST-PILOT-005",
+  "campaign_id": "8GB-WINDOWS-LAPTOP-v1",
+  "environment_id": "ENV-8GB-LENOVO-82QC-001",
+  "created_date": "2026-12-09",
+  "status": "completed-long-input-decode-coverage-pilot",
+  "classification": "native-q2-2048-long-input-decode-coverage-pilot",
+  "purpose": "Test a declared long-input continuation workload for multi-token decode coverage after pilot 004 returned early EOS; preserve either outcome without automatic retry.",
+  "protocol_path": "experiments/protocols/8gb-windows-laptop/native-long-input-decode-pilot.md",
+  "tool": {
+    "sha256": "E2A87587A70EAA7DF1C398C6C75BB50D954D38D22D6E3DCEC739749CD85431BE",
+    "source_state": "Executed E2A87587 revision now versioned at source_revision; original executed SHA-256 retained",
+    "path": "experiments/scripts/8gb-windows-laptop/Invoke-NativeMemoryStudy.ps1",
+    "model_free_tests": "Passed locally; final check recorded separately",
+    "target_device_request_path": "Both requests completed; long-input predicted-token coverage met",
+    "source_revision": "979e733e789d925d0b676c750eabf2b5bd87819b"
+  },
+  "model": {
+    "filename": "granite-4.0-h-micro-Q2_K.gguf",
+    "bytes": 1226247840,
+    "sha256": "E60B313FC0CE2A0A2C3903F4399AC61FE1048C38F219BCBD9F7A708E168B8EAD"
+  },
+  "runtime": {
+    "package_version": "1.0.5.2",
+    "source_commit": "519f0c594a8e31467d2e2f2cf17054c9e7e11536",
+    "server_sha256": "D7629CEDF44EFA2F0ED0B7A5E700B4A05B890728F18C436979E0770D1CF09917",
+    "backend": "CPU",
+    "profile": "Q2-2048",
+    "context_tokens": 2048,
+    "cache": "F16 K and V",
+    "threads": 8,
+    "batch_size": 128,
+    "flash_attention": "off",
+    "parallel_slots": 1,
+    "normal_native_warmup": true,
+    "native_log_verbosity": 4
+  },
+  "requests": {
+    "long": {
+      "prefix": "Reference notes:\n",
+      "output_token_limit": 128,
+      "repetitions": 145,
+      "workload": "notes-explanation",
+      "repeated_unit": "A computer network connects devices so they can exchange information. ",
+      "input_guard": "Tokenize prefix, repetitions and suffix together; actual input plus 128 must remain below 2048",
+      "normal_eos_behaviour": true,
+      "minimum_input_tokens": 1536,
+      "actual_input_tokens": 1635,
+      "minimum_generation_ms_exclusive": 0.1,
+      "target_input_tokens": 1638,
+      "minimum_predicted_tokens_for_coverage": 32,
+      "deadline_seconds": 180,
+      "suffix": "\n\nUsing the notes above, explain how two students can share a file over a computer network. Describe the sender, receiver and connection in at least four sentences.\n\nExplanation: A computer network"
+    },
+    "endpoint": "/completion",
+    "temperature": 0,
+    "cache_prompt": false,
+    "relationship": "Independent short and long requests in one server process; no chat template",
+    "tokenizer": {
+      "endpoint": "/tokenize",
+      "add_special": true,
+      "input_count_check": "The completion endpoint must report the same evaluated input count; otherwise preserve evidence and stop."
+    },
+    "seed": 42,
+    "short": {
+      "prompt": "Explain what a computer network is in three sentences.",
+      "actual_input_tokens": 11,
+      "input_guard": "Count input using the native tokenizer; input plus 128 must remain below 2048",
+      "output_token_limit": 128,
+      "deadline_seconds": 120
+    },
+    "stream": false
+  },
+  "procedure": {
+    "restart_after_final_script_preparation": true,
+    "settling_seconds": 180,
+    "workload": "Granite, app observers, VS Code and browsers closed; keep one ordinary PowerShell 7 terminal throughout",
+    "startup_only": false,
+    "startup_deadline_seconds": 30,
+    "each_tokenizer_request_deadline_seconds": 30,
+    "sample_interval_seconds": 1,
+    "available_memory_stop_mib": 512,
+    "long_prompt_deadline_parameter_seconds": 180,
+    "cache_state": "Not verified cold; no rehash of whole model weights during measurement",
+    "model_integrity": "Previously verified hash with unchanged size and last-write metadata checked at run start",
+    "stop_rule": "Retain any failure, timeout, low-memory stop, token mismatch or incomplete extraction without automatic retry"
+  },
+  "comparisons": {
+    "startup_reference": "Q2-2048 from NATIVE-8GB-ALLOC-STARTUP-003",
+    "measurement_reference": "NATIVE-8GB-REQUEST-PILOT-004",
+    "interpretation": "Input wording and output cap differ from pilot 004: functional coverage probe, not a one-variable performance comparison"
+  },
+  "acceptance": [
+    "Preserve complete attempted-run evidence and returned stop metadata",
+    "Verify actual input counts and bounded output budget",
+    "Report decode coverage met only for at least 32 predicted long-output tokens and generation time above 0.1 ms",
+    "Use completed-decode-coverage-insufficient if requests complete but long-output coverage is insufficient",
+    "Keep safety floor, native settings and startup allocations unchanged; verify owned-server cleanup"
+  ],
+  "limitations": [
+    "One synthetic raw-completion run, not a quality or repeatability claim",
+    "The new continuation cue does not guarantee sufficient output",
+    "Available memory, sampled process memory and native allocations remain distinct",
+    "Whole-request phases do not isolate prefill versus decode memory exactly",
+    "No UI, browser workload, accumulated conversation or app admission calibration"
+  ],
+  "expected_evidence_directory": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-REQUEST-PILOT-005/",
+  "measurements": {
+    "source_summary": "Q2-2048/summary.json",
+    "source_samples": "Q2-2048/samples.jsonl",
+    "source_log": "Q2-2048/stderr.log",
+    "native_buffers_mib": {
+      "repack": null,
+      "recurrent": 73.79,
+      "compute": 37.5,
+      "output": 0.38,
+      "repack_status": "not-reported",
+      "kv": 16.0,
+      "mapped": 1166.03
+    },
+    "startup_health_ready_seconds": 1.9220512000000003,
+    "short": {
+      "truncated": false,
+      "request_wall_seconds": 11.815579499999998,
+      "generation_ms": 11427.774,
+      "generation_tokens_per_second": 11.200781534531572,
+      "prefill_ms": 371.348,
+      "stop_type": "limit",
+      "input_tokens": 11,
+      "predicted_tokens": 128
+    },
+    "long": {
+      "generation_tokens_per_second": 6.792717209471107,
+      "decode_coverage": "met",
+      "stop_type": "limit",
+      "prefill_ms": 91980.727,
+      "input_tokens": 1635,
+      "request_wall_seconds": 110.8512688,
+      "truncated": false,
+      "predicted_tokens": 128,
+      "generation_ms": 18843.711
+    },
+    "memory_bytes": {
+      "available_after_cleanup": 3455479808,
+      "maximum_sampled_private": 357879808.0,
+      "maximum_observed_process_peak_working_set": 1490567168.0,
+      "after_short_working_set": 1455407104,
+      "after_load_working_set": 1374580736,
+      "after_short_private": 342556672,
+      "after_long_private": 357879808,
+      "after_load_private": 263680000,
+      "after_long_working_set": 1490567168,
+      "maximum_sampled_working_set": 1490567168.0,
+      "available_before": 3471339520,
+      "minimum_sampled_available": 1634963456.0
+    },
+    "sampling": {
+      "minimum_interval_seconds": 0.05997660000000016,
+      "maximum_interval_seconds": 1.3031205999999997,
+      "interval_basis": "Monotonic elapsedSeconds differences, including forced snapshots",
+      "mean_interval_seconds": 1.0305541032786885,
+      "sample_count": 123
+    },
+    "checkpoints": {
+      "interpretation": "One checkpoint for short request, invalidated before long request; replacement created at 1507 input tokens. Not 32 observed copies.",
+      "creation_messages": 2,
+      "invalidation_messages": 1,
+      "configured_maximum": 32,
+      "size_per_message_mib": 73.794
+    }
+  },
+  "outcome": {
+    "completed_requests": 2,
+    "decode_coverage": "met",
+    "token_counts_match": true,
+    "startup_buffers_match_session_003": true,
+    "allocation_capture_status": "reported-components-extracted",
+    "deadline_stop": false,
+    "sampled_low_memory_stop": false,
+    "native_server_absent_at_review": true,
+    "interpretation": "Successful bounded long-input prefill and 128-token generation with recorded memory and checkpoint behaviour. Both outputs reached their caps; no answer-quality or stability claim."
+  },
+  "captured_date": "2026-12-09",
+  "observed_environment": {
+    "started_utc": "2026-12-09T13:04:47.7062715+00:00",
+    "last_boot_utc": "2026-12-09T13:00:48.5+00:00",
+    "boot_to_start_seconds": 239.2062715,
+    "executed_script_sha256": "E2A87587A70EAA7DF1C398C6C75BB50D954D38D22D6E3DCEC739749CD85431BE",
+    "cache_state": "Not verified cold. Hashes checked during preparation; model metadata only checked at run start. Order and prior accesses recorded."
+  },
+  "evidence_directory": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-REQUEST-PILOT-005/"
+}
