@@ -1,0 +1,92 @@
+{
+  "validation_date": "2026-12-09",
+  "kind": "offline-parser-validation",
+  "status": "passed",
+  "models_loaded": 0,
+  "new_native_sessions": 0,
+  "script_path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-REQUEST-PILOT-004/provenance/Invoke-NativeMemoryStudy.used.ps1",
+  "script_sha256": "0B5CAC9FA944243EDECCEB557C6D2F79DE5A24D7F65993E764B259B1306EAF2C",
+  "source_state": "Historical offline replay revision archived with pilot 004; hashes retained",
+  "test_path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-REQUEST-PILOT-004/provenance/NativeMemoryStudy.Tests.used.ps1",
+  "test_sha256": "0DE3093B8F17013291B061D2835F0899605DEBBD24D8FDAB667030201C59CD0A",
+  "model_free_tests": "Passed: syntax, configuration, allocation fixtures and failure handling, decimal locale, tokenizer contract, memory floor, deadline and owned-child cleanup",
+  "profiles": [
+    {
+      "profile": "Q2-2048",
+      "status": "passed",
+      "source_stderr": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-ALLOC-STARTUP-003/Q2-2048/stderr.log",
+      "source_stderr_sha256": "0C058271BA371A80738A3AD297321FE8A51DF83418DB5290905F32FFF0448E8F",
+      "source_stdout": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-ALLOC-STARTUP-003/Q2-2048/stdout.log",
+      "source_stdout_sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "extracted": {
+        "weightsMiB": 1166.03,
+        "kvMiB": 16.0,
+        "recurrentMiB": 73.79,
+        "computeMiB": 37.5,
+        "outputMiB": 0.38,
+        "repackMiB": null
+      },
+      "repack_capture_status": "not-reported",
+      "comparison": "Matches all six fields in the reviewed session manifest; Q2 REPACK remains null/not-reported."
+    },
+    {
+      "profile": "Q2-4096",
+      "status": "passed",
+      "source_stderr": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-ALLOC-STARTUP-003/Q2-4096/stderr.log",
+      "source_stderr_sha256": "79D97673314153FABF9BBC368A6BC6CEBC6E6F4DD9F36220EEFFE49C02D58731",
+      "source_stdout": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-ALLOC-STARTUP-003/Q2-4096/stdout.log",
+      "source_stdout_sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "extracted": {
+        "weightsMiB": 1166.03,
+        "kvMiB": 32.0,
+        "recurrentMiB": 73.79,
+        "computeMiB": 70.5,
+        "outputMiB": 0.38,
+        "repackMiB": null
+      },
+      "repack_capture_status": "not-reported",
+      "comparison": "Matches all six fields in the reviewed session manifest; Q2 REPACK remains null/not-reported."
+    },
+    {
+      "profile": "Q3-2048",
+      "status": "passed",
+      "source_stderr": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-ALLOC-STARTUP-003/Q3-2048/stderr.log",
+      "source_stderr_sha256": "A5671E5C3C0A39F8DE25FE1174450F20DA293DA6F0B461C54694E02C766FF759",
+      "source_stdout": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-ALLOC-STARTUP-003/Q3-2048/stdout.log",
+      "source_stdout_sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "extracted": {
+        "weightsMiB": 1480.0,
+        "kvMiB": 16.0,
+        "recurrentMiB": 73.79,
+        "computeMiB": 37.5,
+        "outputMiB": 0.38,
+        "repackMiB": 352.12
+      },
+      "repack_capture_status": "reported",
+      "comparison": "Matches all six fields in the reviewed session manifest; Q2 REPACK remains null/not-reported."
+    },
+    {
+      "profile": "Q3-4096",
+      "status": "passed",
+      "source_stderr": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-ALLOC-STARTUP-003/Q3-4096/stderr.log",
+      "source_stderr_sha256": "7B7D2A066C4EDC0866D662CBECD1B18A4BE9443EA557D0944031338FF432D49C",
+      "source_stdout": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-ALLOC-STARTUP-003/Q3-4096/stdout.log",
+      "source_stdout_sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "extracted": {
+        "weightsMiB": 1480.0,
+        "kvMiB": 32.0,
+        "recurrentMiB": 73.79,
+        "computeMiB": 70.5,
+        "outputMiB": 0.38,
+        "repackMiB": 352.12
+      },
+      "repack_capture_status": "reported",
+      "comparison": "Matches all six fields in the reviewed session manifest; Q2 REPACK remains null/not-reported."
+    }
+  ],
+  "limitations": [
+    "Saved-log replay validates extraction, not new native inference.",
+    "The updated request path has not yet been exercised with a model.",
+    "Reported component extraction does not enumerate every host allocation or physical page."
+  ]
+}

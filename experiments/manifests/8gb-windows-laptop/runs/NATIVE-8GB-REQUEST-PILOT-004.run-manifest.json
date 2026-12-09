@@ -1,0 +1,200 @@
+{
+  "schema_version": "1.0",
+  "run_id": "NATIVE-8GB-REQUEST-PILOT-004",
+  "campaign_id": "8GB-WINDOWS-LAPTOP-v1",
+  "environment_id": "ENV-8GB-LENOVO-82QC-001",
+  "created_date": "2026-12-09",
+  "status": "completed-request-measurement-pilot",
+  "classification": "native-q2-2048-request-measurement-pilot",
+  "purpose": "Validate the revised request-time measurements and explicit output/REPACK extraction; observe memory and checkpoint behaviour during bounded short and long independent requests.",
+  "protocol_path": "experiments/protocols/8gb-windows-laptop/native-request-time-pilot.md",
+  "tool": {
+    "path": "experiments/scripts/8gb-windows-laptop/Invoke-NativeMemoryStudy.ps1",
+    "sha256": "0B5CAC9FA944243EDECCEB557C6D2F79DE5A24D7F65993E764B259B1306EAF2C",
+    "source_state": "Executed local revision archived with the run before preparing pilot 005; original SHA-256 retained",
+    "model_free_tests": "Passed locally, including allocation fixtures, tokenizer contract, deadline, memory-floor and owned-child cleanup checks",
+    "target_device_request_path": "Completed Q2/2048 short and long requests; long output stopped at EOS after one token",
+    "archived_source_path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-REQUEST-PILOT-004/provenance/Invoke-NativeMemoryStudy.used.ps1",
+    "archived_tests_path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-REQUEST-PILOT-004/provenance/NativeMemoryStudy.Tests.used.ps1"
+  },
+  "model": {
+    "filename": "granite-4.0-h-micro-Q2_K.gguf",
+    "bytes": 1226247840,
+    "sha256": "E60B313FC0CE2A0A2C3903F4399AC61FE1048C38F219BCBD9F7A708E168B8EAD"
+  },
+  "runtime": {
+    "package_version": "1.0.5.2",
+    "source_commit": "519f0c594a8e31467d2e2f2cf17054c9e7e11536",
+    "server_sha256": "D7629CEDF44EFA2F0ED0B7A5E700B4A05B890728F18C436979E0770D1CF09917",
+    "backend": "CPU",
+    "profile": "Q2-2048",
+    "context_tokens": 2048,
+    "cache": "F16 K and V",
+    "threads": 8,
+    "batch_size": 128,
+    "flash_attention": "off",
+    "parallel_slots": 1,
+    "normal_native_warmup": true,
+    "native_log_verbosity": 4
+  },
+  "requests": {
+    "endpoint": "/completion",
+    "temperature": 0,
+    "seed": 42,
+    "stream": false,
+    "cache_prompt": false,
+    "relationship": "Independent requests in one server process, not an accumulating conversation",
+    "chat_template": "Not applied; native allocation/timing diagnostic rather than app answer-quality test",
+    "tokenizer": {
+      "endpoint": "/tokenize",
+      "add_special": true,
+      "input_count_check": "The completion endpoint must report the same evaluated input count; otherwise preserve evidence and stop."
+    },
+    "short": {
+      "prompt": "Explain what a computer network is in three sentences.",
+      "actual_input_tokens": 11,
+      "input_guard": "Count input using the native tokenizer; input plus 128 must remain below 2048",
+      "output_token_limit": 128,
+      "deadline_seconds": 120
+    },
+    "long": {
+      "prefix": "Read the following practice notes, then write one short summary sentence. ",
+      "repeated_unit": "A computer network connects devices so they can exchange information. ",
+      "selection": "Largest repeat count with tokenized input at or below the target",
+      "target_input_tokens": 1638,
+      "minimum_input_tokens": 1536,
+      "actual_input_tokens": 1631,
+      "repetitions": 147,
+      "output_token_limit": 32,
+      "input_guard": "Actual input plus 32 must remain below 2048",
+      "deadline_seconds": 180,
+      "deadline_basis": "Pilot 001 processed 1631 input tokens in 88.306997 seconds. The provisional 180-second cap allows roughly twice that prefill duration including capped output and request overhead, without treating it as a latency target."
+    }
+  },
+  "procedure": {
+    "restart_after_final_script_preparation": true,
+    "settling_seconds": 180,
+    "workload": "Granite, app observers, VS Code and browsers closed; keep one ordinary PowerShell 7 terminal throughout",
+    "startup_only": false,
+    "startup_deadline_seconds": 30,
+    "each_tokenizer_request_deadline_seconds": 30,
+    "sample_interval_seconds": 1,
+    "available_memory_stop_mib": 512,
+    "long_prompt_deadline_parameter_seconds": 180,
+    "cache_state": "Not verified cold; no rehash of whole model weights during measurement",
+    "model_integrity": "Previously verified hash with unchanged size and last-write metadata checked at run start",
+    "stop_rule": "Retain any failure, timeout, low-memory stop, token mismatch or incomplete extraction without automatic retry"
+  },
+  "planned_measurements": [
+    "Native mapped-weight, output, KV, recurrent, compute and optional REPACK buffers, with absent/ambiguous values explicitly labelled",
+    "System available RAM, commit and system-cache samples; server and sampler working set, private bytes, CPU and identities",
+    "Forced memory snapshots after load, before each request, after short completion and after long completion",
+    "Client-observed completion-request wall durations and native prefill/generation timings and token counts",
+    "Checkpoint creation/deletion/size messages where reported, interpreted separately from configured checkpoint capacity",
+    "Returned termination metadata and qualification of generation rates with insufficient tokens or timer resolution"
+  ],
+  "acceptance": [
+    "Preserve runtime arguments, environment, phases, raw logs and memory samples for all attempted work, including stopped runs",
+    "Verify startup allocations against the Q2/2048 reference in NATIVE-8GB-ALLOC-STARTUP-003",
+    "Verify both tokenizer counts against actual completion input counts and retain their prompt definitions",
+    "Retain request timings and returned stop metadata; reaching an output cap or early EOS is documented, not automatically a failed memory experiment",
+    "Do not present one-token or sub-resolution generation timings as sustained throughput",
+    "Verify owned-server cleanup and review samples/checkpoint messages before any further run"
+  ],
+  "limitations": [
+    "A single diagnostic pilot does not establish repeatability or minimum RAM",
+    "Whole-request memory phases do not separate prefill and decode memory exactly",
+    "Non-streamed requests do not measure time to first token or user-interface latency",
+    "Approximately one-second samples can miss brief peaks or memory dips",
+    "Two independent requests do not establish long-conversation checkpoint growth",
+    "The packaged UI, worker/session overlap, browser workload and answer quality are excluded",
+    "This protocol does not justify changing app admission limits or running larger contexts with the same deadlines",
+    "Long completion returned EOS after one predicted token; its raw 1000000 tokens/second value is a timing-resolution artefact and is null in the qualified summary.",
+    "Observed process growth cannot be attributed entirely to checkpoint copies.",
+    "System available memory changed during the session; before/after differences do not isolate model usage."
+  ],
+  "expected_evidence_directory": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-REQUEST-PILOT-004/",
+  "measurements": {
+    "source_summary": "Q2-2048/summary.json",
+    "source_samples": "Q2-2048/samples.jsonl",
+    "source_log": "Q2-2048/stderr.log",
+    "native_buffers_mib": {
+      "repack": null,
+      "compute": 37.5,
+      "kv": 16.0,
+      "mapped": 1166.03,
+      "output": 0.38,
+      "repack_status": "not-reported",
+      "recurrent": 73.79
+    },
+    "startup_health_ready_seconds": 2.0219019,
+    "short": {
+      "generated_tokens": 128,
+      "stop_type": "limit",
+      "input_tokens": 11,
+      "generation_tokens_per_second": 8.392549985831016,
+      "generation_ms": 15251.622,
+      "request_wall_seconds": 15.7623806,
+      "truncated": false,
+      "prefill_ms": 488.635
+    },
+    "long": {
+      "generation_ms": 0.001,
+      "generation_tokens_per_second": null,
+      "prefill_ms": 91158.242,
+      "generation_rate_status": "insufficient-tokens-or-timing-resolution",
+      "input_tokens": 1631,
+      "stop_type": "eos",
+      "generated_tokens": 1,
+      "truncated": false,
+      "request_wall_seconds": 91.2089229
+    },
+    "memory_bytes": {
+      "after_long_private": 357711872,
+      "after_load_working_set": 1374543872,
+      "after_load_private": 263655424,
+      "available_before": 3309092864,
+      "maximum_sampled_working_set": 1497059328.0,
+      "maximum_sampled_private": 357711872.0,
+      "maximum_observed_process_peak_working_set": 1497059328.0,
+      "after_long_working_set": 1497059328,
+      "minimum_sampled_available": 1926156288.0,
+      "after_short_working_set": 1455362048,
+      "after_short_private": 342532096,
+      "available_after_cleanup": 3906351104
+    },
+    "sampling": {
+      "mean_interval_seconds": 1.012701766055046,
+      "sample_count": 110,
+      "interval_basis": "Consecutive per-profile monotonic elapsedSeconds, including forced snapshots",
+      "maximum_interval_seconds": 1.1039474999999968,
+      "minimum_interval_seconds": 0.03927720000000079
+    },
+    "checkpoints": {
+      "size_per_message_mib": 73.794,
+      "invalidation_messages": 1,
+      "interpretation": "One checkpoint created during short request; invalidated before the long request; one replacement created near the end of long prefill. Not 32 observed copies and not cumulative conversation testing.",
+      "configured_maximum": 32,
+      "creation_messages": 2
+    }
+  },
+  "outcome": {
+    "completed_requests": 2,
+    "tokenizer_counts_match": true,
+    "startup_buffers_match_session_003": true,
+    "allocation_capture_status": "reported-components-extracted",
+    "memory_floor_stop": false,
+    "deadline_stop": false,
+    "native_server_absent_at_review": true,
+    "interpretation": "Request path, memory sampling, explicit output/REPACK extraction and termination recording worked for Q2/2048. Long prefill was exercised, but long-input sustained generation was not."
+  },
+  "captured_date": "2026-12-09",
+  "observed_environment": {
+    "started_utc": "2026-12-09T12:37:02.6353359+00:00",
+    "last_boot_utc": "2026-12-09T12:30:07.5+00:00",
+    "boot_to_start_seconds": 415.1353359,
+    "cache_state": "Not verified cold. Hashes checked during preparation; model metadata only checked at run start. Order and prior accesses recorded.",
+    "executed_script_sha256": "0B5CAC9FA944243EDECCEB557C6D2F79DE5A24D7F65993E764B259B1306EAF2C"
+  },
+  "evidence_directory": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-REQUEST-PILOT-004/"
+}
