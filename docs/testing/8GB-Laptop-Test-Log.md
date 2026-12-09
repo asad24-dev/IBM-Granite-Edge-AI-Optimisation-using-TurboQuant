@@ -487,6 +487,40 @@ See the [completed manifest](../../experiments/manifests/8gb-windows-laptop/runs
 [raw evidence notes](../../experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-REQUEST-PILOT-005/README.md)
 and [phase review](../../experiments/processed-results/8gb-windows-laptop/native-request-pilot-005-review.json).
 
+### NATIVE-8GB-REQUEST-Q2-4K-006 — Q2/4K request profile completed
+
+On 9 December 2026, Q2/4K completed both independent native requests using
+the unchanged pilot-005 script and `notes-explanation` workload. CPU, F16
+K/V, eight threads, batch/microbatch 128, flash attention off and one slot
+were retained. The session began 380.841 seconds after Windows boot.
+
+The short input contained 11 tokens and the long input 3,274; both counts
+matched the tokenizer. Both predicted 128 tokens and stopped at their
+output caps with no reported truncation. Wall durations were 10.405 seconds
+and 188.213 seconds respectively. Long prefill took 176.129 seconds and
+generation 12.021 seconds, reporting 10.648 tokens/second. Decode coverage
+was met within the predeclared 360-second long-request deadline.
+
+Startup allocations matched the Q2/4K reference: mapped weights 1,166.03 MiB,
+KV 32 MiB, base recurrent 73.79 MiB, compute 70.50 MiB and output 0.38 MiB,
+with REPACK not reported. After-load/short/long working sets were 1,328.02,
+1,405.11 and 1,479.57 MiB; private bytes were 300.74, 376.03 and 402.23 MiB.
+The log records a short-request checkpoint, invalidation and replacement
+near the end of long prefill, each reporting 73.794 MiB.
+
+There were 197 samples, mean monotonic interval 1.030 seconds and maximum
+1.091 seconds. Minimum sampled available memory was 1.832 GiB. No timeout
+or sampled low-memory stop occurred and no native server remained at review.
+All 13 original exports are preserved unchanged with checksums.
+
+This is one complete-profile measurement; context and long-input length
+both increased relative to 2K. Background variation and single-run timing
+differences do not establish a context-caused speed benefit. The result
+does not calibrate app admission or assess quality, browser workload or
+repeatability. See the [completed manifest](../../experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-REQUEST-Q2-4K-006.run-manifest.json),
+[raw evidence](../../experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-REQUEST-Q2-4K-006/README.md)
+and [Q2 profile comparison](../../experiments/processed-results/8gb-windows-laptop/native-q2-request-profile-comparison.md).
+
 ## Run template
 
 ### RUN-<ID> — <model/configuration>

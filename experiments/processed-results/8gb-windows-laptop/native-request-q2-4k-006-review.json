@@ -1,0 +1,88 @@
+{
+  "run_id": "NATIVE-8GB-REQUEST-Q2-4K-006",
+  "source_manifest": "experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-REQUEST-Q2-4K-006.run-manifest.json",
+  "source_samples": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-REQUEST-Q2-4K-006/Q2-4096/samples.jsonl",
+  "sample_count": 197,
+  "sampling": {
+    "minimum_interval_seconds": 0.08622650000000043,
+    "mean_interval_seconds": 1.030079637244898,
+    "maximum_interval_seconds": 1.0913001000000122,
+    "sample_count": 197,
+    "interval_basis": "Monotonic elapsedSeconds differences, including forced snapshots"
+  },
+  "phase_statistics": [
+    {
+      "phase": "after_long",
+      "sample_count": 1,
+      "first_utc": "2026-12-09T14:17:00.1826927+00:00",
+      "last_utc": "2026-12-09T14:17:00.1826927+00:00",
+      "minimum_available_bytes": 2135740416.0,
+      "maximum_working_set_bytes": 1551446016.0,
+      "maximum_private_bytes": 421769216.0
+    },
+    {
+      "phase": "after_short",
+      "sample_count": 1,
+      "first_utc": "2026-12-09T14:13:50.8414777+00:00",
+      "last_utc": "2026-12-09T14:13:50.8414777+00:00",
+      "minimum_available_bytes": 2126024704.0,
+      "maximum_working_set_bytes": 1473368064.0,
+      "maximum_private_bytes": 394297344.0
+    },
+    {
+      "phase": "before_start",
+      "sample_count": 1,
+      "first_utc": "2026-12-09T14:13:38.2853582+00:00",
+      "last_utc": "2026-12-09T14:13:38.2853582+00:00",
+      "minimum_available_bytes": 3398008832.0,
+      "maximum_working_set_bytes": null,
+      "maximum_private_bytes": null
+    },
+    {
+      "phase": "count_long_prompt",
+      "sample_count": 1,
+      "first_utc": "2026-12-09T14:13:51.8573173+00:00",
+      "last_utc": "2026-12-09T14:13:51.8573173+00:00",
+      "minimum_available_bytes": 2122678272.0,
+      "maximum_working_set_bytes": 1474465792.0,
+      "maximum_private_bytes": 395399168.0
+    },
+    {
+      "phase": "load",
+      "sample_count": 2,
+      "first_utc": "2026-12-09T14:13:39.3670096+00:00",
+      "last_utc": "2026-12-09T14:13:40.2619651+00:00",
+      "minimum_available_bytes": 1994465280.0,
+      "maximum_working_set_bytes": 1392533504.0,
+      "maximum_private_bytes": 315346944.0
+    },
+    {
+      "phase": "long_prompt",
+      "sample_count": 180,
+      "first_utc": "2026-12-09T14:13:51.9435452+00:00",
+      "last_utc": "2026-12-09T14:16:59.2853338+00:00",
+      "minimum_available_bytes": 2122809344.0,
+      "maximum_working_set_bytes": 1551446016.0,
+      "maximum_private_bytes": 421769216.0
+    },
+    {
+      "phase": "short_prompt",
+      "sample_count": 11,
+      "first_utc": "2026-12-09T14:13:40.3736272+00:00",
+      "last_utc": "2026-12-09T14:13:50.6482458+00:00",
+      "minimum_available_bytes": 1967616000.0,
+      "maximum_working_set_bytes": 1473265664.0,
+      "maximum_private_bytes": 394297344.0
+    }
+  ],
+  "after_load_to_after_long_growth_bytes": {
+    "private": 106422272,
+    "working_set": 158912512
+  },
+  "processing": "Phase grouping/extrema from raw JSONL, monotonic interval differences, snapshot differences from raw summary; MiB = bytes / 1048576",
+  "limitations": [
+    "Whole-request phases do not isolate decode versus prefill memory.",
+    "Context and long-input length both differ from pilot 005.",
+    "Single-run timings and starting RAM do not establish context-caused speed or a deployment threshold."
+  ]
+}

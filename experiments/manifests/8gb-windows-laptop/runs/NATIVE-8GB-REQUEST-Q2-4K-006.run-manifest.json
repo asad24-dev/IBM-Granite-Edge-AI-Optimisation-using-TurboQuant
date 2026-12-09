@@ -1,0 +1,212 @@
+{
+  "schema_version": "1.0",
+  "run_id": "NATIVE-8GB-REQUEST-Q2-4K-006",
+  "campaign_id": "8GB-WINDOWS-LAPTOP-v1",
+  "environment_id": "ENV-8GB-LENOVO-82QC-001",
+  "created_date": "2026-12-09",
+  "status": "completed-request-profile-check",
+  "classification": "native-q2-4096-request-profile-check",
+  "purpose": "Measure Q2/4096 startup, short request and context-scaled long-input decode using the workload validated in pilot 005.",
+  "protocol_path": "experiments/protocols/8gb-windows-laptop/native-q2-4k-request-check.md",
+  "tool": {
+    "sha256": "E2A87587A70EAA7DF1C398C6C75BB50D954D38D22D6E3DCEC739749CD85431BE",
+    "source_state": "Executed E2A87587 revision now versioned at source_revision; original executed SHA-256 retained",
+    "path": "experiments/scripts/8gb-windows-laptop/Invoke-NativeMemoryStudy.ps1",
+    "model_free_tests": "Previously passed for this unchanged revision, including allocation, workload, tokenizer and cleanup checks",
+    "target_device_request_path": "Q2/4096 short and long requests completed with decode coverage met",
+    "source_revision": "979e733e789d925d0b676c750eabf2b5bd87819b"
+  },
+  "model": {
+    "filename": "granite-4.0-h-micro-Q2_K.gguf",
+    "bytes": 1226247840,
+    "sha256": "E60B313FC0CE2A0A2C3903F4399AC61FE1048C38F219BCBD9F7A708E168B8EAD"
+  },
+  "runtime": {
+    "package_version": "1.0.5.2",
+    "source_commit": "519f0c594a8e31467d2e2f2cf17054c9e7e11536",
+    "server_sha256": "D7629CEDF44EFA2F0ED0B7A5E700B4A05B890728F18C436979E0770D1CF09917",
+    "backend": "CPU",
+    "profile": "Q2-4096",
+    "context_tokens": 4096,
+    "cache": "F16 K and V",
+    "threads": 8,
+    "batch_size": 128,
+    "flash_attention": "off",
+    "parallel_slots": 1,
+    "normal_native_warmup": true,
+    "native_log_verbosity": 4
+  },
+  "requests": {
+    "long": {
+      "prefix": "Reference notes:\n",
+      "output_token_limit": 128,
+      "repetitions": 294,
+      "workload": "notes-explanation",
+      "repeated_unit": "A computer network connects devices so they can exchange information. ",
+      "input_guard": "Tokenize prefix, repetitions and suffix together; actual input plus 128 must remain below 4096",
+      "normal_eos_behaviour": true,
+      "minimum_input_tokens": 3072,
+      "actual_input_tokens": 3274,
+      "minimum_generation_ms_exclusive": 0.1,
+      "target_input_tokens": 3276,
+      "minimum_predicted_tokens_for_coverage": 32,
+      "deadline_seconds": 360,
+      "suffix": "\n\nUsing the notes above, explain how two students can share a file over a computer network. Describe the sender, receiver and connection in at least four sentences.\n\nExplanation: A computer network",
+      "deadline_basis": {
+        "observed_reference_run": "NATIVE-8GB-REQUEST-PILOT-005",
+        "observed_input_tokens": 1635,
+        "observed_prefill_ms": 91980.727,
+        "observed_generation_ms_for_128_tokens": 18843.711,
+        "illustrative_prefill_seconds_at_target": 184.29899795229358,
+        "interpretation": "Simple token-count scaling suggests about 184 seconds of prefill plus about 19 seconds of decode at previous rates. Larger-context compute and background variation may slow this; 360 seconds is a provisional diagnostic cap, not a latency target or a performance prediction."
+      }
+    },
+    "endpoint": "/completion",
+    "temperature": 0,
+    "cache_prompt": false,
+    "relationship": "Independent short and long requests in one server process; no chat template",
+    "tokenizer": {
+      "endpoint": "/tokenize",
+      "add_special": true,
+      "input_count_check": "The completion endpoint must report the same evaluated input count; otherwise preserve evidence and stop."
+    },
+    "seed": 42,
+    "short": {
+      "prompt": "Explain what a computer network is in three sentences.",
+      "actual_input_tokens": 11,
+      "input_guard": "Count input using the native tokenizer; input plus 128 must remain below 4096",
+      "output_token_limit": 128,
+      "deadline_seconds": 120
+    },
+    "stream": false
+  },
+  "procedure": {
+    "restart_after_final_script_preparation": true,
+    "settling_seconds": 180,
+    "workload": "Granite, app observers, VS Code and browsers closed; keep one ordinary PowerShell 7 terminal throughout",
+    "startup_only": false,
+    "startup_deadline_seconds": 30,
+    "each_tokenizer_request_deadline_seconds": 30,
+    "sample_interval_seconds": 1,
+    "available_memory_stop_mib": 512,
+    "long_prompt_deadline_parameter_seconds": 360,
+    "cache_state": "Not verified cold; no rehash of whole model weights during measurement",
+    "model_integrity": "Previously verified hash with unchanged size and last-write metadata checked at run start",
+    "stop_rule": "Retain any failure, timeout, low-memory stop, token mismatch or incomplete extraction without automatic retry"
+  },
+  "comparisons": {
+    "startup_reference": "Q2-4096 from NATIVE-8GB-ALLOC-STARTUP-003",
+    "request_reference": "NATIVE-8GB-REQUEST-PILOT-005",
+    "expected_startup_buffers_mib": {
+      "repack": null,
+      "mapped": 1166.03,
+      "compute": 70.5,
+      "output": 0.38,
+      "kv": 32,
+      "repack_status": "No line reported in startup reference; verify the new log",
+      "recurrent": 73.79
+    },
+    "interpretation": "Same synthetic task, runtime and output caps; context and long-input length both increase. This is a complete-profile workload check, not an isolated causal test of configured context size. The unchanged short prompt provides a common small-input reference."
+  },
+  "acceptance": [
+    "Preserve raw environment, executed settings, prompt definitions, logs, samples, timings and stop metadata for every attempted request",
+    "Verify 4096 effective context and compare startup allocations with session 003 Q2-4096",
+    "Verify actual token counts, 3072-to-3276 long-input range and bounded output allowance",
+    "Report long-input decode coverage met only for at least 32 predicted tokens and generation time above 0.1 ms",
+    "Retain early EOS, output cap, deadline, low-memory stop or incomplete extraction without retry under this ID",
+    "Verify owned-server cleanup; do not alter app admission policy from this one diagnostic"
+  ],
+  "limitations": [
+    "One complete-profile diagnostic, not repeated stability or answer-quality evaluation",
+    "Long-input token length scales with context, so comparison with 2K does not isolate context configuration alone",
+    "Background memory and unverified file caching can affect timings and available RAM",
+    "Native allocations, working set and private bytes remain different measures",
+    "Approximately one-second samples can miss brief peaks; memory phases cover whole requests",
+    "No packaged UI, worker/session overlap, browser workload or calibrated minimum-RAM claim"
+  ],
+  "expected_evidence_directory": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-REQUEST-Q2-4K-006/",
+  "measurements": {
+    "source_summary": "Q2-4096/summary.json",
+    "source_samples": "Q2-4096/samples.jsonl",
+    "source_log": "Q2-4096/stderr.log",
+    "native_buffers_mib": {
+      "mapped": 1166.03,
+      "repack_status": "not-reported",
+      "recurrent": 73.79,
+      "compute": 70.5,
+      "output": 0.38,
+      "kv": 32.0,
+      "repack": null
+    },
+    "startup_health_ready_seconds": 1.849305,
+    "short": {
+      "request_wall_seconds": 10.4052947,
+      "truncated": false,
+      "predicted_tokens": 128,
+      "generation_tokens_per_second": 12.829443573000036,
+      "generation_ms": 9977.05,
+      "stop_type": "limit",
+      "input_tokens": 11,
+      "prefill_ms": 410.722
+    },
+    "long": {
+      "predicted_tokens": 128,
+      "generation_tokens_per_second": 10.648001607182742,
+      "request_wall_seconds": 188.2132172,
+      "input_tokens": 3274,
+      "stop_type": "limit",
+      "decode_coverage": "met",
+      "truncated": false,
+      "generation_ms": 12021.035,
+      "prefill_ms": 176128.501
+    },
+    "memory_bytes": {
+      "after_short_private": 394297344,
+      "after_short_working_set": 1473368064,
+      "available_after_cleanup": 3672739840,
+      "maximum_observed_process_peak_working_set": 1551446016.0,
+      "after_long_working_set": 1551446016,
+      "after_load_working_set": 1392533504,
+      "maximum_sampled_private": 421769216.0,
+      "maximum_sampled_working_set": 1551446016.0,
+      "after_long_private": 421769216,
+      "minimum_sampled_available": 1967616000.0,
+      "after_load_private": 315346944,
+      "available_before": 3398008832
+    },
+    "sampling": {
+      "minimum_interval_seconds": 0.08622650000000043,
+      "mean_interval_seconds": 1.030079637244898,
+      "maximum_interval_seconds": 1.0913001000000122,
+      "sample_count": 197,
+      "interval_basis": "Monotonic elapsedSeconds differences, including forced snapshots"
+    },
+    "checkpoints": {
+      "creation_messages": 2,
+      "invalidation_messages": 1,
+      "interpretation": "One short-request checkpoint, invalidated before the long request; replacement created at 3146 input tokens. Not 32 observed copies.",
+      "configured_maximum": 32,
+      "size_per_message_mib": 73.794
+    }
+  },
+  "outcome": {
+    "completed_requests": 2,
+    "decode_coverage": "met",
+    "token_counts_match": true,
+    "startup_buffers_match_session_003_q2_4096": true,
+    "allocation_capture_status": "reported-components-extracted",
+    "deadline_stop": false,
+    "sampled_low_memory_stop": false,
+    "native_server_absent_at_review": true,
+    "interpretation": "Q2/4096 completed the independent short request and scaled long-input 128-token generation under the predeclared limits. Single-run native evidence, not packaged-app reliability or admission calibration."
+  },
+  "captured_date": "2026-12-09",
+  "observed_environment": {
+    "started_utc": "2026-12-09T14:13:36.3407557+00:00",
+    "last_boot_utc": "2026-12-09T14:07:15.5+00:00",
+    "boot_to_start_seconds": 380.8407557,
+    "executed_script_sha256": "E2A87587A70EAA7DF1C398C6C75BB50D954D38D22D6E3DCEC739749CD85431BE",
+    "cache_state": "Not verified cold. Hashes checked during preparation; model metadata only checked at run start. Order and prior accesses recorded."
+  },
+  "evidence_directory": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-REQUEST-Q2-4K-006/"
+}
