@@ -15,9 +15,38 @@ This revision adds trace logging (`--log-verbosity 4`), termination metadata,
 generation-rate qualification and an explicit incomplete-allocation outcome.
 It also removes machine-specific defaults and provides `-StartupOnly`.
 Pilot `NATIVE-8GB-ALLOC-PILOT-002` subsequently confirmed startup-only logging
-and extraction on Q2/2K with the versioned tool. The corrected prompt path,
-other profiles and generation-time allocations remain unvalidated. Passing
-the model-free tests alone is not an allocation-study result.
+and extraction on Q2/2K with the initial versioned tool. At that point the
+corrected prompt path and generation-time allocations were unvalidated. Session
+`NATIVE-8GB-ALLOC-STARTUP-003` subsequently completed all four Q2/Q3 and
+2K/4K startup profiles. Review of its raw logs found an additional Q3
+CPU_REPACK buffer, which the original four-field summary did not extract.
+Output buffers likewise required separate extraction in the reviewed records.
+
+The current revision explicitly extracts output and CPU_REPACK alongside the
+original four fields. Saved-log checks and model-free tests validated this
+parser change. `NATIVE-8GB-REQUEST-PILOT-004` then completed both Q2/2K
+requests on the target device with token-count checks, wall timings and
+memory samples. The short output reached its cap; the long output returned
+EOS after one predicted token, so sustained long-input generation remains
+unmeasured. Historical exports retain their original schema and tool hashes.
+Passing model-free tests alone is not a new allocation-study result.
+
+The workload extension adds the opt-in `LongPromptWorkload notes-explanation`
+used in pilot 005. Its input ends with an explanation continuation cue,
+allows 128 output tokens and requires at least 32 predicted tokens for decode
+coverage. Model-free tests passed and pilot 005 completed on the device with
+1,635 input tokens and 128 predicted tokens, meeting the coverage threshold.
+The unchanged revision then completed Q2/4K requests in
+`NATIVE-8GB-REQUEST-Q2-4K-006`, with 3,274 long-input and 128 predicted tokens.
+Q3/2K then completed in `NATIVE-8GB-REQUEST-Q3-2K-007`, with 1,635 input
+and 90 predicted long-output tokens, EOS termination and coverage met.
+Q3/4K completed in `NATIVE-8GB-REQUEST-Q3-4K-008`, with 3,274 input and
+122 predicted long-output tokens, EOS termination and coverage met. All four
+initial native request profiles now have one completed run with this workload;
+the comparison does not establish repeated app stability or operating limits.
+The default `notes-summary` retains pilot 004's original input and 32-token
+output cap. Pilot 004's exact executed script and test revision are archived
+with its evidence so their original hashes remain reproducible.
 
 ## Inputs and local outputs
 
@@ -64,17 +93,52 @@ once per second, including the sampler's footprint. Brief spikes can be missed.
 System cache bytes do not identify model-file residency. Working set and
 private bytes must not be added as separate physical allocations.
 
+New summaries and CSVs add `outputMiB`, `repackMiB`, `repackCaptureStatus`
+and `allocationCaptureIssues`. Mapped model, KV, recurrent, compute and
+output buffers each require one native line. CPU_REPACK is optional: no
+line gives a null value and `not-reported` status, not a measured zero.
+Duplicate, missing required or unrecognised buffer allocations produce
+`incomplete-needs-review` and stop an otherwise successful sequence.
+A successful parse uses `reported-components-extracted`; that status does
+not claim complete physical-memory accounting. Older raw summaries with
+`four-components-extracted` remain unchanged.
+
 `StartupOnly` waits for health readiness, records the loaded process and stops
 the owned server without sending prompts. Pilot 002 validated this mode for
 Q2/2K; normal native warmup still runs.
 Without it, the script sends fixed short and token-counted near-full-context
 requests. These are raw `/completion` diagnostics, not the app's chat-template
-or quality evaluation. Prompt and answer bodies are not retained.
+or quality evaluation.
 
-The stop rules remain 512 MiB available memory, 30 seconds to health readiness,
-and 120 seconds per prompt. They are diagnostic rules, not deployment limits.
-Pilot 001's 1,631-token prefill took 88.3 seconds, so review the long-prompt
-protocol before using larger contexts; do not interpret a deadline as an OOM.
+Synthetic prompt definitions are retained: `short-prompt-definition.json`
+stores the fixed short input and token count; `long-prompt-definition.json`
+stores the prefix, repeated unit, repeat count and actual token count.
+Generated answer bodies are not retained. Both completion input counts are
+checked against `/tokenize` with special tokens included. Requests are
+independent, with `cache_prompt=false`, in one server process. After-short
+snapshots and client-observed completion-request wall durations are added
+to the summary; these non-streamed requests do not measure first-token time.
+
+For `notes-explanation`, the suffix participates in tokenization and the
+128-token output allowance participates in the context-budget check. The
+saved definition records prefix, repeated unit, suffix, repeat count, output
+cap and coverage threshold. Normal EOS behaviour is retained. An output
+below the declared coverage minimum gives
+`completed-decode-coverage-insufficient`, stops the sequence and preserves
+the actual response metadata. This distinguishes a completed request from
+a useful long-input decode measurement.
+
+The stop rules retain 512 MiB available memory and 30 seconds to health
+readiness. Tokenizer requests have a 30-second deadline; short completions
+have 120 seconds. `LongPromptDeadlineSeconds` defaults to 180 seconds and is
+explicitly recorded in the environment and long-prompt definition. This
+Q2/2K pilot allowance is based on pilot 001's 88.3-second long prefill and
+is not a student-facing latency target. Review the request protocol before
+using larger contexts; do not interpret a deadline as an OOM.
+
+The [request-time pilot protocol](../../protocols/8gb-windows-laptop/native-request-time-pilot.md)
+defines the workload used in pilot 004. Prepare any revised script before Restart;
+historical tool hashes and results must retain their original values.
 
 Existing run folders are refused. A failed request, low-memory stop or missing
 allocation breakdown stops the sequence. Cleanup terminates only the process
@@ -83,7 +147,9 @@ tree created by that run. There is no automatic retry.
 ## Validation
 
 Run `tests/testing/8gb/NativeMemoryStudy.Tests.ps1` from the repository. It
-checks quoted paths, rejected configurations, the 512 MiB boundary, deadline
-handling and actual owned-child cleanup without loading models. CI runs this
+checks quoted paths, rejected configurations, four saved-log allocation
+fixtures, missing/duplicate/unrecognised buffers, locale-independent decimal
+parsing, the 512 MiB boundary, deadline handling and actual owned-child
+cleanup without loading models. CI runs this
 test separately from the app build. The working script and local evidence
 remain separate until results are reviewed and exported with checksums.
