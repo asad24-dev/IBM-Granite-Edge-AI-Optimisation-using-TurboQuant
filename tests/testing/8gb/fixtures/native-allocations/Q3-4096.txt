@@ -1,0 +1,6 @@
+0.00.256.878 I load_tensors:   CPU_Mapped model buffer size =  1480.00 MiB
+0.00.256.887 I load_tensors:   CPU_REPACK model buffer size =   352.12 MiB
+0.00.539.207 I llama_context:        CPU  output buffer size =     0.38 MiB
+0.00.539.338 I llama_kv_cache:        CPU KV buffer size =    32.00 MiB
+0.00.562.002 I llama_memory_recurrent:        CPU RS buffer size =    73.79 MiB
+0.00.568.421 I sched_reserve:        CPU compute buffer size =    70.50 MiB

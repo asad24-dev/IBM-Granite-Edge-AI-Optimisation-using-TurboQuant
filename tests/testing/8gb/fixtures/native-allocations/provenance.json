@@ -1,0 +1,30 @@
+[
+  {
+    "fixture": "Q2-2048.txt",
+    "source_path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-ALLOC-STARTUP-003/Q2-2048/stderr.log",
+    "source_sha256": "0C058271BA371A80738A3AD297321FE8A51DF83418DB5290905F32FFF0448E8F",
+    "selection": "All original lines matching buffer size followed by equals; line order and contents retained.",
+    "line_count": 5
+  },
+  {
+    "fixture": "Q2-4096.txt",
+    "source_path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-ALLOC-STARTUP-003/Q2-4096/stderr.log",
+    "source_sha256": "79D97673314153FABF9BBC368A6BC6CEBC6E6F4DD9F36220EEFFE49C02D58731",
+    "selection": "All original lines matching buffer size followed by equals; line order and contents retained.",
+    "line_count": 5
+  },
+  {
+    "fixture": "Q3-2048.txt",
+    "source_path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-ALLOC-STARTUP-003/Q3-2048/stderr.log",
+    "source_sha256": "A5671E5C3C0A39F8DE25FE1174450F20DA293DA6F0B461C54694E02C766FF759",
+    "selection": "All original lines matching buffer size followed by equals; line order and contents retained.",
+    "line_count": 6
+  },
+  {
+    "fixture": "Q3-4096.txt",
+    "source_path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-ALLOC-STARTUP-003/Q3-4096/stderr.log",
+    "source_sha256": "7B7D2A066C4EDC0866D662CBECD1B18A4BE9443EA557D0944031338FF432D49C",
+    "selection": "All original lines matching buffer size followed by equals; line order and contents retained.",
+    "line_count": 6
+  }
+]
