@@ -1,0 +1,88 @@
+{
+  "run_id": "NATIVE-8GB-REQUEST-Q3-4K-008",
+  "source_manifest": "experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-REQUEST-Q3-4K-008.run-manifest.json",
+  "source_samples": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-REQUEST-Q3-4K-008/Q3-4096/samples.jsonl",
+  "sample_count": 240,
+  "sampling": {
+    "sample_count": 240,
+    "minimum_interval_seconds": 0.06654159999999987,
+    "interval_basis": "Monotonic elapsedSeconds differences, including forced snapshots",
+    "mean_interval_seconds": 1.0387327347280335,
+    "maximum_interval_seconds": 1.7521815
+  },
+  "phase_statistics": [
+    {
+      "phase": "after_long",
+      "sample_count": 1,
+      "first_utc": "2026-12-09T15:47:54.1487029+00:00",
+      "last_utc": "2026-12-09T15:47:54.1487029+00:00",
+      "minimum_available_bytes": 1636085760.0,
+      "maximum_working_set_bytes": 2250014720.0,
+      "maximum_private_bytes": 792485888.0
+    },
+    {
+      "phase": "after_short",
+      "sample_count": 1,
+      "first_utc": "2026-12-09T15:43:56.4243631+00:00",
+      "last_utc": "2026-12-09T15:43:56.4243631+00:00",
+      "minimum_available_bytes": 1816088576.0,
+      "maximum_working_set_bytes": 2171830272.0,
+      "maximum_private_bytes": 765030400.0
+    },
+    {
+      "phase": "before_start",
+      "sample_count": 1,
+      "first_utc": "2026-12-09T15:43:45.8899855+00:00",
+      "last_utc": "2026-12-09T15:43:45.8899855+00:00",
+      "minimum_available_bytes": 3454320640.0,
+      "maximum_working_set_bytes": null,
+      "maximum_private_bytes": null
+    },
+    {
+      "phase": "count_long_prompt",
+      "sample_count": 1,
+      "first_utc": "2026-12-09T15:43:57.4925743+00:00",
+      "last_utc": "2026-12-09T15:43:57.4925743+00:00",
+      "minimum_available_bytes": 1815568384.0,
+      "maximum_working_set_bytes": 2172907520.0,
+      "maximum_private_bytes": 766119936.0
+    },
+    {
+      "phase": "load",
+      "sample_count": 2,
+      "first_utc": "2026-12-09T15:43:46.9395831+00:00",
+      "last_utc": "2026-12-09T15:43:48.6917678+00:00",
+      "minimum_available_bytes": 1469321216.0,
+      "maximum_working_set_bytes": 2091364352.0,
+      "maximum_private_bytes": 686145536.0
+    },
+    {
+      "phase": "long_prompt",
+      "sample_count": 226,
+      "first_utc": "2026-12-09T15:43:57.5940683+00:00",
+      "last_utc": "2026-12-09T15:47:53.4838427+00:00",
+      "minimum_available_bytes": 1616822272.0,
+      "maximum_working_set_bytes": 2250014720.0,
+      "maximum_private_bytes": 792485888.0
+    },
+    {
+      "phase": "short_prompt",
+      "sample_count": 8,
+      "first_utc": "2026-12-09T15:43:48.7583048+00:00",
+      "last_utc": "2026-12-09T15:43:56.0467323+00:00",
+      "minimum_available_bytes": 1469370368.0,
+      "maximum_working_set_bytes": 2171727872.0,
+      "maximum_private_bytes": 765030400.0
+    }
+  ],
+  "after_load_to_after_long_growth_bytes": {
+    "private": 106340352,
+    "working_set": 158650368
+  },
+  "processing": "Phase groups/extrema from raw JSONL, monotonic interval differences, snapshot differences from raw summary; MiB = bytes / 1048576",
+  "limitations": [
+    "Actual EOS output lengths differ across profiles.",
+    "Whole-request phases do not isolate decode versus prefill memory.",
+    "Single-run timing and memory snapshots do not establish a deployment limit."
+  ]
+}

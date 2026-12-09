@@ -556,6 +556,40 @@ browser behaviour, app admission accuracy or minimum RAM. See the
 [raw evidence notes](../../experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-REQUEST-Q3-2K-007/README.md)
 and [phase review](../../experiments/processed-results/8gb-windows-laptop/native-request-q3-2k-007-review.json).
 
+### NATIVE-8GB-REQUEST-Q3-4K-008 — initial native request set completed
+
+On 9 December 2026, both independent Q3/4K requests completed using the
+unchanged E2A87587 diagnostic and planned explanation workload. CPU/F16,
+eight threads, batch/microbatch 128, flash attention off and one slot were
+retained. The session began 425.492 seconds after Windows boot.
+
+Both tokenizer counts matched the completion endpoint: 11 short-input and
+3,274 long-input tokens. Short output ended at EOS after 82 predicted tokens
+in 7.606 seconds wall time. Long output ended at EOS after 122 predicted
+tokens in 236.523 seconds, including 221.398 seconds of prefill and 15.095
+seconds of generation. Long generation reported 8.082 tokens/second, meeting
+the 32-token coverage minimum within the 360-second deadline. Neither
+response was marked truncated.
+
+Native startup buffers matched the Q3/4K reference: mapped weights
+1,480.00 MiB, REPACK 352.12 MiB, KV 32 MiB, base recurrent 73.79 MiB,
+compute 70.50 MiB and output 0.38 MiB. After-load/short/long working sets
+were 1,994.48, 2,071.22 and 2,145.78 MiB; private bytes were 654.36, 729.59
+and 755.77 MiB. Checkpoint messages showed a 73.794 MiB creation,
+invalidation and replacement across the independent requests.
+
+All 240 samples were retained. Mean monotonic interval was 1.039 seconds,
+maximum 1.752 seconds and minimum sampled available RAM 1.368 GiB. No
+deadline or sampled low-memory stop occurred; no native server remained
+at review. All 13 original exports are preserved unchanged with checksums.
+
+This completes one native request observation per Q2/Q3 and 2K/4K profile,
+with all four meeting decode coverage. It does not establish the repeated
+packaged-app matrix, answer quality, accumulated-chat memory, browser support
+or a minimum-RAM policy. See the [completed manifest](../../experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-REQUEST-Q3-4K-008.run-manifest.json),
+[raw evidence notes](../../experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-REQUEST-Q3-4K-008/README.md)
+and [four-profile comparison](../../experiments/processed-results/8gb-windows-laptop/native-request-four-profile-comparison.md).
+
 ## Run template
 
 ### RUN-<ID> — <model/configuration>
