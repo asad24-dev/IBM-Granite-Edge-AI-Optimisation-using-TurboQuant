@@ -1,0 +1,9 @@
+0.00.271.969 I print_info: n_layer               = 40
+0.00.272.000 I print_info: n_head_kv             = [0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0]
+0.00.272.001 I print_info: n_embd_head_k         = 64
+0.00.272.001 I print_info: n_embd_head_v         = 64
+0.00.272.045 I print_info: ssm_d_conv            = 4
+0.00.272.045 I print_info: ssm_d_inner           = 4096
+0.00.272.046 I print_info: ssm_d_state           = 128
+0.00.272.046 I print_info: ssm_n_group           = 1
+0.01.140.874 I llama_memory_recurrent: size =   73.79 MiB (     1 cells,  40 layers,  1 seqs  0 rs_seq), R (f32):    1.79 MiB, S (f32):   72.00 MiB

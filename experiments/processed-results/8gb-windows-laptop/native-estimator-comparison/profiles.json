@@ -1,0 +1,254 @@
+[
+  {
+    "profile": "Q2-2048",
+    "model_sha256": "E60B313FC0CE2A0A2C3903F4399AC61FE1048C38F219BCBD9F7A708E168B8EAD",
+    "file_bytes": 1226247840,
+    "recorded_structure": {
+      "conv": 4,
+      "kvHeads": 8,
+      "recurrentLayers": 36,
+      "groups": 1,
+      "attentionLayers": 4,
+      "layers": 40,
+      "headV": 64,
+      "inner": 4096,
+      "headK": 64,
+      "state": 128
+    },
+    "app_source_reconstruction": {
+      "backend": 67108864,
+      "weights": 1263038464,
+      "compute": 134217728,
+      "application": 536870912,
+      "required": 2705879040,
+      "kv": 167772160,
+      "margin": 536870912,
+      "peak": 2169008128,
+      "floorCaseAvailableBoundary": 3242749952
+    },
+    "hybrid_structural_calculation": {
+      "kv": 16777216,
+      "recurrentS": 75497472,
+      "recurrentR": 1880064,
+      "recurrent": 77377536
+    },
+    "hybrid_total_status": "Not established: backend-specific allocations and full-app scope require further modelling",
+    "native_outcome": "completed",
+    "native_measurement_mode": "short-and-long-prompts",
+    "native_evidence_directory": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-REQUEST-PILOT-005/Q2-2048",
+    "after_load_working_set_bytes": 1374580736,
+    "after_load_private_bytes": 263680000,
+    "after_long_working_set_bytes": 1490567168,
+    "after_long_private_bytes": 357879808
+  },
+  {
+    "profile": "Q2-4096",
+    "model_sha256": "E60B313FC0CE2A0A2C3903F4399AC61FE1048C38F219BCBD9F7A708E168B8EAD",
+    "file_bytes": 1226247840,
+    "recorded_structure": {
+      "conv": 4,
+      "kvHeads": 8,
+      "recurrentLayers": 36,
+      "groups": 1,
+      "attentionLayers": 4,
+      "layers": 40,
+      "headV": 64,
+      "inner": 4096,
+      "headK": 64,
+      "state": 128
+    },
+    "app_source_reconstruction": {
+      "backend": 67108864,
+      "weights": 1263038464,
+      "compute": 134217728,
+      "application": 536870912,
+      "required": 2873651200,
+      "kv": 335544320,
+      "margin": 536870912,
+      "peak": 2336780288,
+      "floorCaseAvailableBoundary": 3410522112
+    },
+    "hybrid_structural_calculation": {
+      "kv": 33554432,
+      "recurrentS": 75497472,
+      "recurrentR": 1880064,
+      "recurrent": 77377536
+    },
+    "hybrid_total_status": "Not established: backend-specific allocations and full-app scope require further modelling",
+    "native_outcome": "completed",
+    "native_measurement_mode": "short-and-long-prompts",
+    "native_evidence_directory": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-REQUEST-Q2-4K-006/Q2-4096",
+    "after_load_working_set_bytes": 1392533504,
+    "after_load_private_bytes": 315346944,
+    "after_long_working_set_bytes": 1551446016,
+    "after_long_private_bytes": 421769216
+  },
+  {
+    "profile": "Q2-8192",
+    "model_sha256": "E60B313FC0CE2A0A2C3903F4399AC61FE1048C38F219BCBD9F7A708E168B8EAD",
+    "file_bytes": 1226247840,
+    "recorded_structure": {
+      "conv": 4,
+      "kvHeads": 8,
+      "recurrentLayers": 36,
+      "groups": 1,
+      "attentionLayers": 4,
+      "layers": 40,
+      "headV": 64,
+      "inner": 4096,
+      "headK": 64,
+      "state": 128
+    },
+    "app_source_reconstruction": {
+      "backend": 67108864,
+      "weights": 1263038464,
+      "compute": 268435456,
+      "application": 536870912,
+      "required": 3343413248,
+      "kv": 671088640,
+      "margin": 536870912,
+      "peak": 2806542336,
+      "floorCaseAvailableBoundary": 3880284160
+    },
+    "hybrid_structural_calculation": {
+      "kv": 67108864,
+      "recurrentS": 75497472,
+      "recurrentR": 1880064,
+      "recurrent": 77377536
+    },
+    "hybrid_total_status": "Not established: backend-specific allocations and full-app scope require further modelling",
+    "native_outcome": "completed",
+    "native_measurement_mode": "short-and-long-prompts",
+    "native_evidence_directory": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-REQUEST-8K-TREND-010/Q2-8192",
+    "after_load_working_set_bytes": 1426432000,
+    "after_load_private_bytes": 418521088,
+    "after_long_working_set_bytes": 1667379200,
+    "after_long_private_bytes": 551948288
+  },
+  {
+    "profile": "Q3-2048",
+    "model_sha256": "BB684177D546A2C6D3AEC9CC591FC8FA75D9C16A27E798CBB2400FE52D9B7E29",
+    "file_bytes": 1555472032,
+    "recorded_structure": {
+      "conv": 4,
+      "kvHeads": 8,
+      "recurrentLayers": 36,
+      "groups": 1,
+      "attentionLayers": 4,
+      "layers": 40,
+      "headV": 64,
+      "inner": 4096,
+      "headK": 64,
+      "state": 128
+    },
+    "app_source_reconstruction": {
+      "backend": 67108864,
+      "weights": 1602138112,
+      "compute": 134217728,
+      "application": 536870912,
+      "required": 3044978688,
+      "kv": 167772160,
+      "margin": 536870912,
+      "peak": 2508107776,
+      "floorCaseAvailableBoundary": 3581849600
+    },
+    "hybrid_structural_calculation": {
+      "kv": 16777216,
+      "recurrentS": 75497472,
+      "recurrentR": 1880064,
+      "recurrent": 77377536
+    },
+    "hybrid_total_status": "Not established: backend-specific allocations and full-app scope require further modelling",
+    "native_outcome": "completed",
+    "native_measurement_mode": "short-and-long-prompts",
+    "native_evidence_directory": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-REQUEST-Q3-2K-007/Q3-2048",
+    "after_load_working_set_bytes": 2073022464,
+    "after_load_private_bytes": 634359808,
+    "after_long_working_set_bytes": 2195546112,
+    "after_long_private_bytes": 728408064
+  },
+  {
+    "profile": "Q3-4096",
+    "model_sha256": "BB684177D546A2C6D3AEC9CC591FC8FA75D9C16A27E798CBB2400FE52D9B7E29",
+    "file_bytes": 1555472032,
+    "recorded_structure": {
+      "conv": 4,
+      "kvHeads": 8,
+      "recurrentLayers": 36,
+      "groups": 1,
+      "attentionLayers": 4,
+      "layers": 40,
+      "headV": 64,
+      "inner": 4096,
+      "headK": 64,
+      "state": 128
+    },
+    "app_source_reconstruction": {
+      "backend": 67108864,
+      "weights": 1602138112,
+      "compute": 134217728,
+      "application": 536870912,
+      "required": 3212750848,
+      "kv": 335544320,
+      "margin": 536870912,
+      "peak": 2675879936,
+      "floorCaseAvailableBoundary": 3749621760
+    },
+    "hybrid_structural_calculation": {
+      "kv": 33554432,
+      "recurrentS": 75497472,
+      "recurrentR": 1880064,
+      "recurrent": 77377536
+    },
+    "hybrid_total_status": "Not established: backend-specific allocations and full-app scope require further modelling",
+    "native_outcome": "completed",
+    "native_measurement_mode": "short-and-long-prompts",
+    "native_evidence_directory": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-REQUEST-Q3-4K-008/Q3-4096",
+    "after_load_working_set_bytes": 2091364352,
+    "after_load_private_bytes": 686145536,
+    "after_long_working_set_bytes": 2250014720,
+    "after_long_private_bytes": 792485888
+  },
+  {
+    "profile": "Q3-8192",
+    "model_sha256": "BB684177D546A2C6D3AEC9CC591FC8FA75D9C16A27E798CBB2400FE52D9B7E29",
+    "file_bytes": 1555472032,
+    "recorded_structure": {
+      "conv": 4,
+      "kvHeads": 8,
+      "recurrentLayers": 36,
+      "groups": 1,
+      "attentionLayers": 4,
+      "layers": 40,
+      "headV": 64,
+      "inner": 4096,
+      "headK": 64,
+      "state": 128
+    },
+    "app_source_reconstruction": {
+      "backend": 67108864,
+      "weights": 1602138112,
+      "compute": 268435456,
+      "application": 536870912,
+      "required": 3682512896,
+      "kv": 671088640,
+      "margin": 536870912,
+      "peak": 3145641984,
+      "floorCaseAvailableBoundary": 4219383808
+    },
+    "hybrid_structural_calculation": {
+      "kv": 67108864,
+      "recurrentS": 75497472,
+      "recurrentR": 1880064,
+      "recurrent": 77377536
+    },
+    "hybrid_total_status": "Not established: backend-specific allocations and full-app scope require further modelling",
+    "native_outcome": "completed",
+    "native_measurement_mode": "short-and-long-prompts",
+    "native_evidence_directory": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-REQUEST-8K-TREND-010/Q3-8192",
+    "after_load_working_set_bytes": 2124886016,
+    "after_load_private_bytes": 788963328,
+    "after_long_working_set_bytes": 2365239296,
+    "after_long_private_bytes": 922828800
+  }
+]

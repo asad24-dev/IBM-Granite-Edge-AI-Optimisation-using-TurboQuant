@@ -1,0 +1,100 @@
+{
+  "run_id": "NATIVE-8GB-ALLOC-8K-TREND-009",
+  "review_date": "2026-12-12",
+  "started_utc": "2026-12-12T10:24:25.1601976+00:00",
+  "ended_utc": "2026-12-12T10:24:38.7758250+00:00",
+  "last_boot_utc": "2026-12-12T10:20:28.5+00:00",
+  "boot_to_start_seconds": 236.6601976,
+  "executed_script_sha256": "E2A87587A70EAA7DF1C398C6C75BB50D954D38D22D6E3DCEC739749CD85431BE",
+  "mode": "startup-only",
+  "original_file_count": 15,
+  "original_files_copied_unchanged": true,
+  "no_native_server_at_review": true,
+  "profile_order": [
+    "Q2-8192",
+    "Q3-8192"
+  ],
+  "profiles": [
+    {
+      "profile": "Q2-8192",
+      "outcome": "completed",
+      "derived_from_capture": "C:\\Users\\Asad\\OneDrive\\Me\\granite-native-diagnostics.local\\captured-settings\\Q2-4096.json",
+      "context_tokens": 8192,
+      "load_ready_seconds": 1.9983554000000001,
+      "native_buffers_mib": {
+        "weightsMiB": 1166.03,
+        "kvMiB": 64.0,
+        "recurrentMiB": 73.79,
+        "computeMiB": 136.5,
+        "outputMiB": 0.38,
+        "repackMiB": null
+      },
+      "allocation_capture_status": "reported-components-extracted",
+      "allocation_capture_issues": [],
+      "repack_capture_status": "not-reported",
+      "after_load_working_set_bytes": 1426649088,
+      "after_load_private_bytes": 419053568,
+      "available_before_bytes": 3527647232,
+      "minimum_sampled_available_bytes": 2104684544.0,
+      "sample_count": 3,
+      "sample_interval_seconds": {
+        "minimum": 1.0454644,
+        "mean": 1.0618313000000001,
+        "maximum": 1.0781982
+      },
+      "sampler_peak_working_set_bytes": 192958464.0,
+      "prediction_check": {
+        "kv_matches": true,
+        "recurrent_matches_log_precision": true,
+        "compute_extrapolation_matches": true
+      },
+      "startup_comparison_4k": {
+        "kv_increase_mib": 32,
+        "compute_increase_mib": 66,
+        "reported_combined_increase_mib": 98
+      },
+      "scope": "Startup plus normal internal warmup only; no completion requests or generation-time measurements"
+    },
+    {
+      "profile": "Q3-8192",
+      "outcome": "completed",
+      "derived_from_capture": "C:\\Users\\Asad\\OneDrive\\Me\\granite-native-diagnostics.local\\captured-settings\\Q3-4096.json",
+      "context_tokens": 8192,
+      "load_ready_seconds": 2.632793,
+      "native_buffers_mib": {
+        "weightsMiB": 1480.0,
+        "kvMiB": 64.0,
+        "recurrentMiB": 73.79,
+        "computeMiB": 136.5,
+        "outputMiB": 0.38,
+        "repackMiB": 352.12
+      },
+      "allocation_capture_status": "reported-components-extracted",
+      "allocation_capture_issues": [],
+      "repack_capture_status": "reported",
+      "after_load_working_set_bytes": 2125148160,
+      "after_load_private_bytes": 789344256,
+      "available_before_bytes": 3508621312,
+      "minimum_sampled_available_bytes": 1514672128.0,
+      "sample_count": 4,
+      "sample_interval_seconds": {
+        "minimum": 0.36380159999999995,
+        "mean": 0.8821958333333333,
+        "maximum": 1.2259662999999998
+      },
+      "sampler_peak_working_set_bytes": 198893568.0,
+      "prediction_check": {
+        "kv_matches": true,
+        "recurrent_matches_log_precision": true,
+        "compute_extrapolation_matches": true
+      },
+      "startup_comparison_4k": {
+        "kv_increase_mib": 32,
+        "compute_increase_mib": 66,
+        "reported_combined_increase_mib": 98
+      },
+      "scope": "Startup plus normal internal warmup only; no completion requests or generation-time measurements"
+    }
+  ],
+  "interpretation": "Prospective 8K startup KV/recurrent/compute predictions match logs at reported precision for these two profiles. No request generation, repeated stability, app admission or minimum-RAM claim."
+}

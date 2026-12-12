@@ -1,0 +1,403 @@
+{
+  "schema_version": "1.0",
+  "run_id": "NATIVE-8GB-REQUEST-8K-TREND-010",
+  "campaign_id": "8GB-WINDOWS-LAPTOP-v1",
+  "environment_id": "ENV-8GB-LENOVO-82QC-001",
+  "created_date": "2026-12-12",
+  "status": "completed-request-trend-check",
+  "classification": "native-8k-requests-trend-check",
+  "purpose": "Measure context-scaled 8K requests and checkpoint/process memory after the startup gate is reviewed.",
+  "protocol_path": "experiments/protocols/8gb-windows-laptop/native-8k-trend-checks.md",
+  "prerequisite": "Review NATIVE-8GB-ALLOC-8K-TREND-009 effective settings, allocations, memory floor and cleanup before execution.",
+  "tool": {
+    "path": "experiments/scripts/8gb-windows-laptop/Invoke-NativeMemoryStudy.ps1",
+    "sha256": "E2A87587A70EAA7DF1C398C6C75BB50D954D38D22D6E3DCEC739749CD85431BE",
+    "source_revision": "979e733e789d925d0b676c750eabf2b5bd87819b",
+    "source_state": "Unchanged executed diagnostic revision used for requests 005 through 008",
+    "launcher": {
+      "path": "experiments/scripts/8gb-windows-laptop/Invoke-AwakeNativeMemoryStudy.ps1",
+      "sha256": "F160E6A5B7143338209BA956091297D2D5C562B469AE801D3090C75FBB971DCD",
+      "purpose": "Hold a temporary idle-sleep and display request while invoking the unchanged diagnostic; release in finally",
+      "validation": "Power request acquired and released successfully on the target laptop without starting models",
+      "record_path": "WorkRoot/power-guards/NATIVE-8GB-REQUEST-8K-TREND-010.json"
+    }
+  },
+  "models": [
+    {
+      "filename": "granite-4.0-h-micro-Q2_K.gguf",
+      "bytes": 1226247840,
+      "sha256": "E60B313FC0CE2A0A2C3903F4399AC61FE1048C38F219BCBD9F7A708E168B8EAD"
+    },
+    {
+      "sha256": "BB684177D546A2C6D3AEC9CC591FC8FA75D9C16A27E798CBB2400FE52D9B7E29",
+      "bytes": 1555472032,
+      "filename": "granite-4.0-h-micro-Q3_K_M.gguf"
+    }
+  ],
+  "runtime": {
+    "package_version": "1.0.5.2",
+    "source_commit": "519f0c594a8e31467d2e2f2cf17054c9e7e11536",
+    "server_sha256": "D7629CEDF44EFA2F0ED0B7A5E700B4A05B890728F18C436979E0770D1CF09917",
+    "backend": "CPU",
+    "profiles": [
+      "Q2-8192",
+      "Q3-8192"
+    ],
+    "context_tokens": 8192,
+    "cache": "F16 K and V",
+    "threads": 8,
+    "batch_size": 128,
+    "flash_attention": "off",
+    "parallel_slots": 1,
+    "normal_native_warmup": true,
+    "native_log_verbosity": 4,
+    "settings_derivation": "Same-model captured 4096 command with context changed to 8192 and a temporary loopback port; derived8K recorded by runner. Not an app UI profile."
+  },
+  "procedure": {
+    "restart_after_final_preparation": true,
+    "settling_seconds": 180,
+    "profile_order": [
+      "Q2-8192",
+      "Q3-8192"
+    ],
+    "restart_between_profiles": false,
+    "workload": "Granite, app observers, VS Code and browsers closed; one ordinary PowerShell 7 terminal remains open",
+    "startup_only": false,
+    "startup_deadline_seconds": 30,
+    "sample_interval_seconds": 1,
+    "available_memory_stop_mib": 512,
+    "cache_state": "Not verified cold; do not rehash full model weights or clear file cache during measurement",
+    "model_integrity": "Prepared hashes plus unchanged size/last-write metadata checked at run start",
+    "stop_rule": "Stop and retain a failed profile, deadline, sampled low-memory stop, token mismatch or incomplete allocation capture; no automatic retry",
+    "each_tokenizer_request_deadline_seconds": 30,
+    "power_condition": "Charger connected, lid open, awake wrapper used. No permanent power-plan changes; explicit sleep or lid closure still interrupts the study."
+  },
+  "prospective_components": {
+    "attention_kv_mib": 64,
+    "base_recurrent_mib": 73.79296875,
+    "compute_mib": 136.5,
+    "compute_basis": "Empirical 2K/4K fit, extrapolated to 8K; unvalidated",
+    "recurrent_scope": "Single-cell F32 base state only; excludes extra request checkpoints",
+    "weights_repack_output": "Compare with prior logs; do not assume unchanged or treat absent REPACK as zero"
+  },
+  "evidence_directory": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-REQUEST-8K-TREND-010/",
+  "outcome": {
+    "completed_profiles": 2,
+    "completed_requests": 4,
+    "long_decode_coverage": "met in both profiles",
+    "token_counts_match": true,
+    "startup_buffers_match_session_009": true,
+    "deadline_stop": false,
+    "sampled_low_memory_stop": false,
+    "native_server_absent_at_review": true,
+    "power_guard_released": true,
+    "scope": "Initial Q2/Q3 native allocation/request observations at 2K, 4K and 8K are complete. Full-app admission, overhead, quality and repeatability remain separate."
+  },
+  "requests": {
+    "endpoint": "/completion",
+    "stream": false,
+    "temperature": 0,
+    "seed": 42,
+    "cache_prompt": false,
+    "relationship": "Independent short and long requests in one server; no chat template",
+    "tokenizer": {
+      "endpoint": "/tokenize",
+      "add_special": true,
+      "input_count_check": "Completion evaluated input count must match tokenizer count"
+    },
+    "short": {
+      "prompt": "Explain what a computer network is in three sentences.",
+      "actual_input_tokens": 11,
+      "output_token_limit": 128,
+      "deadline_seconds": 120
+    },
+    "long": {
+      "workload": "notes-explanation",
+      "prefix": "Reference notes:\n",
+      "repeated_unit": "A computer network connects devices so they can exchange information. ",
+      "suffix": "\n\nUsing the notes above, explain how two students can share a file over a computer network. Describe the sender, receiver and connection in at least four sentences.\n\nExplanation: A computer network",
+      "target_input_tokens": 6553,
+      "minimum_input_tokens": 6144,
+      "actual_input_tokens": 6552,
+      "output_token_limit": 128,
+      "minimum_predicted_tokens_for_coverage": 32,
+      "minimum_generation_ms_exclusive": 0.1,
+      "normal_eos_behaviour": true,
+      "deadline_seconds": 900,
+      "deadline_basis": "Q3/4K prefill 221.398 s for 3274 tokens suggests about 443 s at 6553 tokens plus about 16 s for 128 output tokens. 900 s is a provisional bound, not a performance target.",
+      "repetitions": 592
+    }
+  },
+  "prerequisite_review": {
+    "review_date": "2026-12-12",
+    "run_id": "NATIVE-8GB-ALLOC-8K-TREND-009",
+    "status": "startup-gate-passed",
+    "review_path": "experiments/processed-results/8gb-windows-laptop/native-8k-startup-009-review.json",
+    "interpretation": "Effective 8K settings, required allocations, memory floor and cleanup checked for both profiles. Request session still requires a new quiet Restart."
+  },
+  "captured_date": "2026-12-12",
+  "observed_environment": {
+    "started_utc": "2026-12-12T11:36:43.7426330+00:00",
+    "ended_utc": "2026-12-12T11:51:31.7269659+00:00",
+    "last_boot_utc": "2026-12-12T11:30:04.5+00:00",
+    "boot_to_start_seconds": 399.242633,
+    "free_storage_bytes": 6570479616,
+    "cache_state": "Not verified cold. Hashes checked during preparation; model metadata only checked at run start. Order and prior accesses recorded.",
+    "profile_order": [
+      "Q2-8192",
+      "Q3-8192"
+    ],
+    "restart_between_profiles": false
+  },
+  "observed_profiles": [
+    {
+      "profile": "Q2-8192",
+      "outcome": "completed",
+      "context_tokens": 8192,
+      "input_counts_match": true,
+      "short": {
+        "input_tokens": 11,
+        "predicted_tokens": 128,
+        "wall_seconds": 12.3592025,
+        "stop_type": "limit",
+        "truncated": false
+      },
+      "long": {
+        "input_tokens": 6552,
+        "predicted_tokens": 128,
+        "wall_seconds": 376.9384326,
+        "prefill_ms": 364158.085,
+        "generation_ms": 12716.171,
+        "generation_tokens_per_second": 10.065923146204938,
+        "stop_type": "limit",
+        "truncated": false,
+        "decode_coverage": "met"
+      },
+      "native_buffers_mib": {
+        "weightsMiB": 1166.03,
+        "kvMiB": 64.0,
+        "recurrentMiB": 73.79,
+        "computeMiB": 136.5,
+        "outputMiB": 0.38,
+        "repackMiB": null
+      },
+      "allocation_capture_status": "reported-components-extracted",
+      "repack_capture_status": "not-reported",
+      "after_load_working_set_bytes": 1426432000,
+      "after_load_private_bytes": 418521088,
+      "after_long_working_set_bytes": 1667379200,
+      "after_long_private_bytes": 551948288,
+      "available_before_bytes": 3136004096,
+      "minimum_sampled_available_bytes": 1834094592.0,
+      "sampling": {
+        "sample_count": 379,
+        "minimum_interval_seconds": 0.0594351999999998,
+        "mean_interval_seconds": 1.0399139142857143,
+        "maximum_interval_seconds": 1.3660331,
+        "interval_basis": "Monotonic elapsedSeconds differences including forced snapshots"
+      },
+      "phase_statistics": [
+        {
+          "phase": "after_long",
+          "sample_count": 1,
+          "first_utc": "2026-12-12T11:43:18.8505140+00:00",
+          "last_utc": "2026-12-12T11:43:18.8505140+00:00",
+          "minimum_available_bytes": 2174263296.0,
+          "maximum_working_set_bytes": 1667379200.0,
+          "maximum_private_bytes": 551948288.0
+        },
+        {
+          "phase": "after_short",
+          "sample_count": 1,
+          "first_utc": "2026-12-12T11:37:00.4626491+00:00",
+          "last_utc": "2026-12-12T11:37:00.4626491+00:00",
+          "minimum_available_bytes": 2169843712.0,
+          "maximum_working_set_bytes": 1506893824.0,
+          "maximum_private_bytes": 497287168.0
+        },
+        {
+          "phase": "before_start",
+          "sample_count": 1,
+          "first_utc": "2026-12-12T11:36:45.7610961+00:00",
+          "last_utc": "2026-12-12T11:36:45.7610961+00:00",
+          "minimum_available_bytes": 3136004096.0,
+          "maximum_working_set_bytes": null,
+          "maximum_private_bytes": null
+        },
+        {
+          "phase": "count_long_prompt",
+          "sample_count": 1,
+          "first_utc": "2026-12-12T11:37:01.4841931+00:00",
+          "last_utc": "2026-12-12T11:37:01.4841931+00:00",
+          "minimum_available_bytes": 2158931968.0,
+          "maximum_working_set_bytes": 1508683776.0,
+          "maximum_private_bytes": 499081216.0
+        },
+        {
+          "phase": "load",
+          "sample_count": 2,
+          "first_utc": "2026-12-12T11:36:47.1290671+00:00",
+          "last_utc": "2026-12-12T11:36:47.9847891+00:00",
+          "minimum_available_bytes": 1834127360.0,
+          "maximum_working_set_bytes": 1426432000.0,
+          "maximum_private_bytes": 418521088.0
+        },
+        {
+          "phase": "long_prompt",
+          "sample_count": 360,
+          "first_utc": "2026-12-12T11:37:01.8859904+00:00",
+          "last_utc": "2026-12-12T11:43:17.8923404+00:00",
+          "minimum_available_bytes": 2132074496.0,
+          "maximum_working_set_bytes": 1667379200.0,
+          "maximum_private_bytes": 551948288.0
+        },
+        {
+          "phase": "short_prompt",
+          "sample_count": 13,
+          "first_utc": "2026-12-12T11:36:48.0441843+00:00",
+          "last_utc": "2026-12-12T11:37:00.3376759+00:00",
+          "minimum_available_bytes": 1834094592.0,
+          "maximum_working_set_bytes": 1506791424.0,
+          "maximum_private_bytes": 497287168.0
+        }
+      ],
+      "sampler_peak_working_set_bytes": 232189952.0,
+      "checkpoints": {
+        "configured_maximum": 32,
+        "creation_messages": 2,
+        "invalidation_messages": 1,
+        "size_per_message_mib": 73.794,
+        "replacement_input_tokens": 6424,
+        "interpretation": "One short-request checkpoint, invalidation before long input and replacement near the end of prefill; not 32 observed copies"
+      }
+    },
+    {
+      "profile": "Q3-8192",
+      "outcome": "completed",
+      "context_tokens": 8192,
+      "input_counts_match": true,
+      "short": {
+        "input_tokens": 11,
+        "predicted_tokens": 82,
+        "wall_seconds": 9.9727839,
+        "stop_type": "eos",
+        "truncated": false
+      },
+      "long": {
+        "input_tokens": 6552,
+        "predicted_tokens": 128,
+        "wall_seconds": 471.7760602,
+        "prefill_ms": 455398.121,
+        "generation_ms": 16329.153,
+        "generation_tokens_per_second": 7.838740931633135,
+        "stop_type": "eos",
+        "truncated": false,
+        "decode_coverage": "met"
+      },
+      "native_buffers_mib": {
+        "weightsMiB": 1480.0,
+        "kvMiB": 64.0,
+        "recurrentMiB": 73.79,
+        "computeMiB": 136.5,
+        "outputMiB": 0.38,
+        "repackMiB": 352.12
+      },
+      "allocation_capture_status": "reported-components-extracted",
+      "repack_capture_status": "reported",
+      "after_load_working_set_bytes": 2124886016,
+      "after_load_private_bytes": 788963328,
+      "after_long_working_set_bytes": 2365239296,
+      "after_long_private_bytes": 922828800,
+      "available_before_bytes": 3827326976,
+      "minimum_sampled_available_bytes": 1626066944.0,
+      "sampling": {
+        "sample_count": 469,
+        "minimum_interval_seconds": 0.06278850000000036,
+        "mean_interval_seconds": 1.0377884611111112,
+        "maximum_interval_seconds": 1.4581555999999998,
+        "interval_basis": "Monotonic elapsedSeconds differences including forced snapshots"
+      },
+      "phase_statistics": [
+        {
+          "phase": "after_long",
+          "sample_count": 1,
+          "first_utc": "2026-12-12T11:51:28.3214817+00:00",
+          "last_utc": "2026-12-12T11:51:28.3214817+00:00",
+          "minimum_available_bytes": 1747324928.0,
+          "maximum_working_set_bytes": 2365239296.0,
+          "maximum_private_bytes": 922828800.0
+        },
+        {
+          "phase": "after_short",
+          "sample_count": 1,
+          "first_utc": "2026-12-12T11:43:35.2725880+00:00",
+          "last_utc": "2026-12-12T11:43:35.2725880+00:00",
+          "minimum_available_bytes": 1688584192.0,
+          "maximum_working_set_bytes": 2204614656.0,
+          "maximum_private_bytes": 867852288.0
+        },
+        {
+          "phase": "before_start",
+          "sample_count": 1,
+          "first_utc": "2026-12-12T11:43:22.6364862+00:00",
+          "last_utc": "2026-12-12T11:43:22.6364862+00:00",
+          "minimum_available_bytes": 3827326976.0,
+          "maximum_working_set_bytes": null,
+          "maximum_private_bytes": null
+        },
+        {
+          "phase": "count_long_prompt",
+          "sample_count": 1,
+          "first_utc": "2026-12-12T11:43:36.3218619+00:00",
+          "last_utc": "2026-12-12T11:43:36.3218619+00:00",
+          "minimum_available_bytes": 1688088576.0,
+          "maximum_working_set_bytes": 2206691328.0,
+          "maximum_private_bytes": 869990400.0
+        },
+        {
+          "phase": "load",
+          "sample_count": 3,
+          "first_utc": "2026-12-12T11:43:23.6994472+00:00",
+          "last_utc": "2026-12-12T11:43:25.2203932+00:00",
+          "minimum_available_bytes": 1702543360.0,
+          "maximum_working_set_bytes": 2124886016.0,
+          "maximum_private_bytes": 788963328.0
+        },
+        {
+          "phase": "long_prompt",
+          "sample_count": 452,
+          "first_utc": "2026-12-12T11:43:36.5301030+00:00",
+          "last_utc": "2026-12-12T11:51:28.1893792+00:00",
+          "minimum_available_bytes": 1663660032.0,
+          "maximum_working_set_bytes": 2365239296.0,
+          "maximum_private_bytes": 922828800.0
+        },
+        {
+          "phase": "short_prompt",
+          "sample_count": 10,
+          "first_utc": "2026-12-12T11:43:25.2860317+00:00",
+          "last_utc": "2026-12-12T11:43:34.5608084+00:00",
+          "minimum_available_bytes": 1626066944.0,
+          "maximum_working_set_bytes": 2205171712.0,
+          "maximum_private_bytes": 867852288.0
+        }
+      ],
+      "sampler_peak_working_set_bytes": 233746432.0,
+      "checkpoints": {
+        "configured_maximum": 32,
+        "creation_messages": 2,
+        "invalidation_messages": 1,
+        "size_per_message_mib": 73.794,
+        "replacement_input_tokens": 6424,
+        "interpretation": "One short-request checkpoint, invalidation before long input and replacement near the end of prefill; not 32 observed copies"
+      }
+    }
+  ],
+  "evidence": {
+    "original_native_file_count": 23,
+    "original_power_guard_file_count": 1,
+    "checksums_path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-REQUEST-8K-TREND-010/SHA256SUMS.txt",
+    "review_path": "experiments/processed-results/8gb-windows-laptop/native-8k-request-010-review.json",
+    "originals_unchanged": true
+  }
+}

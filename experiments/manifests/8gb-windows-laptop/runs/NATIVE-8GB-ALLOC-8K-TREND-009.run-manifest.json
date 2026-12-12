@@ -1,0 +1,182 @@
+{
+  "schema_version": "1.0",
+  "run_id": "NATIVE-8GB-ALLOC-8K-TREND-009",
+  "campaign_id": "8GB-WINDOWS-LAPTOP-v1",
+  "environment_id": "ENV-8GB-LENOVO-82QC-001",
+  "created_date": "2026-12-12",
+  "status": "completed-startup-trend-check",
+  "classification": "native-8k-startup-trend-check",
+  "purpose": "Test prospective 8K startup allocation growth for Q2_K and Q3_K_M before request-time checks.",
+  "protocol_path": "experiments/protocols/8gb-windows-laptop/native-8k-trend-checks.md",
+  "prerequisite": "Review completed initial 2K/4K native results; use the existing prepared runtime and settings.",
+  "tool": {
+    "path": "experiments/scripts/8gb-windows-laptop/Invoke-NativeMemoryStudy.ps1",
+    "sha256": "E2A87587A70EAA7DF1C398C6C75BB50D954D38D22D6E3DCEC739749CD85431BE",
+    "source_revision": "979e733e789d925d0b676c750eabf2b5bd87819b",
+    "source_state": "Unchanged executed diagnostic revision used for requests 005 through 008"
+  },
+  "models": [
+    {
+      "filename": "granite-4.0-h-micro-Q2_K.gguf",
+      "bytes": 1226247840,
+      "sha256": "E60B313FC0CE2A0A2C3903F4399AC61FE1048C38F219BCBD9F7A708E168B8EAD"
+    },
+    {
+      "sha256": "BB684177D546A2C6D3AEC9CC591FC8FA75D9C16A27E798CBB2400FE52D9B7E29",
+      "bytes": 1555472032,
+      "filename": "granite-4.0-h-micro-Q3_K_M.gguf"
+    }
+  ],
+  "runtime": {
+    "package_version": "1.0.5.2",
+    "source_commit": "519f0c594a8e31467d2e2f2cf17054c9e7e11536",
+    "server_sha256": "D7629CEDF44EFA2F0ED0B7A5E700B4A05B890728F18C436979E0770D1CF09917",
+    "backend": "CPU",
+    "profiles": [
+      "Q2-8192",
+      "Q3-8192"
+    ],
+    "context_tokens": 8192,
+    "cache": "F16 K and V",
+    "threads": 8,
+    "batch_size": 128,
+    "flash_attention": "off",
+    "parallel_slots": 1,
+    "normal_native_warmup": true,
+    "native_log_verbosity": 4,
+    "settings_derivation": "Same-model captured 4096 command with context changed to 8192 and a temporary loopback port; derived8K recorded by runner. Not an app UI profile."
+  },
+  "procedure": {
+    "restart_after_final_preparation": true,
+    "settling_seconds": 180,
+    "profile_order": [
+      "Q2-8192",
+      "Q3-8192"
+    ],
+    "restart_between_profiles": false,
+    "workload": "Granite, app observers, VS Code and browsers closed; one ordinary PowerShell 7 terminal remains open",
+    "startup_only": true,
+    "startup_deadline_seconds": 30,
+    "sample_interval_seconds": 1,
+    "available_memory_stop_mib": 512,
+    "cache_state": "Not verified cold; do not rehash full model weights or clear file cache during measurement",
+    "model_integrity": "Prepared hashes plus unchanged size/last-write metadata checked at run start",
+    "stop_rule": "Stop and retain a failed profile, deadline, sampled low-memory stop, token mismatch or incomplete allocation capture; no automatic retry"
+  },
+  "prospective_components": {
+    "attention_kv_mib": 64,
+    "base_recurrent_mib": 73.79296875,
+    "compute_mib": 136.5,
+    "compute_basis": "Empirical 2K/4K fit, extrapolated to 8K; unvalidated",
+    "recurrent_scope": "Single-cell F32 base state only; excludes extra request checkpoints",
+    "weights_repack_output": "Compare with prior logs; do not assume unchanged or treat absent REPACK as zero"
+  },
+  "evidence_directory": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-ALLOC-8K-TREND-009/",
+  "outcome": {
+    "completed_profiles": 2,
+    "startup_prediction_checks": "matched at native log precision",
+    "deadline_stop": false,
+    "sampled_low_memory_stop": false,
+    "native_server_absent_at_review": true,
+    "next_gate": "Proceed to planned 010 request-time trend after a fresh quiet Restart",
+    "scope": "Native startup/warmup only. No user prompts, app admission calibration, repeated stability or minimum-RAM result."
+  },
+  "captured_date": "2026-12-12",
+  "observed_environment": {
+    "started_utc": "2026-12-12T10:24:25.1601976+00:00",
+    "ended_utc": "2026-12-12T10:24:38.7758250+00:00",
+    "last_boot_utc": "2026-12-12T10:20:28.5+00:00",
+    "boot_to_start_seconds": 236.6601976,
+    "free_storage_bytes": 6388637696,
+    "executed_script_sha256": "E2A87587A70EAA7DF1C398C6C75BB50D954D38D22D6E3DCEC739749CD85431BE",
+    "cache_state": "Not verified cold. Hashes checked during preparation; model metadata only checked at run start. Order and prior accesses recorded."
+  },
+  "observed_profiles": [
+    {
+      "profile": "Q2-8192",
+      "outcome": "completed",
+      "derived_from_capture": "C:\\Users\\Asad\\OneDrive\\Me\\granite-native-diagnostics.local\\captured-settings\\Q2-4096.json",
+      "context_tokens": 8192,
+      "load_ready_seconds": 1.9983554000000001,
+      "native_buffers_mib": {
+        "weightsMiB": 1166.03,
+        "kvMiB": 64.0,
+        "recurrentMiB": 73.79,
+        "computeMiB": 136.5,
+        "outputMiB": 0.38,
+        "repackMiB": null
+      },
+      "allocation_capture_status": "reported-components-extracted",
+      "allocation_capture_issues": [],
+      "repack_capture_status": "not-reported",
+      "after_load_working_set_bytes": 1426649088,
+      "after_load_private_bytes": 419053568,
+      "available_before_bytes": 3527647232,
+      "minimum_sampled_available_bytes": 2104684544.0,
+      "sample_count": 3,
+      "sample_interval_seconds": {
+        "minimum": 1.0454644,
+        "mean": 1.0618313000000001,
+        "maximum": 1.0781982
+      },
+      "sampler_peak_working_set_bytes": 192958464.0,
+      "prediction_check": {
+        "kv_matches": true,
+        "recurrent_matches_log_precision": true,
+        "compute_extrapolation_matches": true
+      },
+      "startup_comparison_4k": {
+        "kv_increase_mib": 32,
+        "compute_increase_mib": 66,
+        "reported_combined_increase_mib": 98
+      },
+      "scope": "Startup plus normal internal warmup only; no completion requests or generation-time measurements"
+    },
+    {
+      "profile": "Q3-8192",
+      "outcome": "completed",
+      "derived_from_capture": "C:\\Users\\Asad\\OneDrive\\Me\\granite-native-diagnostics.local\\captured-settings\\Q3-4096.json",
+      "context_tokens": 8192,
+      "load_ready_seconds": 2.632793,
+      "native_buffers_mib": {
+        "weightsMiB": 1480.0,
+        "kvMiB": 64.0,
+        "recurrentMiB": 73.79,
+        "computeMiB": 136.5,
+        "outputMiB": 0.38,
+        "repackMiB": 352.12
+      },
+      "allocation_capture_status": "reported-components-extracted",
+      "allocation_capture_issues": [],
+      "repack_capture_status": "reported",
+      "after_load_working_set_bytes": 2125148160,
+      "after_load_private_bytes": 789344256,
+      "available_before_bytes": 3508621312,
+      "minimum_sampled_available_bytes": 1514672128.0,
+      "sample_count": 4,
+      "sample_interval_seconds": {
+        "minimum": 0.36380159999999995,
+        "mean": 0.8821958333333333,
+        "maximum": 1.2259662999999998
+      },
+      "sampler_peak_working_set_bytes": 198893568.0,
+      "prediction_check": {
+        "kv_matches": true,
+        "recurrent_matches_log_precision": true,
+        "compute_extrapolation_matches": true
+      },
+      "startup_comparison_4k": {
+        "kv_increase_mib": 32,
+        "compute_increase_mib": 66,
+        "reported_combined_increase_mib": 98
+      },
+      "scope": "Startup plus normal internal warmup only; no completion requests or generation-time measurements"
+    }
+  ],
+  "evidence": {
+    "original_file_count": 15,
+    "checksums_path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-ALLOC-8K-TREND-009/SHA256SUMS.txt",
+    "review_path": "experiments/processed-results/8gb-windows-laptop/native-8k-startup-009-review.json",
+    "originals_unchanged": true
+  }
+}

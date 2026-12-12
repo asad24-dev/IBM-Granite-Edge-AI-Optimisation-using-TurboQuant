@@ -51,8 +51,11 @@ jobs:
           sparse-checkout: |
             experiments/scripts/8gb-windows-laptop
             tests/testing/8gb
+            shared/GraniteEdgeAI.ModelHardwareCompatibility.Core
       - name: Test configuration guards, monitoring and process cleanup
-        run: ./tests/testing/8gb/NativeMemoryStudy.Tests.ps1
+        run: |
+          ./tests/testing/8gb/NativeMemoryStudy.Tests.ps1
+          ./tests/testing/8gb/NativeEstimatorComparison.Tests.ps1
 
   build-and-test:
     # Keep this name stable. It will later be selected as a required

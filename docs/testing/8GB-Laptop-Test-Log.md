@@ -590,6 +590,76 @@ or a minimum-RAM policy. See the [completed manifest](../../experiments/manifest
 [raw evidence notes](../../experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-REQUEST-Q3-4K-008/README.md)
 and [four-profile comparison](../../experiments/processed-results/8gb-windows-laptop/native-request-four-profile-comparison.md).
 
+### NATIVE-8GB-ALLOC-8K-TREND-009 — both 8K startup profiles completed
+
+On 12 December 2026, Q2-8192 and Q3-8192 completed in that order using the
+unchanged E2A87587 diagnostic and staged 1.0.5.2 CPU runtime. The session
+began 236.660 seconds after Windows boot. Both native logs confirm context
+8,192, F16 K/V, eight threads, batch/microbatch 128, flash attention off
+and one slot. Normal warmup ran; no completion requests were sent.
+
+Both profiles reported 64 MiB KV, 73.79 MiB base recurrent state, 136.50 MiB
+compute and 0.38 MiB output. The predeclared KV/state calculations and the
+compute extrapolation matched at log precision. Mapped tensors remained
+1,166.03 MiB for Q2 and 1,480.00 MiB for Q3; Q3 also reported 352.12 MiB
+CPU_REPACK. Relative to the earlier 4K logs, KV increased by 32 MiB and
+compute by 66 MiB. This 98 MiB difference is reported buffer growth, not
+an established change in the full app's minimum RAM.
+
+Health readiness was recorded after 1.998 seconds for Q2 and 2.633 seconds
+for Q3. After-load working sets were 1,360.56 and 2,026.70 MiB; private
+bytes were 399.64 and 752.78 MiB. Three Q2 and four Q3 snapshots were
+retained, with minimum sampled available RAM of 1.960 and 1.411 GiB.
+No deadline or sampled memory stop occurred, and no server remained at review.
+
+All 15 original exports are preserved unchanged with checksums. These are
+startup observations from one boot, with no verified cold-cache condition
+or generation-time measurement. The separate 8K request-time session 010
+remains planned. See the [completed manifest](../../experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-ALLOC-8K-TREND-009.run-manifest.json),
+[raw evidence](../../experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-ALLOC-8K-TREND-009/README.md)
+and [component comparison](../../experiments/processed-results/8gb-windows-laptop/native-estimator-comparison/README.md).
+
+### NATIVE-8GB-REQUEST-8K-TREND-010 — both 8K request profiles completed
+
+On 12 December 2026, Q2-8192 and Q3-8192 completed both independent requests
+using the frozen E2A87587 diagnostic and F160E6A5 keep-awake wrapper. The
+native session began 399.243 seconds after Windows boot. Effective 8K
+context, CPU/F16, eight threads, batch/microbatch 128, flash attention off
+and one slot were verified in both commands/logs.
+
+Short inputs contained 11 tokens. Q2 predicted 128 tokens in 12.359 seconds
+wall time; Q3 ended at EOS after 82 predicted tokens in 9.973 seconds.
+Both long inputs contained 6,552 tokens, matching the completion endpoint.
+Q2 predicted 128 tokens to its limit in 376.938 seconds, including 364.158
+seconds prefill and 12.716 seconds generation. Q3 reported EOS after 128
+predicted tokens in 471.776 seconds, including 455.398 seconds prefill and
+16.329 seconds generation. Both met decode coverage within the 900-second
+deadline; neither response was flagged truncated.
+
+Startup buffers matched session 009: KV 64 MiB, recurrent state 73.79 MiB,
+compute 136.50 MiB and output 0.38 MiB. Mapped tensors remained 1,166.03
+MiB for Q2 and 1,480.00 MiB for Q3, with Q3's additional 352.12 MiB REPACK.
+Each log recorded checkpoint creation, invalidation and replacement near
+the end of long prefill, not 32 observed concurrent checkpoint copies.
+
+After-load/long working sets were 1,360.35/1,590.14 MiB for Q2 and
+2,026.45/2,255.67 MiB for Q3. Private bytes were 399.13/526.38 MiB and
+752.41/880.08 MiB respectively. Minimum sampled available RAM was 1.708
+and 1.514 GiB. Q2 retained 379 samples and Q3 469; maximum intervals were
+1.366 and 1.458 seconds. No deadline or sampled low-memory stop occurred.
+The guard released, no native server remained, and the filtered System-log
+check found no matching standby/sleep events during the wrapper interval.
+
+All 23 original native exports and the original guard record are preserved
+unchanged with checksums. The initial native 2K/4K/8K request trend set is
+complete, with one observation per profile. The 8K profiles ran in one boot
+through a power wrapper absent from earlier request sessions; its memory is
+included in the sampler footprint. These observations do not establish
+matched-condition speed rankings, full-app admission, answer quality,
+browser support or repeated stability. See the [completed manifest](../../experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-REQUEST-8K-TREND-010.run-manifest.json),
+[raw record](../../experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-REQUEST-8K-TREND-010/README.md)
+and [six-profile comparison](../../experiments/processed-results/8gb-windows-laptop/native-request-six-profile-comparison.md).
+
 ## Run template
 
 ### RUN-<ID> — <model/configuration>
