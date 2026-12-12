@@ -1,0 +1,10 @@
+{
+  "sessionId": "NATIVE-8GB-REQUEST-8K-TREND-010",
+  "wrapperSha256": "F160E6A5B7143338209BA956091297D2D5C562B469AE801D3090C75FBB971DCD",
+  "runnerSha256": "E2A87587A70EAA7DF1C398C6C75BB50D954D38D22D6E3DCEC739749CD85431BE",
+  "startedUtc": "2026-12-12T11:36:41.0572645+00:00",
+  "request": "ES_CONTINUOUS | ES_SYSTEM_REQUIRED | ES_DISPLAY_REQUIRED on a dedicated thread",
+  "scope": "Prevents automatic idle sleep/display-off while held; does not override lid closure, explicit sleep, critical battery or system policy.",
+  "released": true,
+  "endedUtc": "2026-12-12T11:51:31.7435018+00:00"
+}
