@@ -1,0 +1,201 @@
+{
+  "native_source_commit": "519f0c594a8e31467d2e2f2cf17054c9e7e11536",
+  "generated_utc": "2026-12-12T12:07:34.9145457+00:00",
+  "inputs": [
+    {
+      "sha256": "A040E60CDD485E64429CE22A0D0739FAA05B6F51C2E11760ABEFEAF47AEFC249",
+      "sha256_basis": "utf8-lf-normalized",
+      "observed_file_sha256": "29B7351D78556D2B9BC517223E1DA38910D4112DEDE51DEC8F42150F194BBE95",
+      "path": "experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-REQUEST-PILOT-005.run-manifest.json"
+    },
+    {
+      "sha256": "2BEAFB47A9823D71579A0F8160C596C1460399E460EF630D36BD420353024028",
+      "sha256_basis": "utf8-lf-normalized",
+      "observed_file_sha256": "D361EFE9F8BBD0C224429AA40A750296FD7F4D83481A800D04181736D7DAEF02",
+      "path": "experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-REQUEST-Q3-2K-007.run-manifest.json"
+    },
+    {
+      "sha256": "8187067CD20879403A63109C3BF261870A9FDAECD95B784AF704BB47AD627873",
+      "sha256_basis": "original-bytes",
+      "observed_file_sha256": "8187067CD20879403A63109C3BF261870A9FDAECD95B784AF704BB47AD627873",
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-REQUEST-8K-TREND-010/environment.json"
+    },
+    {
+      "sha256": "91A989A0444E0F84B16132E22FAC3BBCB89A04F4C40EFB4B995DBEF61EC7FFB7",
+      "sha256_basis": "original-bytes",
+      "observed_file_sha256": "91A989A0444E0F84B16132E22FAC3BBCB89A04F4C40EFB4B995DBEF61EC7FFB7",
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-REQUEST-8K-TREND-010/Q2-8192/stderr.log"
+    },
+    {
+      "sha256": "4BF90BC8F0B30B7113B866953463E914B9A8B0735E294A8831302712C8977867",
+      "sha256_basis": "original-bytes",
+      "observed_file_sha256": "4BF90BC8F0B30B7113B866953463E914B9A8B0735E294A8831302712C8977867",
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-REQUEST-8K-TREND-010/Q2-8192/summary.json"
+    },
+    {
+      "sha256": "FF9328141607F94F409A68877D5F93DD6EC4C69AF14B58FDD659D226806A9595",
+      "sha256_basis": "original-bytes",
+      "observed_file_sha256": "FF9328141607F94F409A68877D5F93DD6EC4C69AF14B58FDD659D226806A9595",
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-REQUEST-8K-TREND-010/Q3-8192/stderr.log"
+    },
+    {
+      "sha256": "AE104A79D05C6BEFA927FB9EFCF1DA8CE3D33398FF95ACC603CC07332241B770",
+      "sha256_basis": "original-bytes",
+      "observed_file_sha256": "AE104A79D05C6BEFA927FB9EFCF1DA8CE3D33398FF95ACC603CC07332241B770",
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-REQUEST-8K-TREND-010/Q3-8192/summary.json"
+    },
+    {
+      "sha256": "3F3B941B1801521094AFF781969255CD124C79DB3CED33343AAA652B8D77B3BE",
+      "sha256_basis": "original-bytes",
+      "observed_file_sha256": "3F3B941B1801521094AFF781969255CD124C79DB3CED33343AAA652B8D77B3BE",
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-REQUEST-PILOT-005/environment.json"
+    },
+    {
+      "sha256": "85D9571C3B32898AA8FD3C3BDDD774E477750A6ECBA7C63613ECE36580C8D805",
+      "sha256_basis": "original-bytes",
+      "observed_file_sha256": "85D9571C3B32898AA8FD3C3BDDD774E477750A6ECBA7C63613ECE36580C8D805",
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-REQUEST-PILOT-005/Q2-2048/stderr.log"
+    },
+    {
+      "sha256": "CC0206B87EAE02F88A976076082353E3E8A82735FE130F2746F9AC19B0D1EF34",
+      "sha256_basis": "original-bytes",
+      "observed_file_sha256": "CC0206B87EAE02F88A976076082353E3E8A82735FE130F2746F9AC19B0D1EF34",
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-REQUEST-PILOT-005/Q2-2048/summary.json"
+    },
+    {
+      "sha256": "ACD45E78B49A63A004F90AA2ED3721C29705FD66496D21A156D0C8FBFBCF05B5",
+      "sha256_basis": "original-bytes",
+      "observed_file_sha256": "ACD45E78B49A63A004F90AA2ED3721C29705FD66496D21A156D0C8FBFBCF05B5",
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-REQUEST-Q2-4K-006/environment.json"
+    },
+    {
+      "sha256": "5419F7D4F542F0451C74F880047E6C6098B8840AF690DC9B233150AC1A78E1E9",
+      "sha256_basis": "original-bytes",
+      "observed_file_sha256": "5419F7D4F542F0451C74F880047E6C6098B8840AF690DC9B233150AC1A78E1E9",
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-REQUEST-Q2-4K-006/Q2-4096/stderr.log"
+    },
+    {
+      "sha256": "E651D6F82750F73589D73D8979E4640561C2851BD717C0F9A2FBB748A613A769",
+      "sha256_basis": "original-bytes",
+      "observed_file_sha256": "E651D6F82750F73589D73D8979E4640561C2851BD717C0F9A2FBB748A613A769",
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-REQUEST-Q2-4K-006/Q2-4096/summary.json"
+    },
+    {
+      "sha256": "C5F97517EC984D8E533B4C6A09F1139EB0CF841C271F2D44D747522F58323F23",
+      "sha256_basis": "original-bytes",
+      "observed_file_sha256": "C5F97517EC984D8E533B4C6A09F1139EB0CF841C271F2D44D747522F58323F23",
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-REQUEST-Q3-2K-007/environment.json"
+    },
+    {
+      "sha256": "5A1DA5447401BEC47A9E87BB04E61116D68D29CE55138410D67EAC9EEE0E7288",
+      "sha256_basis": "original-bytes",
+      "observed_file_sha256": "5A1DA5447401BEC47A9E87BB04E61116D68D29CE55138410D67EAC9EEE0E7288",
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-REQUEST-Q3-2K-007/Q3-2048/stderr.log"
+    },
+    {
+      "sha256": "1A844577F2F68449F2542601692E72858C86B9B47073561E5908B4A79ADD89AE",
+      "sha256_basis": "original-bytes",
+      "observed_file_sha256": "1A844577F2F68449F2542601692E72858C86B9B47073561E5908B4A79ADD89AE",
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-REQUEST-Q3-2K-007/Q3-2048/summary.json"
+    },
+    {
+      "sha256": "E815259A7D56F44079BEF6AFFF5B834D7CF23CA2B9B34E24599B37980769F575",
+      "sha256_basis": "original-bytes",
+      "observed_file_sha256": "E815259A7D56F44079BEF6AFFF5B834D7CF23CA2B9B34E24599B37980769F575",
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-REQUEST-Q3-4K-008/environment.json"
+    },
+    {
+      "sha256": "633D2A7D4C3B9AC0D7E42FF28904D4D2C4D3036FA08AB96F28778BD810A93277",
+      "sha256_basis": "original-bytes",
+      "observed_file_sha256": "633D2A7D4C3B9AC0D7E42FF28904D4D2C4D3036FA08AB96F28778BD810A93277",
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-REQUEST-Q3-4K-008/Q3-4096/stderr.log"
+    },
+    {
+      "sha256": "160E41AFEF53B11818092F952CC4AF4339BC107C35C972ADD4F718EA5BF494E2",
+      "sha256_basis": "original-bytes",
+      "observed_file_sha256": "160E41AFEF53B11818092F952CC4AF4339BC107C35C972ADD4F718EA5BF494E2",
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-REQUEST-Q3-4K-008/Q3-4096/summary.json"
+    },
+    {
+      "sha256": "E2A87587A70EAA7DF1C398C6C75BB50D954D38D22D6E3DCEC739749CD85431BE",
+      "sha256_basis": "utf8-lf-normalized",
+      "observed_file_sha256": "E2A87587A70EAA7DF1C398C6C75BB50D954D38D22D6E3DCEC739749CD85431BE",
+      "path": "experiments/scripts/8gb-windows-laptop/Invoke-NativeMemoryStudy.ps1"
+    },
+    {
+      "sha256": "230EE0803AF9AB851EF8BCCF7E4E8EA6E43B00EC53C2C7160F61C40F3EE2C43F",
+      "sha256_basis": "utf8-lf-normalized",
+      "observed_file_sha256": "E211E9D31AA5AD59B6A4745735FE7E13BAC271C36FC835626B9624CA9BD21B20",
+      "path": "shared/GraniteEdgeAI.ModelHardwareCompatibility.Core/Application/Estimation/EstimatorPolicy.cs"
+    },
+    {
+      "sha256": "02AB54015EF2A88805A3953C8DACF2B7210B2A8E5893841B04225D539EB4FB6F",
+      "sha256_basis": "utf8-lf-normalized",
+      "observed_file_sha256": "81AA7C0DEFB37C3112BDA27575F5CC8E46AC9B121C23AC85C5B585F9FE4B1D93",
+      "path": "shared/GraniteEdgeAI.ModelHardwareCompatibility.Core/Application/Estimation/ResourcePhaseComposer.cs"
+    },
+    {
+      "sha256": "6CC80591EDBAA6D47AF919099E2203A3EECA3BA9828085C9C619C0CFE6CC0E5E",
+      "sha256_basis": "utf8-lf-normalized",
+      "observed_file_sha256": "E52CBFC0DD7B6C96157866022AAEC613E5389E231C2D8181A594B5F33CD749EA",
+      "path": "shared/GraniteEdgeAI.ModelHardwareCompatibility.Core/Application/FitAssessment/FitPolicy.cs"
+    },
+    {
+      "sha256": "66DC89B6CCE4DE3A468DCBEC47D272A9032151D3F53CEFE2468B49FF58432641",
+      "sha256_basis": "utf8-lf-normalized",
+      "observed_file_sha256": "A7ED0DB4DE043F537666120299786D3E61C42CBA7B7F88D642231B48546A99D6",
+      "path": "shared/GraniteEdgeAI.ModelHardwareCompatibility.Core/Application/FitAssessment/SafetyPolicy.cs"
+    },
+    {
+      "sha256": "AF1AA1A90C3A155B6204B0B8A354718CFE6897CED515AE0308EDF2AA46946F7E",
+      "sha256_basis": "utf8-lf-normalized",
+      "observed_file_sha256": "EC4D0707A6DF3CE09888EA7E1FCBC3415EE5A6682AF5209799EC3AA336C5A93A",
+      "path": "shared/GraniteEdgeAI.ModelHardwareCompatibility.Core/Application/Presentation/CompatibilityEngine.cs"
+    },
+    {
+      "sha256": "6D75D4581FEC20B82493037EB77DCEA72170A9FDE40E4F94C38404BACC23FA9D",
+      "sha256_basis": "utf8-lf-normalized",
+      "observed_file_sha256": "A3139920F28D9B1FBEB59C6B56B5880B539D1F687F04DDF03459B2628AC4C99F",
+      "path": "shared/GraniteEdgeAI.ModelHardwareCompatibility.Core/Domain/ByteCount.cs"
+    },
+    {
+      "sha256": "BBE0F9E83CFAE5BB09088406523DDE0BF7EE86B681940041D2B2ACD7DE05CB7E",
+      "sha256_basis": "utf8-lf-normalized",
+      "observed_file_sha256": "A1489BB1628AD4F0DC7DDF071B3ED2D70970493E5326B0A38422E3992AE0EE18",
+      "path": "shared/GraniteEdgeAI.ModelHardwareCompatibility.Core/Routes/Gguf/GgufKvCacheBlockSpec.cs"
+    },
+    {
+      "sha256": "BD586A2EA94FBF48CD9D3A7D181DB55BF97912A5619202744BDB9A0CF84E20BB",
+      "sha256_basis": "utf8-lf-normalized",
+      "observed_file_sha256": "FE1BE5BB0A23CC33C950353059A5FBE04DD2A004619C68B2C753EB801664DC63",
+      "path": "shared/GraniteEdgeAI.ModelHardwareCompatibility.Core/Routes/Gguf/GgufKvCacheEstimator.cs"
+    },
+    {
+      "sha256": "9BDBE112226270B95A8245D2B4E7B1BADF92B25548B3709F0B612CA72835C808",
+      "sha256_basis": "utf8-lf-normalized",
+      "observed_file_sha256": "EF38E6D4740B8E684B2B4969191230D23709FA89A3BBD1A37E9B3F28AF73B072",
+      "path": "shared/GraniteEdgeAI.ModelHardwareCompatibility.Core/Routes/Gguf/GgufResourceEstimator.cs"
+    },
+    {
+      "sha256": "FF2F5B18439E123D615B8684E1080153F727D6C114FACE576939B2FCB04BA34F",
+      "sha256_basis": "utf8-lf-normalized",
+      "observed_file_sha256": "55FF57DC2A6DE1A6BC7465D77E6A24D5C4C9B599C7D9B6478FDF9D78017E284A",
+      "path": "shared/GraniteEdgeAI.ModelHardwareCompatibility.Core/Routes/Gguf/GgufWeightEstimator.cs"
+    }
+  ],
+  "interpretation": "Offline source-derived reconstruction, not an execution of the app estimator or a validated admission replacement",
+  "script_sha256": "84DBAC6D36A6E1A59835C457039120793A4E00ACF4F6BE7F643AEE2065628D8D",
+  "policy": {
+    "backend": 67108864,
+    "computeFloor": 134217728,
+    "weightFraction": 0.03,
+    "marginFloor": 536870912,
+    "alignment": 4096,
+    "marginFraction": 0.10,
+    "application": 536870912,
+    "reserveFloor": 536870912,
+    "computePerToken": 32768,
+    "reserveDenominator": 10,
+    "reserveNumerator": 1
+  }
+}

@@ -6,7 +6,7 @@ $tool=Join-Path $root 'experiments/scripts/8gb-windows-laptop/New-NativeEstimato
 $tokens=$null;$errors=$null
 $ast=[Management.Automation.Language.Parser]::ParseFile($tool,[ref]$tokens,[ref]$errors)
 if($errors.Count){throw ($errors.Message -join '; ')}
-foreach($name in @('Read-One','Get-InputFingerprint','Get-SourcePolicy','Get-CurrentAppReconstruction','Get-HybridCalculation','Get-RecordedStructure')){
+foreach($name in @('Read-One','Get-InputFingerprint','Read-Input','Get-SourcePolicy','Get-CurrentAppReconstruction','Get-HybridCalculation','Get-RecordedStructure')){
     $helper=@($ast.FindAll({param($n)$n -is [Management.Automation.Language.FunctionDefinitionAst]},$true)|Where-Object Name -eq $name)
     if($helper.Count -ne 1){throw "Missing audit helper: $name"}
     Invoke-Expression $helper[0].Extent.Text
@@ -35,4 +35,9 @@ $rawWindows=Get-InputFingerprint $windows $true
 $rawUnix=Get-InputFingerprint $unix $true
 if($sourceWindows.sha256 -ne $sourceUnix.sha256 -or $sourceWindows.observed_file_sha256 -eq $sourceUnix.observed_file_sha256){throw 'Source normalization did not distinguish canonical and observed hashes.'}
 if($rawWindows.sha256 -eq $rawUnix.sha256 -or $rawWindows.sha256_basis -ne 'original-bytes'){throw 'Raw evidence was silently normalized.'}
-'PASS: source policy, Q3/4K arithmetic, alignment, hybrid state/KV, recorded layout and source/raw fingerprint rules. No model loaded.'
+$RepositoryRoot=$root
+$inputs=[Collections.Generic.List[object]]::new()
+$null=Read-Input 'experiments/scripts/8gb-windows-laptop/Invoke-NativeMemoryStudy.ps1'
+$null=Read-Input 'experiments/scripts/8gb-windows-laptop/New-NativeEstimatorComparison.ps1'
+if(@($inputs|Sort-Object path -Unique).Count -ne 2){throw 'Distinct source paths collapsed in the provenance index.'}
+'PASS: source policy, Q3/4K arithmetic, hybrid layout, source/raw fingerprints and distinct provenance entries. No model loaded.'

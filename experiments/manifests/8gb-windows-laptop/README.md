@@ -80,6 +80,24 @@ The [initial four-profile comparison](../../processed-results/8gb-windows-laptop
 now records all four native observations, their allocation components,
 different output lengths and the limits of the comparison.
 
+The [8K startup check 009](runs/NATIVE-8GB-ALLOC-8K-TREND-009.run-manifest.json)
+completed for Q2 and Q3 on 12 December 2026. Both logs matched the
+predeclared 64 MiB KV, 73.79 MiB base recurrent and 136.5 MiB compute
+predictions at reported precision. Its [raw record](../../raw-results/8gb-windows-laptop/NATIVE-8GB-ALLOC-8K-TREND-009/README.md)
+preserves all 15 exports. The offline
+[app/hybrid/native comparison](../../processed-results/8gb-windows-laptop/native-estimator-comparison/README.md)
+now includes these startup observations separately from the 2K/4K request runs.
+The [8K request check 010](runs/NATIVE-8GB-REQUEST-8K-TREND-010.run-manifest.json)
+completed both profiles on 12 December 2026 under the
+[gated protocol](../../protocols/8gb-windows-laptop/native-8k-trend-checks.md).
+Both 6,552-token inputs produced 128 predicted tokens with decode coverage
+met, within the 900-second bounds. The
+[raw record](../../raw-results/8gb-windows-laptop/NATIVE-8GB-REQUEST-8K-TREND-010/README.md)
+retains 23 native exports and the original power-guard record. The
+[six-profile request comparison](../../processed-results/8gb-windows-laptop/native-request-six-profile-comparison.md)
+now covers Q2/Q3 at 2K, 4K and 8K. This completes initial native trend
+observations, not the repeated packaged-app matrix or admission calibration.
+
 | Identifier | Meaning |
 | --- | --- |
 | `ENV-8GB-LENOVO-82QC-001` | Initial captured target-device environment |

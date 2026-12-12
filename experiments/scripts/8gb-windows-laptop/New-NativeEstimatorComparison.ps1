@@ -98,7 +98,7 @@ function Read-Input([string]$Relative) {
     if(-not(Test-Path -LiteralPath $path)){throw "Missing comparison source: $Relative"}
     $fingerprint=Get-InputFingerprint ([IO.File]::ReadAllBytes($path)) ($Relative.StartsWith('experiments/raw-results/'))
     $fingerprint.path=$Relative
-    $inputs.Add($fingerprint)
+    $inputs.Add([pscustomobject]$fingerprint)
     return Get-Content -LiteralPath $path -Raw
 }
 $toolRelative='experiments/scripts/8gb-windows-laptop/Invoke-NativeMemoryStudy.ps1'

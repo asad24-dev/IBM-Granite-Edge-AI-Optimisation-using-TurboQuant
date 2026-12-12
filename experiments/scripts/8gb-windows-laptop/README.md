@@ -50,6 +50,25 @@ with its evidence so their original hashes remain reproducible.
 
 ## Inputs and local outputs
 
+The 8K trend sessions 009 (startup) and 010 (requests) subsequently completed
+for both models. The [six-profile comparison](../../processed-results/8gb-windows-laptop/native-request-six-profile-comparison.md)
+extends the initial native measurements to 8K. This is still one observation
+per profile and does not validate the full app's admission policy.
+
+`Invoke-AwakeNativeMemoryStudy.ps1` is an optional Windows launcher for these
+long 8K request checks. It holds a temporary system/display execution request
+on a dedicated thread and releases it in `finally`; no permanent power-plan
+setting changes. It pins the E2A87587 diagnostic hash, retains the 900-second
+long deadline and writes a separate `WorkRoot/power-guards/<run ID>.json` with
+wrapper/runner hashes and release status. Its footprint is included in the
+same sampled PowerShell process. Keep the charger connected and lid open;
+the guard cannot override explicit sleep, lid closure or all system policy.
+Session 010 validated its use through both completed profiles and release.
+
+Use `-ValidateOnly -WorkRoot <local root>` to check guard acquisition and
+release without loading a model or creating a run. The launcher is implemented
+using [SetThreadExecutionState](https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-setthreadexecutionstate).
+
 Use 64-bit PowerShell 7 on Windows. Keep `WorkRoot` outside the repository's
 immutable raw-results folders. It holds `prepared.json`, the staged runtime,
 captures and local results. Never add the staged executables, DLLs or models
@@ -145,6 +164,26 @@ allocation breakdown stops the sequence. Cleanup terminates only the process
 tree created by that run. There is no automatic retry.
 
 ## Validation
+
+`New-NativeEstimatorComparison.ps1` is a separate offline audit tool. It reads
+the active C# policy constants, recorded Granite hybrid dimensions and preserved
+native logs to produce a component CSV, profile JSON, input-hash provenance and
+a readable comparison. It starts no models and changes no application policy.
+The hybrid KV/recurrent calculations are structural; compute is an empirical
+2K/4K fit with an unvalidated 8K extrapolation. It does not claim a calibrated
+total or minimum RAM requirement.
+
+```powershell
+./experiments/scripts/8gb-windows-laptop/New-NativeEstimatorComparison.ps1
+```
+
+The default destination is the campaign's processed-results
+`native-estimator-comparison` folder. Existing derived outputs are refused unless
+`-ReplaceDerived` is supplied; raw results are only read. The corresponding
+`NativeEstimatorComparison.Tests.ps1` checks the source-policy reconstruction,
+independent reference arithmetic and recorded recurrent layout without models.
+The [8K protocol](../../protocols/8gb-windows-laptop/native-8k-trend-checks.md)
+defines the next gated native measurements using the unchanged diagnostic.
 
 Run `tests/testing/8gb/NativeMemoryStudy.Tests.ps1` from the repository. It
 checks quoted paths, rejected configurations, four saved-log allocation
