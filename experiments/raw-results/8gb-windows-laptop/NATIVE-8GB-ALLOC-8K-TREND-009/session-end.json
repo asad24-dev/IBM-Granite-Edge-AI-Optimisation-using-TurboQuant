@@ -1,0 +1,10 @@
+{
+  "sessionId": "NATIVE-8GB-ALLOC-8K-TREND-009",
+  "completedProfiles": 2,
+  "endedUtc": "2026-12-12T10:24:38.7758250+00:00",
+  "note": "Raw allocation sizes are not resident memory. One run per profile; no stability or minimum-RAM claim.",
+  "requestedProfiles": [
+    "Q2-8192",
+    "Q3-8192"
+  ]
+}
