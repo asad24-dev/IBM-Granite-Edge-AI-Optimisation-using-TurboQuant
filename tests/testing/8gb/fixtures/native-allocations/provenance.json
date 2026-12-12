@@ -26,5 +26,12 @@
     "source_sha256": "7B7D2A066C4EDC0866D662CBECD1B18A4BE9443EA557D0944031338FF432D49C",
     "selection": "All original lines matching buffer size followed by equals; line order and contents retained.",
     "line_count": 6
+  },
+  {
+    "fixture": "granitehybrid-structure.txt",
+    "source_path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-REQUEST-PILOT-005/Q2-2048/stderr.log",
+    "source_sha256": "85D9571C3B32898AA8FD3C3BDDD774E477750A6ECBA7C63613ECE36580C8D805",
+    "selection": "Original print_info lines for n_layer, n_head_kv, n_embd_head_k/v, ssm_d_conv/inner/state/group, followed by the recurrent allocation layout line. Original order and text retained.",
+    "line_count": 9
   }
 ]
