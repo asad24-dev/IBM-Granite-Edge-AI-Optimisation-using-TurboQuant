@@ -1,0 +1,73 @@
+{
+  "profile": "Q3-4096",
+  "repackMode": "off",
+  "requestFormat": "raw-completion",
+  "outcome": "completed",
+  "reason": null,
+  "context": 4096,
+  "prediction": {
+    "repack_mib": 352.125,
+    "repack_bytes": 369229824,
+    "kv_mib": 32,
+    "base_recurrent_mib": 73.79
+  },
+  "healthReadySeconds": 2.2696547,
+  "inputTokens": 11,
+  "predictedTokens": 76,
+  "responseNonempty": true,
+  "requestWallSeconds": 9.8190086,
+  "minimumSampledAvailableBytes": 1716654080.0,
+  "availableBeforeBytes": 3468496896,
+  "afterLoadWorkingSetBytes": 1721987072,
+  "afterLoadPrivateBytes": 316325888,
+  "afterShortWorkingSetBytes": 1802645504,
+  "afterShortPrivateBytes": 395202560,
+  "longRequest": {
+    "requestWallSeconds": 286.3317619,
+    "tokensEvaluated": 3274,
+    "stopType": "eos",
+    "truncated": false,
+    "responseNonempty": true,
+    "countedInputTokens": 3274,
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 3274,
+      "prompt_ms": 269207.607,
+      "prompt_per_token_ms": 82.22590317654246,
+      "prompt_per_second": 12.161617706441705,
+      "predicted_n": 110,
+      "predicted_ms": 17072.165,
+      "predicted_per_token_ms": 155.2015,
+      "predicted_per_second": 6.4432366955216285
+    },
+    "tokensPredicted": 110
+  },
+  "afterLongWorkingSetBytes": 1880690688,
+  "afterLongPrivateBytes": 422588416,
+  "cleanupFailures": [],
+  "allocations": {
+    "componentStatus": {
+      "weightsMiB": "reported",
+      "kvMiB": "reported",
+      "recurrentMiB": "reported",
+      "computeMiB": "reported",
+      "outputMiB": "reported",
+      "repackMiB": "not-reported"
+    },
+    "values": {
+      "weightsMiB": 1480.0,
+      "kvMiB": 32.0,
+      "recurrentMiB": 73.79,
+      "computeMiB": 70.5,
+      "outputMiB": 0.38,
+      "repackMiB": null
+    },
+    "allocationCaptureStatus": "reported-components-extracted",
+    "issues": []
+  },
+  "predictionMatches": {
+    "kv": true,
+    "baseRecurrent": true
+  },
+  "repackCheck": "no-buffer-reported"
+}
