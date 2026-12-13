@@ -1,7 +1,12 @@
 # Native 4K repetition protocol
 
-Prepared on 13 December 2026. All seven sessions are **planned, not run**.
-The [schedule](native-4k-repetition-schedule.json) links their individual manifests.
+Prepared on 13 December 2026. All seven sessions (011–017) completed and were
+reviewed that day. The six numbered attempts met the comparison gates; the
+[three-run comparison](../../processed-results/8gb-windows-laptop/native-4k-repetition-comparison/README.md)
+keeps first-use reference 011 separate. The
+[schedule](native-4k-repetition-schedule.json) links their individual manifests.
+The original pre-run protocol and schedule are preserved in session 011's raw
+provenance. The procedure and analysis groups below remain unchanged.
 
 ## Question and frozen inputs
 

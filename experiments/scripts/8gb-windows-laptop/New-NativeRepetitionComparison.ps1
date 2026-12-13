@@ -17,6 +17,14 @@ function Get-RepetitionStatistics([object[]]$Values) {
     $stats=$numbers|Measure-Object -Average -Minimum -Maximum
     return @{n=$numbers.Count;mean=$stats.Average;minimum=$stats.Minimum;maximum=$stats.Maximum}
 }
+function Get-RepetitionInputFingerprint([byte[]]$Bytes,[bool]$Raw) {
+    $observed=[Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($Bytes))
+    if($Raw){return @{sha256=$observed;sha256_basis='original-bytes'}}
+    $text=[Text.Encoding]::UTF8.GetString($Bytes).TrimStart([char]0xFEFF).Replace("`r`n","`n").Replace("`r","`n")
+    $canonical=[Text.UTF8Encoding]::new($false).GetBytes($text)
+    return @{sha256=[Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($canonical));
+        observed_file_sha256=$observed;sha256_basis='utf8-lf-without-bom'}
+}
 function Select-RepetitionSessions($Schedule) {
     $sessions=@($Schedule.sessions|Where-Object {$_['analysis_group'] -ceq 'three-run-repeatability'})
     if($sessions.Count -ne 6 -or @($sessions.run_id|Select-Object -Unique).Count -ne 6){throw 'Expected six distinct numbered attempts.'}
@@ -39,9 +47,14 @@ if($OutputDirectory -ieq $rawRoot -or $OutputDirectory.StartsWith($rawRoot+[IO.P
 }
 if((Test-Path -LiteralPath $OutputDirectory) -and -not $ReplaceDerived){throw 'Derived destination exists; use a new destination or -ReplaceDerived.'}
 $sources=[Collections.Generic.Dictionary[string,object]]::new([StringComparer]::Ordinal)
+function Register-Input([string]$Relative) {
+    $path=Join-Path $RepositoryRoot $Relative
+    $fingerprint=Get-RepetitionInputFingerprint ([IO.File]::ReadAllBytes($path)) ($Relative.StartsWith('experiments/raw-results/',[StringComparison]::Ordinal))
+    $fingerprint.path=$Relative;$sources[$Relative]=$fingerprint
+}
 function Read-Input([string]$Relative) {
     $path=Join-Path $RepositoryRoot $Relative
-    $sources[$Relative]=@{path=$Relative;sha256=(Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash}
+    Register-Input $Relative
     return Get-Content -LiteralPath $path -Raw|ConvertFrom-Json -AsHashtable
 }
 $verified=[Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
@@ -49,7 +62,7 @@ function Assert-OriginalChecksums([string]$RelativeRoot) {
     if(-not $verified.Add($RelativeRoot)){return}
     $root=[IO.Path]::GetFullPath((Join-Path $RepositoryRoot $RelativeRoot))
     $list=Join-Path $root 'SHA256SUMS.txt'
-    $sources["$RelativeRoot/SHA256SUMS.txt"]=@{path="$RelativeRoot/SHA256SUMS.txt";sha256=(Get-FileHash $list).Hash}
+    Register-Input "$RelativeRoot/SHA256SUMS.txt"
     foreach($line in Get-Content -LiteralPath $list){
         if($line -notmatch '^([a-fA-F0-9]{64})  (.+)$'){throw 'Malformed raw checksum list.'}
         $expected=$Matches[1];$relative=$Matches[2]
@@ -57,12 +70,12 @@ function Assert-OriginalChecksums([string]$RelativeRoot) {
         if(-not $path.StartsWith($root+[IO.Path]::DirectorySeparatorChar,[StringComparison]::OrdinalIgnoreCase)){throw 'Raw checksum path escapes its run.'}
         $hash=(Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash
         if($hash -ine $expected){throw "Original checksum mismatch: $relative"}
-        $sources["$RelativeRoot/$relative"]=@{path="$RelativeRoot/$relative";sha256=$hash}
+        $sources["$RelativeRoot/$relative"]=@{path="$RelativeRoot/$relative";sha256=$hash;sha256_basis='original-bytes'}
     }
 }
 $diagnostic='experiments/scripts/8gb-windows-laptop/Invoke-NativeMemoryStudy.ps1'
 if((Get-FileHash (Join-Path $RepositoryRoot $diagnostic)).Hash -cne 'E2A87587A70EAA7DF1C398C6C75BB50D954D38D22D6E3DCEC739749CD85431BE'){throw 'Frozen allocation parser source changed.'}
-$sources[$diagnostic]=@{path=$diagnostic;sha256=(Get-FileHash (Join-Path $RepositoryRoot $diagnostic)).Hash}
+Register-Input $diagnostic
 $tokens=$null;$errors=$null
 $ast=[Management.Automation.Language.Parser]::ParseFile((Join-Path $RepositoryRoot $diagnostic),[ref]$tokens,[ref]$errors)
 $parser=@($ast.FindAll({param($n)$n -is [Management.Automation.Language.FunctionDefinitionAst]},$true)|Where-Object Name -eq 'Read-NativeAllocations')
@@ -70,7 +83,7 @@ if($errors.Count -or $parser.Count -ne 1){throw 'Could not load the frozen alloc
 Invoke-Expression $parser[0].Extent.Text
 $schedule=Read-Input 'experiments/protocols/8gb-windows-laptop/native-4k-repetition-schedule.json'
 $protocol='experiments/protocols/8gb-windows-laptop/native-4k-repetitions.md'
-$sources[$protocol]=@{path=$protocol;sha256=(Get-FileHash (Join-Path $RepositoryRoot $protocol)).Hash}
+Register-Input $protocol
 $selected=@(Select-RepetitionSessions $schedule)
 function Read-Run([string]$RunId,[string]$Profile,[string]$Group) {
     $relative="experiments/raw-results/8gb-windows-laptop/$RunId"
@@ -174,6 +187,8 @@ $md.Add('')
 $md.Add('On 13 December 2026, all six numbered attempts completed: Q2 sessions 012/014/016 and Q3 sessions 013/015/017. Each used a distinct Windows Restart, AC power, the same pinned CPU engine/settings and fixed workload. Three attempts per model met the comparison gates; none was excluded. Session 011 and historical observations are separate reference columns, never pooled.')
 $md.Add('')
 $md.Add('Cells show mean [minimum–maximum], n=3 unless stated. Each run has equal weight. Peaks are sampled peaks, and the RAM row aggregates each run''s minimum, not the whole-system RAM required by a model. All original checksum lists were verified before calculation.')
+$md.Add('')
+$md.Add('Provenance uses original-byte hashes for raw evidence. Source and manifest hashes use UTF-8 with LF line endings and no BOM, with the observed local file hash retained separately, so Git checkouts remain comparable.')
 foreach($section in @(
     @{title='Named allocations (MiB)';keys=@('weightsMiB','repackMiB','kvMiB','recurrentMiB','computeMiB','outputMiB')},
     @{title='Readiness and request timing';keys=@('healthReadySeconds','shortWallSeconds','longWallSeconds','longPrefillSeconds','longGenerationSeconds','longPrefillTokensPerSecond','longGenerationTokensPerSecond')},

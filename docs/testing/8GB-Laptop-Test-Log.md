@@ -660,6 +660,215 @@ browser support or repeated stability. See the [completed manifest](../../experi
 [raw record](../../experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-REQUEST-8K-TREND-010/README.md)
 and [six-profile comparison](../../experiments/processed-results/8gb-windows-laptop/native-request-six-profile-comparison.md).
 
+### NATIVE-8GB-REQUEST-Q3-4K-FIRST-011 — restart-first-use reference completed
+
+On 13 December 2026, Q3-4096 completed both fixed native requests through the
+2AC9E756 awake launcher and unchanged E2A87587 diagnostic. The launcher began
+224.702 seconds after Windows boot, with AC power and the Balanced scheme
+recorded. Effective context 4,096, CPU/F16 K/V, eight threads, batch/microbatch
+128, flash attention off and one slot were verified. File-cache state was not
+verified cold; normal native warmup remained enabled.
+
+The 11-token short input produced 82 tokens at EOS in 7.065 seconds wall time.
+The 3,274-token long input produced 122 tokens at EOS in 244.949 seconds,
+including 224.040 seconds prefill and 20.871 seconds generation. Both input
+counts matched the tokenizer, neither response was truncated, and long decode
+coverage was met within the 360-second bound.
+
+Startup buffers matched the Q3/4K reference: mapped weights 1,480.00 MiB,
+REPACK 352.12 MiB, KV 32 MiB, base recurrent state 73.79 MiB, compute 70.50 MiB
+and output 0.38 MiB. All 248 samples were retained, with maximum interval
+1.664 seconds and minimum available RAM 1.551 GiB. No sampled low-memory stop
+or deadline occurred. The power request released and no native server remained
+at review. The filtered sleep-event query found no matching events.
+
+Thirteen native exports, the original guard and four provenance files are
+preserved unchanged with checksums. This is the separate first-use reference,
+outside the three numbered repetitions per model; six repetition attempts remain
+planned. See the [completed manifest](../../experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-REQUEST-Q3-4K-FIRST-011.run-manifest.json),
+[raw record](../../experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-REQUEST-Q3-4K-FIRST-011/README.md)
+and [derived review](../../experiments/processed-results/8gb-windows-laptop/native-q3-4k-first-011-review.json).
+
+### NATIVE-8GB-REQUEST-Q2-4K-REPEAT-012 — Q2 repetition 1 completed
+
+On 13 December 2026, Q2-4096 completed both requests through the unchanged
+E2A87587 diagnostic and 2AC9E756 awake launcher. The launcher began 195.482
+seconds after Windows boot, with AC power and the Balanced scheme recorded.
+Effective 4K context, CPU/F16 K/V, eight threads, batch/microbatch 128, flash
+attention off and one slot matched the declared protocol.
+
+The 11-token short input produced 128 tokens in 10.759 seconds wall time.
+The 3,274-token long input produced 128 tokens in 198.746 seconds, including
+180.927 seconds prefill and 17.735 seconds generation. Both ended at the output
+limit without a truncation flag; tokenizer counts matched and long decode
+coverage was met within the 360-second deadline.
+
+Allocations matched the Q2/4K reference: mapped weights 1,166.03 MiB, KV 32 MiB,
+base recurrent state 73.79 MiB, compute 70.50 MiB and output 0.38 MiB. REPACK
+was not reported. After-load/long working sets were 1,328.34/1,472.33 MiB;
+private bytes were 301.06/402.50 MiB. Minimum sampled available RAM was
+1.927 GiB. All 208 samples were retained; maximum interval was 1.098 seconds.
+No sampled low-memory stop or deadline occurred, the power request released
+and no server remained at review. The filtered sleep-event query found no matches.
+
+Thirteen native exports, the guard and four provenance files are preserved
+unchanged with checksums. This is Q2 repetition 1 of 3; no three-run statistic
+is reported yet. See the [completed manifest](../../experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-REQUEST-Q2-4K-REPEAT-012.run-manifest.json),
+[raw record](../../experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-REQUEST-Q2-4K-REPEAT-012/README.md)
+and [derived review](../../experiments/processed-results/8gb-windows-laptop/native-q2-4k-repeat-012-review.json).
+
+### NATIVE-8GB-REQUEST-Q3-4K-REPEAT-013 — Q3 repetition 1 completed
+
+On 13 December 2026, Q3-4096 completed both requests through the unchanged
+E2A87587 diagnostic and 2AC9E756 awake launcher. The launcher began 212.177
+seconds after a new Windows boot, with AC power and the Balanced scheme
+recorded. Effective 4K context, CPU/F16 K/V, eight threads, batch/microbatch
+128, flash attention off and one slot matched the protocol.
+
+The 11-token short input produced 82 tokens at EOS in 8.513 seconds wall time.
+The 3,274-token long input produced 122 tokens at EOS in 251.673 seconds,
+including 230.915 seconds prefill and 20.681 seconds generation. Both tokenizer
+counts matched, neither response was truncated, and long decode coverage was
+met within the 360-second deadline.
+
+All six reported buffers matched the Q3/4K reference: mapped weights
+1,480.00 MiB, REPACK 352.12 MiB, KV 32 MiB, base recurrent state 73.79 MiB,
+compute 70.50 MiB and output 0.38 MiB. After-load/long working sets were
+1,994.16/2,138.89 MiB; private bytes were 654.36/756.97 MiB. All 257 samples
+were retained, with maximum interval 1.681 seconds and minimum available RAM
+1.531 GiB. No sampled memory-floor or deadline stop occurred. The power request
+released, no server remained at review, and the filtered sleep-event query found
+no matching events.
+
+Thirteen native exports, the guard and four provenance files are preserved
+unchanged with checksums. This is Q3 repetition 1 of 3, separate from first-use
+reference 011. No three-run range is reported yet. See the
+[completed manifest](../../experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-REQUEST-Q3-4K-REPEAT-013.run-manifest.json),
+[raw record](../../experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-REQUEST-Q3-4K-REPEAT-013/README.md)
+and [derived review](../../experiments/processed-results/8gb-windows-laptop/native-q3-4k-repeat-013-review.json).
+
+### NATIVE-8GB-REQUEST-Q2-4K-REPEAT-014 — Q2 repetition 2 completed
+
+On 13 December 2026, Q2-4096 completed both fixed requests through the unchanged
+E2A87587 diagnostic and 2AC9E756 awake launcher. The launcher began 280.417
+seconds after a new Windows boot, with AC power and the Balanced scheme
+recorded. Effective 4K context, CPU/F16 K/V, eight threads, batch/microbatch
+128, flash attention off and one slot matched the protocol.
+
+The 11-token short input produced 128 tokens in 10.462 seconds wall time.
+The 3,274-token long input produced 128 tokens in 204.996 seconds, including
+187.436 seconds prefill and 17.507 seconds generation. Both outputs reached
+the token cap without a truncation flag. Tokenizer counts matched and long
+decode coverage was met within the 360-second bound.
+
+Buffers matched the earlier Q2/4K runs: mapped weights 1,166.03 MiB, KV 32 MiB,
+base recurrent state 73.79 MiB, compute 70.50 MiB and output 0.38 MiB. REPACK
+was not reported. After-load/long working sets were 1,328.25/1,472.20 MiB;
+private bytes were 300.67/402.02 MiB. All 213 samples were retained, with maximum
+interval 1.129 seconds and minimum available RAM 1.912 GiB. No sampled memory
+stop or deadline occurred. The power request released, no server remained at
+review and the filtered sleep-event query found no matching events.
+
+Thirteen native exports, the guard and four provenance files are preserved
+unchanged with checksums. This is Q2 repetition 2 of 3; its three-run analysis
+remains pending. See the [completed manifest](../../experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-REQUEST-Q2-4K-REPEAT-014.run-manifest.json),
+[raw record](../../experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-REQUEST-Q2-4K-REPEAT-014/README.md)
+and [derived review](../../experiments/processed-results/8gb-windows-laptop/native-q2-4k-repeat-014-review.json).
+
+### NATIVE-8GB-REQUEST-Q3-4K-REPEAT-015 — Q3 repetition 2 completed
+
+On 13 December 2026, Q3-4096 completed both requests through the unchanged
+E2A87587 diagnostic and 2AC9E756 awake launcher. The launcher began 535.027
+seconds after a new Windows boot, with AC power and the Balanced scheme
+recorded. Effective 4K context, CPU/F16 K/V, eight threads, batch/microbatch
+128, flash attention off and one slot matched the protocol.
+
+The 11-token short input produced 82 tokens at EOS in 7.034 seconds wall time.
+The 3,274-token long input produced 122 tokens at EOS in 230.732 seconds,
+including 215.727 seconds prefill and 14.982 seconds generation. Neither output
+was truncated, tokenizer counts matched and long decode coverage was met within
+the 360-second bound.
+
+All six reported buffers matched the Q3/4K reference: mapped weights
+1,480.00 MiB, REPACK 352.12 MiB, KV 32 MiB, base recurrent state 73.79 MiB,
+compute 70.50 MiB and output 0.38 MiB. After-load/long working sets were
+1,994.23/2,145.66 MiB; private bytes were 654.26/756.11 MiB. All 234 samples
+were retained, with maximum interval 1.555 seconds and minimum available RAM
+1.540 GiB. No sampled memory-floor or deadline stop occurred. The power request
+released, no server remained at review and the filtered sleep-event query found
+no matching events.
+
+Thirteen native exports, the guard and four provenance files are preserved
+unchanged with checksums. This is Q3 repetition 2 of 3; reference 011 remains
+outside that group. See the [completed manifest](../../experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-REQUEST-Q3-4K-REPEAT-015.run-manifest.json),
+[raw record](../../experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-REQUEST-Q3-4K-REPEAT-015/README.md)
+and [derived review](../../experiments/processed-results/8gb-windows-laptop/native-q3-4k-repeat-015-review.json).
+
+### NATIVE-8GB-REQUEST-Q2-4K-REPEAT-016 — Q2 repetition 3 completed
+
+On 13 December 2026, Q2-4096 completed both fixed requests through the unchanged
+E2A87587 diagnostic and 2AC9E756 awake launcher. The launcher began 393.203
+seconds after a new Windows boot, with AC power and the Balanced scheme
+recorded. Effective 4K context, CPU/F16 K/V, eight threads, batch/microbatch
+128, flash attention off and one slot matched the protocol.
+
+The 11-token short input produced 128 tokens in 9.197 seconds wall time.
+The 3,274-token long input produced 128 tokens in 202.970 seconds, including
+185.376 seconds prefill and 17.579 seconds generation. Both reached the output
+cap without a truncation flag. Tokenizer counts matched and long decode
+coverage was met within the 360-second bound.
+
+Reported buffers matched the earlier Q2/4K runs: mapped weights 1,166.03 MiB,
+KV 32 MiB, base recurrent state 73.79 MiB, compute 70.50 MiB and output
+0.38 MiB; REPACK was not reported. After-load/long working sets were
+1,328.20/1,479.83 MiB; private bytes were 300.87/402.49 MiB. All 210 samples
+were retained, with maximum interval 1.096 seconds and minimum available RAM
+1.832 GiB. No sampled memory-floor or deadline stop occurred. The power request
+released, no server remained at review and the filtered sleep-event query found
+no matching events.
+
+Thirteen native exports, the guard and four provenance files are preserved
+unchanged with checksums. All three numbered Q2 attempts are complete; the
+pooled comparison follows completion of Q3 repetition 3. See the
+[completed manifest](../../experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-REQUEST-Q2-4K-REPEAT-016.run-manifest.json),
+[raw record](../../experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-REQUEST-Q2-4K-REPEAT-016/README.md)
+and [derived review](../../experiments/processed-results/8gb-windows-laptop/native-q2-4k-repeat-016-review.json).
+
+### NATIVE-8GB-REQUEST-Q3-4K-REPEAT-017 — Q3 repetition 3 completed
+
+On 13 December 2026, Q3-4096 completed both requests through the unchanged
+E2A87587 diagnostic and 2AC9E756 awake launcher. The launcher began 269.094
+seconds after a new Windows boot, with AC power and the Balanced scheme
+recorded. Effective 4K context, CPU/F16 K/V, eight threads, batch/microbatch
+128, flash attention off and one slot matched the protocol.
+
+The 11-token short input produced 82 tokens at EOS in 8.126 seconds wall time.
+The 3,274-token long input produced 122 tokens at EOS in 253.989 seconds,
+including 233.154 seconds prefill and 20.800 seconds generation. Neither output
+was truncated, tokenizer counts matched and long decode coverage was met within
+the 360-second bound.
+
+All six reported buffers matched the Q3/4K reference: mapped weights
+1,480.00 MiB, REPACK 352.12 MiB, KV 32 MiB, base recurrent state 73.79 MiB,
+compute 70.50 MiB and output 0.38 MiB. After-load/long working sets were
+1,994.24/2,138.06 MiB; private bytes were 654.37/755.80 MiB. All 258 samples
+were retained, with maximum interval 1.586 seconds and minimum available RAM
+1.450 GiB. No sampled memory-floor or deadline stop occurred. The power request
+released, no server remained at review and the filtered sleep-event query found
+no matching events.
+
+Thirteen native exports, the guard and four provenance files are preserved
+unchanged with checksums. This completes three numbered attempts for each
+model; all six met the comparison gates. First-use reference 011 is not pooled.
+The [three-run comparison](../../experiments/processed-results/8gb-windows-laptop/native-4k-repetition-comparison/README.md)
+reports Q2 long-request mean 202.237 seconds (198.746–204.996) and Q3 mean
+245.465 seconds (230.732–253.989), with matching named allocations across each
+model's repetitions. This supports initial native repeatability, not a full-app
+RAM threshold or long-term reliability claim. See the
+[completed manifest](../../experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-REQUEST-Q3-4K-REPEAT-017.run-manifest.json),
+[raw record](../../experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-REQUEST-Q3-4K-REPEAT-017/README.md)
+and [derived review](../../experiments/processed-results/8gb-windows-laptop/native-q3-4k-repeat-017-review.json).
+
 ## Run template
 
 ### RUN-<ID> — <model/configuration>

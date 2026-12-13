@@ -5,7 +5,7 @@ $tool=Join-Path $PSScriptRoot '../../../experiments/scripts/8gb-windows-laptop/N
 $tokens=$null;$errors=$null
 $ast=[Management.Automation.Language.Parser]::ParseFile($tool,[ref]$tokens,[ref]$errors)
 if($errors.Count){throw ($errors.Message -join '; ')}
-foreach($name in @('Get-RepetitionStatistics','Select-RepetitionSessions')){
+foreach($name in @('Get-RepetitionStatistics','Get-RepetitionInputFingerprint','Select-RepetitionSessions')){
     $function=@($ast.FindAll({param($n)$n -is [Management.Automation.Language.FunctionDefinitionAst]},$true)|Where-Object Name -eq $name)
     if($function.Count -ne 1){throw "Missing calculation helper: $name"}
     Invoke-Expression $function[0].Extent.Text
@@ -23,6 +23,14 @@ if($fixed.n -ne 3 -or $fixed.mean -ne 32 -or $fixed.minimum -ne 32 -or $fixed.ma
 Assert-Rejected {Get-RepetitionStatistics @([double]::NaN)} 'finite'
 Assert-Rejected {Get-RepetitionStatistics @([double]::PositiveInfinity)} 'finite'
 Assert-Rejected {Get-RepetitionStatistics @('not a measurement')} 'numeric'
+$crlf=[Text.Encoding]::UTF8.GetBytes("source`r`nnext`r`n")
+$lf=[Text.Encoding]::UTF8.GetBytes("source`nnext`n")
+$sourceCrlf=Get-RepetitionInputFingerprint $crlf $false
+$sourceLf=Get-RepetitionInputFingerprint $lf $false
+if($sourceCrlf.sha256 -cne $sourceLf.sha256 -or $sourceCrlf.observed_file_sha256 -ceq $sourceLf.observed_file_sha256){throw 'Source fingerprints do not distinguish canonical and observed bytes.'}
+$rawCrlf=Get-RepetitionInputFingerprint $crlf $true
+$rawLf=Get-RepetitionInputFingerprint $lf $true
+if($rawCrlf.sha256 -ceq $rawLf.sha256 -or $rawCrlf.sha256_basis -cne 'original-bytes'){throw 'Raw evidence was normalized.'}
 $schedule=@{sessions=@(@{run_id='FIRST';profile='Q3-4096';analysis_group='restart-first-use-reference';repeat_index=$null})}
 foreach($profile in @('Q2-4096','Q3-4096')){
     foreach($index in 1..3){$schedule.sessions+=@{run_id="$profile-$index";profile=$profile;analysis_group='three-run-repeatability';repeat_index=$index}}
@@ -33,4 +41,4 @@ $schedule.sessions[2].run_id=$schedule.sessions[1].run_id
 Assert-Rejected {Select-RepetitionSessions $schedule} 'distinct'
 $schedule.sessions[2].run_id='Q2-4096-2';$schedule.sessions[2].repeat_index=1
 Assert-Rejected {Select-RepetitionSessions $schedule} '1, 2 and 3'
-'PASS: means/ranges, null versus measured zero, missing-buffer denominators, fixed allocations, non-finite rejection, first-use exclusion and cohort identity. No files written or inference started.'
+'PASS: means/ranges, null versus measured zero, missing-buffer denominators, fixed allocations, non-finite rejection, source/raw hash rules, first-use exclusion and cohort identity. No files written or inference started.'
