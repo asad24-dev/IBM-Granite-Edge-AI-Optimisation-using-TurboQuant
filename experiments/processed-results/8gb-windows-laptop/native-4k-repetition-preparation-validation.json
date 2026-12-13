@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "prepared_date": "2026-12-13",
+  "validated_utc": "2026-12-13T11:30:26.3863996+00:00",
+  "classification": "tooling-preparation-without-inference",
+  "source_base": "737c2f663de09d7781b910665461f9ce39850275",
+  "branch": "experiment/8gb-native-4k-repetitions",
+  "inputs": [
+    {
+      "sha256": "E2A87587A70EAA7DF1C398C6C75BB50D954D38D22D6E3DCEC739749CD85431BE",
+      "path": "experiments/scripts/8gb-windows-laptop/Invoke-NativeMemoryStudy.ps1"
+    },
+    {
+      "sha256": "2AC9E75693E409AE3CF73EE1D7C4C516C65989BF48EDDC239C10A8EE8D45E446",
+      "path": "experiments/scripts/8gb-windows-laptop/Invoke-AwakeNativeMemoryStudy.ps1"
+    },
+    {
+      "sha256": "824AEDD2AF65F3D93007644DD984C77A4E46E2EE48F86117A4541410C8B6FC6D",
+      "path": "tests/testing/8gb/NativeRepetition.Tests.ps1"
+    },
+    {
+      "sha256": "AAC81519C7A95A0FCE517A16AF8A065763F7858D8474205F1E14AF44AF06080A",
+      "path": "experiments/protocols/8gb-windows-laptop/native-4k-repetitions.md"
+    },
+    {
+      "sha256": "454D228C1578B6D687C5A5CB19F2DA26F7906CA8040EE40B51A8DC02911259F4",
+      "path": "experiments/protocols/8gb-windows-laptop/native-4k-repetition-schedule.json"
+    },
+    {
+      "sha256": "B2E14683790128794FE9179F03AD8DE34332B7329E490767105C8D140ED92EAC",
+      "path": ".github/workflows/build-and-test.yml"
+    }
+  ],
+  "checks": [
+    {
+      "status": "passed",
+      "scope": "Existing diagnostic parser, memory floor, deadlines, workloads and owned-child cleanup; no models loaded",
+      "command": "pwsh -NoProfile -ExecutionPolicy RemoteSigned -File tests/testing/8gb/NativeMemoryStudy.Tests.ps1"
+    },
+    {
+      "status": "passed",
+      "scope": "4K/8K defaults, restart/used-boot and settling gates, seven manifests, identity rejection, real failure cleanup, no-overwrite and overlap rejection; no models loaded",
+      "command": "pwsh -NoProfile -ExecutionPolicy RemoteSigned -File tests/testing/8gb/NativeRepetition.Tests.ps1"
+    },
+    {
+      "status": "passed",
+      "scope": "Existing source-policy, structural arithmetic and provenance regression checks; no models loaded",
+      "command": "pwsh -NoProfile -ExecutionPolicy RemoteSigned -File tests/testing/8gb/NativeEstimatorComparison.Tests.ps1"
+    },
+    {
+      "status": "passed",
+      "scope": "Actual target preparation and captured-settings identity; Windows power request acquired/released; no run record",
+      "command": "Invoke-AwakeNativeMemoryStudy.ps1 with first planned manifest and -RequireFreshRestart -ValidateOnly"
+    },
+    {
+      "status": "passed",
+      "scope": "Prepared runtime hashes, unchanged model metadata, memory API, Windows command-line parsing and runtime --version; no inference",
+      "command": "Invoke-NativeMemoryStudy.ps1 -Action Validate against the existing study work root"
+    },
+    {
+      "status": "passed",
+      "ac_line_status": 1,
+      "scope": "Both actual profile captures match prepared identities; Windows AC-status API returned a valid status without inference",
+      "command": "All seven manifest input checks and native GetSystemPowerStatus API"
+    }
+  ],
+  "inference_started": false,
+  "app_modified": false,
+  "native_diagnostic_modified": false,
+  "historical_results_modified": false,
+  "pending": "Actual AC/restart/settling gate on a new boot and the seven target-device executions. No repeatability measurements exist for this cohort yet."
+}

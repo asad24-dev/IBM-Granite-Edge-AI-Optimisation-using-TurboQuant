@@ -1,0 +1,9 @@
+{
+  "note": "Raw allocation sizes are not resident memory. One run per profile; no stability or minimum-RAM claim.",
+  "endedUtc": "2026-12-13T12:34:14.1588235+00:00",
+  "sessionId": "NATIVE-8GB-REQUEST-Q2-4K-REPEAT-014",
+  "completedProfiles": 1,
+  "requestedProfiles": [
+    "Q2-4096"
+  ]
+}

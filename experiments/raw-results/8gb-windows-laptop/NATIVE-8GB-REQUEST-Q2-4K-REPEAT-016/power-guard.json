@@ -1,0 +1,21 @@
+{
+  "sessionId": "NATIVE-8GB-REQUEST-Q2-4K-REPEAT-016",
+  "wrapperSha256": "2AC9E75693E409AE3CF73EE1D7C4C516C65989BF48EDDC239C10A8EE8D45E446",
+  "runnerSha256": "E2A87587A70EAA7DF1C398C6C75BB50D954D38D22D6E3DCEC739749CD85431BE",
+  "startedUtc": "2026-12-13T13:07:19.3431254+00:00",
+  "profiles": [
+    "Q2-4096"
+  ],
+  "longPromptWorkload": "notes-explanation",
+  "longPromptDeadlineSeconds": 360,
+  "manifestSha256": "8466B28D5E6AF6950762DA197A7CB8AA7AFC3241949E5FB82BF470110524E0D6",
+  "state": "finished-review-required",
+  "request": "ES_CONTINUOUS | ES_SYSTEM_REQUIRED | ES_DISPLAY_REQUIRED on a dedicated thread",
+  "scope": "Prevents automatic idle sleep/display-off while held; does not override lid closure, explicit sleep, critical battery or system policy.",
+  "released": true,
+  "lastBootUtc": "2026-12-13T13:00:46.5000000+00:00",
+  "bootToStartSeconds": 393.2032197,
+  "acLineStatus": 1,
+  "activePowerScheme": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)",
+  "endedUtc": "2026-12-13T13:11:01.0023220+00:00"
+}

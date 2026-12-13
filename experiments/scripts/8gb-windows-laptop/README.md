@@ -192,3 +192,28 @@ parsing, the 512 MiB boundary, deadline handling and actual owned-child
 cleanup without loading models. CI runs this
 test separately from the app build. The working script and local evidence
 remain separate until results are reviewed and exported with checksums.
+
+## Native 4K repetitions
+
+The [repetition protocol](../../protocols/8gb-windows-laptop/native-4k-repetitions.md)
+reuses the unchanged native diagnostic. Its awake launcher now supports 4K
+(360-second long deadline) as well as the historical 8K defaults (900 seconds).
+Use `-RunManifestPath` for planned 4K repetitions: this checks the declared ID,
+profile, tool/capture identity, fresh unused boot, settling interval and AC power.
+Only one profile runs per repetition session. The launcher retains a separate
+power/boot record, releases its lock and power request on failure, and refuses
+to overwrite a run. `-ValidateOnly` starts no inference and writes no run record.
+
+Run `tests/testing/8gb/NativeRepetition.Tests.ps1` for launcher, restart, manifest,
+no-overwrite and real failure-path cleanup checks without model inference.
+Historical session 010 retains its original launcher SHA and source revision;
+the new manifests identify the revised launcher separately. No application
+policy, model or native diagnostic change is part of repetition preparation.
+
+`New-NativeRepetitionComparison.ps1` calculates the completed cohort's means
+and min–max values from checksummed raw files. It gives each numbered run equal
+weight, excludes first-use/historical references from pooling, keeps unreported
+REPACK values null and includes phase-specific sampled peaks. It starts no
+inference and writes only derived outputs. Run it from the repository; use
+`-ReplaceDerived` to refresh the existing comparison. Its focused calculation
+tests are `tests/testing/8gb/NativeRepetitionComparison.Tests.ps1`.

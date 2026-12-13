@@ -15,6 +15,24 @@ inconclusive attempts.
 
 ## Identifiers
 
+The [native 4K repetition cohort](../../protocols/8gb-windows-laptop/native-4k-repetitions.md)
+has seven sessions. Separate Q3 restart-first-use reference
+[011](runs/NATIVE-8GB-REQUEST-Q3-4K-FIRST-011.run-manifest.json) completed on
+13 December 2026. Numbered repetitions completed that day are Q2
+[012](runs/NATIVE-8GB-REQUEST-Q2-4K-REPEAT-012.run-manifest.json),
+[014](runs/NATIVE-8GB-REQUEST-Q2-4K-REPEAT-014.run-manifest.json) and
+[016](runs/NATIVE-8GB-REQUEST-Q2-4K-REPEAT-016.run-manifest.json), and Q3
+[013](runs/NATIVE-8GB-REQUEST-Q3-4K-REPEAT-013.run-manifest.json),
+[015](runs/NATIVE-8GB-REQUEST-Q3-4K-REPEAT-015.run-manifest.json) and
+[017](runs/NATIVE-8GB-REQUEST-Q3-4K-REPEAT-017.run-manifest.json).
+All six numbered attempts completed and met the comparison gates. Their
+[three-run comparison](../../processed-results/8gb-windows-laptop/native-4k-repetition-comparison/README.md)
+reports means and ranges, with historical observations kept separate. The
+[schedule](../../protocols/8gb-windows-laptop/native-4k-repetition-schedule.json)
+links each manifest and defines which runs enter the three-run statistics.
+Session 011 remains outside those statistics. These are initial native-engine
+repeatability observations, not full-app admission or browser-workload validation.
+
 Instrumented Q3/4K session: [APP-8GB-HM-Q3-002](runs/APP-8GB-HM-Q3-002.run-manifest.json), a blocked fit followed by a successful chat after the workload changed.
 
 Further Q3/4K sessions: [APP-8GB-HM-Q3-003](runs/APP-8GB-HM-Q3-003.run-manifest.json), blocked before inference, and [APP-8GB-HM-Q3-004](runs/APP-8GB-HM-Q3-004.run-manifest.json), two-turn chat after Windows Restart.

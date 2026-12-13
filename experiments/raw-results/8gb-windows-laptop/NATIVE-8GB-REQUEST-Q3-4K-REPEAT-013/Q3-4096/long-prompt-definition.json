@@ -1,0 +1,14 @@
+{
+  "deadlineSeconds": 360,
+  "tokenizerEndpoint": "/tokenize",
+  "prefix": "Reference notes:\n",
+  "repeatedUnit": "A computer network connects devices so they can exchange information. ",
+  "countedTokens": 3274,
+  "repetitions": 294,
+  "minimumDecodeTokens": 32,
+  "targetTokens": 3276,
+  "suffix": "\n\nUsing the notes above, explain how two students can share a file over a computer network. Describe the sender, receiver and connection in at least four sentences.\n\nExplanation: A computer network",
+  "workload": "notes-explanation",
+  "nPredict": 128,
+  "addSpecial": true
+}

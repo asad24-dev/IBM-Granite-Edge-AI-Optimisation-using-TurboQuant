@@ -50,12 +50,27 @@ jobs:
         with:
           sparse-checkout: |
             experiments/scripts/8gb-windows-laptop
+            experiments/protocols/8gb-windows-laptop
+            experiments/manifests/8gb-windows-laptop
             tests/testing/8gb
             shared/GraniteEdgeAI.ModelHardwareCompatibility.Core
       - name: Test configuration guards, monitoring and process cleanup
         run: |
-          ./tests/testing/8gb/NativeMemoryStudy.Tests.ps1
-          ./tests/testing/8gb/NativeEstimatorComparison.Tests.ps1
+          # Rejection tests intentionally run child processes that return 1.
+          # Isolate each suite so that its expected child exit code cannot
+          # become the GitHub shell step's final status after assertions pass.
+          $testHost = (Get-Process -Id $PID).Path
+          foreach ($suite in @(
+            'NativeMemoryStudy.Tests.ps1'
+            'NativeRepetition.Tests.ps1'
+            'NativeRepetitionComparison.Tests.ps1'
+            'NativeEstimatorComparison.Tests.ps1'
+          )) {
+            & $testHost -NoProfile -File "./tests/testing/8gb/$suite"
+            if ($LASTEXITCODE -ne 0) {
+              throw "$suite failed with exit code $LASTEXITCODE."
+            }
+          }
 
   build-and-test:
     # Keep this name stable. It will later be selected as a required
