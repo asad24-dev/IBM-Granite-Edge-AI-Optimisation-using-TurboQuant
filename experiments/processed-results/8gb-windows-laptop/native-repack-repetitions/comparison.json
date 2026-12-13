@@ -1,0 +1,467 @@
+{
+  "scope": "Three fresh pairs; pilot excluded; descriptive statistics only",
+  "original_hashes_verified": 108,
+  "rows": [
+    {
+      "run_id": "NATIVE-8GB-Q3-4K-REPACK-OFF-REPEAT-022",
+      "pair": 1,
+      "mode": "off",
+      "after_load_private_mib": 301.16796875,
+      "after_long_private_mib": 402.39453125,
+      "sampled_peak_private_mib": 402.39453125,
+      "sampled_peak_working_set_mib": 1786.00390625,
+      "starting_available_mib": 3441.5234375,
+      "minimum_available_mib": 1741.71484375,
+      "long_prefill_seconds": 242.981513,
+      "long_generation_tokens_per_second": 6.049967451175113,
+      "long_wall_seconds": 261.2082612,
+      "long_output_tokens": 110,
+      "health_ready_seconds": 2.30692,
+      "sample_count": 264,
+      "maximum_sample_gap_seconds": 1.3169268,
+      "sampled_peak_runner_working_set_mib": 201.02734375,
+      "sampled_peak_runner_private_mib": 97.35546875
+    },
+    {
+      "run_id": "NATIVE-8GB-Q3-4K-REPACK-ON-REPEAT-023",
+      "pair": 1,
+      "mode": "on",
+      "after_load_private_mib": 654.4453125,
+      "after_long_private_mib": 755.9609375,
+      "sampled_peak_private_mib": 755.9609375,
+      "sampled_peak_working_set_mib": 2145.7890625,
+      "starting_available_mib": 3384.4453125,
+      "minimum_available_mib": 1409.9453125,
+      "long_prefill_seconds": 222.552546,
+      "long_generation_tokens_per_second": 8.102164845317718,
+      "long_wall_seconds": 237.6452272,
+      "long_output_tokens": 122,
+      "health_ready_seconds": 2.5447108999999997,
+      "sample_count": 241,
+      "maximum_sample_gap_seconds": 1.6683221000000001,
+      "sampled_peak_runner_working_set_mib": 202.90625,
+      "sampled_peak_runner_private_mib": 99.23046875
+    },
+    {
+      "run_id": "NATIVE-8GB-Q3-4K-REPACK-ON-REPEAT-024",
+      "pair": 2,
+      "mode": "on",
+      "after_load_private_mib": 654.390625,
+      "after_long_private_mib": 755.8671875,
+      "sampled_peak_private_mib": 755.8671875,
+      "sampled_peak_working_set_mib": 2145.87109375,
+      "starting_available_mib": 3270.6796875,
+      "minimum_available_mib": 1577.1875,
+      "long_prefill_seconds": 232.891414,
+      "long_generation_tokens_per_second": 5.789912548591366,
+      "long_wall_seconds": 253.9963717,
+      "long_output_tokens": 122,
+      "health_ready_seconds": 2.5372242,
+      "sample_count": 259,
+      "maximum_sample_gap_seconds": 1.7667138999999998,
+      "sampled_peak_runner_working_set_mib": 202.015625,
+      "sampled_peak_runner_private_mib": 97.77734375
+    },
+    {
+      "run_id": "NATIVE-8GB-Q3-4K-REPACK-OFF-REPEAT-025",
+      "pair": 2,
+      "mode": "off",
+      "after_load_private_mib": 301.26171875,
+      "after_long_private_mib": 403.1484375,
+      "sampled_peak_private_mib": 403.1484375,
+      "sampled_peak_working_set_mib": 1791.51171875,
+      "starting_available_mib": 3375.609375,
+      "minimum_available_mib": 1676.96484375,
+      "long_prefill_seconds": 248.863667,
+      "long_generation_tokens_per_second": 5.864421609689901,
+      "long_wall_seconds": 267.6857297,
+      "long_output_tokens": 110,
+      "health_ready_seconds": 2.3430014,
+      "sample_count": 271,
+      "maximum_sample_gap_seconds": 1.7125153,
+      "sampled_peak_runner_working_set_mib": 200.88671875,
+      "sampled_peak_runner_private_mib": 96.671875
+    },
+    {
+      "run_id": "NATIVE-8GB-Q3-4K-REPACK-OFF-REPEAT-026",
+      "pair": 3,
+      "mode": "off",
+      "after_load_private_mib": 301.671875,
+      "after_long_private_mib": 403.01171875,
+      "sampled_peak_private_mib": 403.01171875,
+      "sampled_peak_working_set_mib": 1793.56640625,
+      "starting_available_mib": 3307.81640625,
+      "minimum_available_mib": 1637.12890625,
+      "long_prefill_seconds": 269.207607,
+      "long_generation_tokens_per_second": 6.4432366955216285,
+      "long_wall_seconds": 286.3317619,
+      "long_output_tokens": 110,
+      "health_ready_seconds": 2.2696547,
+      "sample_count": 289,
+      "maximum_sample_gap_seconds": 1.5033825000000434,
+      "sampled_peak_runner_working_set_mib": 201.23828125,
+      "sampled_peak_runner_private_mib": 97.640625
+    },
+    {
+      "run_id": "NATIVE-8GB-Q3-4K-REPACK-ON-REPEAT-027",
+      "pair": 3,
+      "mode": "on",
+      "after_load_private_mib": 654.14453125,
+      "after_long_private_mib": 755.50390625,
+      "sampled_peak_private_mib": 755.50390625,
+      "sampled_peak_working_set_mib": 2145.04296875,
+      "starting_available_mib": 3376.234375,
+      "minimum_available_mib": 1271.43359375,
+      "long_prefill_seconds": 243.806214,
+      "long_generation_tokens_per_second": 5.61285136852128,
+      "long_wall_seconds": 265.5733641,
+      "long_output_tokens": 122,
+      "health_ready_seconds": 2.5946828,
+      "sample_count": 271,
+      "maximum_sample_gap_seconds": 1.5663878,
+      "sampled_peak_runner_working_set_mib": 201.5078125,
+      "sampled_peak_runner_private_mib": 97.640625
+    }
+  ],
+  "per_mode": {
+    "on": {
+      "after_load_private_mib": {
+        "n": 3,
+        "mean": 654.3268229166666,
+        "minimum": 654.14453125,
+        "maximum": 654.4453125
+      },
+      "after_long_private_mib": {
+        "n": 3,
+        "mean": 755.77734375,
+        "minimum": 755.50390625,
+        "maximum": 755.9609375
+      },
+      "sampled_peak_private_mib": {
+        "n": 3,
+        "mean": 755.77734375,
+        "minimum": 755.50390625,
+        "maximum": 755.9609375
+      },
+      "sampled_peak_working_set_mib": {
+        "n": 3,
+        "mean": 2145.5677083333335,
+        "minimum": 2145.04296875,
+        "maximum": 2145.87109375
+      },
+      "starting_available_mib": {
+        "n": 3,
+        "mean": 3343.7864583333335,
+        "minimum": 3270.6796875,
+        "maximum": 3384.4453125
+      },
+      "minimum_available_mib": {
+        "n": 3,
+        "mean": 1419.5221354166667,
+        "minimum": 1271.43359375,
+        "maximum": 1577.1875
+      },
+      "long_prefill_seconds": {
+        "n": 3,
+        "mean": 233.08339133333334,
+        "minimum": 222.552546,
+        "maximum": 243.806214
+      },
+      "long_generation_tokens_per_second": {
+        "n": 3,
+        "mean": 6.501642920810122,
+        "minimum": 5.61285136852128,
+        "maximum": 8.102164845317718
+      },
+      "long_wall_seconds": {
+        "n": 3,
+        "mean": 252.40498766666667,
+        "minimum": 237.6452272,
+        "maximum": 265.5733641
+      },
+      "long_output_tokens": {
+        "n": 3,
+        "mean": 122,
+        "minimum": 122,
+        "maximum": 122
+      },
+      "health_ready_seconds": {
+        "n": 3,
+        "mean": 2.5588726333333334,
+        "minimum": 2.5372242,
+        "maximum": 2.5946828
+      },
+      "sample_count": {
+        "n": 3,
+        "mean": 257,
+        "minimum": 241,
+        "maximum": 271
+      },
+      "maximum_sample_gap_seconds": {
+        "n": 3,
+        "mean": 1.6671412666666667,
+        "minimum": 1.5663878,
+        "maximum": 1.7667138999999998
+      },
+      "sampled_peak_runner_working_set_mib": {
+        "n": 3,
+        "mean": 202.14322916666666,
+        "minimum": 201.5078125,
+        "maximum": 202.90625
+      },
+      "sampled_peak_runner_private_mib": {
+        "n": 3,
+        "mean": 98.21614583333333,
+        "minimum": 97.640625,
+        "maximum": 99.23046875
+      }
+    },
+    "off": {
+      "after_load_private_mib": {
+        "n": 3,
+        "mean": 301.3671875,
+        "minimum": 301.16796875,
+        "maximum": 301.671875
+      },
+      "after_long_private_mib": {
+        "n": 3,
+        "mean": 402.8515625,
+        "minimum": 402.39453125,
+        "maximum": 403.1484375
+      },
+      "sampled_peak_private_mib": {
+        "n": 3,
+        "mean": 402.8515625,
+        "minimum": 402.39453125,
+        "maximum": 403.1484375
+      },
+      "sampled_peak_working_set_mib": {
+        "n": 3,
+        "mean": 1790.3606770833333,
+        "minimum": 1786.00390625,
+        "maximum": 1793.56640625
+      },
+      "starting_available_mib": {
+        "n": 3,
+        "mean": 3374.9830729166665,
+        "minimum": 3307.81640625,
+        "maximum": 3441.5234375
+      },
+      "minimum_available_mib": {
+        "n": 3,
+        "mean": 1685.26953125,
+        "minimum": 1637.12890625,
+        "maximum": 1741.71484375
+      },
+      "long_prefill_seconds": {
+        "n": 3,
+        "mean": 253.68426233333332,
+        "minimum": 242.981513,
+        "maximum": 269.207607
+      },
+      "long_generation_tokens_per_second": {
+        "n": 3,
+        "mean": 6.119208585462214,
+        "minimum": 5.864421609689901,
+        "maximum": 6.4432366955216285
+      },
+      "long_wall_seconds": {
+        "n": 3,
+        "mean": 271.7419176,
+        "minimum": 261.2082612,
+        "maximum": 286.3317619
+      },
+      "long_output_tokens": {
+        "n": 3,
+        "mean": 110,
+        "minimum": 110,
+        "maximum": 110
+      },
+      "health_ready_seconds": {
+        "n": 3,
+        "mean": 2.3065253666666665,
+        "minimum": 2.2696547,
+        "maximum": 2.3430014
+      },
+      "sample_count": {
+        "n": 3,
+        "mean": 274.6666666666667,
+        "minimum": 264,
+        "maximum": 289
+      },
+      "maximum_sample_gap_seconds": {
+        "n": 3,
+        "mean": 1.5109415333333478,
+        "minimum": 1.3169268,
+        "maximum": 1.7125153
+      },
+      "sampled_peak_runner_working_set_mib": {
+        "n": 3,
+        "mean": 201.05078125,
+        "minimum": 200.88671875,
+        "maximum": 201.23828125
+      },
+      "sampled_peak_runner_private_mib": {
+        "n": 3,
+        "mean": 97.22265625,
+        "minimum": 96.671875,
+        "maximum": 97.640625
+      }
+    }
+  },
+  "pairs": [
+    {
+      "pair": 1,
+      "off_minus_on": {
+        "after_load_private_mib": -353.27734375,
+        "after_long_private_mib": -353.56640625,
+        "sampled_peak_private_mib": -353.56640625,
+        "sampled_peak_working_set_mib": -359.78515625,
+        "starting_available_mib": 57.078125,
+        "minimum_available_mib": 331.76953125,
+        "long_prefill_seconds": 20.428967,
+        "long_generation_tokens_per_second": -2.0521973941426053,
+        "long_wall_seconds": 23.563033999999988,
+        "long_output_tokens": -12,
+        "health_ready_seconds": -0.2377908999999998,
+        "sample_count": 23,
+        "maximum_sample_gap_seconds": -0.3513953000000001,
+        "sampled_peak_runner_working_set_mib": -1.87890625,
+        "sampled_peak_runner_private_mib": -1.875
+      }
+    },
+    {
+      "pair": 2,
+      "off_minus_on": {
+        "after_load_private_mib": -353.12890625,
+        "after_long_private_mib": -352.71875,
+        "sampled_peak_private_mib": -352.71875,
+        "sampled_peak_working_set_mib": -354.359375,
+        "starting_available_mib": 104.9296875,
+        "minimum_available_mib": 99.77734375,
+        "long_prefill_seconds": 15.972252999999995,
+        "long_generation_tokens_per_second": 0.07450906109853506,
+        "long_wall_seconds": 13.689358000000027,
+        "long_output_tokens": -12,
+        "health_ready_seconds": -0.19422279999999992,
+        "sample_count": 12,
+        "maximum_sample_gap_seconds": -0.054198599999999875,
+        "sampled_peak_runner_working_set_mib": -1.12890625,
+        "sampled_peak_runner_private_mib": -1.10546875
+      }
+    },
+    {
+      "pair": 3,
+      "off_minus_on": {
+        "after_load_private_mib": -352.47265625,
+        "after_long_private_mib": -352.4921875,
+        "sampled_peak_private_mib": -352.4921875,
+        "sampled_peak_working_set_mib": -351.4765625,
+        "starting_available_mib": -68.41796875,
+        "minimum_available_mib": 365.6953125,
+        "long_prefill_seconds": 25.401392999999985,
+        "long_generation_tokens_per_second": 0.8303853270003483,
+        "long_wall_seconds": 20.75839780000001,
+        "long_output_tokens": -12,
+        "health_ready_seconds": -0.3250281000000004,
+        "sample_count": 18,
+        "maximum_sample_gap_seconds": -0.06300529999995663,
+        "sampled_peak_runner_working_set_mib": -0.26953125,
+        "sampled_peak_runner_private_mib": 0.0
+      }
+    }
+  ],
+  "paired_off_minus_on": {
+    "after_load_private_mib": {
+      "n": 3,
+      "mean": -352.9596354166667,
+      "minimum": -353.27734375,
+      "maximum": -352.47265625
+    },
+    "after_long_private_mib": {
+      "n": 3,
+      "mean": -352.92578125,
+      "minimum": -353.56640625,
+      "maximum": -352.4921875
+    },
+    "sampled_peak_private_mib": {
+      "n": 3,
+      "mean": -352.92578125,
+      "minimum": -353.56640625,
+      "maximum": -352.4921875
+    },
+    "sampled_peak_working_set_mib": {
+      "n": 3,
+      "mean": -355.20703125,
+      "minimum": -359.78515625,
+      "maximum": -351.4765625
+    },
+    "starting_available_mib": {
+      "n": 3,
+      "mean": 31.196614583333332,
+      "minimum": -68.41796875,
+      "maximum": 104.9296875
+    },
+    "minimum_available_mib": {
+      "n": 3,
+      "mean": 265.7473958333333,
+      "minimum": 99.77734375,
+      "maximum": 365.6953125
+    },
+    "long_prefill_seconds": {
+      "n": 3,
+      "mean": 20.600870999999994,
+      "minimum": 15.972252999999995,
+      "maximum": 25.401392999999985
+    },
+    "long_generation_tokens_per_second": {
+      "n": 3,
+      "mean": -0.38243433534790733,
+      "minimum": -2.0521973941426053,
+      "maximum": 0.8303853270003483
+    },
+    "long_wall_seconds": {
+      "n": 3,
+      "mean": 19.33692993333334,
+      "minimum": 13.689358000000027,
+      "maximum": 23.563033999999988
+    },
+    "long_output_tokens": {
+      "n": 3,
+      "mean": -12,
+      "minimum": -12,
+      "maximum": -12
+    },
+    "health_ready_seconds": {
+      "n": 3,
+      "mean": -0.2523472666666667,
+      "minimum": -0.3250281000000004,
+      "maximum": -0.19422279999999992
+    },
+    "sample_count": {
+      "n": 3,
+      "mean": 17.666666666666668,
+      "minimum": 12,
+      "maximum": 23
+    },
+    "maximum_sample_gap_seconds": {
+      "n": 3,
+      "mean": -0.15619973333331885,
+      "minimum": -0.3513953000000001,
+      "maximum": -0.054198599999999875
+    },
+    "sampled_peak_runner_working_set_mib": {
+      "n": 3,
+      "mean": -1.0924479166666667,
+      "minimum": -1.87890625,
+      "maximum": -0.26953125
+    },
+    "sampled_peak_runner_private_mib": {
+      "n": 3,
+      "mean": -0.9934895833333334,
+      "minimum": -1.875,
+      "maximum": 0.0
+    }
+  },
+  "limitations": "Order alternates but is not perfectly balanced. Cache/thermal/background conditions vary. Output lengths differ; wall time is not identical generated work. No full-app, quality or universal reliability claim."
+}

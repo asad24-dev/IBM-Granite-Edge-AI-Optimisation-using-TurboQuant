@@ -49,3 +49,14 @@ must never overwrite the raw capture.
 Each retains 18 checksummed originals and prospective source/configuration
 provenance. Both completed startup and one chat-formatted short request; these
 are separate from the earlier plain-completion Q2/Q3 repetition cohort.
+
+## Native Q3/4K REPACK evidence
+
+The matching run folders for 020/021 retain the pilot on/off observations;
+022–027 retain three new pairs in predefined off/on, on/off, off/on order.
+Each folder has a README, completed source records and 18 original files
+covered by `SHA256SUMS.txt`, including native logs, samples, requests,
+timings, power/cleanup evidence and pre-run provenance snapshots.
+
+See the [completed schedule](../../protocols/8gb-windows-laptop/native-repack-repetitions.md)
+and [derived comparison](../../processed-results/8gb-windows-laptop/native-repack-repetitions/README.md).

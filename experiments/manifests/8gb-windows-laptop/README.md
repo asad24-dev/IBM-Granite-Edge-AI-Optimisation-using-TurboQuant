@@ -145,3 +145,14 @@ failures. They show that model inspection and hardware assessment now complete
 in the packaged app. `APP-8GB-HM-Q2-006` additionally records one observed
 two-turn chat session using the experimental 2K profile. It is not evidence of
 repeated stability, measured performance, or general 8 GB support.
+
+## Native Q3/4K REPACK comparison
+
+Runs 020/021 are the on/off pilot. Runs 022–027 form three predefined fresh
+pairs; every run has a completed manifest in `runs/` and checksummed originals
+under the matching raw-results run ID. The pilot is excluded from cohort means.
+
+- [Protocol and completed schedule](../../protocols/8gb-windows-laptop/native-repack-repetitions.md).
+- [Source/tensor audit](../../processed-results/8gb-windows-laptop/native-repack-tensor-audit/README.md).
+- [Pilot comparison](../../processed-results/8gb-windows-laptop/native-repack-pilot/README.md).
+- [Three-pair comparison](../../processed-results/8gb-windows-laptop/native-repack-repetitions/README.md).

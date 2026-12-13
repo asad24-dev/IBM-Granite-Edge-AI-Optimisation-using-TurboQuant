@@ -1,6 +1,6 @@
 # Q3/4K REPACK paired repetitions
 
-Prepared 13 December 2026, before execution. Six sessions remain planned.
+Prepared 13 December 2026, before execution. All six sessions have since completed; their original pre-run definitions remain in each raw provenance folder.
 The [pilot](native-repack-comparison.md) verified the manipulation and capture;
 020/021 remain separate exploratory observations, excluded from primary pooling.
 
@@ -58,3 +58,7 @@ for all 8 GB laptops or under browser pressure. Inspect output-length, starting
 memory, order, cache and thermal/power variation before attributing differences
 to the flag. Do not change the app's estimator, reserve or default REPACK policy
 from these repetitions without the remaining full-app/quality validation.
+
+## Completed cohort
+
+All three pairs completed. The [derived comparison](../../processed-results/8gb-windows-laptop/native-repack-repetitions/README.md) verifies 108 original-file hashes, matching inputs/settings and six distinct boots. Pilot 020/021 is excluded. The paired mean reduction in after-load private bytes with REPACK off was 352.960 MiB; long prefill was 20.601 seconds longer. These descriptive results are limited to this device and workload.

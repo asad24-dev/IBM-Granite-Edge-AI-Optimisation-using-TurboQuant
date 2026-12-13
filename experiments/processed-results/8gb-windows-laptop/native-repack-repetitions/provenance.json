@@ -1,0 +1,154 @@
+{
+  "generator_sha256": "024DBD8D32BCCE0CA241717600794715145B40EB37976C583FE5BF6F319FC424",
+  "inputs": [
+    {
+      "path": "experiments/protocols/8gb-windows-laptop/native-repack-repetition-schedule.json",
+      "sha256": "26F113BF4B069320420B240CB6173ACDA73923A9595963D24989EE6CE1C4C7C4"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-REPACK-OFF-REPEAT-022/Q3-4096/summary.json",
+      "sha256": "542BAD60422F6044E16E6F652F4CF8FA8F5B7B2643ADBB881F10BA8B08EFC927"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-REPACK-OFF-REPEAT-022/power-guard.json",
+      "sha256": "A55CB94CD1429D816EFF9871DB7F56EFA76C6FD7D652AB2A581E8B1C29627861"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-REPACK-OFF-REPEAT-022/Q3-4096/command.json",
+      "sha256": "12C2C5D087BE12691D3992B60082612277D949076461242F219A543B76D0EB48"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-REPACK-OFF-REPEAT-022/Q3-4096/short-prompt-definition.json",
+      "sha256": "EDFB257C4AE17DD8DF30455114EDBFEE71B550E9DC02D8A60CD9AB057445270B"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-REPACK-OFF-REPEAT-022/Q3-4096/long-prompt-definition.json",
+      "sha256": "C257C4BDEC646F0F54FF89967253565C5DB9FB991A2EF6C92E7DD7EA01FB5C50"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-REPACK-OFF-REPEAT-022/Q3-4096/samples.jsonl",
+      "sha256": "57E03FBD498F366A6CAB3D652F5D6B57393DEA8A0A265B9AEEFFC405479CBF5F"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-REPACK-ON-REPEAT-023/Q3-4096/summary.json",
+      "sha256": "E3EDC73FEBF7B55E90406DA6C6A152D5286EB36235FA9C45C41AB1C67F2315B3"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-REPACK-ON-REPEAT-023/power-guard.json",
+      "sha256": "9154730AB5820AC1165528A6C0CEC9B185029A48EFFF1CBF374CA00F804D72FD"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-REPACK-ON-REPEAT-023/Q3-4096/command.json",
+      "sha256": "7AA3E8D3FA7720021E7D68139D4D98EBE1182EBCCA0B5598A62686754FAA2F5E"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-REPACK-ON-REPEAT-023/Q3-4096/short-prompt-definition.json",
+      "sha256": "BF577A02BD1476272E7BD2EC70F1F1F33F1A51C4010D41AD251947316E0F671C"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-REPACK-ON-REPEAT-023/Q3-4096/long-prompt-definition.json",
+      "sha256": "3F90308E13FCCE7E7F0B11A946821A55C71323DC6CE96EAEB9236B6B20A57DDB"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-REPACK-ON-REPEAT-023/Q3-4096/samples.jsonl",
+      "sha256": "3594803AEC7AAD8FF2D50F5447EDF684E377925D1479904301B08D74E070605A"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-REPACK-ON-REPEAT-024/Q3-4096/summary.json",
+      "sha256": "197657B3450B41B6F9CB4E68E76F883268A0E1DC233E6E29B2BCA93EC77A096A"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-REPACK-ON-REPEAT-024/power-guard.json",
+      "sha256": "EF2FAFE1DBBDB6B8A0E9FCFA9F9050664336D757F4324ECA00E2E9E31990F5AA"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-REPACK-ON-REPEAT-024/Q3-4096/command.json",
+      "sha256": "18423AE8C6DD6B0D0DA4755CDD6D01190E5573A986D56657A0A0CC6561FC1C29"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-REPACK-ON-REPEAT-024/Q3-4096/short-prompt-definition.json",
+      "sha256": "69BB3C03CD7F3870A375069B3E6B4ED86264499D61F225838691C2B3582AC5A8"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-REPACK-ON-REPEAT-024/Q3-4096/long-prompt-definition.json",
+      "sha256": "90429A03F89452E82ED681599D24C2FA81754678DBA9BB75B9F1E68D573D2D27"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-REPACK-ON-REPEAT-024/Q3-4096/samples.jsonl",
+      "sha256": "6FFD956E6B5778198C47F8E81C6C47B5928589C917C51023522338362B883894"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-REPACK-OFF-REPEAT-025/Q3-4096/summary.json",
+      "sha256": "6E760494F37BB2A0767F794E6A645E684FF44DF64A1E6B9E1B953D96CDA9C6B7"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-REPACK-OFF-REPEAT-025/power-guard.json",
+      "sha256": "45C3FD3E9A5DAC3D04358FAD8DABA1CE3BABAE4711A8E5810C61D4E5D9DC171E"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-REPACK-OFF-REPEAT-025/Q3-4096/command.json",
+      "sha256": "BE545CCBF0CB76C4A34179CE92D9FFA2B77FB46F545139446B9DD0A14C870282"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-REPACK-OFF-REPEAT-025/Q3-4096/short-prompt-definition.json",
+      "sha256": "EFBFA05AA8E70F5D731EFBFE6D64B0D9FBE992DED2EE2C831D8B3948230FEC48"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-REPACK-OFF-REPEAT-025/Q3-4096/long-prompt-definition.json",
+      "sha256": "27C4D213273EFA91ABC011B1F9B4476B29A70815ADC3B605D39AA9B48A3C72AB"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-REPACK-OFF-REPEAT-025/Q3-4096/samples.jsonl",
+      "sha256": "5AD673D25A0ABD755F3B6479040E23C41A07E7466991B1436C9FDB597E62F98F"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-REPACK-OFF-REPEAT-026/Q3-4096/summary.json",
+      "sha256": "64268336E8341AE1CFCC4379C5D91E3BC68A933DDADD52E3503B4C7E56580A3A"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-REPACK-OFF-REPEAT-026/power-guard.json",
+      "sha256": "C47C1B7F320E1E64D437A275D19B3CF7CC9CDCA61939641903F884DBB15745A0"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-REPACK-OFF-REPEAT-026/Q3-4096/command.json",
+      "sha256": "547C4BB2DB0BE767BF5393E9B51AABEBD715EFFE8DB46CB10C5BA5D43867B736"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-REPACK-OFF-REPEAT-026/Q3-4096/short-prompt-definition.json",
+      "sha256": "FABF447FCAC1944C12387690218F210A7303A2043B28BF3AEBB6E401A8CF900C"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-REPACK-OFF-REPEAT-026/Q3-4096/long-prompt-definition.json",
+      "sha256": "0E5CB6E8B318CCC17A7EBF348FAD27D00684F7D71C634ABD210A7CD5BA4A252C"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-REPACK-OFF-REPEAT-026/Q3-4096/samples.jsonl",
+      "sha256": "EC3AC824C0F28CCEB93332A583945D086BC7966C35B071E88EDD847A23B53086"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-REPACK-ON-REPEAT-027/Q3-4096/summary.json",
+      "sha256": "274CDF1CE059BD3BE7343526BA63D1B17D7FBE0C0C60CC6B6A44747A8F7CD437"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-REPACK-ON-REPEAT-027/power-guard.json",
+      "sha256": "D4983752B2F390016C8241646BA8161F988715B1C0DC3A746D3CC252ECBE9228"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-REPACK-ON-REPEAT-027/Q3-4096/command.json",
+      "sha256": "A17CAA34CC15A7CDC019289E59EA1E79A06882DC97189C6E1AA77B46EAD61724"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-REPACK-ON-REPEAT-027/Q3-4096/short-prompt-definition.json",
+      "sha256": "41506998A1DE97A7DAEBD198ED31C71004D4F7332B2B583D96575304BBC4404D"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-REPACK-ON-REPEAT-027/Q3-4096/long-prompt-definition.json",
+      "sha256": "60E8FE07C5970D0B93B1522AA511DFA0E52B1D92D8EE728C2420BE2AA6A7F838"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-REPACK-ON-REPEAT-027/Q3-4096/samples.jsonl",
+      "sha256": "DB9484C1EA50FF6D0B7A4AA10BAAE350899F550D9496B723671A79943A6A7416"
+    }
+  ],
+  "hash_basis": "original-bytes"
+}

@@ -1,6 +1,8 @@
 # Q3/4K REPACK on/off pilot
 
-Prepared 13 December 2026. Planned, not run. This is Step 4 experiment E9.
+Prepared 13 December 2026. Runs 020 and 021 completed and were reviewed.
+This is Step 4 experiment E9. The original pre-run protocol is preserved in
+020's checksummed provenance.
 Use the existing pinned CPU engine, verified H Micro Q3_K_M weights, eight
 threads, batch/effective microbatch 128, F16 K/V, one slot, flash attention off,
 fit off, cache RAM 0, offline operation, normal warmup and 4,096-token context.

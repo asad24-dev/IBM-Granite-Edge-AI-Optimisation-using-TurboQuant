@@ -238,3 +238,32 @@ formal checks 018/019.
 identity, invalid layouts, size/hash rejection and independent cleanup after
 injected disposal errors. Real startup/request behaviour remains subject to
 the planned target-device checks.
+
+## REPACK on/off pilot
+
+`Invoke-NativeRepackComparison.ps1` reuses the pinned native sampler, request
+and workload functions plus the independent resource-cleanup helper. It leaves
+both earlier collectors unchanged. `Validate` checks local inputs without
+inference; `Prepare` verifies Q3 before Restart and saves a source-specific
+record; `Run -RepackMode on|off` requires its planned manifest and a fresh boot.
+
+The [REPACK protocol](../../protocols/8gb-windows-laptop/native-repack-comparison.md)
+defines runs 020/021, plain-completion workloads and the matched 600-second
+long-request bounds. `NativeRepackComparison.Tests.ps1` checks one-flag-only
+arguments, quoted paths, manifest identity/mode/deadline and missing-versus-zero
+buffer reports without models. No application rebuild or download is required.
+
+`compare_repack_repetitions.py` is an offline Python 3 standard-library analysis
+of the six predefined sessions. It verifies all 108 original hashes and matching
+inputs, excludes the pilot and exports per-run values, paired differences,
+mean/min/max, CSV and input provenance. Use `--output <new-directory>` to
+regenerate without replacing existing results. The focused model-free arithmetic
+checks are `tests/testing/8gb/test_repack_statistics.py`.
+
+### Read-only GGUF REPACK audit
+
+`inspect_gguf_repack.py --model "Q3=PATH_TO_VERIFIED_GGUF" --output NEW_JSON`
+reads GGUF v3 metadata and tensor descriptors without loading weights into an
+inference engine. Repeat `--model LABEL=PATH` for each verified input. Its bounded
+AVX2 candidate filter and operator checks are documented in the
+[source/tensor audit](../../processed-results/8gb-windows-laptop/native-repack-tensor-audit/README.md).

@@ -1,5 +1,5 @@
 {
-  "status": "planned-not-run",
+  "status": "completed",
   "analysis_group": "three-fresh-pairs",
   "pilot_ids": [
     "NATIVE-8GB-Q3-4K-REPACK-ON-020",
@@ -49,5 +49,7 @@
       "position_in_pair": 2,
       "manifest_path": "experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-Q3-4K-REPACK-ON-REPEAT-027.run-manifest.json"
     }
-  ]
+  ],
+  "completed_sessions": 6,
+  "completed_pairs": 3
 }
