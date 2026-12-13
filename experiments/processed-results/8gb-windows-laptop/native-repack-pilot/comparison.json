@@ -1,0 +1,111 @@
+{
+  "scope": "One on/off pilot pair; no repeated effect estimate",
+  "gates": {
+    "only_repack_flag_and_port_differ": true,
+    "identical_prompt_definitions": true,
+    "raw_original_hashes_verified": 36
+  },
+  "rows": [
+    {
+      "run_id": "NATIVE-8GB-Q3-4K-REPACK-ON-020",
+      "mode": "on",
+      "starting_available_mib": 3368.3046875,
+      "minimum_available_mib": 1437.09375,
+      "sampled_peak_working_set_mib": 2145.73828125,
+      "sampled_peak_private_mib": 755.796875,
+      "repack_reported_mib": 352.12,
+      "health_ready_seconds": 2.607147,
+      "short_wall_seconds": 7.3805885,
+      "short_output_tokens": 82,
+      "long_input_tokens": 3274,
+      "long_output_tokens": 122,
+      "long_wall_seconds": 251.515623,
+      "long_prefill_seconds": 230.64201,
+      "long_generation_tokens_per_second": 5.855605191675556
+    },
+    {
+      "run_id": "NATIVE-8GB-Q3-4K-REPACK-OFF-021",
+      "mode": "off",
+      "starting_available_mib": 3391.20703125,
+      "minimum_available_mib": 1704.57421875,
+      "sampled_peak_working_set_mib": 1793.8359375,
+      "sampled_peak_private_mib": 403.13671875,
+      "repack_reported_mib": null,
+      "health_ready_seconds": 2.2485136999999997,
+      "short_wall_seconds": 9.6870115,
+      "short_output_tokens": 76,
+      "long_input_tokens": 3274,
+      "long_output_tokens": 110,
+      "long_wall_seconds": 264.21700050000004,
+      "long_prefill_seconds": 245.89398699999998,
+      "long_generation_tokens_per_second": 6.009565808324024
+    }
+  ],
+  "off_minus_on": {
+    "starting_available_mib": 22.90234375,
+    "minimum_available_mib": 267.48046875,
+    "sampled_peak_working_set_mib": -351.90234375,
+    "sampled_peak_private_mib": -352.66015625,
+    "health_ready_seconds": -0.35863330000000015,
+    "short_wall_seconds": 2.3064230000000006,
+    "short_output_tokens": -6,
+    "long_input_tokens": 0,
+    "long_output_tokens": -12,
+    "long_wall_seconds": 12.701377500000035,
+    "long_prefill_seconds": 15.251976999999982,
+    "long_generation_tokens_per_second": 0.15396061664846794
+  },
+  "method": "Peaks are maximum sampled server values, not OS lifetime peaks. Timing deltas are single observations. Output counts differ; do not equate wall-time differences with fixed-work speedup. Missing REPACK remains null.",
+  "inputs": [
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-REPACK-ON-020/Q3-4096/summary.json",
+      "sha256": "6A7723DD453DA3D76943B312DF14DC7E41DFD57A94CD13005BD659B5AED4DBD4",
+      "hash_basis": "original-bytes"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-REPACK-ON-020/Q3-4096/samples.jsonl",
+      "sha256": "96C11754D123753B5F4BE02DCFFCFA2364AB5D2E138347E9BD9495A8DB1B3210",
+      "hash_basis": "original-bytes"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-REPACK-ON-020/Q3-4096/command.json",
+      "sha256": "D4148BE2F015F3EC650406B8192F4FD38FFAA92DFD9737EFE029275E0BDA2D88",
+      "hash_basis": "original-bytes"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-REPACK-ON-020/Q3-4096/short-prompt-definition.json",
+      "sha256": "E890669DE693FFEA82A9E558DCAFC87AC3737E2B4AE4AE1F58ED30C1C986BA28",
+      "hash_basis": "original-bytes"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-REPACK-ON-020/Q3-4096/long-prompt-definition.json",
+      "sha256": "D486BE406ED78E75897F30659452AB3291C270A57E4B4103D5B1D7B71E98FEA9",
+      "hash_basis": "original-bytes"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-REPACK-OFF-021/Q3-4096/summary.json",
+      "sha256": "FBC62BA4CABA5966D3764A9C8EC2FCE81D5982F98B8C839689FB9D079FBB8A86",
+      "hash_basis": "original-bytes"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-REPACK-OFF-021/Q3-4096/samples.jsonl",
+      "sha256": "37EE2EAFC44E9FD2E0F90D48669CA6B8C69E1430336985AA36E6792985FFE7E0",
+      "hash_basis": "original-bytes"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-REPACK-OFF-021/Q3-4096/command.json",
+      "sha256": "F1EEFC615653971B863205BE79F0BB3861FB6F8868DEE9FC58B900167506BECF",
+      "hash_basis": "original-bytes"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-REPACK-OFF-021/Q3-4096/short-prompt-definition.json",
+      "sha256": "CBAFD94FF4B6941AEB9E28755145B59093A165CE85C1680F838D62ADDDF457C1",
+      "hash_basis": "original-bytes"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-REPACK-OFF-021/Q3-4096/long-prompt-definition.json",
+      "sha256": "25E7D58915546B664D91A88DE6C1D82C754A08BAEC0D8AF3EC4D742C7A448648",
+      "hash_basis": "original-bytes"
+    }
+  ]
+}

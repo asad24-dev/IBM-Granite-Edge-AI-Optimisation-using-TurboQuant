@@ -1,0 +1,73 @@
+{
+  "profile": "Q3-4096",
+  "repackMode": "off",
+  "requestFormat": "raw-completion",
+  "outcome": "completed",
+  "reason": null,
+  "context": 4096,
+  "prediction": {
+    "base_recurrent_mib": 73.79,
+    "kv_mib": 32,
+    "repack_bytes": 369229824,
+    "repack_mib": 352.125
+  },
+  "healthReadySeconds": 2.2485136999999997,
+  "inputTokens": 11,
+  "predictedTokens": 76,
+  "responseNonempty": true,
+  "requestWallSeconds": 9.6870115,
+  "minimumSampledAvailableBytes": 1787375616.0,
+  "availableBeforeBytes": 3555938304,
+  "afterLoadWorkingSetBytes": 1722003456,
+  "afterLoadPrivateBytes": 316157952,
+  "afterShortWorkingSetBytes": 1802518528,
+  "afterShortPrivateBytes": 395038720,
+  "longRequest": {
+    "tokensEvaluated": 3274,
+    "responseNonempty": true,
+    "tokensPredicted": 110,
+    "stopType": "eos",
+    "countedInputTokens": 3274,
+    "requestWallSeconds": 264.21700050000004,
+    "truncated": false,
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 3274,
+      "prompt_ms": 245893.987,
+      "prompt_per_token_ms": 75.10506627978009,
+      "prompt_per_second": 13.314681013326284,
+      "predicted_n": 110,
+      "predicted_ms": 18304.151,
+      "predicted_per_token_ms": 166.40137272727273,
+      "predicted_per_second": 6.009565808324024
+    }
+  },
+  "afterLongWorkingSetBytes": 1873223680,
+  "afterLongPrivateBytes": 422719488,
+  "cleanupFailures": [],
+  "allocations": {
+    "allocationCaptureStatus": "reported-components-extracted",
+    "componentStatus": {
+      "weightsMiB": "reported",
+      "kvMiB": "reported",
+      "recurrentMiB": "reported",
+      "computeMiB": "reported",
+      "outputMiB": "reported",
+      "repackMiB": "not-reported"
+    },
+    "values": {
+      "weightsMiB": 1480.0,
+      "kvMiB": 32.0,
+      "recurrentMiB": 73.79,
+      "computeMiB": 70.5,
+      "outputMiB": 0.38,
+      "repackMiB": null
+    },
+    "issues": []
+  },
+  "predictionMatches": {
+    "baseRecurrent": true,
+    "kv": true
+  },
+  "repackCheck": "no-buffer-reported"
+}
