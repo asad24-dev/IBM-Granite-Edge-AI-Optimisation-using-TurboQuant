@@ -1,0 +1,195 @@
+{
+  "run_id": "NATIVE-8GB-REQUEST-Q3-4K-FIRST-011",
+  "reviewed_utc": "2026-12-13T11:49:27.3182576+00:00",
+  "source_manifest": "experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-REQUEST-Q3-4K-FIRST-011.run-manifest.json",
+  "source_samples": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-REQUEST-Q3-4K-FIRST-011/Q3-4096/samples.jsonl",
+  "analysis_group": "restart-first-use-reference",
+  "included_in_three_run_statistics": false,
+  "status": "completed-reviewed",
+  "effective_context_verified": true,
+  "effective_batch_ubatch_verified": true,
+  "input_counts_match": true,
+  "decode_coverage": "met",
+  "native_file_count": 13,
+  "power_guard_file_count": 1,
+  "provenance_file_count": 4,
+  "checksum_file_count": 18,
+  "originals_unchanged": true,
+  "source_hashes": {
+    "summary": "80FEA384ACFE0BACB55B01129C814DB8EC84BF3D18FD905B19DB6284CDC55461",
+    "samples": "EE09406BEDEDFFD6C476E04D96F280E56D2CBD7EE58E9B27B19DF227876D3BE7",
+    "planned_manifest": "2AA6EA873102D968B690578091F03D2C989F2B33244EB208F7013A20B0CE4B9F",
+    "long_timings": "03D81BFD71E605A67A5234C9F721FCF9CBA4434175519146FC79A7AB3185B8FF",
+    "short_timings": "96E578824D473A3CD15ABBED623D3C44842C46491D89D8B353626DE793B9EA01"
+  },
+  "environment": {
+    "boot_to_wrapper_seconds": 224.7021057,
+    "ended_utc": "2026-12-13T11:44:03.3967524+00:00",
+    "ac_line_status": 1,
+    "started_utc": "2026-12-13T11:39:41.8879223+00:00",
+    "free_storage_bytes": 4147736576,
+    "available_before_bytes": 3643981824,
+    "cache_state": "Restart-first-use; file cache not verified cold. Normal engine warmup enabled.",
+    "last_boot_utc": "2026-12-13T11:35:55.5+00:00",
+    "active_power_scheme": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)"
+  },
+  "timings": {
+    "long": {
+      "tokensEvaluated": 3274,
+      "tokensPredicted": 122,
+      "stop_type": "eos",
+      "requestWallSeconds": 244.9485609,
+      "countedInputTokens": 3274,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 3274,
+        "prompt_ms": 224039.518,
+        "prompt_per_token_ms": 68.42990775809407,
+        "prompt_per_second": 14.613493321298789,
+        "predicted_n": 122,
+        "predicted_ms": 20871.139,
+        "predicted_per_token_ms": 171.07490983606556,
+        "predicted_per_second": 5.845392529847078
+      },
+      "truncated": false
+    },
+    "health_ready_seconds": 2.6562705,
+    "short": {
+      "tokensEvaluated": 11,
+      "tokensPredicted": 82,
+      "stop_type": "eos",
+      "requestWallSeconds": 7.0646711,
+      "countedInputTokens": 11,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 11,
+        "prompt_ms": 576.615,
+        "prompt_per_token_ms": 52.41954545454546,
+        "prompt_per_second": 19.07685370654596,
+        "predicted_n": 82,
+        "predicted_ms": 6483.729,
+        "predicted_per_token_ms": 79.06986585365854,
+        "predicted_per_second": 12.64704308276919
+      },
+      "truncated": false
+    }
+  },
+  "native_buffers_mib": {
+    "mapped": 1480.0,
+    "repack": 352.12,
+    "kv": 32.0,
+    "compute": 70.5,
+    "base_recurrent": 73.79,
+    "output": 0.38
+  },
+  "process_memory_bytes": {
+    "maximum_sampled_private": 792805376.0,
+    "after_long_private": 792805376,
+    "maximum_sampled_working_set": 2242260992.0,
+    "minimum_sampled_available": 1665400832.0,
+    "after_short_private": 765296640,
+    "sampler_peak_working_set": 208347136.0,
+    "after_load_private": 686411776,
+    "after_short_working_set": 2171916288,
+    "sampler_peak_private": 103186432.0,
+    "after_long_working_set": 2242260992,
+    "after_load_working_set": 2091151360
+  },
+  "sampling": {
+    "basis": "Monotonic elapsedSeconds, including forced snapshots; approximately one-second sampling",
+    "gaps_above_two_seconds": 0,
+    "mean_interval_seconds": 1.0359295145748988,
+    "minimum_interval_seconds": 0.04561590000000004,
+    "sample_count": 248,
+    "maximum_interval_seconds": 1.6637099000000002
+  },
+  "phase_statistics": [
+    {
+      "phase": "after_long",
+      "last_utc": "2026-12-13T11:43:59.6648207+00:00",
+      "maximum_working_set_bytes": 2242260992.0,
+      "minimum_available_bytes": 1692712960.0,
+      "first_utc": "2026-12-13T11:43:59.6648207+00:00",
+      "maximum_private_bytes": 792805376.0,
+      "sample_count": 1
+    },
+    {
+      "phase": "after_short",
+      "last_utc": "2026-12-13T11:39:53.7366148+00:00",
+      "maximum_working_set_bytes": 2171916288.0,
+      "minimum_available_bytes": 1878786048.0,
+      "first_utc": "2026-12-13T11:39:53.7366148+00:00",
+      "maximum_private_bytes": 765296640.0,
+      "sample_count": 1
+    },
+    {
+      "phase": "before_start",
+      "last_utc": "2026-12-13T11:39:43.7884787+00:00",
+      "maximum_working_set_bytes": null,
+      "minimum_available_bytes": 3643981824.0,
+      "first_utc": "2026-12-13T11:39:43.7884787+00:00",
+      "maximum_private_bytes": null,
+      "sample_count": 1
+    },
+    {
+      "phase": "load",
+      "last_utc": "2026-12-13T11:39:46.5905880+00:00",
+      "maximum_working_set_bytes": 2091151360.0,
+      "minimum_available_bytes": 1747070976.0,
+      "first_utc": "2026-12-13T11:39:44.8812564+00:00",
+      "maximum_private_bytes": 686411776.0,
+      "sample_count": 3
+    },
+    {
+      "phase": "long_prompt",
+      "last_utc": "2026-12-13T11:43:59.2613116+00:00",
+      "maximum_working_set_bytes": 2242260992.0,
+      "minimum_available_bytes": 1665400832.0,
+      "first_utc": "2026-12-13T11:39:54.6885991+00:00",
+      "maximum_private_bytes": 792805376.0,
+      "sample_count": 235
+    },
+    {
+      "phase": "short_prompt",
+      "last_utc": "2026-12-13T11:39:52.9001708+00:00",
+      "maximum_working_set_bytes": 2171813888.0,
+      "minimum_available_bytes": 1747877888.0,
+      "first_utc": "2026-12-13T11:39:46.6409857+00:00",
+      "maximum_private_bytes": 765296640.0,
+      "sample_count": 7
+    }
+  ],
+  "server_pids": [
+    15232
+  ],
+  "checkpoints": {
+    "creation_messages": 2,
+    "invalidation_messages": 1,
+    "replacement_input_tokens": 3146,
+    "interpretation": "Short-request checkpoint invalidated before long input; one replacement near end of prefill, not 32 observed concurrent copies",
+    "size_per_message_mib": 73.794
+  },
+  "cleanup": {
+    "process_check": "Get-Process name llama-server",
+    "no_native_server_at_review": true,
+    "power_guard_released": true,
+    "sleep_event_check": {
+      "start_utc": "2026-12-13T11:39:39.9231182+00:00",
+      "match_count": 0,
+      "event_ids": [
+        42,
+        506,
+        507
+      ],
+      "provider": "Microsoft-Windows-Kernel-Power",
+      "status": "queried-no-matching-events",
+      "end_utc": "2026-12-13T11:44:03.4205554+00:00"
+    }
+  },
+  "limitations": [
+    "One separate restart-first-use observation, not part of the three numbered repetitions.",
+    "Non-streamed requests do not measure time to first visible text; health readiness is not full physical model residency.",
+    "Working set and private bytes overlap; named allocations are not a complete physical-RAM account.",
+    "No answer-quality, browser-workload, full-app admission or long-term reliability conclusion."
+  ]
+}
