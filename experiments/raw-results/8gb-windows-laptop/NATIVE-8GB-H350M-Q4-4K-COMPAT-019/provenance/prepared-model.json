@@ -1,0 +1,27 @@
+{
+  "prediction": {
+    "context": 4096,
+    "recurrent_layers": 28,
+    "repack_prediction": null,
+    "attention_layers": 4,
+    "basis": "F16 K/V on attention layers; single-cell F32 recurrent R/S layout from the pinned runtime. Excludes checkpoint copies.",
+    "kv_mib": 16,
+    "recurrent_s_bytes": 22020096,
+    "recurrent_inner_dimension": 1536,
+    "attention_head_dimension": 64,
+    "base_recurrent_bytes": 22622208,
+    "base_recurrent_mib": 21.57421875,
+    "total_memory_prediction": null,
+    "recurrent_r_bytes": 602112,
+    "kv_bytes": 16777216
+  },
+  "requestFormat": "chat",
+  "modelBytes": 222662560,
+  "profile": "H350M-4096",
+  "scriptSha256": "CF67E13573F2D6F8326593E128AA6C76FF93383281F701254783B24FEE7FD5A1",
+  "catalogSha256": "B9E5D1B348BB359082AC48FC96C96A1611847A3EFF14390D22B43651A6024F2D",
+  "modelSha256": "0A8D6A7373602FADFBA274A640BA784B86CC6847F1C67F1B0A90FA2EC266B7FB",
+  "preparedUtc": "2026-12-13T16:14:39.0483911+00:00",
+  "modelLastWriteUtc": "2026-12-13T15:24:37.7928307Z",
+  "modelPath": "C:\\Users\\Asad\\OneDrive\\Me\\granite-native-diagnostics.local\\small-model-checks\\models\\granite-4.0-h-350m-Q4_K_M.gguf"
+}
