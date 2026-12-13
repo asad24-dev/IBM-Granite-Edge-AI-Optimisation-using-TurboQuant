@@ -1,0 +1,111 @@
+{
+  "schema_version": "1.0",
+  "run_id": "NATIVE-8GB-REQUEST-Q2-4K-REPEAT-014",
+  "campaign_id": "8GB-WINDOWS-LAPTOP-v1",
+  "environment_id": "ENV-8GB-LENOVO-82QC-001",
+  "created_date": "2026-12-13",
+  "prepared_utc": "2026-12-13T11:26:17.9875393+00:00",
+  "status": "planned-not-run",
+  "classification": "native-4k-repetition",
+  "purpose": "Repeat the frozen 4K native startup and independent short/long requests after Windows Restart.",
+  "protocol_path": "experiments/protocols/8gb-windows-laptop/native-4k-repetitions.md",
+  "analysis_group": "three-run-repeatability",
+  "repeat_index": 2,
+  "tool": {
+    "path": "experiments/scripts/8gb-windows-laptop/Invoke-NativeMemoryStudy.ps1",
+    "source_revision": "979e733e789d925d0b676c750eabf2b5bd87819b",
+    "launcher": {
+      "path": "experiments/scripts/8gb-windows-laptop/Invoke-AwakeNativeMemoryStudy.ps1",
+      "source_state": "Local repetition preparation; not committed or executed",
+      "sha256": "2AC9E75693E409AE3CF73EE1D7C4C516C65989BF48EDDC239C10A8EE8D45E446"
+    },
+    "sha256": "E2A87587A70EAA7DF1C398C6C75BB50D954D38D22D6E3DCEC739749CD85431BE"
+  },
+  "model": {
+    "filename": "granite-4.0-h-micro-Q2_K.gguf",
+    "bytes": 1226247840,
+    "sha256": "E60B313FC0CE2A0A2C3903F4399AC61FE1048C38F219BCBD9F7A708E168B8EAD"
+  },
+  "settings_capture": {
+    "location": "WorkRoot/captured-settings/<profile>.json",
+    "profile": "Q2-4096",
+    "source_record": "SETUP-8GB-NATIVE-RUNTIME-001",
+    "sha256": "D1DE7C85C61CA5C7AFA9B159DD387B8D348DCD777152AEA48F4C0242048A7CFA"
+  },
+  "runtime": {
+    "context_tokens": 4096,
+    "flash_attention": "off",
+    "normal_native_warmup": true,
+    "batch_size": 128,
+    "server_sha256": "D7629CEDF44EFA2F0ED0B7A5E700B4A05B890728F18C436979E0770D1CF09917",
+    "source_commit": "519f0c594a8e31467d2e2f2cf17054c9e7e11536",
+    "native_log_verbosity": 4,
+    "backend": "CPU",
+    "effective_ubatch_size": 128,
+    "parallel_slots": 1,
+    "threads": 8,
+    "cache_ram_mib": 0,
+    "profile": "Q2-4096",
+    "package_version": "1.0.5.2",
+    "cache": "F16 K and V",
+    "fit": "off"
+  },
+  "procedure": {
+    "restart_before_each_session": true,
+    "require_ac_power": true,
+    "sampling_interval_seconds": 1,
+    "stop_rule": "No automatic retry. Retain a stop, incomplete result, insufficient decode coverage or protocol deviation and review before continuing.",
+    "profile_order": [
+      "Q2-4096"
+    ],
+    "cache_condition": "Restart-first-use; file-cache state not verified. No full model hashing or model inspection after Restart before the native launch.",
+    "settling_seconds": 180,
+    "workload": "Quiet desktop; Granite, app observer, VS Code and browsers closed; one ordinary PowerShell 7 terminal remains.",
+    "tokenizer_deadline_seconds": 30,
+    "model_integrity": "Prepared model hashes and unchanged file metadata; all staged runtime hashes checked by the frozen runner.",
+    "startup_deadline_seconds": 30,
+    "available_memory_stop_mib": 512
+  },
+  "requests": {
+    "short": {
+      "output_token_limit": 128,
+      "prompt": "Explain what a computer network is in three sentences.",
+      "expected_input_tokens": 11,
+      "deadline_seconds": 120
+    },
+    "relationship": "Independent short and long requests in the same native server; no chat template.",
+    "temperature": 0,
+    "long": {
+      "minimum_predicted_tokens_for_coverage": 32,
+      "minimum_input_tokens": 3072,
+      "target_input_tokens": 3276,
+      "output_token_limit": 128,
+      "normal_eos_behaviour": true,
+      "expected_input_tokens": 3274,
+      "workload": "notes-explanation",
+      "minimum_generation_ms_exclusive": 0.1,
+      "deadline_seconds": 360
+    },
+    "seed": 42,
+    "stream": false,
+    "cache_prompt": false,
+    "endpoint": "/completion"
+  },
+  "prospective_components_mib": {
+    "base_recurrent": 73.79,
+    "repack": null,
+    "repack_status": "not-reported-in-reference",
+    "weights": 1166.03,
+    "basis": "Reference values from sessions 003, 006 and 008; compare new logs, do not substitute these for observations.",
+    "compute": 70.5,
+    "output": 0.38,
+    "kv": 32
+  },
+  "evidence_directory": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-REQUEST-Q2-4K-REPEAT-014/",
+  "evidence_requirements": [
+    "Unchanged native environment, command, logs, request definitions, timings, samples and summary",
+    "Original power-guard record, including boot, power scheme, manifest/tool hashes and release",
+    "SHA-256 checksums at export; derived review kept separate from original bytes"
+  ],
+  "scope": "Native engine repeatability only; no app admission calibration, browser workload, answer-quality score or measured time to first visible response."
+}
