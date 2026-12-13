@@ -1,0 +1,38 @@
+[
+  {
+    "model": "Q2",
+    "tensor_count": 506,
+    "predicted_repack_bytes": 0,
+    "predicted_repack_mib": 0.0,
+    "reported_repack_mib": null,
+    "comparison": "no eligible tensors; no buffer reported",
+    "source_log": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-REQUEST-Q2-4K-REPEAT-016/Q2-4096/stderr.log"
+  },
+  {
+    "model": "Q3",
+    "tensor_count": 506,
+    "predicted_repack_bytes": 369229824,
+    "predicted_repack_mib": 352.125,
+    "reported_repack_mib": 352.12,
+    "comparison": "matches within native log rounding",
+    "source_log": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-REQUEST-Q3-4K-REPEAT-017/Q3-4096/stderr.log"
+  },
+  {
+    "model": "H1B",
+    "tensor_count": 506,
+    "predicted_repack_bytes": 663275520,
+    "predicted_repack_mib": 632.548828125,
+    "reported_repack_mib": 632.55,
+    "comparison": "matches within native log rounding",
+    "source_log": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-H1B-Q4-4K-COMPAT-018/H1B-4096/stderr.log"
+  },
+  {
+    "model": "H350M",
+    "tensor_count": 402,
+    "predicted_repack_bytes": 133512192,
+    "predicted_repack_mib": 127.3271484375,
+    "reported_repack_mib": 127.33,
+    "comparison": "matches within native log rounding",
+    "source_log": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-H350M-Q4-4K-COMPAT-019/H350M-4096/stderr.log"
+  }
+]

@@ -1,0 +1,73 @@
+{
+  "profile": "Q3-4096",
+  "repackMode": "on",
+  "requestFormat": "raw-completion",
+  "outcome": "completed",
+  "reason": null,
+  "context": 4096,
+  "prediction": {
+    "kv_mib": 32,
+    "repack_bytes": 369229824,
+    "repack_mib": 352.125,
+    "base_recurrent_mib": 73.79
+  },
+  "healthReadySeconds": 2.5946828,
+  "inputTokens": 11,
+  "predictedTokens": 82,
+  "responseNonempty": true,
+  "requestWallSeconds": 9.9079454,
+  "minimumSampledAvailableBytes": 1333194752.0,
+  "availableBeforeBytes": 3540238336,
+  "afterLoadWorkingSetBytes": 2091233280,
+  "afterLoadPrivateBytes": 685920256,
+  "afterShortWorkingSetBytes": 2171105280,
+  "afterShortPrivateBytes": 764813312,
+  "longRequest": {
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 3274,
+      "prompt_ms": 243806.214,
+      "prompt_per_token_ms": 74.46738362858889,
+      "prompt_per_second": 13.428697924819913,
+      "predicted_n": 122,
+      "predicted_ms": 21735.833,
+      "predicted_per_token_ms": 178.16256557377048,
+      "predicted_per_second": 5.61285136852128
+    },
+    "tokensPredicted": 122,
+    "stopType": "eos",
+    "truncated": false,
+    "countedInputTokens": 3274,
+    "requestWallSeconds": 265.5733641,
+    "tokensEvaluated": 3274,
+    "responseNonempty": true
+  },
+  "afterLongWorkingSetBytes": 2241396736,
+  "afterLongPrivateBytes": 792203264,
+  "cleanupFailures": [],
+  "allocations": {
+    "values": {
+      "weightsMiB": 1480.0,
+      "kvMiB": 32.0,
+      "recurrentMiB": 73.79,
+      "computeMiB": 70.5,
+      "outputMiB": 0.38,
+      "repackMiB": 352.12
+    },
+    "allocationCaptureStatus": "reported-components-extracted",
+    "componentStatus": {
+      "weightsMiB": "reported",
+      "kvMiB": "reported",
+      "recurrentMiB": "reported",
+      "computeMiB": "reported",
+      "outputMiB": "reported",
+      "repackMiB": "reported"
+    },
+    "issues": []
+  },
+  "predictionMatches": {
+    "kv": true,
+    "baseRecurrent": true
+  },
+  "repackCheck": "expected-buffer-reported"
+}

@@ -13,6 +13,7 @@ tests/testing/8gb/NativeEstimatorComparison.Tests.ps1 text eol=lf
 tests/testing/8gb/NativeRepetition.Tests.ps1 text eol=lf
 tests/testing/8gb/NativeRepetitionComparison.Tests.ps1 text eol=lf
 tests/testing/8gb/NativeSmallModelCheck.Tests.ps1 text eol=lf
+tests/testing/8gb/NativeRepackComparison.Tests.ps1 text eol=lf
 experiments/protocols/8gb-windows-laptop/small-model-configs/** -text
 
 # Release checksums are defined over canonical Git blobs. Keep exported archives
@@ -68,3 +69,7 @@ tests/TestFixtures/OpenVINO/GenAI/TinySyntheticV1/** -text -eol whitespace=cr-at
 tests/TestFixtures/OpenVINO/Converter/TinyGraniteV1/** -text -eol whitespace=cr-at-eol
 Application[[:space:]]Demonstration.mp4 filter=lfs diff=lfs merge=lfs -text
 build-version-1.0.4.0/Granite-Edge-AI-Setup.zip filter=lfs diff=lfs merge=lfs -text
+
+# Offline analysis provenance hashes use canonical source bytes.
+experiments/scripts/8gb-windows-laptop/*.py text eol=lf
+experiments/processed-results/8gb-windows-laptop/native-repack-repetitions/runs.csv text eol=lf

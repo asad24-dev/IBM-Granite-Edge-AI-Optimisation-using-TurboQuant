@@ -1,0 +1,73 @@
+{
+  "profile": "Q3-4096",
+  "repackMode": "on",
+  "requestFormat": "raw-completion",
+  "outcome": "completed",
+  "reason": null,
+  "context": 4096,
+  "prediction": {
+    "base_recurrent_mib": 73.79,
+    "repack_bytes": 369229824,
+    "kv_mib": 32,
+    "repack_mib": 352.125
+  },
+  "healthReadySeconds": 2.607147,
+  "inputTokens": 11,
+  "predictedTokens": 82,
+  "responseNonempty": true,
+  "requestWallSeconds": 7.3805885,
+  "minimumSampledAvailableBytes": 1506902016.0,
+  "availableBeforeBytes": 3531923456,
+  "afterLoadWorkingSetBytes": 2091204608,
+  "afterLoadPrivateBytes": 686174208,
+  "afterShortWorkingSetBytes": 2171797504,
+  "afterShortPrivateBytes": 765059072,
+  "longRequest": {
+    "tokensEvaluated": 3274,
+    "countedInputTokens": 3274,
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 3274,
+      "prompt_ms": 230642.01,
+      "prompt_per_token_ms": 70.44655161881491,
+      "prompt_per_second": 14.195158982528811,
+      "predicted_n": 122,
+      "predicted_ms": 20834.738,
+      "predicted_per_token_ms": 170.77654098360657,
+      "predicted_per_second": 5.855605191675556
+    },
+    "tokensPredicted": 122,
+    "requestWallSeconds": 251.515623,
+    "truncated": false,
+    "stopType": "eos",
+    "responseNonempty": true
+  },
+  "afterLongWorkingSetBytes": 2242117632,
+  "afterLongPrivateBytes": 792510464,
+  "cleanupFailures": [],
+  "allocations": {
+    "issues": [],
+    "values": {
+      "weightsMiB": 1480.0,
+      "kvMiB": 32.0,
+      "recurrentMiB": 73.79,
+      "computeMiB": 70.5,
+      "outputMiB": 0.38,
+      "repackMiB": 352.12
+    },
+    "allocationCaptureStatus": "reported-components-extracted",
+    "componentStatus": {
+      "weightsMiB": "reported",
+      "kvMiB": "reported",
+      "recurrentMiB": "reported",
+      "computeMiB": "reported",
+      "outputMiB": "reported",
+      "repackMiB": "reported"
+    }
+  },
+  "predictionMatches": {
+    "baseRecurrent": true,
+    "kv": true
+  },
+  "repackCheck": "expected-buffer-reported"
+}

@@ -906,6 +906,165 @@ compatibility observations with matched structural predictions, not full-app,
 output-quality or repeated-reliability results. Their chat-formatted timings
 must not be pooled with the earlier plain-completion Q2/Q3 cohort.
 
+### NATIVE-8GB-Q3-4K-REPACK-ON-020 — enabled control for the REPACK pilot
+
+On 13 December 2026, Q3/4K completed independent short/long plain-completion
+requests with explicit `--repack`. The 11-token short input produced 82 tokens
+in 7.381 seconds; the 3,274-token long input produced 122 in 251.516 seconds.
+Both were nonempty, stopped at EOS and were not truncated. Engine long-input
+prefill/generation were 230.642/20.835 seconds. Decode coverage was met.
+
+REPACK 352.12 MiB agreed with the 352.125 MiB source-derived prediction.
+Other named buffers matched the Q3/4K reference. The 254 samples retained at
+least 1.403 GiB available RAM, with maximum interval 1.661 seconds. Cleanup
+and power-request release succeeded. Eighteen originals are checksummed in the
+[raw record](../../experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-REPACK-ON-020/README.md);
+the [manifest](../../experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-Q3-4K-REPACK-ON-020.run-manifest.json)
+records observations separately from the preserved pre-run definition.
+Run 021 is still required before interpreting the on/off trade-off.
+
+### NATIVE-8GB-Q3-4K-REPACK-OFF-021 — disabled condition and initial pair review
+
+On 13 December 2026, Q3/4K completed both fixed requests with `--no-repack`.
+The short input produced 76 tokens in 9.687 seconds; the 3,274-token long input
+produced 110 in 264.217 seconds. Both were nonempty and ended at EOS without
+truncation. No REPACK allocation was reported. KV/recurrent and other named
+buffers matched 020. The 269 samples retained at least 1.665 GiB available RAM,
+with maximum interval 1.705 seconds. Cleanup and power-request release succeeded.
+
+The [manifest](../../experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-Q3-4K-REPACK-OFF-021.run-manifest.json)
+and [raw record](../../experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-REPACK-OFF-021/README.md)
+retain 18 checksummed originals. The
+[pilot comparison](../../experiments/processed-results/8gb-windows-laptop/native-repack-pilot/README.md)
+verifies identical prompt definitions and commands differing only by the flag
+and port. Disabled sampled peak working set/private bytes were 351.90/352.66
+MiB lower, while long prefill took 15.252 seconds longer. Starting RAM and
+generated output lengths differed; this pair does not establish repeatable
+savings, output equivalence or a default-policy recommendation.
+
+### NATIVE-8GB-Q3-4K-REPACK-OFF-REPEAT-022 — pair 1, disabled condition
+
+On 13 December 2026, the first planned repetition completed with REPACK off.
+The short input produced 76 tokens in 8.907 seconds; the 3,274-token long input
+produced 110 in 261.208 seconds. Both were nonempty and ended at EOS without
+truncation. Long prefill/generation were 242.982/18.182 seconds. No REPACK
+buffer was reported; KV/recurrent allocations matched predictions.
+
+After-load private bytes were 301.168 MiB. The 264 samples retained at least
+1.701 GiB available RAM, with maximum interval 1.317 seconds. Cleanup and
+power-request release succeeded. The
+[manifest](../../experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-Q3-4K-REPACK-OFF-REPEAT-022.run-manifest.json)
+and [raw record](../../experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-REPACK-OFF-REPEAT-022/README.md)
+retain 18 checksummed originals. Pair 1 awaits enabled run 023; pilot results
+remain excluded from primary pooling.
+
+### NATIVE-8GB-Q3-4K-REPACK-ON-REPEAT-023 — pair 1, enabled condition
+
+On 13 December 2026, Q3/4K completed the enabled member of pair 1. Short/long
+requests produced 82/122 tokens in 8.027/237.645 seconds. Long prefill and
+generation were 222.553/15.058 seconds. Both responses were nonempty and ended
+at EOS without truncation. REPACK 352.12 MiB matched the prediction.
+
+The 241 samples retained at least 1.377 GiB available RAM, with maximum
+interval 1.668 seconds. Cleanup and power release succeeded. Eighteen originals
+are checksummed in the [raw record](../../experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-REPACK-ON-REPEAT-023/README.md);
+the [manifest](../../experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-Q3-4K-REPACK-ON-REPEAT-023.run-manifest.json)
+contains the reviewed measurements. Parsed prompt definitions and normalised
+command arguments match 022, allowing the flag and port. Pair 1 is complete;
+no pooled effect estimate is made before the remaining scheduled pairs.
+
+### NATIVE-8GB-Q3-4K-REPACK-ON-REPEAT-024 — pair 2, enabled condition
+
+On 13 December 2026, pair 2's enabled condition completed after Windows
+Restart, with AC and Balanced power recorded. The short input produced 82
+tokens in 10.034 seconds; the 3,274-token long input produced 122 in 253.996
+seconds. Engine long prefill/generation were 232.891/21.071 seconds. Both
+outputs were nonempty and ended at EOS without truncation; decode coverage
+was met. REPACK 352.12 MiB and other named buffers matched predictions.
+
+The 259 samples retained at least 1.540 GiB available RAM, with maximum
+interval 1.767 seconds. No memory-floor/deadline stop occurred. Cleanup and
+power-request release succeeded; no server remained at review. Eighteen
+originals are checksummed, including the executed source and original planned
+manifest. Input definitions matched 023. Pair 2 awaits disabled run 025.
+
+Known local model/runtime paths remain in originals. No weights or executables
+are included. No pooled effect estimate or quality/reliability claim is made.
+
+See the [manifest](../../experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-Q3-4K-REPACK-ON-REPEAT-024.run-manifest.json)
+and [raw evidence](../../experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-REPACK-ON-REPEAT-024/README.md).
+
+### NATIVE-8GB-Q3-4K-REPACK-OFF-REPEAT-025 — pair 2, disabled condition
+
+On 13 December 2026, pair 2's disabled condition completed after Windows
+Restart, with AC and Balanced power recorded. Short/long requests produced
+76/110 tokens in 8.439/267.686 seconds. Long prefill/generation were
+248.864/18.757 seconds. Both outputs were nonempty and ended at EOS without
+truncation; decode coverage was met. No REPACK buffer was reported; KV and
+recurrent allocations matched predictions.
+
+Across 271 samples, minimum available RAM was 1.638 GiB and maximum
+interval 1.713 seconds. No memory/deadline stop occurred. Cleanup and power
+release succeeded; no server remained at review. Eighteen unchanged originals
+are checksummed, with source/pre-run manifest hashes matching the power record.
+Prompt definitions and normalised commands match 024, allowing flag and port.
+Pair 2 is complete; pair 3 remains before primary pooled analysis.
+
+See the [manifest](../../experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-Q3-4K-REPACK-OFF-REPEAT-025.run-manifest.json)
+and [raw record](../../experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-REPACK-OFF-REPEAT-025/README.md).
+
+### NATIVE-8GB-Q3-4K-REPACK-OFF-REPEAT-026 — pair 3, disabled condition
+
+On 13 December 2026, pair 3's disabled condition completed after Windows
+Restart, with AC and Balanced power recorded. Short/long requests produced
+76/110 tokens in 9.819/286.332 seconds. Long prefill/generation were
+269.208/17.072 seconds. Both were nonempty and ended at EOS without truncation;
+long decode coverage was met. No REPACK buffer was reported; other named
+buffers matched predictions. Prompt definitions matched the preceding off run.
+
+Across 289 samples, minimum available RAM was 1.599 GiB and maximum
+interval 1.503 seconds. No memory/deadline stop occurred. Cleanup and power
+release succeeded; no server remained at review. Eighteen unchanged originals
+are checksummed, including source and pre-run manifest matching power-record
+hashes. Pair 3 awaits enabled run 027; no pooled effect estimate is made yet.
+
+See the [manifest](../../experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-Q3-4K-REPACK-OFF-REPEAT-026.run-manifest.json)
+and [raw record](../../experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-REPACK-OFF-REPEAT-026/README.md).
+
+### NATIVE-8GB-Q3-4K-REPACK-ON-REPEAT-027 — pair 3, enabled condition
+
+On 13 December 2026, pair 3's enabled condition completed after Windows
+Restart, with AC and Balanced power recorded. Short/long requests produced
+82/122 tokens in 9.908/265.573 seconds. Long prefill/generation were
+243.806/21.736 seconds. Both outputs were nonempty and ended at EOS without
+truncation; long decode coverage was met. REPACK 352.12 MiB and other named
+buffers matched predictions.
+
+Across 271 samples, minimum available RAM was 1.242 GiB and maximum
+interval 1.566 seconds. No memory/deadline stop occurred. Cleanup and power
+release succeeded; no server remained at review. Eighteen unchanged originals
+are checksummed; source and planned-manifest hashes match power records.
+Parsed input definitions and normalised commands matched 026. All three pairs
+are complete; primary pooling excludes exploratory pilot 020/021.
+
+See the [manifest](../../experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-Q3-4K-REPACK-ON-REPEAT-027.run-manifest.json)
+and [raw record](../../experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-REPACK-ON-REPEAT-027/README.md).
+
+### REPACK paired cohort 022–027 — completed comparison
+
+All six scheduled sessions completed, with three observations per mode and
+three matched pairs. Pilot 020/021 remains excluded. The
+[derived comparison](../../experiments/processed-results/8gb-windows-laptop/native-repack-repetitions/README.md)
+verified 108 original-file hashes, matching command/prompt definitions and
+six separate boots. REPACK off reduced after-load private bytes by a paired
+mean 352.960 MiB (352.473–353.277 MiB reductions) and increased long prefill
+by 20.601 seconds (15.972–25.401). Sampled peak working-set reductions averaged
+355.207 MiB. Output lengths differed (off 110, on 122 long-output tokens), so
+wall-time/generation differences are not identical generated work. Starting RAM,
+cache, thermal and clock conditions vary. No app-policy or universal-RAM claim
+is made. Source-based REPACK sizing is supported by these native observations;
+full-app and workload evaluation remain required.
+
 ## Run template
 
 ### RUN-<ID> — <model/configuration>

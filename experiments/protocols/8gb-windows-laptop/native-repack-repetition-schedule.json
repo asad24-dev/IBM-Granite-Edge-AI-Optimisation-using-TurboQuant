@@ -1,0 +1,55 @@
+{
+  "status": "completed",
+  "analysis_group": "three-fresh-pairs",
+  "pilot_ids": [
+    "NATIVE-8GB-Q3-4K-REPACK-ON-020",
+    "NATIVE-8GB-Q3-4K-REPACK-OFF-021"
+  ],
+  "pilot_pooled": false,
+  "sessions": [
+    {
+      "run_id": "NATIVE-8GB-Q3-4K-REPACK-OFF-REPEAT-022",
+      "mode": "off",
+      "pair_index": 1,
+      "position_in_pair": 1,
+      "manifest_path": "experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-Q3-4K-REPACK-OFF-REPEAT-022.run-manifest.json"
+    },
+    {
+      "run_id": "NATIVE-8GB-Q3-4K-REPACK-ON-REPEAT-023",
+      "mode": "on",
+      "pair_index": 1,
+      "position_in_pair": 2,
+      "manifest_path": "experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-Q3-4K-REPACK-ON-REPEAT-023.run-manifest.json"
+    },
+    {
+      "run_id": "NATIVE-8GB-Q3-4K-REPACK-ON-REPEAT-024",
+      "mode": "on",
+      "pair_index": 2,
+      "position_in_pair": 1,
+      "manifest_path": "experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-Q3-4K-REPACK-ON-REPEAT-024.run-manifest.json"
+    },
+    {
+      "run_id": "NATIVE-8GB-Q3-4K-REPACK-OFF-REPEAT-025",
+      "mode": "off",
+      "pair_index": 2,
+      "position_in_pair": 2,
+      "manifest_path": "experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-Q3-4K-REPACK-OFF-REPEAT-025.run-manifest.json"
+    },
+    {
+      "run_id": "NATIVE-8GB-Q3-4K-REPACK-OFF-REPEAT-026",
+      "mode": "off",
+      "pair_index": 3,
+      "position_in_pair": 1,
+      "manifest_path": "experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-Q3-4K-REPACK-OFF-REPEAT-026.run-manifest.json"
+    },
+    {
+      "run_id": "NATIVE-8GB-Q3-4K-REPACK-ON-REPEAT-027",
+      "mode": "on",
+      "pair_index": 3,
+      "position_in_pair": 2,
+      "manifest_path": "experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-Q3-4K-REPACK-ON-REPEAT-027.run-manifest.json"
+    }
+  ],
+  "completed_sessions": 6,
+  "completed_pairs": 3
+}

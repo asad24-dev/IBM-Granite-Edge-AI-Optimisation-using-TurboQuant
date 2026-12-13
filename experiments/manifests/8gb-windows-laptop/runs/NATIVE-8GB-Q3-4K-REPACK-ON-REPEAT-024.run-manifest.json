@@ -1,0 +1,132 @@
+{
+  "schema_version": "1.0",
+  "run_id": "NATIVE-8GB-Q3-4K-REPACK-ON-REPEAT-024",
+  "status": "completed",
+  "campaign_id": "8GB-WINDOWS-LAPTOP-v1",
+  "classification": "native-repack-repetition",
+  "profile": "Q3-4096",
+  "repack_mode": "on",
+  "request_format": "raw-completion",
+  "tool_path": "experiments/scripts/8gb-windows-laptop/Invoke-NativeRepackComparison.ps1",
+  "tool_sha256": "0654D0AB9321C1916B78206D9947B19D8C210584EF58985E2DD787A50F2A4609",
+  "capture_sha256": "E9B5E5C36E47978B0D9ADB5DCF46E69F94FA0D34FD8D0A4821FBE2977135D1F5",
+  "model_sha256": "BB684177D546A2C6D3AEC9CC591FC8FA75D9C16A27E798CBB2400FE52D9B7E29",
+  "model_bytes": 1555472032,
+  "long_deadline_seconds": 600,
+  "protocol": "experiments/protocols/8gb-windows-laptop/native-repack-repetitions.md",
+  "runtime": {
+    "source_commit": "519f0c594a8e31467d2e2f2cf17054c9e7e11536",
+    "server_sha256": "D7629CEDF44EFA2F0ED0B7A5E700B4A05B890728F18C436979E0770D1CF09917"
+  },
+  "conditions": {
+    "restart": true,
+    "normal_warmup": true,
+    "cache": "not verified cold",
+    "ac": true,
+    "settling_seconds": 180,
+    "available_floor_mib": 512
+  },
+  "requests": {
+    "stream": false,
+    "output_cap": 128,
+    "short": "Explain what a computer network is in three sentences.",
+    "endpoint": "/completion",
+    "cache_prompt": false,
+    "long": "notes-explanation, 75\u00e2\u20ac\u201c80% context via tokenizer",
+    "seed": 42,
+    "temperature": 0
+  },
+  "expected_repack": {
+    "enabled_bytes": 369229824,
+    "disabled": "no buffer reported or measured zero; preserve distinction",
+    "enabled_mib": 352.125
+  },
+  "planned_raw_path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-REPACK-ON-REPEAT-024",
+  "scope": "Three predefined fresh on/off pairs, excluding pilot; descriptive device-specific memory/speed evidence, not full-app admission or universal reliability validation",
+  "analysis_group": "three-fresh-pairs",
+  "pair_index": 2,
+  "position_in_pair": 1,
+  "outcome": "completed",
+  "observations": {
+    "profile": "Q3-4096",
+    "repackMode": "on",
+    "requestFormat": "raw-completion",
+    "outcome": "completed",
+    "reason": null,
+    "context": 4096,
+    "prediction": {
+      "repack_mib": 352.125,
+      "base_recurrent_mib": 73.79,
+      "kv_mib": 32,
+      "repack_bytes": 369229824
+    },
+    "healthReadySeconds": 2.5372242,
+    "inputTokens": 11,
+    "predictedTokens": 82,
+    "responseNonempty": true,
+    "requestWallSeconds": 10.0338202,
+    "minimumSampledAvailableBytes": 1653800960.0,
+    "availableBeforeBytes": 3429556224,
+    "afterLoadWorkingSetBytes": 2091139072,
+    "afterLoadPrivateBytes": 686178304,
+    "afterShortWorkingSetBytes": 2171916288,
+    "afterShortPrivateBytes": 765063168,
+    "longRequest": {
+      "requestWallSeconds": 253.9963717,
+      "truncated": false,
+      "countedInputTokens": 3274,
+      "responseNonempty": true,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 3274,
+        "prompt_ms": 232891.414,
+        "prompt_per_token_ms": 71.13360232131949,
+        "prompt_per_second": 14.058053681618338,
+        "predicted_n": 122,
+        "predicted_ms": 21071.13,
+        "predicted_per_token_ms": 172.71418032786886,
+        "predicted_per_second": 5.789912548591366
+      },
+      "stopType": "eos",
+      "tokensEvaluated": 3274,
+      "tokensPredicted": 122
+    },
+    "afterLongWorkingSetBytes": 2242334720,
+    "afterLongPrivateBytes": 792584192,
+    "cleanupFailures": [],
+    "allocations": {
+      "issues": [],
+      "allocationCaptureStatus": "reported-components-extracted",
+      "values": {
+        "weightsMiB": 1480.0,
+        "kvMiB": 32.0,
+        "recurrentMiB": 73.79,
+        "computeMiB": 70.5,
+        "outputMiB": 0.38,
+        "repackMiB": 352.12
+      },
+      "componentStatus": {
+        "weightsMiB": "reported",
+        "kvMiB": "reported",
+        "recurrentMiB": "reported",
+        "computeMiB": "reported",
+        "outputMiB": "reported",
+        "repackMiB": "reported"
+      }
+    },
+    "predictionMatches": {
+      "kv": true,
+      "baseRecurrent": true
+    },
+    "repackCheck": "expected-buffer-reported",
+    "sample_count": 259,
+    "maximum_sample_gap_seconds": 1.7667138999999998,
+    "power_guard_released": true
+  },
+  "evidence": {
+    "raw_path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-REPACK-ON-REPEAT-024",
+    "checksums": "SHA256SUMS.txt",
+    "original_file_count": 18,
+    "planned_manifest": "provenance/planned-run-manifest.json"
+  }
+}

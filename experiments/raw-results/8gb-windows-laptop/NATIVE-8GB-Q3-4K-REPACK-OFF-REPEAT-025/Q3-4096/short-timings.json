@@ -1,0 +1,20 @@
+{
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 11,
+    "prompt_ms": 497.185,
+    "prompt_per_token_ms": 45.19863636363636,
+    "prompt_per_second": 22.124561280006436,
+    "predicted_n": 76,
+    "predicted_ms": 7889.543,
+    "predicted_per_token_ms": 103.80977631578946,
+    "predicted_per_second": 9.633004091618488
+  },
+  "truncated": false,
+  "countedInputTokens": 11,
+  "tokensPredicted": 76,
+  "requestWallSeconds": 8.4390814,
+  "responseNonempty": true,
+  "tokensEvaluated": 11,
+  "stopType": "eos"
+}

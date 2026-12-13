@@ -1,0 +1,85 @@
+{
+  "commit": "519f0c594a8e31467d2e2f2cf17054c9e7e11536",
+  "files": [
+    {
+      "path": "common/arg.cpp",
+      "sha256": "97d74c34499bc3648cd9db29792f219315402b785da634bf18f85a94497472a3",
+      "url": "https://github.com/AtomicBot-ai/atomic-llama-cpp-turboquant/blob/519f0c594a8e31467d2e2f2cf17054c9e7e11536/common/arg.cpp"
+    },
+    {
+      "path": "common/common.cpp",
+      "sha256": "468ffe8728b334e52af773c14ae56cb28c5bf7a36737339c59dd89e269143cee",
+      "url": "https://github.com/AtomicBot-ai/atomic-llama-cpp-turboquant/blob/519f0c594a8e31467d2e2f2cf17054c9e7e11536/common/common.cpp"
+    },
+    {
+      "path": "ggml/src/ggml-alloc.c",
+      "sha256": "881083e2f5d0126738ffe5b246d60cacf7db7b524f1ea471f116697c3211026a",
+      "url": "https://github.com/AtomicBot-ai/atomic-llama-cpp-turboquant/blob/519f0c594a8e31467d2e2f2cf17054c9e7e11536/ggml/src/ggml-alloc.c"
+    },
+    {
+      "path": "ggml/src/ggml-cpu/arch/x86/repack.cpp",
+      "sha256": "c69735f83caf854172cac78eed2cbc022ef81c077e5f6aca55a49d3404a02331",
+      "url": "https://github.com/AtomicBot-ai/atomic-llama-cpp-turboquant/blob/519f0c594a8e31467d2e2f2cf17054c9e7e11536/ggml/src/ggml-cpu/arch/x86/repack.cpp"
+    },
+    {
+      "path": "ggml/src/ggml-cpu/common.h",
+      "sha256": "db7c19747a28c819d18922aa43b91b224df3730e424e6d8a4cf4fd16bfb1db14",
+      "url": "https://github.com/AtomicBot-ai/atomic-llama-cpp-turboquant/blob/519f0c594a8e31467d2e2f2cf17054c9e7e11536/ggml/src/ggml-cpu/common.h"
+    },
+    {
+      "path": "ggml/src/ggml-cpu/ggml-cpu-impl.h",
+      "sha256": "e7008069e3e46f1db5e3d2eaafb4ddec3c7d0ece5c0454f99c5a8e33a50f20ba",
+      "url": "https://github.com/AtomicBot-ai/atomic-llama-cpp-turboquant/blob/519f0c594a8e31467d2e2f2cf17054c9e7e11536/ggml/src/ggml-cpu/ggml-cpu-impl.h"
+    },
+    {
+      "path": "ggml/src/ggml-cpu/ggml-cpu.cpp",
+      "sha256": "b98d3f9949f950dc8ff4f34c746e31321e0135bac453f9748ac4f5d5f3cd305b",
+      "url": "https://github.com/AtomicBot-ai/atomic-llama-cpp-turboquant/blob/519f0c594a8e31467d2e2f2cf17054c9e7e11536/ggml/src/ggml-cpu/ggml-cpu.cpp"
+    },
+    {
+      "path": "ggml/src/ggml-cpu/repack.cpp",
+      "sha256": "b3a1d6953fc61f2a4088337384166fb5102db617afe37a4b92f7cf07992a9f8a",
+      "url": "https://github.com/AtomicBot-ai/atomic-llama-cpp-turboquant/blob/519f0c594a8e31467d2e2f2cf17054c9e7e11536/ggml/src/ggml-cpu/repack.cpp"
+    },
+    {
+      "path": "ggml/src/ggml-impl.h",
+      "sha256": "2ed56e264202906d107e26d08eabb242d3107b026ebfb78096fa1e5f94bdbbb8",
+      "url": "https://github.com/AtomicBot-ai/atomic-llama-cpp-turboquant/blob/519f0c594a8e31467d2e2f2cf17054c9e7e11536/ggml/src/ggml-impl.h"
+    },
+    {
+      "path": "gguf-py/gguf/constants.py",
+      "sha256": "a79589e3acd9b6a7c8a18223b74afcac0f14437c5c0151dd4691c57e740fff5a",
+      "url": "https://github.com/AtomicBot-ai/atomic-llama-cpp-turboquant/blob/519f0c594a8e31467d2e2f2cf17054c9e7e11536/gguf-py/gguf/constants.py"
+    },
+    {
+      "path": "src/llama-arch.cpp",
+      "sha256": "f0fccd2dbbe8f6179eb572cb9275681fe0ebb1f175662cf6b7124022dfe0b478",
+      "url": "https://github.com/AtomicBot-ai/atomic-llama-cpp-turboquant/blob/519f0c594a8e31467d2e2f2cf17054c9e7e11536/src/llama-arch.cpp"
+    },
+    {
+      "path": "src/llama-mmap.cpp",
+      "sha256": "0673e5273594690a1a7b81010b18f158f5b153f502fed161a595c941e8e5808a",
+      "url": "https://github.com/AtomicBot-ai/atomic-llama-cpp-turboquant/blob/519f0c594a8e31467d2e2f2cf17054c9e7e11536/src/llama-mmap.cpp"
+    },
+    {
+      "path": "src/llama-model-loader.cpp",
+      "sha256": "535727ad3904f1d4e6b85ee0ff264d872cadcb4113caa66c18b14c6710738213",
+      "url": "https://github.com/AtomicBot-ai/atomic-llama-cpp-turboquant/blob/519f0c594a8e31467d2e2f2cf17054c9e7e11536/src/llama-model-loader.cpp"
+    },
+    {
+      "path": "src/llama-model-loader.h",
+      "sha256": "851e6e18a06255eb9acbe2b3a0c63b7bd3ac18db2de5f0a2775172cecce4abd6",
+      "url": "https://github.com/AtomicBot-ai/atomic-llama-cpp-turboquant/blob/519f0c594a8e31467d2e2f2cf17054c9e7e11536/src/llama-model-loader.h"
+    },
+    {
+      "path": "src/llama-model.cpp",
+      "sha256": "79f889ac9b3dea2f89402738030565be106e35ebecf12d96c16103851daf0b5e",
+      "url": "https://github.com/AtomicBot-ai/atomic-llama-cpp-turboquant/blob/519f0c594a8e31467d2e2f2cf17054c9e7e11536/src/llama-model.cpp"
+    },
+    {
+      "path": "src/models/granite-hybrid.cpp",
+      "sha256": "51c3083f9ef2f60fc5e2b389504f713272a0427f785ce9fe468709372decabdf",
+      "url": "https://github.com/AtomicBot-ai/atomic-llama-cpp-turboquant/blob/519f0c594a8e31467d2e2f2cf17054c9e7e11536/src/models/granite-hybrid.cpp"
+    }
+  ]
+}
