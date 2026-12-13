@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "run_id": "NATIVE-8GB-Q3-4K-REPACK-ON-REPEAT-023",
-  "status": "planned-not-run",
+  "status": "completed",
   "campaign_id": "8GB-WINDOWS-LAPTOP-v1",
   "classification": "native-repack-repetition",
   "profile": "Q3-4096",
@@ -32,7 +32,7 @@
     "short": "Explain what a computer network is in three sentences.",
     "endpoint": "/completion",
     "cache_prompt": false,
-    "long": "notes-explanation, 75–80% context via tokenizer",
+    "long": "notes-explanation, 75\u00e2\u20ac\u201c80% context via tokenizer",
     "seed": 42,
     "temperature": 0
   },
@@ -42,8 +42,92 @@
     "enabled_mib": 352.125
   },
   "planned_raw_path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-REPACK-ON-REPEAT-023",
-  "scope": "Initial on/off pilot; no repeated reliability, speedup percentage or app admission claim",
+  "scope": "Three predefined fresh on/off pairs, excluding pilot; descriptive device-specific memory/speed evidence, not full-app admission or universal reliability validation",
   "analysis_group": "three-fresh-pairs",
   "pair_index": 1,
-  "position_in_pair": 2
+  "position_in_pair": 2,
+  "outcome": "completed",
+  "observations": {
+    "profile": "Q3-4096",
+    "repackMode": "on",
+    "requestFormat": "raw-completion",
+    "outcome": "completed",
+    "reason": null,
+    "context": 4096,
+    "prediction": {
+      "repack_bytes": 369229824,
+      "kv_mib": 32,
+      "repack_mib": 352.125,
+      "base_recurrent_mib": 73.79
+    },
+    "healthReadySeconds": 2.5447108999999997,
+    "inputTokens": 11,
+    "predictedTokens": 82,
+    "responseNonempty": true,
+    "requestWallSeconds": 8.0266748,
+    "minimumSampledAvailableBytes": 1478434816.0,
+    "availableBeforeBytes": 3548848128,
+    "afterLoadWorkingSetBytes": 2091094016,
+    "afterLoadPrivateBytes": 686235648,
+    "afterShortWorkingSetBytes": 2171990016,
+    "afterShortPrivateBytes": 765120512,
+    "longRequest": {
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 3274,
+        "prompt_ms": 222552.546,
+        "prompt_per_token_ms": 67.97573182651192,
+        "prompt_per_second": 14.71113253406681,
+        "predicted_n": 122,
+        "predicted_ms": 15057.704,
+        "predicted_per_token_ms": 123.42380327868852,
+        "predicted_per_second": 8.102164845317718
+      },
+      "stopType": "eos",
+      "tokensEvaluated": 3274,
+      "tokensPredicted": 122,
+      "countedInputTokens": 3274,
+      "requestWallSeconds": 237.6452272,
+      "truncated": false,
+      "responseNonempty": true
+    },
+    "afterLongWorkingSetBytes": 2250022912,
+    "afterLongPrivateBytes": 792682496,
+    "cleanupFailures": [],
+    "allocations": {
+      "allocationCaptureStatus": "reported-components-extracted",
+      "values": {
+        "weightsMiB": 1480.0,
+        "kvMiB": 32.0,
+        "recurrentMiB": 73.79,
+        "computeMiB": 70.5,
+        "outputMiB": 0.38,
+        "repackMiB": 352.12
+      },
+      "componentStatus": {
+        "weightsMiB": "reported",
+        "kvMiB": "reported",
+        "recurrentMiB": "reported",
+        "computeMiB": "reported",
+        "outputMiB": "reported",
+        "repackMiB": "reported"
+      },
+      "issues": []
+    },
+    "predictionMatches": {
+      "kv": true,
+      "baseRecurrent": true
+    },
+    "repackCheck": "expected-buffer-reported",
+    "sample_count": 241,
+    "maximum_sample_gap_seconds": 1.6683221000000001,
+    "power_guard_released": true,
+    "pair_input_identity": "Parsed short/long definitions and commands match 022 after allowing flag and port differences"
+  },
+  "evidence": {
+    "raw_path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-REPACK-ON-REPEAT-023",
+    "checksums": "SHA256SUMS.txt",
+    "original_file_count": 18,
+    "planned_manifest": "provenance/planned-run-manifest.json"
+  }
 }

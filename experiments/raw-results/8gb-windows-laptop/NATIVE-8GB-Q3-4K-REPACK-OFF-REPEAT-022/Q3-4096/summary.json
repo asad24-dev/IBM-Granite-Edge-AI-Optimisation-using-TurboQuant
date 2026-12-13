@@ -1,0 +1,73 @@
+{
+  "profile": "Q3-4096",
+  "repackMode": "off",
+  "requestFormat": "raw-completion",
+  "outcome": "completed",
+  "reason": null,
+  "context": 4096,
+  "prediction": {
+    "repack_bytes": 369229824,
+    "repack_mib": 352.125,
+    "kv_mib": 32,
+    "base_recurrent_mib": 73.79
+  },
+  "healthReadySeconds": 2.30692,
+  "inputTokens": 11,
+  "predictedTokens": 76,
+  "responseNonempty": true,
+  "requestWallSeconds": 8.907465799999999,
+  "minimumSampledAvailableBytes": 1826320384.0,
+  "availableBeforeBytes": 3608698880,
+  "afterLoadWorkingSetBytes": 1722077184,
+  "afterLoadPrivateBytes": 315797504,
+  "afterShortWorkingSetBytes": 1802543104,
+  "afterShortPrivateBytes": 394678272,
+  "longRequest": {
+    "responseNonempty": true,
+    "tokensEvaluated": 3274,
+    "stopType": "eos",
+    "truncated": false,
+    "tokensPredicted": 110,
+    "countedInputTokens": 3274,
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 3274,
+      "prompt_ms": 242981.513,
+      "prompt_per_token_ms": 74.21548961514966,
+      "prompt_per_second": 13.474276127336486,
+      "predicted_n": 110,
+      "predicted_ms": 18181.916,
+      "predicted_per_token_ms": 165.29014545454547,
+      "predicted_per_second": 6.049967451175113
+    },
+    "requestWallSeconds": 261.2082612
+  },
+  "afterLongWorkingSetBytes": 1872760832,
+  "afterLongPrivateBytes": 421941248,
+  "cleanupFailures": [],
+  "allocations": {
+    "issues": [],
+    "componentStatus": {
+      "weightsMiB": "reported",
+      "kvMiB": "reported",
+      "recurrentMiB": "reported",
+      "computeMiB": "reported",
+      "outputMiB": "reported",
+      "repackMiB": "not-reported"
+    },
+    "values": {
+      "weightsMiB": 1480.0,
+      "kvMiB": 32.0,
+      "recurrentMiB": 73.79,
+      "computeMiB": 70.5,
+      "outputMiB": 0.38,
+      "repackMiB": null
+    },
+    "allocationCaptureStatus": "reported-components-extracted"
+  },
+  "predictionMatches": {
+    "baseRecurrent": true,
+    "kv": true
+  },
+  "repackCheck": "no-buffer-reported"
+}

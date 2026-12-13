@@ -1,0 +1,20 @@
+{
+  "endpoint": "/completion",
+  "temperature": 0,
+  "requestFormat": "raw-completion",
+  "cachePrompt": false,
+  "countedTokens": 11,
+  "prompt": "Explain what a computer network is in three sentences.",
+  "deadlineSeconds": 120,
+  "request": {
+    "n_predict": 128,
+    "seed": 42,
+    "stream": false,
+    "temperature": 0,
+    "prompt": "Explain what a computer network is in three sentences.",
+    "cache_prompt": false
+  },
+  "nPredict": 128,
+  "countMethod": "tokenize with add_special=true",
+  "seed": 42
+}
