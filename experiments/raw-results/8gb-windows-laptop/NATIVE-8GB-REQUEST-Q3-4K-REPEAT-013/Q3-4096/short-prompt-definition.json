@@ -1,0 +1,8 @@
+{
+  "countedTokens": 11,
+  "deadlineSeconds": 120,
+  "addSpecial": true,
+  "prompt": "Explain what a computer network is in three sentences.",
+  "nPredict": 128,
+  "tokenizerEndpoint": "/tokenize"
+}
