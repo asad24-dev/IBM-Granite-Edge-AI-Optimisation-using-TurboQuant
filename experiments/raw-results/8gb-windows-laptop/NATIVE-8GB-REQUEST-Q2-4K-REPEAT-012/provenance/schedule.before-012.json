@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "protocol_id": "NATIVE-8GB-4K-REPETITIONS-v1",
+  "status": "in-progress",
+  "prepared_utc": "2026-12-13T11:26:17.9875393+00:00",
+  "protocol_path": "experiments/protocols/8gb-windows-laptop/native-4k-repetitions.md",
+  "restart_before_each_session": true,
+  "pooling": "Pool only the three numbered repetitions per model. Keep 011 and historical sessions outside those statistics.",
+  "sessions": [
+    {
+      "run_id": "NATIVE-8GB-REQUEST-Q3-4K-FIRST-011",
+      "manifest_path": "experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-REQUEST-Q3-4K-FIRST-011.run-manifest.json",
+      "profile": "Q3-4096",
+      "analysis_group": "restart-first-use-reference",
+      "repeat_index": null,
+      "status": "completed-reviewed"
+    },
+    {
+      "run_id": "NATIVE-8GB-REQUEST-Q2-4K-REPEAT-012",
+      "manifest_path": "experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-REQUEST-Q2-4K-REPEAT-012.run-manifest.json",
+      "profile": "Q2-4096",
+      "analysis_group": "three-run-repeatability",
+      "repeat_index": 1
+    },
+    {
+      "run_id": "NATIVE-8GB-REQUEST-Q3-4K-REPEAT-013",
+      "manifest_path": "experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-REQUEST-Q3-4K-REPEAT-013.run-manifest.json",
+      "profile": "Q3-4096",
+      "analysis_group": "three-run-repeatability",
+      "repeat_index": 1
+    },
+    {
+      "run_id": "NATIVE-8GB-REQUEST-Q2-4K-REPEAT-014",
+      "manifest_path": "experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-REQUEST-Q2-4K-REPEAT-014.run-manifest.json",
+      "profile": "Q2-4096",
+      "analysis_group": "three-run-repeatability",
+      "repeat_index": 2
+    },
+    {
+      "run_id": "NATIVE-8GB-REQUEST-Q3-4K-REPEAT-015",
+      "manifest_path": "experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-REQUEST-Q3-4K-REPEAT-015.run-manifest.json",
+      "profile": "Q3-4096",
+      "analysis_group": "three-run-repeatability",
+      "repeat_index": 2
+    },
+    {
+      "run_id": "NATIVE-8GB-REQUEST-Q2-4K-REPEAT-016",
+      "manifest_path": "experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-REQUEST-Q2-4K-REPEAT-016.run-manifest.json",
+      "profile": "Q2-4096",
+      "analysis_group": "three-run-repeatability",
+      "repeat_index": 3
+    },
+    {
+      "run_id": "NATIVE-8GB-REQUEST-Q3-4K-REPEAT-017",
+      "manifest_path": "experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-REQUEST-Q3-4K-REPEAT-017.run-manifest.json",
+      "profile": "Q3-4096",
+      "analysis_group": "three-run-repeatability",
+      "repeat_index": 3
+    }
+  ]
+}
