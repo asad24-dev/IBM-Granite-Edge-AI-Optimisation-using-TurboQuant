@@ -1,0 +1,101 @@
+{
+  "schema_version": "1.0",
+  "run_id": "NATIVE-8GB-H350M-Q4-4K-COMPAT-019",
+  "status": "planned-not-run",
+  "campaign_id": "8GB-WINDOWS-LAPTOP-v1",
+  "profile": "H350M-4096",
+  "protocol": "experiments/protocols/8gb-windows-laptop/native-small-model-chat-follow-up.md",
+  "tool_path": "experiments/scripts/8gb-windows-laptop/Invoke-NativeSmallModelCheck.ps1",
+  "tool_sha256": "CF67E13573F2D6F8326593E128AA6C76FF93383281F701254783B24FEE7FD5A1",
+  "model_sha256": "0A8D6A7373602FADFBA274A640BA784B86CC6847F1C67F1B0A90FA2EC266B7FB",
+  "model_bytes": 222662560,
+  "model_source": {
+    "attention_layers": 4,
+    "context_tokens": 4096,
+    "filename": "granite-4.0-h-350m-Q4_K_M.gguf",
+    "gguf_repository": "ibm-granite/granite-4.0-h-350m-GGUF",
+    "sha256": "0A8D6A7373602FADFBA274A640BA784B86CC6847F1C67F1B0A90FA2EC266B7FB",
+    "config_revision": "3b17b717b8f2f5d305b0a92c1491e239aeda19c8",
+    "download_url": "https://huggingface.co/ibm-granite/granite-4.0-h-350m-GGUF/resolve/ddc201ef6faff3b04a26f28055fe61cba9a8f9e7/granite-4.0-h-350m-Q4_K_M.gguf",
+    "config_sha256": "C11BE93F2E5F83096042B19C3DF3B0D982819B63C5378E0B6A82C4FDBE017FAC",
+    "bytes": 222662560,
+    "profile": "H350M-4096",
+    "config_url": "https://huggingface.co/ibm-granite/granite-4.0-h-350m/resolve/3b17b717b8f2f5d305b0a92c1491e239aeda19c8/config.json",
+    "base_repository": "ibm-granite/granite-4.0-h-350m",
+    "license": "apache-2.0",
+    "quantisation": "Q4_K_M",
+    "config_path": "experiments/protocols/8gb-windows-laptop/small-model-configs/granite-4.0-h-350m.config.json",
+    "gguf_revision": "ddc201ef6faff3b04a26f28055fe61cba9a8f9e7",
+    "recurrent_layers": 28
+  },
+  "prediction": {
+    "repack_prediction": null,
+    "context": 4096,
+    "base_recurrent_bytes": 22622208,
+    "recurrent_s_bytes": 22020096,
+    "recurrent_inner_dimension": 1536,
+    "kv_bytes": 16777216,
+    "basis": "F16 K/V on attention layers; single-cell F32 recurrent R/S layout from the pinned runtime. Excludes checkpoint copies.",
+    "attention_layers": 4,
+    "recurrent_layers": 28,
+    "total_memory_prediction": null,
+    "kv_mib": 16,
+    "base_recurrent_mib": 21.57421875,
+    "attention_head_dimension": 64,
+    "recurrent_r_bytes": 602112
+  },
+  "runtime": {
+    "source_commit": "519f0c594a8e31467d2e2f2cf17054c9e7e11536",
+    "server_sha256": "D7629CEDF44EFA2F0ED0B7A5E700B4A05B890728F18C436979E0770D1CF09917"
+  },
+  "fixed_settings": {
+    "parallel": 1,
+    "cache_ram": 0,
+    "fit": "off",
+    "cache_k": "f16",
+    "flash_attention": "off",
+    "log_verbosity": 4,
+    "threads": 8,
+    "cache_v": "f16",
+    "batch": 128,
+    "context_tokens": 4096,
+    "effective_microbatch": 128,
+    "warmup": "normal"
+  },
+  "conditions": {
+    "settling_seconds": 180,
+    "cache": "not verified cold",
+    "one_attempt_per_boot": true,
+    "require_ac": true,
+    "require_windows_restart": true
+  },
+  "bounds": {
+    "startup_seconds": 30,
+    "available_memory_stop_mib": 512,
+    "sample_interval_seconds": 1,
+    "tokenizer_seconds": 30,
+    "short_request_seconds": 120
+  },
+  "request": {
+    "endpoint": "/v1/chat/completions",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Explain what a computer network is in three sentences."
+      }
+    ],
+    "seed": 42,
+    "max_tokens": 128,
+    "token_count_endpoint": "/v1/chat/completions/input_tokens",
+    "temperature": 0,
+    "cache_prompt": false,
+    "input_tokens": "server counts chat-templated messages; not assumed equal to raw prompt",
+    "stream": false
+  },
+  "planned_raw_path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-H350M-Q4-4K-COMPAT-019",
+  "scope": "Native startup and short-request compatibility only; no quality, app-admission or reliability conclusion",
+  "request_format": "chat",
+  "execution_gate": "Run only after reviewing 018 attempt 02, with another Windows Restart.",
+  "review_gate": "Request format selected; execute only after review of formal 018 and another Windows Restart.",
+  "request_protocol_basis": "Local same-server diagnostic: raw requests empty twice, user-chat and system-chat nonempty; user-only chat selected. This is not an app-equivalence or performance comparison."
+}

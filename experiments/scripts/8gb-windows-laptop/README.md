@@ -217,3 +217,24 @@ REPACK values null and includes phase-specific sampled peaks. It starts no
 inference and writes only derived outputs. Run it from the repository; use
 `-ReplaceDerived` to refresh the existing comparison. Its focused calculation
 tests are `tests/testing/8gb/NativeRepetitionComparison.Tests.ps1`.
+
+## Smaller-model compatibility preparation
+
+`Invoke-NativeSmallModelCheck.ps1` provides `Predict`, `Validate`, `Prepare`
+and `Run` for the exact official candidates in the
+[Step 3 protocol](../../protocols/8gb-windows-laptop/native-small-model-compatibility.md).
+It reuses hash-pinned sampling/request helpers with separate planned manifests.
+Download weights outside Git; the tool does not download them. Predictions and
+model-free validation do not establish runtime compatibility.
+
+`-RequestFormat chat` uses the app's chat/count endpoints with a user-only
+message, while retaining deterministic native diagnostic sampling parameters.
+The plain completion mode remains explicit. Preparation files include the
+format and source-hash prefix, so a revised tool does not overwrite earlier
+model-verification records. Resolve the local request-format diagnostic before
+formal checks 018/019.
+
+`NativeSmallModelCheck.Tests.ps1` checks independent arithmetic, official source
+identity, invalid layouts, size/hash rejection and independent cleanup after
+injected disposal errors. Real startup/request behaviour remains subject to
+the planned target-device checks.

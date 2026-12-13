@@ -1,0 +1,27 @@
+{
+  "scriptSha256": "CF67E13573F2D6F8326593E128AA6C76FF93383281F701254783B24FEE7FD5A1",
+  "modelSha256": "DA3D737121A96F3C9A316685212376257A7F167B74380855666DD488D6AF3BCB",
+  "profile": "H1B-4096",
+  "catalogSha256": "B9E5D1B348BB359082AC48FC96C96A1611847A3EFF14390D22B43651A6024F2D",
+  "modelLastWriteUtc": "2026-12-13T15:20:04.5594566Z",
+  "modelPath": "C:\\Users\\Asad\\OneDrive\\Me\\granite-native-diagnostics.local\\small-model-checks\\models\\granite-4.0-h-1b-Q4_K_M.gguf",
+  "preparedUtc": "2026-12-13T16:14:37.6350276+00:00",
+  "modelBytes": 901162208,
+  "requestFormat": "chat",
+  "prediction": {
+    "base_recurrent_bytes": 58060800,
+    "recurrent_s_bytes": 56623104,
+    "context": 4096,
+    "recurrent_r_bytes": 1437696,
+    "attention_layers": 4,
+    "repack_prediction": null,
+    "recurrent_inner_dimension": 3072,
+    "basis": "F16 K/V on attention layers; single-cell F32 recurrent R/S layout from the pinned runtime. Excludes checkpoint copies.",
+    "total_memory_prediction": null,
+    "recurrent_layers": 36,
+    "attention_head_dimension": 128,
+    "base_recurrent_mib": 55.37109375,
+    "kv_bytes": 33554432,
+    "kv_mib": 32
+  }
+}

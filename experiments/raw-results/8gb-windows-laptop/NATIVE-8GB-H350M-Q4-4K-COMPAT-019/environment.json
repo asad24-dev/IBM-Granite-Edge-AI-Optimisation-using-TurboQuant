@@ -1,0 +1,87 @@
+{
+  "reuse": {
+    "awakeSha256": "2AC9E75693E409AE3CF73EE1D7C4C516C65989BF48EDDC239C10A8EE8D45E446",
+    "diagnosticSha256": "E2A87587A70EAA7DF1C398C6C75BB50D954D38D22D6E3DCEC739749CD85431BE"
+  },
+  "os": {
+    "Caption": "Microsoft Windows 11 Home",
+    "Version": "10.0.22631",
+    "BuildNumber": "22631",
+    "LastBootUpTime": "2026-12-13T16:23:34.5+00:00"
+  },
+  "cacheCondition": "Restart-first-use; file cache not verified cold; normal engine warmup enabled",
+  "disk": {
+    "Used": 120838983680,
+    "Free": 4808728576
+  },
+  "prediction": {
+    "context": 4096,
+    "recurrent_s_bytes": 22020096,
+    "recurrent_layers": 28,
+    "base_recurrent_bytes": 22622208,
+    "recurrent_r_bytes": 602112,
+    "attention_head_dimension": 64,
+    "base_recurrent_mib": 21.57421875,
+    "attention_layers": 4,
+    "recurrent_inner_dimension": 1536,
+    "kv_mib": 16,
+    "total_memory_prediction": null,
+    "basis": "F16 K/V on attention layers; single-cell F32 recurrent R/S layout from the pinned runtime. Excludes checkpoint copies.",
+    "kv_bytes": 16777216,
+    "repack_prediction": null
+  },
+  "candidate": {
+    "attention_layers": 4,
+    "context_tokens": 4096,
+    "filename": "granite-4.0-h-350m-Q4_K_M.gguf",
+    "gguf_repository": "ibm-granite/granite-4.0-h-350m-GGUF",
+    "sha256": "0A8D6A7373602FADFBA274A640BA784B86CC6847F1C67F1B0A90FA2EC266B7FB",
+    "config_revision": "3b17b717b8f2f5d305b0a92c1491e239aeda19c8",
+    "download_url": "https://huggingface.co/ibm-granite/granite-4.0-h-350m-GGUF/resolve/ddc201ef6faff3b04a26f28055fe61cba9a8f9e7/granite-4.0-h-350m-Q4_K_M.gguf",
+    "config_sha256": "C11BE93F2E5F83096042B19C3DF3B0D982819B63C5378E0B6A82C4FDBE017FAC",
+    "bytes": 222662560,
+    "profile": "H350M-4096",
+    "config_url": "https://huggingface.co/ibm-granite/granite-4.0-h-350m/resolve/3b17b717b8f2f5d305b0a92c1491e239aeda19c8/config.json",
+    "base_repository": "ibm-granite/granite-4.0-h-350m",
+    "license": "apache-2.0",
+    "quantisation": "Q4_K_M",
+    "config_path": "experiments/protocols/8gb-windows-laptop/small-model-configs/granite-4.0-h-350m.config.json",
+    "gguf_revision": "ddc201ef6faff3b04a26f28055fe61cba9a8f9e7",
+    "recurrent_layers": 28
+  },
+  "shortDeadlineSeconds": 120,
+  "model": {
+    "prediction": {
+      "context": 4096,
+      "recurrent_layers": 28,
+      "repack_prediction": null,
+      "attention_layers": 4,
+      "basis": "F16 K/V on attention layers; single-cell F32 recurrent R/S layout from the pinned runtime. Excludes checkpoint copies.",
+      "kv_mib": 16,
+      "recurrent_s_bytes": 22020096,
+      "recurrent_inner_dimension": 1536,
+      "attention_head_dimension": 64,
+      "base_recurrent_bytes": 22622208,
+      "base_recurrent_mib": 21.57421875,
+      "total_memory_prediction": null,
+      "recurrent_r_bytes": 602112,
+      "kv_bytes": 16777216
+    },
+    "requestFormat": "chat",
+    "modelBytes": 222662560,
+    "profile": "H350M-4096",
+    "scriptSha256": "CF67E13573F2D6F8326593E128AA6C76FF93383281F701254783B24FEE7FD5A1",
+    "catalogSha256": "B9E5D1B348BB359082AC48FC96C96A1611847A3EFF14390D22B43651A6024F2D",
+    "modelSha256": "0A8D6A7373602FADFBA274A640BA784B86CC6847F1C67F1B0A90FA2EC266B7FB",
+    "preparedUtc": "2026-12-13T16:14:39.0483911+00:00",
+    "modelLastWriteUtc": "2026-12-13T15:24:37.7928307Z",
+    "modelPath": "C:\\Users\\Asad\\OneDrive\\Me\\granite-native-diagnostics.local\\small-model-checks\\models\\granite-4.0-h-350m-Q4_K_M.gguf"
+  },
+  "availableMemoryStopMiB": 512,
+  "runtimeSourceCommit": "519f0c594a8e31467d2e2f2cf17054c9e7e11536",
+  "requestFormat": "chat",
+  "sampleIntervalSeconds": 1,
+  "startedUtc": "2026-12-13T16:27:40.7480844+00:00",
+  "sessionId": "NATIVE-8GB-H350M-Q4-4K-COMPAT-019",
+  "startupDeadlineSeconds": 30
+}

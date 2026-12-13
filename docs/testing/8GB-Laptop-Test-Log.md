@@ -869,6 +869,43 @@ RAM threshold or long-term reliability claim. See the
 [raw record](../../experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-REQUEST-Q3-4K-REPEAT-017/README.md)
 and [derived review](../../experiments/processed-results/8gb-windows-laptop/native-q3-4k-repeat-017-review.json).
 
+### NATIVE-8GB-H1B-Q4-4K-COMPAT-018 — H 1B Q4_K_M, 4K chat compatibility
+
+On 13 December 2026, the verified 1B file completed native startup and one
+user-only chat-formatted request after Windows Restart. The 41-token templated
+input produced 100 tokens with nonempty text and normal stop in 5.698 seconds
+wall time. Health readiness was 2.133 seconds; engine generation was reported
+at 19.382 tokens/s. No answer-quality score or repeatability claim is made.
+
+Mapped/REPACK buffers were 853.47/632.55 MiB. KV 32 MiB and base recurrent state
+55.37 MiB matched structural predictions; compute/output were 29.50/0.38 MiB.
+Eleven samples retained at least 1.838 GiB available RAM, with maximum interval
+1.178 seconds. No sampled memory-floor or deadline stop occurred. Cleanup and
+power-request release succeeded. Eighteen unchanged originals are checksummed.
+See the [manifest](../../experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-H1B-Q4-4K-COMPAT-018.run-manifest.json)
+and [raw evidence](../../experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-H1B-Q4-4K-COMPAT-018/README.md).
+The next gated check is 350M Q4_K_M/4K, with another Restart.
+
+### NATIVE-8GB-H350M-Q4-4K-COMPAT-019 — H 350M Q4_K_M, 4K chat compatibility
+
+On 13 December 2026, the verified 350M model completed native startup and one
+short user-only chat request after Windows Restart. Its 41-token templated
+input produced 63 tokens with nonempty text and normal stop in 1.138 seconds.
+Health readiness was 0.924 seconds; reported generation was 63.498 tokens/s.
+
+Mapped/REPACK buffers were 208.31/127.33 MiB. KV 16 MiB and base recurrent
+state 21.57 MiB matched independent structural predictions; compute/output
+were 27.75/0.38 MiB. Five samples retained at least 2.732 GiB available RAM,
+with maximum interval 1.069 seconds. No memory-floor or deadline stop occurred.
+Cleanup and power-request release succeeded. Eighteen originals are checksummed.
+See the [manifest](../../experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-H350M-Q4-4K-COMPAT-019.run-manifest.json)
+and [raw evidence](../../experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-H350M-Q4-4K-COMPAT-019/README.md).
+
+Both smaller-model startup/short-request checks are complete. These are native
+compatibility observations with matched structural predictions, not full-app,
+output-quality or repeated-reliability results. Their chat-formatted timings
+must not be pooled with the earlier plain-completion Q2/Q3 cohort.
+
 ## Run template
 
 ### RUN-<ID> — <model/configuration>

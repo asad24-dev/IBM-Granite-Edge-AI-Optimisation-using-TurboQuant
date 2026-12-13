@@ -1,0 +1,59 @@
+{
+  "profile": "H350M-4096",
+  "requestFormat": "chat",
+  "outcome": "completed",
+  "reason": null,
+  "context": 4096,
+  "prediction": {
+    "context": 4096,
+    "recurrent_s_bytes": 22020096,
+    "recurrent_layers": 28,
+    "base_recurrent_bytes": 22622208,
+    "recurrent_r_bytes": 602112,
+    "attention_head_dimension": 64,
+    "base_recurrent_mib": 21.57421875,
+    "attention_layers": 4,
+    "recurrent_inner_dimension": 1536,
+    "kv_mib": 16,
+    "total_memory_prediction": null,
+    "basis": "F16 K/V on attention layers; single-cell F32 recurrent R/S layout from the pinned runtime. Excludes checkpoint copies.",
+    "kv_bytes": 16777216,
+    "repack_prediction": null
+  },
+  "healthReadySeconds": 0.9236769,
+  "inputTokens": 41,
+  "predictedTokens": 63,
+  "responseNonempty": true,
+  "requestWallSeconds": 1.1379051,
+  "minimumSampledAvailableBytes": 2933653504.0,
+  "availableBeforeBytes": 3414556672,
+  "afterLoadWorkingSetBytes": 446423040,
+  "afterLoadPrivateBytes": 312283136,
+  "afterShortWorkingSetBytes": 473391104,
+  "afterShortPrivateBytes": 336347136,
+  "cleanupFailures": [],
+  "allocations": {
+    "allocationCaptureStatus": "reported-components-extracted",
+    "componentStatus": {
+      "weightsMiB": "reported",
+      "kvMiB": "reported",
+      "recurrentMiB": "reported",
+      "computeMiB": "reported",
+      "outputMiB": "reported",
+      "repackMiB": "reported"
+    },
+    "issues": [],
+    "values": {
+      "weightsMiB": 208.31,
+      "kvMiB": 16.0,
+      "recurrentMiB": 21.57,
+      "computeMiB": 27.75,
+      "outputMiB": 0.38,
+      "repackMiB": 127.33
+    }
+  },
+  "predictionMatches": {
+    "kv": true,
+    "baseRecurrent": true
+  }
+}

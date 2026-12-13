@@ -1,0 +1,182 @@
+{
+  "schema_version": "1.0",
+  "run_id": "NATIVE-8GB-H1B-Q4-4K-COMPAT-018",
+  "status": "completed",
+  "campaign_id": "8GB-WINDOWS-LAPTOP-v1",
+  "profile": "H1B-4096",
+  "protocol": "experiments/protocols/8gb-windows-laptop/native-small-model-compatibility.md",
+  "tool_path": "experiments/scripts/8gb-windows-laptop/Invoke-NativeSmallModelCheck.ps1",
+  "tool_sha256": "CF67E13573F2D6F8326593E128AA6C76FF93383281F701254783B24FEE7FD5A1",
+  "model_sha256": "DA3D737121A96F3C9A316685212376257A7F167B74380855666DD488D6AF3BCB",
+  "model_bytes": 901162208,
+  "model_source": {
+    "attention_layers": 4,
+    "context_tokens": 4096,
+    "filename": "granite-4.0-h-1b-Q4_K_M.gguf",
+    "gguf_repository": "ibm-granite/granite-4.0-h-1b-GGUF",
+    "sha256": "DA3D737121A96F3C9A316685212376257A7F167B74380855666DD488D6AF3BCB",
+    "config_revision": "d18cca4c121edb87d022116d281ce212c9136f57",
+    "download_url": "https://huggingface.co/ibm-granite/granite-4.0-h-1b-GGUF/resolve/408580999f394d67b425c1e99ae9fe4a540c9672/granite-4.0-h-1b-Q4_K_M.gguf",
+    "config_sha256": "AAFBDABF9B0FF18AB18E6D22B867B1BA006305FD666A8D9F579DE7C4A98CA0B8",
+    "bytes": 901162208,
+    "profile": "H1B-4096",
+    "config_url": "https://huggingface.co/ibm-granite/granite-4.0-h-1b/resolve/d18cca4c121edb87d022116d281ce212c9136f57/config.json",
+    "base_repository": "ibm-granite/granite-4.0-h-1b",
+    "license": "apache-2.0",
+    "quantisation": "Q4_K_M",
+    "config_path": "experiments/protocols/8gb-windows-laptop/small-model-configs/granite-4.0-h-1b.config.json",
+    "gguf_revision": "408580999f394d67b425c1e99ae9fe4a540c9672",
+    "recurrent_layers": 36
+  },
+  "prediction": {
+    "repack_prediction": null,
+    "context": 4096,
+    "base_recurrent_bytes": 58060800,
+    "recurrent_s_bytes": 56623104,
+    "recurrent_inner_dimension": 3072,
+    "kv_bytes": 33554432,
+    "basis": "F16 K/V on attention layers; single-cell F32 recurrent R/S layout from the pinned runtime. Excludes checkpoint copies.",
+    "attention_layers": 4,
+    "recurrent_layers": 36,
+    "total_memory_prediction": null,
+    "kv_mib": 32,
+    "base_recurrent_mib": 55.37109375,
+    "attention_head_dimension": 128,
+    "recurrent_r_bytes": 1437696
+  },
+  "runtime": {
+    "source_commit": "519f0c594a8e31467d2e2f2cf17054c9e7e11536",
+    "server_sha256": "D7629CEDF44EFA2F0ED0B7A5E700B4A05B890728F18C436979E0770D1CF09917"
+  },
+  "fixed_settings": {
+    "parallel": 1,
+    "cache_ram": 0,
+    "fit": "off",
+    "cache_k": "f16",
+    "flash_attention": "off",
+    "log_verbosity": 4,
+    "threads": 8,
+    "cache_v": "f16",
+    "batch": 128,
+    "context_tokens": 4096,
+    "effective_microbatch": 128,
+    "warmup": "normal"
+  },
+  "conditions": {
+    "settling_seconds": 180,
+    "cache": "not verified cold",
+    "one_attempt_per_boot": true,
+    "require_ac": true,
+    "require_windows_restart": true
+  },
+  "bounds": {
+    "startup_seconds": 30,
+    "available_memory_stop_mib": 512,
+    "sample_interval_seconds": 1,
+    "tokenizer_seconds": 30,
+    "short_request_seconds": 120
+  },
+  "request": {
+    "endpoint": "/v1/chat/completions",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Explain what a computer network is in three sentences."
+      }
+    ],
+    "seed": 42,
+    "max_tokens": 128,
+    "token_count_endpoint": "/v1/chat/completions/input_tokens",
+    "temperature": 0,
+    "cache_prompt": false,
+    "input_tokens": "server counts chat-templated messages; not assumed equal to raw prompt",
+    "stream": false
+  },
+  "planned_raw_path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-H1B-Q4-4K-COMPAT-018",
+  "scope": "Native startup and short-request compatibility only; no quality, app-admission or reliability conclusion",
+  "request_format": "chat",
+  "review_gate": "Request-format diagnostic reviewed; use Windows Restart after final preparation before execution.",
+  "request_protocol_basis": "Local same-server diagnostic: raw requests empty twice, user-chat and system-chat nonempty; user-only chat selected. This is not an app-equivalence or performance comparison.",
+  "outcome": "completed",
+  "observations": {
+    "profile": "H1B-4096",
+    "requestFormat": "chat",
+    "outcome": "completed",
+    "reason": null,
+    "context": 4096,
+    "prediction": {
+      "recurrent_inner_dimension": 3072,
+      "basis": "F16 K/V on attention layers; single-cell F32 recurrent R/S layout from the pinned runtime. Excludes checkpoint copies.",
+      "base_recurrent_bytes": 58060800,
+      "kv_bytes": 33554432,
+      "kv_mib": 32,
+      "recurrent_s_bytes": 56623104,
+      "base_recurrent_mib": 55.37109375,
+      "context": 4096,
+      "attention_head_dimension": 128,
+      "attention_layers": 4,
+      "total_memory_prediction": null,
+      "recurrent_layers": 36,
+      "repack_prediction": null,
+      "recurrent_r_bytes": 1437696
+    },
+    "healthReadySeconds": 2.1330855,
+    "inputTokens": 41,
+    "predictedTokens": 100,
+    "responseNonempty": true,
+    "requestWallSeconds": 5.6982433,
+    "minimumSampledAvailableBytes": 1973473280.0,
+    "availableBeforeBytes": 3699834880,
+    "afterLoadWorkingSetBytes": 1711751168,
+    "afterLoadPrivateBytes": 917151744,
+    "afterShortWorkingSetBytes": 1775177728,
+    "afterShortPrivateBytes": 976719872,
+    "cleanupFailures": [],
+    "allocations": {
+      "componentStatus": {
+        "weightsMiB": "reported",
+        "kvMiB": "reported",
+        "recurrentMiB": "reported",
+        "computeMiB": "reported",
+        "outputMiB": "reported",
+        "repackMiB": "reported"
+      },
+      "allocationCaptureStatus": "reported-components-extracted",
+      "issues": [],
+      "values": {
+        "weightsMiB": 853.47,
+        "kvMiB": 32.0,
+        "recurrentMiB": 55.37,
+        "computeMiB": 29.5,
+        "outputMiB": 0.38,
+        "repackMiB": 632.55
+      }
+    },
+    "predictionMatches": {
+      "baseRecurrent": true,
+      "kv": true
+    },
+    "engine_timings": {
+      "cache_n": 0,
+      "prompt_n": 41,
+      "prompt_ms": 497.293,
+      "prompt_per_token_ms": 12.12909756097561,
+      "prompt_per_second": 82.44636461804207,
+      "predicted_n": 100,
+      "predicted_ms": 5159.431,
+      "predicted_per_token_ms": 51.59430999999999,
+      "predicted_per_second": 19.38198223796384
+    },
+    "stop_type": "stop",
+    "sample_count": 11,
+    "maximum_sample_gap_seconds": 1.1777723,
+    "power_guard_released": true
+  },
+  "evidence": {
+    "raw_path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-H1B-Q4-4K-COMPAT-018",
+    "original_manifest": "provenance/planned-run-manifest.json",
+    "checksums": "SHA256SUMS.txt",
+    "original_file_count": 18
+  },
+  "interpretation": "Observed native startup and one chat-formatted short request; structural KV/base-state predictions agree. No full-app, quality-score, browser or reliability conclusion."
+}

@@ -1,0 +1,44 @@
+{
+  "profiles": [
+    {
+      "prediction": {
+        "repack_prediction": null,
+        "context": 4096,
+        "base_recurrent_bytes": 58060800,
+        "recurrent_s_bytes": 56623104,
+        "recurrent_inner_dimension": 3072,
+        "kv_bytes": 33554432,
+        "basis": "F16 K/V on attention layers; single-cell F32 recurrent R/S layout from the pinned runtime. Excludes checkpoint copies.",
+        "attention_layers": 4,
+        "recurrent_layers": 36,
+        "total_memory_prediction": null,
+        "kv_mib": 32,
+        "base_recurrent_mib": 55.37109375,
+        "attention_head_dimension": 128,
+        "recurrent_r_bytes": 1437696
+      },
+      "profile": "H1B-4096"
+    },
+    {
+      "prediction": {
+        "repack_prediction": null,
+        "context": 4096,
+        "base_recurrent_bytes": 22622208,
+        "recurrent_s_bytes": 22020096,
+        "recurrent_inner_dimension": 1536,
+        "kv_bytes": 16777216,
+        "basis": "F16 K/V on attention layers; single-cell F32 recurrent R/S layout from the pinned runtime. Excludes checkpoint copies.",
+        "attention_layers": 4,
+        "recurrent_layers": 28,
+        "total_memory_prediction": null,
+        "kv_mib": 16,
+        "base_recurrent_mib": 21.57421875,
+        "attention_head_dimension": 64,
+        "recurrent_r_bytes": 602112
+      },
+      "profile": "H350M-4096"
+    }
+  ],
+  "tool_sha256": "F688E9F54C78CAFBA09BA0A4D3859670930B4DE055C456A7F17BBEC199D098DB",
+  "status": "predictions-not-measurements"
+}
