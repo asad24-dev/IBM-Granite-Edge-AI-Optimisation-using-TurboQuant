@@ -13,6 +13,7 @@ tests/testing/8gb/NativeEstimatorComparison.Tests.ps1 text eol=lf
 tests/testing/8gb/NativeRepetition.Tests.ps1 text eol=lf
 tests/testing/8gb/NativeRepetitionComparison.Tests.ps1 text eol=lf
 tests/testing/8gb/NativeSmallModelCheck.Tests.ps1 text eol=lf
+tests/testing/8gb/NativeRepackComparison.Tests.ps1 text eol=lf
 experiments/protocols/8gb-windows-laptop/small-model-configs/** -text
 
 # Release checksums are defined over canonical Git blobs. Keep exported archives

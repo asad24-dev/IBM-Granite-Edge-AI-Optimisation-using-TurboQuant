@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "run_id": "NATIVE-8GB-Q3-4K-REPACK-ON-REPEAT-023",
+  "status": "planned-not-run",
+  "campaign_id": "8GB-WINDOWS-LAPTOP-v1",
+  "classification": "native-repack-repetition",
+  "profile": "Q3-4096",
+  "repack_mode": "on",
+  "request_format": "raw-completion",
+  "tool_path": "experiments/scripts/8gb-windows-laptop/Invoke-NativeRepackComparison.ps1",
+  "tool_sha256": "0654D0AB9321C1916B78206D9947B19D8C210584EF58985E2DD787A50F2A4609",
+  "capture_sha256": "E9B5E5C36E47978B0D9ADB5DCF46E69F94FA0D34FD8D0A4821FBE2977135D1F5",
+  "model_sha256": "BB684177D546A2C6D3AEC9CC591FC8FA75D9C16A27E798CBB2400FE52D9B7E29",
+  "model_bytes": 1555472032,
+  "long_deadline_seconds": 600,
+  "protocol": "experiments/protocols/8gb-windows-laptop/native-repack-repetitions.md",
+  "runtime": {
+    "source_commit": "519f0c594a8e31467d2e2f2cf17054c9e7e11536",
+    "server_sha256": "D7629CEDF44EFA2F0ED0B7A5E700B4A05B890728F18C436979E0770D1CF09917"
+  },
+  "conditions": {
+    "restart": true,
+    "normal_warmup": true,
+    "cache": "not verified cold",
+    "ac": true,
+    "settling_seconds": 180,
+    "available_floor_mib": 512
+  },
+  "requests": {
+    "stream": false,
+    "output_cap": 128,
+    "short": "Explain what a computer network is in three sentences.",
+    "endpoint": "/completion",
+    "cache_prompt": false,
+    "long": "notes-explanation, 75–80% context via tokenizer",
+    "seed": 42,
+    "temperature": 0
+  },
+  "expected_repack": {
+    "enabled_bytes": 369229824,
+    "disabled": "no buffer reported or measured zero; preserve distinction",
+    "enabled_mib": 352.125
+  },
+  "planned_raw_path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-REPACK-ON-REPEAT-023",
+  "scope": "Initial on/off pilot; no repeated reliability, speedup percentage or app admission claim",
+  "analysis_group": "three-fresh-pairs",
+  "pair_index": 1,
+  "position_in_pair": 2
+}
