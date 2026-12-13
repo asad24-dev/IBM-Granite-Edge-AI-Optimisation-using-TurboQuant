@@ -5,7 +5,7 @@
   "environment_id": "ENV-8GB-LENOVO-82QC-001",
   "created_date": "2026-12-13",
   "prepared_utc": "2026-12-13T11:26:17.9875393+00:00",
-  "status": "planned-not-run",
+  "status": "completed-repeatability-session",
   "classification": "native-4k-repetition",
   "purpose": "Repeat the frozen 4K native startup and independent short/long requests after Windows Restart.",
   "protocol_path": "experiments/protocols/8gb-windows-laptop/native-4k-repetitions.md",
@@ -16,8 +16,9 @@
     "source_revision": "979e733e789d925d0b676c750eabf2b5bd87819b",
     "launcher": {
       "path": "experiments/scripts/8gb-windows-laptop/Invoke-AwakeNativeMemoryStudy.ps1",
-      "source_state": "Local repetition preparation; not committed or executed",
-      "sha256": "2AC9E75693E409AE3CF73EE1D7C4C516C65989BF48EDDC239C10A8EE8D45E446"
+      "source_state": "Executed 2AC9E756 revision now versioned at source_revision; original executed bytes retained in raw provenance",
+      "sha256": "2AC9E75693E409AE3CF73EE1D7C4C516C65989BF48EDDC239C10A8EE8D45E446",
+      "source_revision": "b53feb004a42079605268af000badb218d912f9e"
     },
     "sha256": "E2A87587A70EAA7DF1C398C6C75BB50D954D38D22D6E3DCEC739749CD85431BE"
   },
@@ -107,5 +108,112 @@
     "Original power-guard record, including boot, power scheme, manifest/tool hashes and release",
     "SHA-256 checksums at export; derived review kept separate from original bytes"
   ],
-  "scope": "Native engine repeatability only; no app admission calibration, browser workload, answer-quality score or measured time to first visible response."
+  "scope": "Native engine repeatability only; no app admission calibration, browser workload, answer-quality score or measured time to first visible response.",
+  "captured_date": "2026-12-13",
+  "observed_environment": {
+    "boot_to_wrapper_seconds": 535.0272476,
+    "active_power_scheme": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)",
+    "available_before_bytes": 3631693824,
+    "free_storage_bytes": 4176183296,
+    "ac_line_status": 1,
+    "started_utc": "2026-12-13T12:48:19.9108488+00:00",
+    "last_boot_utc": "2026-12-13T12:39:23.5+00:00",
+    "cache_state": "Restart-first-use; file cache not verified cold. Normal engine warmup enabled.",
+    "ended_utc": "2026-12-13T12:52:26.9438181+00:00"
+  },
+  "outcome": {
+    "sampled_low_memory_stop": false,
+    "input_counts_match": true,
+    "long_decode_coverage": "met",
+    "repeat_index": 2,
+    "completed_requests": 2,
+    "no_native_server_at_review": true,
+    "power_guard_released": true,
+    "included_in_three_run_statistics": true,
+    "analysis_group": "three-run-repeatability",
+    "deadline_stop": false,
+    "completed_profiles": 1
+  },
+  "observed_profile": {
+    "long": {
+      "stop_type": "eos",
+      "requestWallSeconds": 230.7318275,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 3274,
+        "prompt_ms": 215727.149,
+        "prompt_per_token_ms": 65.89100458155163,
+        "prompt_per_second": 15.176578447249586,
+        "predicted_n": 122,
+        "predicted_ms": 14981.857,
+        "predicted_per_token_ms": 122.80210655737704,
+        "predicted_per_second": 8.143182784350431
+      },
+      "truncated": false,
+      "countedInputTokens": 3274,
+      "tokensEvaluated": 3274,
+      "tokensPredicted": 122
+    },
+    "native_buffers_mib": {
+      "base_recurrent": 73.79,
+      "output": 0.38,
+      "repack_status": "reported",
+      "compute": 70.5,
+      "repack": 352.12,
+      "kv": 32.0,
+      "mapped": 1480.0
+    },
+    "short": {
+      "stop_type": "eos",
+      "requestWallSeconds": 7.033964500000001,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 11,
+        "prompt_ms": 526.405,
+        "prompt_per_token_ms": 47.855,
+        "prompt_per_second": 20.896458050360465,
+        "predicted_n": 82,
+        "predicted_ms": 6495.942,
+        "predicted_per_token_ms": 79.21880487804879,
+        "predicted_per_second": 12.623265417086543
+      },
+      "truncated": false,
+      "countedInputTokens": 11,
+      "tokensEvaluated": 11,
+      "tokensPredicted": 82
+    },
+    "profile": "Q3-4096",
+    "process_memory_bytes": {
+      "after_long_private": 792838144,
+      "after_short_working_set": 2171887616,
+      "minimum_sampled_available": 1653981184.0,
+      "after_long_working_set": 2249883648,
+      "after_load_private": 686039040,
+      "sampler_peak_private": 102297600.0,
+      "after_load_working_set": 2091098112,
+      "maximum_sampled_private": 792838144.0,
+      "maximum_sampled_working_set": 2249883648.0,
+      "after_short_private": 764923904,
+      "sampler_peak_working_set": 210485248.0
+    },
+    "health_ready_seconds": 2.5690073,
+    "sampling": {
+      "gaps_above_two_seconds": 0,
+      "basis": "Monotonic elapsedSeconds, including forced snapshots; approximately one-second sampling",
+      "mean_interval_seconds": 1.0367521420600858,
+      "maximum_interval_seconds": 1.5552313000000002,
+      "sample_count": 234,
+      "minimum_interval_seconds": 0.03368559999999965
+    }
+  },
+  "evidence": {
+    "review_path": "experiments/processed-results/8gb-windows-laptop/native-q3-4k-repeat-015-review.json",
+    "provenance_file_count": 4,
+    "checksums_path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-REQUEST-Q3-4K-REPEAT-015/SHA256SUMS.txt",
+    "originals_unchanged": true,
+    "original_power_guard_file_count": 1,
+    "executed_planned_manifest_path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-REQUEST-Q3-4K-REPEAT-015/provenance/planned-run-manifest.json",
+    "original_native_file_count": 13,
+    "executed_planned_manifest_sha256": "F3264E3F2DB1A319FBA4E87659E1AD139633120878F0FA5C4D04BAA2D28BA9C6"
+  }
 }
