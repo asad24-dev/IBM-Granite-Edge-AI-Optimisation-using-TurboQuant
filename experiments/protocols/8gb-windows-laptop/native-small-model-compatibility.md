@@ -1,6 +1,8 @@
 # Native smaller-model compatibility checks
 
-Prepared on 13 December 2026. Both formal checks remain planned. The local request-format diagnostic has been reviewed and user-only chat selected. This follows the completed
+Prepared on 13 December 2026. Formal checks 018 and 019 completed; their
+manifests and raw records contain the observed results. The local request-format
+diagnostic was reviewed and user-only chat selected. This follows the completed
 [4K repetitions](native-4k-repetitions.md). The question is whether the same
 pinned CPU engine can load two smaller official Granite models, allocate the
 predicted attention/recurrent state and complete one short request. Quality,

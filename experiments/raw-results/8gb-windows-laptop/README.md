@@ -40,3 +40,12 @@ Calculated comparison tables and charts must be generated from these raw files
 and stored separately under an 8 GB campaign path in
 `experiments/processed-results/`. They must identify their source run IDs and
 must never overwrite the raw capture.
+
+## Smaller-model native compatibility checks
+
+- [018: H 1B Q4_K_M at 4K](NATIVE-8GB-H1B-Q4-4K-COMPAT-018/README.md).
+- [019: H 350M Q4_K_M at 4K](NATIVE-8GB-H350M-Q4-4K-COMPAT-019/README.md).
+
+Each retains 18 checksummed originals and prospective source/configuration
+provenance. Both completed startup and one chat-formatted short request; these
+are separate from the earlier plain-completion Q2/Q3 repetition cohort.

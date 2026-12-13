@@ -1,5 +1,12 @@
 # 8 GB Windows laptop campaign
 
+The [smaller-model checks](../../protocols/8gb-windows-laptop/native-small-model-compatibility.md)
+018 (H 1B Q4_K_M/4K) completed startup and one user-only chat request. Its
+manifest and checksummed raw record preserve the observed result. Check 019
+(H 350M Q4_K_M/4K) also completed with the same chat method after another
+Windows Restart. Both observed KV/base-state allocations matched predictions;
+neither record establishes full-app compatibility or repeated stability.
+
 This folder contains the new physical-device campaign for the Lenovo 82QC with
 8 GB installed RAM. It is separate from the frozen route campaigns and does
 not reuse their test or run identifiers.
