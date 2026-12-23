@@ -1065,6 +1065,227 @@ cache, thermal and clock conditions vary. No app-policy or universal-RAM claim
 is made. Source-based REPACK sizing is supported by these native observations;
 full-app and workload evaluation remain required.
 
+### NATIVE-8GB-Q3-4K-CHAT-REUSE-028
+
+22 December 2026. Eight uninterrupted student chat turns completed on a single
+native Q3/4K slot with REPACK enabled, cache RAM zero and the default limit of
+32 checkpoints. No title request ran. Turns 2-8 evaluated 183 of 5,353 total
+formatted input tokens across requests. Five 73.794 MiB checkpoints appeared
+on turns 1, 3, 5, 7 and 8. Server private memory rose from 654.35 MiB after
+loading to 1,028.68 MiB after turn eight. The 368.97 MiB total checkpoint size
+is calculated from log lines. The contribution of checkpoints to memory and
+reuse needs a controlled comparison.
+
+[Raw evidence](../../experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-CHAT-REUSE-028/README.md) | [Manifest](../../experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-Q3-4K-CHAT-REUSE-028.run-manifest.json)
+
+### NATIVE-8GB-Q3-4K-CHAT-CP4-029
+
+22 December 2026. With the checkpoint limit set to four, all eight requests
+and reconstructed replies matched 028. On turn eight the engine evicted
+the oldest checkpoint and saved a replacement. Private bytes rose by
+0.27 MiB from turn seven to eight and ended 74.19 MiB below 028.
+Both sessions evaluated 183 and reused 5,170 of 5,353 formatted tokens
+across turns 2-8, confirmed by prompt_n and cache_n in the final SSE events.
+Summed prefill took 13.58 s versus 14.62 s in 028. One run per condition
+cannot establish a speed advantage. Neither session included a title request.
+
+[Raw evidence](../../experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-CHAT-CP4-029/README.md) | [Manifest](../../experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-Q3-4K-CHAT-CP4-029.run-manifest.json)
+
+#### E11 checkpoint memory estimate from runs 028 and 029
+
+For the pinned CPU engine and H Micro Q3_K_M at 4,096 tokens with F16 cache,
+each context checkpoint in these two logs reported 73.794 MiB. Estimate the
+retained checkpoint payload at time $t$ as
+
+$$
+M_{\mathrm{checkpoints}}(t) \approx N_{\mathrm{retained}}(t) \times 73.794\ \mathrm{MiB}.
+$$
+
+Count creations less evictions and invalidations in the active slot. The
+configured limit caps the count. It does not allocate every checkpoint at
+startup. For checkpoints of different sizes, sum the retained sizes.
+
+| After turn 8 | Limit | Retained | Calculated payload (MiB) | Measured server private memory (MiB) |
+| --- | ---: | ---: | ---: | ---: |
+| 028 | 32 | 5 | 368.970 | 1,028.68 |
+| 029 | 4 | 4 | 295.176 | 954.49 |
+
+The calculated difference was 73.794 MiB. The observed private-memory
+difference was 74.19 MiB. These are retrospective checks on two sessions.
+The formula excludes live inference state, other allocations and changes in
+physical residency. Predicting the retained count before a chat remains open.
+
+In 029, task 1114 logged 1,327 cached tokens before removing the checkpoint
+at token 38 and saving one at 1,351. The final stream event reported 1,327
+cached and 28 evaluated tokens. This turn did not test recovery after the
+eviction. Check lower limits and a separate title request before choosing a
+default. See the [pinned server implementation](https://github.com/AtomicBot-ai/atomic-llama-cpp-turboquant/blob/519f0c594a8e31467d2e2f2cf17054c9e7e11536/tools/server/server-context.cpp#L3039).
+
+### NATIVE-8GB-Q3-4K-CHAT-CP1-030
+
+22 December 2026. All eight requests and replies matched 028. With one
+checkpoint allowed, the server created five and replaced the previous one
+on turns 3, 5, 7 and 8. On turn 4, after the first replacement, it reused
+556 of 585 input tokens. Across turns 2-8 it reused 5,170 tokens and processed
+183 in 13.32 s of prompt evaluation. The counts matched 028 and 029.
+
+Server private memory rose from 730.74 MiB after turn 1 to 732.86 MiB
+after turn 8. The final working set was 2,081.25 MiB. The 163 samples
+recorded a minimum of 1,197.52 MiB available system memory. The longest
+sampling interval was 1.80 s. Shorter peaks may have gone unobserved.
+
+[Raw evidence](../../experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-CHAT-CP1-030/README.md) | [Manifest](../../experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-Q3-4K-CHAT-CP1-030.run-manifest.json)
+
+#### E11 live state and saved checkpoints
+
+The engine can use the state of an ongoing conversation to continue a
+matching sequence. A checkpoint saves an earlier position for a possible
+return to it. Run 030 shows that replacing older checkpoints did not increase
+the number of input tokens processed in this uninterrupted chat.
+
+The estimate above gives 4 x 73.794 = 295.176 MiB less checkpoint payload
+for 030 than 028 at turn 8. The measured difference in server private memory
+was 295.82 MiB. This agreement covers one chat per setting.
+
+Hypothesis for 031, recorded before execution: with zero saved checkpoints,
+the live state alone may support the same token reuse. Compare cache_n,
+prompt_n and prompt_ms against 028 on each turn. A separate title request
+could interrupt the single slot. None of these three runs tested that case.
+
+### NATIVE-8GB-Q3-4K-CHAT-CP0-031
+
+22 December 2026. The engine confirmed context checkpoints disabled.
+All eight requests matched 028. Turn 1 produced the same answer. Turn 2
+reused 222 tokens and evaluated 24, then produced a different answer.
+From turn 3 the replay supplied the answers from 028 instead of continuing
+031's own replies. The engine logged six full prompt reprocessing warnings
+and reported zero cached tokens on each of turns 3-8.
+
+Across turns 2-8 the engine processed 5,131 tokens in 360.76 s of prompt
+evaluation. Turn 8 alone took 95.52 s to process 1,355 input tokens.
+Final server private memory was 667.24 MiB and working set was 2,003.22 MiB.
+Available system memory stayed above the 512 MiB floor in all 503 samples
+(minimum 1,327.03 MiB, longest interval 1.42 s). Cleanup completed.
+
+This measures fixed replay with diverging history. It leaves open whether
+zero checkpoints can sustain reuse when each request includes the engine's
+own previous replies. No title request was sent.
+
+[Raw evidence](../../experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-CHAT-CP0-031/README.md) | [Manifest](../../experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-Q3-4K-CHAT-CP0-031.run-manifest.json)
+
+#### E11 fixed replay comparison
+
+| Run | Limit | Retained at end | Final private MiB | Cached tokens | Evaluated tokens | Prompt evaluation (s) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 028 | 32 | 5 | 1,028.68 | 5,170 | 183 | 14.62 |
+| 029 | 4 | 4 | 954.49 | 5,170 | 183 | 13.58 |
+| 030 | 1 | 1 | 732.86 | 5,170 | 183 | 13.32 |
+| 031 | 0 | 0 | 667.24 | 222 | 5,131 | 360.76 |
+
+Token counts and time sum cache_n, prompt_n and prompt_ms (converted to
+seconds) from the final stream events for turns 2-8. Private memory uses
+the after_8 sample. Run 030 saved 295.82 MiB relative to 028 with matching
+answers and reuse. Run 031 saved another 65.63 MiB. Only 031 diverged from
+the replay history, so these runs cannot isolate the cost of disabling
+checkpoints in a continuous chat. Test zero with live replies before
+introducing a title request. Each limit has one observation on this device.
+
+### NATIVE-8GB-Q3-4K-CHAT-CP0-LIVE-032
+
+22 December 2026. With checkpoints disabled, all eight requests used the
+same student questions as 028 and included this session's own earlier
+answers. I checked each history against the reconstructed response streams.
+The first two replies matched 031 exactly. At turn 3, run 031 supplied the
+answer from 028 and evaluated all 431 tokens in 28.94 s. Run 032 continued
+with its own answer, reused 424 tokens and evaluated 24 in 1.79 s.
+
+Across turns 2-8 the engine reused 5,564 of 5,747 input tokens (96.82%)
+and evaluated 183 in 13.40 s. There were no forced full rereads. Server
+private memory rose from 654.35 MiB after load to 659.48 MiB after turn 8.
+Final working set was 2,008.58 MiB. The minimum available system memory
+across 196 samples was 1,536.53 MiB. The longest sampling gap was 1.38 s.
+Cleanup completed and the power guard was released.
+
+[Raw evidence](../../experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-CHAT-CP0-LIVE-032/README.md) | [Manifest](../../experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-Q3-4K-CHAT-CP0-LIVE-032.run-manifest.json)
+
+#### E11 live history comparison
+
+The result supports the hypothesis recorded after 030. This engine reused
+the ongoing conversation without saved checkpoints. The history mismatch
+in 031 helps explain its full rereads. The initial difference in wording
+between 028 and 031 remains unexplained.
+
+Final private memory was 369.20 MiB below 028. Five retained checkpoints
+in 028 imply 368.97 MiB of payload. This comparison concerns end-of-chat
+private bytes. After load both runs measured 654.35 MiB. Input lengths
+and answers differed, and neither run included a title request. Test the
+effect of an intervening title on the single slot before choosing a limit.
+
+### NATIVE-8GB-Q3-4K-CHAT-TITLE-033
+
+22 December 2026. The native server used the default 32-checkpoint limit.
+One independent title request produced "Local Network PDF Sharing" in
+15.62 s wall time, including 15.09 s of prompt evaluation. The title and
+turn 2 each restored the same 38-token checkpoint (tasks 140 and 148).
+All eight chat histories matched this run's own replies and excluded the title.
+
+The first two user requests matched 028 exactly, including the first reply
+in the second request. At turn 2, 033 reused 38 and evaluated 208 tokens
+in 14.30 s. Without the title, 028 reused 222 and evaluated 24 in 1.73 s.
+The extra 184 evaluated tokens corresponded to 12.57 s more reading time
+in this pair. Turn 3 reused 438 of 462 tokens. Turns 3-8 evaluated 159
+tokens in total. No forced full rereads occurred.
+
+Across turns 2-8, excluding the title, prompt evaluation took 25.90 s.
+Five checkpoints remained at turn 8. Final server private memory was
+1,030.59 MiB and working set was 2,382.46 MiB. The minimum available
+system memory across 202 samples was 1,678.05 MiB. The longest sampling
+gap was 1.44 s. This single sequential test does not measure UI delay
+or the behaviour of a user sending a message while a title is pending.
+
+[Raw evidence](../../experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-CHAT-TITLE-033/README.md) | [Manifest](../../experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-Q3-4K-CHAT-TITLE-033.run-manifest.json)
+
+### NATIVE-8GB-Q3-4K-CHAT-CP0-TITLE-034
+
+22 December 2026. The CPU server confirmed zero context checkpoints.
+The title request matched 033 and produced "Local Network PDF Sharing".
+It evaluated all 286 tokens in 17.36 s and finished in 17.84 s wall time.
+The engine logged forced full processing for the title and turn 2 only.
+
+The turn 2 request matched 032 and 033. With no title, 032 evaluated
+24 of 246 tokens in 1.59 s. With a title, 034 evaluated all 246 in
+16.84 s. Run 033 restored 38 tokens and evaluated 208 in 14.30 s.
+Turn 3 in 034 reused 492 of 516 tokens. Turns 3-8 evaluated 159 tokens
+in total. Each saved chat request included its own previous replies.
+
+Across turns 2-8, excluding the title, 034 reused 5,845 tokens and
+evaluated 405 in 28.40 s. Server private memory was 654.35 MiB after
+load and 660.75 MiB after turn 8. Final working set was 2,013.62 MiB.
+Minimum available system memory was 1,581.20 MiB across 231 samples.
+The longest sampling interval was 1.79 s. Cleanup completed.
+
+Final private memory was 369.83 MiB lower than 033. The five checkpoints
+in 033 account for an estimated 368.97 MiB of payload. Answer lengths
+varied, and each condition ran once. Title wall time and prompt evaluation
+are separate measures. The test did not measure time waiting in the UI.
+
+[Raw evidence](../../experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-CHAT-CP0-TITLE-034/README.md) | [Manifest](../../experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-Q3-4K-CHAT-CP0-TITLE-034.run-manifest.json)
+
+### NATIVE-8GB-Q3-4K-CHAT-CP1-TITLE-035
+
+22 December 2026. The title and turn 2 each restored the 38-token
+checkpoint. All eight chat requests, the title request and their reconstructed
+replies matched 033. The title took 16.91 s wall time. Turn 2 evaluated 208
+tokens in 14.53 s. Turn 3 reused 438 of 462 tokens. The engine created five
+checkpoints and evicted four, leaving one after turn 8.
+
+Server private memory was 654.21 MiB after load and 734.61 MiB after turn 8.
+Final working set was 2,087.13 MiB. Minimum available system memory was
+1,593.90 MiB across 214 samples. The longest sampling gap was 1.30 s.
+Cleanup completed and the power guard was released.
+
+[Raw evidence](../../experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-CHAT-CP1-TITLE-035/README.md) | [Manifest](../../experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-Q3-4K-CHAT-CP1-TITLE-035.run-manifest.json) | [E11 comparison](../../experiments/processed-results/8gb-windows-laptop/native-chat-reuse/README.md)
+
 ## Run template
 
 ### RUN-<ID> — <model/configuration>

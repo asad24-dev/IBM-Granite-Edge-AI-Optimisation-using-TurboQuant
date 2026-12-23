@@ -60,3 +60,11 @@ timings, power/cleanup evidence and pre-run provenance snapshots.
 
 See the [completed schedule](../../protocols/8gb-windows-laptop/native-repack-repetitions.md)
 and [derived comparison](../../processed-results/8gb-windows-laptop/native-repack-repetitions/README.md).
+
+## E11 native Q3/4K conversation reuse
+
+Runs 028-035 cover checkpoint limits, replay, live conversation history
+and a separate title request. See the [protocol](../../protocols/8gb-windows-laptop/native-chat-reuse.md),
+[runner](../../scripts/8gb-windows-laptop/Invoke-NativeChatReuse.ps1)
+and [comparison with per-run evidence](../../processed-results/8gb-windows-laptop/native-chat-reuse/README.md).
+Each run preserves its own runner and planned manifest under provenance.
