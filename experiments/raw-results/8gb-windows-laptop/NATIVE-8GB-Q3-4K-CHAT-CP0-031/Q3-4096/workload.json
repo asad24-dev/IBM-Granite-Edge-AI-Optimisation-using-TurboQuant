@@ -1,0 +1,13 @@
+{
+  "prompts": [
+    "My classmate and I need to share a PDF for a group assignment. We both have Windows 11 laptops on the same Wi-Fi, but the internet is down. Can we still send it?",
+    "How can we tell whether the two laptops can actually reach each other?",
+    "The school network blocks that. Could we use a USB stick instead?",
+    "My friend only needs the PDF. How do I avoid copying the rest of my project folder?",
+    "What should we check before opening the copy on the other laptop?",
+    "The files have the same name and size. Does that prove they are identical?",
+    "Can you show me how to check that in PowerShell if the file is called Group Notes.pdf?",
+    "Could you turn the USB method we settled on into a short checklist for my classmate?"
+  ],
+  "system": "You are Granite Edge AI, a concise general-purpose assistant. Answer the user's question directly and accurately. Distinguish facts from uncertainty and state when you are unsure."
+}

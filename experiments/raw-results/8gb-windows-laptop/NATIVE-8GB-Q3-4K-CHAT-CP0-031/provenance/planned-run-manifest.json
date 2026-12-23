@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "campaign_id": "8GB-WINDOWS-LAPTOP-v1",
+  "profile": "Q3-4096",
+  "repack_mode": "on",
+  "capture_sha256": "E9B5E5C36E47978B0D9ADB5DCF46E69F94FA0D34FD8D0A4821FBE2977135D1F5",
+  "model_sha256": "BB684177D546A2C6D3AEC9CC591FC8FA75D9C16A27E798CBB2400FE52D9B7E29",
+  "model_bytes": 1555472032,
+  "runtime": {
+    "source_commit": "519f0c594a8e31467d2e2f2cf17054c9e7e11536",
+    "server_sha256": "D7629CEDF44EFA2F0ED0B7A5E700B4A05B890728F18C436979E0770D1CF09917"
+  },
+  "conditions": {
+    "restart": true,
+    "normal_warmup": true,
+    "cache": "not verified cold",
+    "ac": true,
+    "settling_seconds": 180,
+    "available_floor_mib": 512
+  },
+  "expected_repack": {
+    "enabled_bytes": 369229824,
+    "disabled": "no buffer reported or measured zero; preserve distinction",
+    "enabled_mib": 352.125
+  },
+  "run_id": "NATIVE-8GB-Q3-4K-CHAT-CP0-031",
+  "status": "planned-not-run",
+  "classification": "native-chat-reuse",
+  "request_format": "chat",
+  "tool_path": "experiments/scripts/8gb-windows-laptop/Invoke-NativeChatReuse.ps1",
+  "tool_sha256": "DC0A501F6D64D0F9B41408B80B1121196528805E19BE4DE5D9F6D7C318E98BFF",
+  "turn_deadline_seconds": 600,
+  "turns": 8,
+  "protocol": "experiments/protocols/8gb-windows-laptop/native-chat-reuse.md",
+  "planned_raw_path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-CHAT-CP0-031",
+  "cache_ram": 0,
+  "checkpoint_limit": 0,
+  "scope": "Replay the eight saved 028 requests. Flag any divergence from the previous answer.",
+  "workload": "Eight natural student questions about offline PDF transfer",
+  "estimated_input_tokens": [
+    86,
+    246,
+    431,
+    585,
+    724,
+    912,
+    1100,
+    1355
+  ],
+  "answer_budget": "4095 minus measured formatted input tokens",
+  "title_request": false,
+  "request_hashes": [
+    "03F9726D64971233A3C811B95800BA82CAA46855D0ED105F4661FFCBFCB650C0",
+    "04B67CDABA9E5B54684A8296851B8942DC1946C831D976C4A870FD6153953527",
+    "C6D605417DD6206A31241922400F8825BC7A523444A7A8DFA8C1E7114451ED16",
+    "1C79D519444FE56862C1C9095B3CDE771CF2CB7EC6CEBE41147B13FC03B39E4F",
+    "4CE2C89E49329BC5F34C8A418178C663947622292738722DDDE5E6C94D72657C",
+    "6057C634CC55B3A5C10450A2866F457F9CA8161E0AF88A088DEACBCA091E6A90",
+    "9D8590F73C40B7CF3E0E2EE0BA172E0AD79C57FD410CCD850CD695791DC26468",
+    "3444E7F1C9956578D12E38CAE4453B73357E80A0CBC4E06A0B9F142B1975BDD1"
+  ]
+}
