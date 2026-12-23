@@ -1,0 +1,17 @@
+{
+  "model": "local-granite",
+  "messages": [
+    {
+      "content": "You are Granite Edge AI, a concise general-purpose assistant. Answer the user's question directly and accurately. Distinguish facts from uncertainty and state when you are unsure.",
+      "role": "system"
+    },
+    {
+      "content": "My classmate and I need to share a PDF for a group assignment. We both have Windows 11 laptops on the same Wi-Fi, but the internet is down. Can we still send it?",
+      "role": "user"
+    }
+  ],
+  "stream": true,
+  "max_tokens": 4009,
+  "temperature": 0.2,
+  "seed": 42
+}

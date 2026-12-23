@@ -1,0 +1,12 @@
+{
+  "sessionId": "NATIVE-8GB-Q3-4K-CHAT-CP0-LIVE-032",
+  "repackMode": "on",
+  "startedUtc": "2026-12-22T14:48:06.2053653+00:00",
+  "lastBootUtc": "2026-12-22T14:36:53.5000000+00:00",
+  "acLineStatus": 1,
+  "scriptSha256": "FC0AE85A45904D9254F57388C6FDADBBEF5BE42F8DB4C4E256A9F08E6C186DFB",
+  "manifestSha256": "0353A9A075C3BC8A08C01F0850004B03316DB0039AD6BD4208AEBCFAC4544363",
+  "released": true,
+  "activePowerScheme": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)",
+  "endedUtc": "2026-12-22T14:51:24.7483701+00:00"
+}

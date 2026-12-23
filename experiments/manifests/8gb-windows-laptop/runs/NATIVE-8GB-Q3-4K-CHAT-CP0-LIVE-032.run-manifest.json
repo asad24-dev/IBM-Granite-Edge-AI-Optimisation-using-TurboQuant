@@ -1,0 +1,286 @@
+{
+  "schema_version": "1.0",
+  "campaign_id": "8GB-WINDOWS-LAPTOP-v1",
+  "profile": "Q3-4096",
+  "repack_mode": "on",
+  "capture_sha256": "E9B5E5C36E47978B0D9ADB5DCF46E69F94FA0D34FD8D0A4821FBE2977135D1F5",
+  "model_sha256": "BB684177D546A2C6D3AEC9CC591FC8FA75D9C16A27E798CBB2400FE52D9B7E29",
+  "model_bytes": 1555472032,
+  "runtime": {
+    "source_commit": "519f0c594a8e31467d2e2f2cf17054c9e7e11536",
+    "server_sha256": "D7629CEDF44EFA2F0ED0B7A5E700B4A05B890728F18C436979E0770D1CF09917"
+  },
+  "conditions": {
+    "restart": true,
+    "normal_warmup": true,
+    "cache": "not verified cold",
+    "ac": true,
+    "settling_seconds": 180,
+    "available_floor_mib": 512
+  },
+  "expected_repack": {
+    "enabled_bytes": 369229824,
+    "disabled": "no buffer reported or measured zero; preserve distinction",
+    "enabled_mib": 352.125
+  },
+  "run_id": "NATIVE-8GB-Q3-4K-CHAT-CP0-LIVE-032",
+  "status": "completed",
+  "classification": "native-chat-reuse",
+  "request_format": "chat",
+  "tool_path": "experiments/scripts/8gb-windows-laptop/Invoke-NativeChatReuse.ps1",
+  "tool_sha256": "FC0AE85A45904D9254F57388C6FDADBBEF5BE42F8DB4C4E256A9F08E6C186DFB",
+  "turn_deadline_seconds": 600,
+  "turns": 8,
+  "protocol": "experiments/protocols/8gb-windows-laptop/native-chat-reuse.md",
+  "planned_raw_path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-CHAT-CP0-LIVE-032",
+  "cache_ram": 0,
+  "checkpoint_limit": 0,
+  "scope": "Use the eight questions from 028 and append this session's own replies. Input estimates are reference counts from 028. Compare reuse per turn with 031.",
+  "workload": "Eight natural student questions about offline PDF transfer",
+  "estimated_input_tokens": [
+    86,
+    246,
+    431,
+    585,
+    724,
+    912,
+    1100,
+    1355
+  ],
+  "answer_budget": "4095 minus measured formatted input tokens",
+  "title_request": false,
+  "history_mode": "live",
+  "outcome": "completed",
+  "observations": {
+    "profile": "Q3-4096",
+    "repackMode": "on",
+    "requestFormat": "chat",
+    "outcome": "completed",
+    "reason": null,
+    "context": 4096,
+    "prediction": {
+      "repack_bytes": 369229824,
+      "base_recurrent_mib": 73.79,
+      "kv_mib": 32,
+      "repack_mib": 352.125
+    },
+    "healthReadySeconds": 2.3607123000000003,
+    "turns": [
+      {
+        "turn": 1,
+        "historyMatchesPriorOutput": true,
+        "inputTokens": 86,
+        "wallSeconds": 14.6384132,
+        "finish": "stop",
+        "privateBytes": 688885760,
+        "workingSetBytes": 2102407168,
+        "availableBytes": 1818005504
+      },
+      {
+        "turn": 2,
+        "historyMatchesPriorOutput": true,
+        "inputTokens": 246,
+        "wallSeconds": 21.442025400000002,
+        "finish": "stop",
+        "privateBytes": 688885760,
+        "workingSetBytes": 2102558720,
+        "availableBytes": 1903747072
+      },
+      {
+        "turn": 3,
+        "historyMatchesPriorOutput": true,
+        "inputTokens": 448,
+        "wallSeconds": 17.8189237,
+        "finish": "stop",
+        "privateBytes": 688918528,
+        "workingSetBytes": 2102755328,
+        "availableBytes": 2012811264
+      },
+      {
+        "turn": 4,
+        "historyMatchesPriorOutput": true,
+        "inputTokens": 608,
+        "wallSeconds": 21.891002600000007,
+        "finish": "stop",
+        "privateBytes": 690208768,
+        "workingSetBytes": 2104156160,
+        "availableBytes": 1641287680
+      },
+      {
+        "turn": 5,
+        "historyMatchesPriorOutput": true,
+        "inputTokens": 750,
+        "wallSeconds": 29.261301599999996,
+        "finish": "stop",
+        "privateBytes": 690233344,
+        "workingSetBytes": 2104274944,
+        "availableBytes": 1686446080
+      },
+      {
+        "turn": 6,
+        "historyMatchesPriorOutput": true,
+        "inputTokens": 996,
+        "wallSeconds": 23.979472500000014,
+        "finish": "stop",
+        "privateBytes": 690503680,
+        "workingSetBytes": 2104639488,
+        "availableBytes": 1716056064
+      },
+      {
+        "turn": 7,
+        "historyMatchesPriorOutput": true,
+        "inputTokens": 1211,
+        "wallSeconds": 32.329030700000004,
+        "finish": "stop",
+        "privateBytes": 691167232,
+        "workingSetBytes": 2105458688,
+        "availableBytes": 1815334912
+      },
+      {
+        "turn": 8,
+        "historyMatchesPriorOutput": true,
+        "inputTokens": 1488,
+        "wallSeconds": 32.681429699999995,
+        "finish": "stop",
+        "privateBytes": 691511296,
+        "workingSetBytes": 2106150912,
+        "availableBytes": 1836077056
+      }
+    ],
+    "minimumSampledAvailableBytes": 1611169792.0,
+    "availableBeforeBytes": 3847172096,
+    "checkpointLimit": 0,
+    "afterLoadWorkingSetBytes": 2091024384,
+    "afterLoadPrivateBytes": 686137344,
+    "cleanupFailures": [],
+    "allocations": {
+      "componentStatus": {
+        "weightsMiB": "reported",
+        "kvMiB": "reported",
+        "recurrentMiB": "reported",
+        "computeMiB": "reported",
+        "outputMiB": "reported",
+        "repackMiB": "reported"
+      },
+      "allocationCaptureStatus": "reported-components-extracted",
+      "issues": [],
+      "values": {
+        "weightsMiB": 1480.0,
+        "kvMiB": 32.0,
+        "recurrentMiB": 73.79,
+        "computeMiB": 70.5,
+        "outputMiB": 0.38,
+        "repackMiB": 352.12
+      }
+    },
+    "predictionMatches": {
+      "baseRecurrent": true,
+      "kv": true
+    },
+    "repackCheck": "expected-buffer-reported",
+    "metrics": [
+      {
+        "turn": 1,
+        "taskId": "0",
+        "fullInput": 86,
+        "processed": 86,
+        "inferredSkipped": 0,
+        "prefillMs": 3163.6,
+        "decodeMs": 11437.25,
+        "decodeTokens": 137,
+        "calculatedTokensPerSecond": 11.978403899538788,
+        "checkpointLines": []
+      },
+      {
+        "turn": 2,
+        "taskId": "139",
+        "fullInput": 246,
+        "processed": 24,
+        "inferredSkipped": 222,
+        "prefillMs": 1589.86,
+        "decodeMs": 19796.39,
+        "decodeTokens": 179,
+        "calculatedTokensPerSecond": 9.042052616663948,
+        "checkpointLines": []
+      },
+      {
+        "turn": 3,
+        "taskId": "320",
+        "fullInput": 448,
+        "processed": 24,
+        "inferredSkipped": 424,
+        "prefillMs": 1785.84,
+        "decodeMs": 15949.38,
+        "decodeTokens": 132,
+        "calculatedTokensPerSecond": 8.276183776422657,
+        "checkpointLines": []
+      },
+      {
+        "turn": 4,
+        "taskId": "454",
+        "fullInput": 608,
+        "processed": 29,
+        "inferredSkipped": 579,
+        "prefillMs": 2039.9,
+        "decodeMs": 19776.3,
+        "decodeTokens": 120,
+        "calculatedTokensPerSecond": 6.067869116063167,
+        "checkpointLines": []
+      },
+      {
+        "turn": 5,
+        "taskId": "576",
+        "fullInput": 750,
+        "processed": 23,
+        "inferredSkipped": 727,
+        "prefillMs": 2034.88,
+        "decodeMs": 27152.11,
+        "decodeTokens": 221,
+        "calculatedTokensPerSecond": 8.139330608192145,
+        "checkpointLines": []
+      },
+      {
+        "turn": 6,
+        "taskId": "799",
+        "fullInput": 996,
+        "processed": 26,
+        "inferredSkipped": 970,
+        "prefillMs": 1823.2,
+        "decodeMs": 22101.05,
+        "decodeTokens": 187,
+        "calculatedTokensPerSecond": 8.461136461842312,
+        "checkpointLines": []
+      },
+      {
+        "turn": 7,
+        "taskId": "988",
+        "fullInput": 1211,
+        "processed": 29,
+        "inferredSkipped": 1182,
+        "prefillMs": 2107.6,
+        "decodeMs": 30132.93,
+        "decodeTokens": 250,
+        "calculatedTokensPerSecond": 8.296571226229908,
+        "checkpointLines": []
+      },
+      {
+        "turn": 8,
+        "taskId": "1240",
+        "fullInput": 1488,
+        "processed": 28,
+        "inferredSkipped": 1460,
+        "prefillMs": 2017.68,
+        "decodeMs": 30586.36,
+        "decodeTokens": 256,
+        "calculatedTokensPerSecond": 8.369743898914418,
+        "checkpointLines": []
+      }
+    ]
+  },
+  "evidence": {
+    "raw_path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-CHAT-CP0-LIVE-032",
+    "checksums": "SHA256SUMS.txt",
+    "original_file_count": 37,
+    "planned_manifest": "provenance/planned-run-manifest.json"
+  }
+}
