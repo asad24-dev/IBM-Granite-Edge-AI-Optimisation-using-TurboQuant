@@ -1,0 +1,25 @@
+{
+  "model": "local-granite",
+  "messages": [
+    {
+      "content": "You are Granite Edge AI, a concise general-purpose assistant. Answer the user's question directly and accurately. Distinguish facts from uncertainty and state when you are unsure.",
+      "role": "system"
+    },
+    {
+      "content": "My classmate and I need to share a PDF for a group assignment. We both have Windows 11 laptops on the same Wi-Fi, but the internet is down. Can we still send it?",
+      "role": "user"
+    },
+    {
+      "content": "Yes, you can still share the PDF even if the internet is down. You can use a local file sharing method. Here's how:\n\n1. Connect both laptops to the same local network (Wi-Fi or Ethernet).\n2. Open the PDF file on one of the laptops.\n3. Right-click on the PDF file and select 'Send to' > 'Choose location' to select a folder on the same network where both laptops can access it.\n4. On the second laptop, navigate to the same folder where you sent the PDF. You should be able to open or view the PDF file.\n\nRemember, this method requires both laptops to be connected to the same local network.",
+      "role": "assistant"
+    },
+    {
+      "content": "How can we tell whether the two laptops can actually reach each other?",
+      "role": "user"
+    }
+  ],
+  "stream": true,
+  "max_tokens": 3849,
+  "temperature": 0.2,
+  "seed": 42
+}

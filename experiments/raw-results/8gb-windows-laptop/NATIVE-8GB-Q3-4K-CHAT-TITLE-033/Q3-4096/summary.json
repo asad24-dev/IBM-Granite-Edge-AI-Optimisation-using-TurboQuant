@@ -1,0 +1,264 @@
+{
+  "profile": "Q3-4096",
+  "repackMode": "on",
+  "requestFormat": "chat",
+  "outcome": "completed",
+  "reason": null,
+  "context": 4096,
+  "prediction": {
+    "kv_mib": 32,
+    "repack_mib": 352.125,
+    "base_recurrent_mib": 73.79,
+    "repack_bytes": 369229824
+  },
+  "healthReadySeconds": 2.4384911,
+  "turns": [
+    {
+      "turn": 1,
+      "historyMatchesPriorOutput": true,
+      "inputTokens": 86,
+      "wallSeconds": 14.318719899999998,
+      "finish": "stop",
+      "privateBytes": 766382080,
+      "workingSetBytes": 2180067328,
+      "availableBytes": 1948499968
+    },
+    {
+      "turn": 2,
+      "historyMatchesPriorOutput": true,
+      "inputTokens": 246,
+      "wallSeconds": 37.158703200000005,
+      "finish": "stop",
+      "privateBytes": 770412544,
+      "workingSetBytes": 2188566528,
+      "availableBytes": 2050236416
+    },
+    {
+      "turn": 3,
+      "historyMatchesPriorOutput": true,
+      "inputTokens": 462,
+      "wallSeconds": 16.4454894,
+      "finish": "stop",
+      "privateBytes": 847970304,
+      "workingSetBytes": 2265972736,
+      "availableBytes": 1985073152
+    },
+    {
+      "turn": 4,
+      "historyMatchesPriorOutput": true,
+      "inputTokens": 618,
+      "wallSeconds": 21.35672170000001,
+      "finish": "stop",
+      "privateBytes": 847994880,
+      "workingSetBytes": 2265997312,
+      "availableBytes": 1969958912
+    },
+    {
+      "turn": 5,
+      "historyMatchesPriorOutput": true,
+      "inputTokens": 804,
+      "wallSeconds": 20.559084900000002,
+      "finish": "stop",
+      "privateBytes": 925556736,
+      "workingSetBytes": 2343407616,
+      "availableBytes": 1890009088
+    },
+    {
+      "turn": 6,
+      "historyMatchesPriorOutput": true,
+      "inputTokens": 992,
+      "wallSeconds": 23.169731599999977,
+      "finish": "stop",
+      "privateBytes": 925581312,
+      "workingSetBytes": 2343432192,
+      "availableBytes": 1885396992
+    },
+    {
+      "turn": 7,
+      "historyMatchesPriorOutput": true,
+      "inputTokens": 1202,
+      "wallSeconds": 31.47468040000001,
+      "finish": "stop",
+      "privateBytes": 1003114496,
+      "workingSetBytes": 2420813824,
+      "availableBytes": 1825619968
+    },
+    {
+      "turn": 8,
+      "historyMatchesPriorOutput": true,
+      "inputTokens": 1481,
+      "wallSeconds": 22.379944999999992,
+      "finish": "stop",
+      "privateBytes": 1080647680,
+      "workingSetBytes": 2498195456,
+      "availableBytes": 1761509376
+    }
+  ],
+  "minimumSampledAvailableBytes": 1759559680.0,
+  "availableBeforeBytes": 3885260800,
+  "afterLoadWorkingSetBytes": 2091147264,
+  "afterLoadPrivateBytes": 686247936,
+  "title": {
+    "turn": "title",
+    "historyMatchesPriorOutput": true,
+    "inputTokens": 286,
+    "wallSeconds": 15.623901500000002,
+    "finish": "stop",
+    "privateBytes": 770449408,
+    "workingSetBytes": 2188574720,
+    "availableBytes": 2040922112,
+    "titleTextValid": true
+  },
+  "cleanupFailures": [],
+  "allocations": {
+    "values": {
+      "weightsMiB": 1480.0,
+      "kvMiB": 32.0,
+      "recurrentMiB": 73.79,
+      "computeMiB": 70.5,
+      "outputMiB": 0.38,
+      "repackMiB": 352.12
+    },
+    "componentStatus": {
+      "weightsMiB": "reported",
+      "kvMiB": "reported",
+      "recurrentMiB": "reported",
+      "computeMiB": "reported",
+      "outputMiB": "reported",
+      "repackMiB": "reported"
+    },
+    "issues": [],
+    "allocationCaptureStatus": "reported-components-extracted"
+  },
+  "predictionMatches": {
+    "baseRecurrent": true,
+    "kv": true
+  },
+  "repackCheck": "expected-buffer-reported",
+  "metrics": [
+    {
+      "turn": 1,
+      "taskId": "0",
+      "fullInput": 86,
+      "processed": 86,
+      "inferredSkipped": 0,
+      "prefillMs": 3277.37,
+      "decodeMs": 10966.56,
+      "decodeTokens": 137,
+      "calculatedTokensPerSecond": 12.492522723625276,
+      "checkpointLines": [
+        "0.03.976.390 I slot create_check: id  0 | task 0 | created context checkpoint 1 of 32 (pos_min = 37, pos_max = 37, n_tokens = 38, size = 73.794 MiB)"
+      ]
+    },
+    {
+      "turn": 2,
+      "taskId": "148",
+      "fullInput": 246,
+      "processed": 208,
+      "inferredSkipped": 38,
+      "prefillMs": 14298.6,
+      "decodeMs": 22806.35,
+      "decodeTokens": 193,
+      "calculatedTokensPerSecond": 8.462555384794149,
+      "checkpointLines": [
+        "0.33.750.252 I slot update_slots: id  0 | task 148 | Checking checkpoint with [37, 37] against 41...",
+        "0.33.761.278 W slot update_slots: id  0 | task 148 | restored context checkpoint (pos_min = 37, pos_max = 37, n_tokens = 38, n_past = 38, size = 73.794 MiB)"
+      ]
+    },
+    {
+      "turn": 3,
+      "taskId": "345",
+      "fullInput": 462,
+      "processed": 24,
+      "inferredSkipped": 438,
+      "prefillMs": 1758.25,
+      "decodeMs": 14602.23,
+      "decodeTokens": 128,
+      "calculatedTokensPerSecond": 8.765784404162925,
+      "checkpointLines": [
+        "1.11.236.011 I slot create_check: id  0 | task 345 | created context checkpoint 2 of 32 (pos_min = 439, pos_max = 439, n_tokens = 440, size = 73.794 MiB)"
+      ]
+    },
+    {
+      "turn": 4,
+      "taskId": "476",
+      "fullInput": 618,
+      "processed": 29,
+      "inferredSkipped": 589,
+      "prefillMs": 2047.34,
+      "decodeMs": 19281.1,
+      "decodeTokens": 164,
+      "calculatedTokensPerSecond": 8.505738780463771,
+      "checkpointLines": []
+    },
+    {
+      "turn": 5,
+      "taskId": "643",
+      "fullInput": 804,
+      "processed": 23,
+      "inferredSkipped": 781,
+      "prefillMs": 1728.68,
+      "decodeMs": 18780.6,
+      "decodeTokens": 163,
+      "calculatedTokensPerSecond": 8.679168929640161,
+      "checkpointLines": [
+        "1.49.242.038 I slot create_check: id  0 | task 643 | created context checkpoint 3 of 32 (pos_min = 782, pos_max = 782, n_tokens = 783, size = 73.794 MiB)"
+      ]
+    },
+    {
+      "turn": 6,
+      "taskId": "809",
+      "fullInput": 992,
+      "processed": 26,
+      "inferredSkipped": 966,
+      "prefillMs": 1862.42,
+      "decodeMs": 21224.47,
+      "decodeTokens": 182,
+      "calculatedTokensPerSecond": 8.575007997843997,
+      "checkpointLines": []
+    },
+    {
+      "turn": 7,
+      "taskId": "994",
+      "fullInput": 1202,
+      "processed": 29,
+      "inferredSkipped": 1173,
+      "prefillMs": 2143.24,
+      "decodeMs": 29271.47,
+      "decodeTokens": 252,
+      "calculatedTokensPerSecond": 8.609065414207075,
+      "checkpointLines": [
+        "2.33.149.185 I slot create_check: id  0 | task 994 | created context checkpoint 4 of 32 (pos_min = 1174, pos_max = 1174, n_tokens = 1175, size = 73.794 MiB)"
+      ]
+    },
+    {
+      "turn": 8,
+      "taskId": "1249",
+      "fullInput": 1481,
+      "processed": 28,
+      "inferredSkipped": 1453,
+      "prefillMs": 2063.52,
+      "decodeMs": 20260.46,
+      "decodeTokens": 174,
+      "calculatedTokensPerSecond": 8.588156438698826,
+      "checkpointLines": [
+        "3.04.723.737 I slot create_check: id  0 | task 1249 | created context checkpoint 5 of 32 (pos_min = 1454, pos_max = 1454, n_tokens = 1455, size = 73.794 MiB)"
+      ]
+    }
+  ],
+  "titleMetrics": {
+    "turn": "title",
+    "taskId": "140",
+    "fullInput": 286,
+    "processed": 248,
+    "inferredSkipped": 38,
+    "prefillMs": 15093.94,
+    "decodeMs": 489.85,
+    "decodeTokens": 5,
+    "calculatedTokensPerSecond": 10.207206287639073,
+    "checkpointLines": [
+      "0.18.039.498 I slot update_slots: id  0 | task 140 | Checking checkpoint with [37, 37] against 41...",
+      "0.18.050.131 W slot update_slots: id  0 | task 140 | restored context checkpoint (pos_min = 37, pos_max = 37, n_tokens = 38, n_past = 38, size = 73.794 MiB)"
+    ]
+  }
+}

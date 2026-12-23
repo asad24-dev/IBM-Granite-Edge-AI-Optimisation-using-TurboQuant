@@ -1,0 +1,54 @@
+{
+  "disk": {
+    "Used": 120885592064,
+    "Free": 4762120192
+  },
+  "candidate": {
+    "bytes": 1555472032,
+    "sha256": "BB684177D546A2C6D3AEC9CC591FC8FA75D9C16A27E798CBB2400FE52D9B7E29"
+  },
+  "sampleIntervalSeconds": 1,
+  "os": {
+    "Caption": "Microsoft Windows 11 Home",
+    "Version": "10.0.22631",
+    "BuildNumber": "22631",
+    "LastBootUpTime": "2026-12-22T16:32:00.5+00:00"
+  },
+  "cacheCondition": "Restart-first-use; file cache not verified cold; normal engine warmup enabled",
+  "turnCount": 8,
+  "repackMode": "on",
+  "startedUtc": "2026-12-22T16:39:24.1751652+00:00",
+  "model": {
+    "scriptSha256": "FF32539E24152FBA3E87254F7D36CF5510D4237ABAD53EB34326A730B84BD4EA",
+    "modelBytes": 1555472032,
+    "captureSha256": "E9B5E5C36E47978B0D9ADB5DCF46E69F94FA0D34FD8D0A4821FBE2977135D1F5",
+    "modelSha256": "BB684177D546A2C6D3AEC9CC591FC8FA75D9C16A27E798CBB2400FE52D9B7E29",
+    "profile": "Q3-4096",
+    "requestFormat": "chat",
+    "preparedUtc": "2026-12-22T16:26:42.6927966+00:00",
+    "modelPath": "%USERPROFILE%\\AppData\\Local\\Packages\\GraniteEdgeAI.Asad.Context2048Experiment_mzyd3a5swg3k4\\LocalState\\GraniteEdgeAI\\Models\\Models\\granite-4.0-h-micro-Q3_K_M.gguf",
+    "prediction": {
+      "repack_mib": 352.125,
+      "repack_bytes": 369229824,
+      "base_recurrent_mib": 73.79,
+      "kv_mib": 32
+    },
+    "modelLastWriteUtc": "2026-11-21T18:44:20.8150314Z"
+  },
+  "availableMemoryStopMiB": 512,
+  "turnDeadlineSeconds": 600,
+  "prediction": {
+    "base_recurrent_mib": 73.79,
+    "kv_mib": 32,
+    "repack_bytes": 369229824,
+    "repack_mib": 352.125
+  },
+  "requestFormat": "chat",
+  "startupDeadlineSeconds": 30,
+  "runtimeSourceCommit": "519f0c594a8e31467d2e2f2cf17054c9e7e11536",
+  "sessionId": "NATIVE-8GB-Q3-4K-CHAT-CP1-TITLE-035",
+  "reuse": {
+    "awakeSha256": "2AC9E75693E409AE3CF73EE1D7C4C516C65989BF48EDDC239C10A8EE8D45E446",
+    "diagnosticSha256": "E2A87587A70EAA7DF1C398C6C75BB50D954D38D22D6E3DCEC739749CD85431BE"
+  }
+}
