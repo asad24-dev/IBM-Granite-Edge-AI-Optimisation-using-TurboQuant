@@ -156,3 +156,11 @@ under the matching raw-results run ID. The pilot is excluded from cohort means.
 - [Source/tensor audit](../../processed-results/8gb-windows-laptop/native-repack-tensor-audit/README.md).
 - [Pilot comparison](../../processed-results/8gb-windows-laptop/native-repack-pilot/README.md).
 - [Three-pair comparison](../../processed-results/8gb-windows-laptop/native-repack-repetitions/README.md).
+
+## E11 native Q3/4K conversation reuse
+
+Runs 028-035 cover checkpoint limits, replay, live conversation history
+and a separate title request. See the [protocol](../../protocols/8gb-windows-laptop/native-chat-reuse.md),
+[runner](../../scripts/8gb-windows-laptop/Invoke-NativeChatReuse.ps1)
+and [comparison with per-run evidence](../../processed-results/8gb-windows-laptop/native-chat-reuse/README.md).
+Each run preserves its own runner and planned manifest under provenance.

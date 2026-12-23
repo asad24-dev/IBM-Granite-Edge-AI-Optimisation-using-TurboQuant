@@ -1,0 +1,9 @@
+{
+  "turn": 7,
+  "inputTokens": 1100,
+  "wallSeconds": 33.235664299999996,
+  "finish": "stop",
+  "privateBytes": 1000837120,
+  "workingSetBytes": 2389127168,
+  "availableBytes": 1756721152
+}

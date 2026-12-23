@@ -1,0 +1,311 @@
+{
+  "schema_version": "1.0",
+  "campaign_id": "8GB-WINDOWS-LAPTOP-v1",
+  "profile": "Q3-4096",
+  "repack_mode": "on",
+  "capture_sha256": "E9B5E5C36E47978B0D9ADB5DCF46E69F94FA0D34FD8D0A4821FBE2977135D1F5",
+  "model_sha256": "BB684177D546A2C6D3AEC9CC591FC8FA75D9C16A27E798CBB2400FE52D9B7E29",
+  "model_bytes": 1555472032,
+  "runtime": {
+    "source_commit": "519f0c594a8e31467d2e2f2cf17054c9e7e11536",
+    "server_sha256": "D7629CEDF44EFA2F0ED0B7A5E700B4A05B890728F18C436979E0770D1CF09917"
+  },
+  "conditions": {
+    "restart": true,
+    "normal_warmup": true,
+    "cache": "not verified cold",
+    "ac": true,
+    "settling_seconds": 180,
+    "available_floor_mib": 512
+  },
+  "expected_repack": {
+    "enabled_bytes": 369229824,
+    "disabled": "no buffer reported or measured zero; preserve distinction",
+    "enabled_mib": 352.125
+  },
+  "run_id": "NATIVE-8GB-Q3-4K-CHAT-CP0-TITLE-034",
+  "status": "completed",
+  "classification": "native-chat-reuse",
+  "request_format": "chat",
+  "tool_path": "experiments/scripts/8gb-windows-laptop/Invoke-NativeChatReuse.ps1",
+  "tool_sha256": "5BECFDA23E6A7DE1676C1F1964E25F4A3A679D290B2EE60FB884C6B926654FDE",
+  "turn_deadline_seconds": 600,
+  "turns": 8,
+  "protocol": "experiments/protocols/8gb-windows-laptop/native-chat-reuse.md",
+  "planned_raw_path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-CHAT-CP0-TITLE-034",
+  "cache_ram": 0,
+  "checkpoint_limit": 0,
+  "scope": "Live history with zero checkpoints and one independent title after turn 1. Compare with 032 and 033. Estimated counts from 032.",
+  "workload": "Eight natural student questions about offline PDF transfer",
+  "estimated_input_tokens": [
+    86,
+    246,
+    448,
+    608,
+    750,
+    996,
+    1211,
+    1488
+  ],
+  "answer_budget": "4095 minus measured formatted input tokens",
+  "title_request": true,
+  "history_mode": "live",
+  "title_budget": 32,
+  "title_delay_ms": 1000,
+  "outcome": "completed",
+  "observations": {
+    "profile": "Q3-4096",
+    "repackMode": "on",
+    "requestFormat": "chat",
+    "outcome": "completed",
+    "reason": null,
+    "context": 4096,
+    "prediction": {
+      "repack_bytes": 369229824,
+      "repack_mib": 352.125,
+      "base_recurrent_mib": 73.79,
+      "kv_mib": 32
+    },
+    "healthReadySeconds": 2.5765995000000004,
+    "turns": [
+      {
+        "turn": 1,
+        "historyMatchesPriorOutput": true,
+        "inputTokens": 86,
+        "wallSeconds": 14.825071399999999,
+        "finish": "stop",
+        "privateBytes": 688848896,
+        "workingSetBytes": 2102448128,
+        "availableBytes": 1808433152
+      },
+      {
+        "turn": 2,
+        "historyMatchesPriorOutput": true,
+        "inputTokens": 246,
+        "wallSeconds": 45.5855797,
+        "finish": "stop",
+        "privateBytes": 692744192,
+        "workingSetBytes": 2111008768,
+        "availableBytes": 1900306432
+      },
+      {
+        "turn": 3,
+        "historyMatchesPriorOutput": true,
+        "inputTokens": 516,
+        "wallSeconds": 19.947226999999998,
+        "finish": "stop",
+        "privateBytes": 692768768,
+        "workingSetBytes": 2111152128,
+        "availableBytes": 1905582080
+      },
+      {
+        "turn": 4,
+        "historyMatchesPriorOutput": true,
+        "inputTokens": 700,
+        "wallSeconds": 17.605776200000008,
+        "finish": "stop",
+        "privateBytes": 692797440,
+        "workingSetBytes": 2111221760,
+        "availableBytes": 1954869248
+      },
+      {
+        "turn": 5,
+        "historyMatchesPriorOutput": true,
+        "inputTokens": 855,
+        "wallSeconds": 24.057750799999994,
+        "finish": "stop",
+        "privateBytes": 692822016,
+        "workingSetBytes": 2111287296,
+        "availableBytes": 1944928256
+      },
+      {
+        "turn": 6,
+        "historyMatchesPriorOutput": true,
+        "inputTokens": 1072,
+        "wallSeconds": 25.539768399999986,
+        "finish": "stop",
+        "privateBytes": 692846592,
+        "workingSetBytes": 2111369216,
+        "availableBytes": 1944354816
+      },
+      {
+        "turn": 7,
+        "historyMatchesPriorOutput": true,
+        "inputTokens": 1301,
+        "wallSeconds": 29.725184899999988,
+        "finish": "stop",
+        "privateBytes": 692850688,
+        "workingSetBytes": 2111430656,
+        "availableBytes": 1915281408
+      },
+      {
+        "turn": 8,
+        "historyMatchesPriorOutput": true,
+        "inputTokens": 1560,
+        "wallSeconds": 34.976830199999995,
+        "finish": "stop",
+        "privateBytes": 692850688,
+        "workingSetBytes": 2111430656,
+        "availableBytes": 1910149120
+      }
+    ],
+    "minimumSampledAvailableBytes": 1658007552.0,
+    "availableBeforeBytes": 3607490560,
+    "checkpointLimit": 0,
+    "afterLoadWorkingSetBytes": 2091163648,
+    "afterLoadPrivateBytes": 686133248,
+    "title": {
+      "turn": "title",
+      "historyMatchesPriorOutput": true,
+      "inputTokens": 286,
+      "wallSeconds": 17.8392008,
+      "finish": "stop",
+      "privateBytes": 692781056,
+      "workingSetBytes": 2110873600,
+      "availableBytes": 1814335488,
+      "titleTextValid": true
+    },
+    "cleanupFailures": [],
+    "allocations": {
+      "componentStatus": {
+        "weightsMiB": "reported",
+        "kvMiB": "reported",
+        "recurrentMiB": "reported",
+        "computeMiB": "reported",
+        "outputMiB": "reported",
+        "repackMiB": "reported"
+      },
+      "allocationCaptureStatus": "reported-components-extracted",
+      "issues": [],
+      "values": {
+        "weightsMiB": 1480.0,
+        "kvMiB": 32.0,
+        "recurrentMiB": 73.79,
+        "computeMiB": 70.5,
+        "outputMiB": 0.38,
+        "repackMiB": 352.12
+      }
+    },
+    "predictionMatches": {
+      "kv": true,
+      "baseRecurrent": true
+    },
+    "repackCheck": "expected-buffer-reported",
+    "metrics": [
+      {
+        "turn": 1,
+        "taskId": "0",
+        "fullInput": 86,
+        "processed": 86,
+        "inferredSkipped": 0,
+        "prefillMs": 2954.01,
+        "decodeMs": 11778.71,
+        "decodeTokens": 137,
+        "calculatedTokensPerSecond": 11.631154854818568,
+        "checkpointLines": []
+      },
+      {
+        "turn": 2,
+        "taskId": "147",
+        "fullInput": 246,
+        "processed": 246,
+        "inferredSkipped": 0,
+        "prefillMs": 16842.53,
+        "decodeMs": 28697.19,
+        "decodeTokens": 247,
+        "calculatedTokensPerSecond": 8.60711449448535,
+        "checkpointLines": []
+      },
+      {
+        "turn": 3,
+        "taskId": "397",
+        "fullInput": 516,
+        "processed": 24,
+        "inferredSkipped": 492,
+        "prefillMs": 1738.51,
+        "decodeMs": 18123.69,
+        "decodeTokens": 156,
+        "calculatedTokensPerSecond": 8.60751866755611,
+        "checkpointLines": []
+      },
+      {
+        "turn": 4,
+        "taskId": "555",
+        "fullInput": 700,
+        "processed": 29,
+        "inferredSkipped": 671,
+        "prefillMs": 2023.35,
+        "decodeMs": 15534.88,
+        "decodeTokens": 133,
+        "calculatedTokensPerSecond": 8.561379296138753,
+        "checkpointLines": []
+      },
+      {
+        "turn": 5,
+        "taskId": "690",
+        "fullInput": 855,
+        "processed": 23,
+        "inferredSkipped": 832,
+        "prefillMs": 1636.36,
+        "decodeMs": 22343.86,
+        "decodeTokens": 192,
+        "calculatedTokensPerSecond": 8.59296468918083,
+        "checkpointLines": []
+      },
+      {
+        "turn": 6,
+        "taskId": "884",
+        "fullInput": 1072,
+        "processed": 26,
+        "inferredSkipped": 1046,
+        "prefillMs": 1785.06,
+        "decodeMs": 23710.42,
+        "decodeTokens": 201,
+        "calculatedTokensPerSecond": 8.477285514132605,
+        "checkpointLines": []
+      },
+      {
+        "turn": 7,
+        "taskId": "1087",
+        "fullInput": 1301,
+        "processed": 29,
+        "inferredSkipped": 1272,
+        "prefillMs": 2350.31,
+        "decodeMs": 27271.91,
+        "decodeTokens": 232,
+        "calculatedTokensPerSecond": 8.506921590750336,
+        "checkpointLines": []
+      },
+      {
+        "turn": 8,
+        "taskId": "1321",
+        "fullInput": 1560,
+        "processed": 28,
+        "inferredSkipped": 1532,
+        "prefillMs": 2022.3,
+        "decodeMs": 32880.71,
+        "decodeTokens": 279,
+        "calculatedTokensPerSecond": 8.485218232817966,
+        "checkpointLines": []
+      }
+    ],
+    "titleMetrics": {
+      "turn": "title",
+      "taskId": "139",
+      "fullInput": 286,
+      "processed": 286,
+      "inferredSkipped": 0,
+      "prefillMs": 17356.42,
+      "decodeMs": 465.28,
+      "decodeTokens": 5,
+      "calculatedTokensPerSecond": 10.746217331499313,
+      "checkpointLines": []
+    }
+  },
+  "evidence": {
+    "raw_path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-CHAT-CP0-TITLE-034",
+    "checksums": "SHA256SUMS.txt",
+    "original_file_count": 40,
+    "planned_manifest": "provenance/planned-run-manifest.json"
+  }
+}

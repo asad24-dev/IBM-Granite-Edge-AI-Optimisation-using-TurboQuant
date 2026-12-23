@@ -267,3 +267,11 @@ reads GGUF v3 metadata and tensor descriptors without loading weights into an
 inference engine. Repeat `--model LABEL=PATH` for each verified input. Its bounded
 AVX2 candidate filter and operator checks are documented in the
 [source/tensor audit](../../processed-results/8gb-windows-laptop/native-repack-tensor-audit/README.md).
+
+## E11 native Q3/4K conversation reuse
+
+Runs 028-035 cover checkpoint limits, replay, live conversation history
+and a separate title request. See the [protocol](../../protocols/8gb-windows-laptop/native-chat-reuse.md),
+[runner](../../scripts/8gb-windows-laptop/Invoke-NativeChatReuse.ps1)
+and [comparison with per-run evidence](../../processed-results/8gb-windows-laptop/native-chat-reuse/README.md).
+Each run preserves its own runner and planned manifest under provenance.

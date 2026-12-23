@@ -1,0 +1,54 @@
+{
+  "candidate": {
+    "bytes": 1555472032,
+    "sha256": "BB684177D546A2C6D3AEC9CC591FC8FA75D9C16A27E798CBB2400FE52D9B7E29"
+  },
+  "startedUtc": "2026-12-22T09:30:35.7323273+00:00",
+  "turnCount": 8,
+  "cacheCondition": "Restart-first-use; file cache not verified cold; normal engine warmup enabled",
+  "os": {
+    "Caption": "Microsoft Windows 11 Home",
+    "Version": "10.0.22631",
+    "BuildNumber": "22631",
+    "LastBootUpTime": "2026-12-22T09:26:27.5+00:00"
+  },
+  "startupDeadlineSeconds": 30,
+  "availableMemoryStopMiB": 512,
+  "turnDeadlineSeconds": 600,
+  "runtimeSourceCommit": "519f0c594a8e31467d2e2f2cf17054c9e7e11536",
+  "repackMode": "on",
+  "reuse": {
+    "awakeSha256": "2AC9E75693E409AE3CF73EE1D7C4C516C65989BF48EDDC239C10A8EE8D45E446",
+    "diagnosticSha256": "E2A87587A70EAA7DF1C398C6C75BB50D954D38D22D6E3DCEC739749CD85431BE"
+  },
+  "disk": {
+    "Used": 120371073024,
+    "Free": 5276639232
+  },
+  "sessionId": "NATIVE-8GB-Q3-4K-CHAT-REUSE-028",
+  "sampleIntervalSeconds": 1,
+  "model": {
+    "profile": "Q3-4096",
+    "captureSha256": "E9B5E5C36E47978B0D9ADB5DCF46E69F94FA0D34FD8D0A4821FBE2977135D1F5",
+    "preparedUtc": "2026-12-22T08:41:11.5018911+00:00",
+    "modelLastWriteUtc": "2026-11-21T18:44:20.8150314Z",
+    "requestFormat": "chat",
+    "scriptSha256": "EF286086E3F0B536E3E8880DF1C8EF9AF12C7CD2CB8B1F2AB02286ABEC670BAC",
+    "modelSha256": "BB684177D546A2C6D3AEC9CC591FC8FA75D9C16A27E798CBB2400FE52D9B7E29",
+    "modelBytes": 1555472032,
+    "prediction": {
+      "kv_mib": 32,
+      "repack_mib": 352.125,
+      "base_recurrent_mib": 73.79,
+      "repack_bytes": 369229824
+    },
+    "modelPath": "%USERPROFILE%\\AppData\\Local\\Packages\\GraniteEdgeAI.Asad.Context2048Experiment_mzyd3a5swg3k4\\LocalState\\GraniteEdgeAI\\Models\\Models\\granite-4.0-h-micro-Q3_K_M.gguf"
+  },
+  "requestFormat": "chat",
+  "prediction": {
+    "repack_bytes": 369229824,
+    "kv_mib": 32,
+    "repack_mib": 352.125,
+    "base_recurrent_mib": 73.79
+  }
+}

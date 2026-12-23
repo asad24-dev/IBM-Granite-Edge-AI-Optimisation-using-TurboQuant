@@ -1,0 +1,124 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,booktabs,pgfplots}
+\pgfplotsset{compat=1.18}
+\definecolor{ink}{HTML}{14324B}
+\definecolor{sea}{HTML}{00786F}
+\definecolor{rust}{HTML}{B64520}
+\usepackage[colorlinks=true,urlcolor=sea]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\raggedbottom
+\newcommand{\heading}[1]{{\color{sea}\small\bfseries E11 \quad GRANITE ON 8 GB WINDOWS \hfill 22 DECEMBER 2026}\par
+{\color{ink}\LARGE\bfseries #1\par}}
+\begin{document}
+\heading{How much conversation state should we save?}
+Muhammad Asad Majeed \hfill Native CPU experiment, runs 028--035
+
+\textbf{Finding.} In two sessions with automatic title generation, retaining
+one checkpoint instead of the default limit of 32 reduced final server
+private memory by 295.98 MiB. All eight chat replies and the title matched.
+The server kept five checkpoints at the default limit and one at the lower limit.
+
+\textbf{Method.} Each condition ran once after a separate Windows restart on
+the same 8 GB laptop. The pinned CPU server ran Granite 4.0 H Micro
+Q3\_K\_M at 4,096 tokens with F16 cache, REPACK enabled, eight threads,
+batch size 128, one slot and \texttt{--cache-ram 0}. The runner sent
+eight student questions about sharing a PDF offline. It sampled server
+private bytes after loading and after each answer. Private bytes measure
+private committed memory. Working set measures resident pages and can
+include shared memory.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=.96\linewidth,height=6.6cm,xmin=0,xmax=8.15,ymin=625,ymax=1070,
+xtick={0,...,8},xticklabels={Load,1,2,3,4,5,6,7,8},
+ylabel={Server private memory (MiB)},xlabel={Completed chat turns},
+ymajorgrids,grid style={gray!25},axis lines=left,
+legend style={at={(0.02,0.97)},anchor=north west,draw=none,font=\small}]
+\addplot[thick,ink,mark=*] coordinates {(0,654.46) (1,730.88) (2,734.72) (3,808.69) (4,808.71) (5,882.68) (6,882.70) (7,956.64) (8,1030.59)};\addlegendentry{033, limit 32}
+\addplot[thick,rust,mark=triangle*,dashed] coordinates {(0,654.35) (1,656.94) (2,660.65) (3,660.68) (4,660.70) (5,660.73) (6,660.75) (7,660.75) (8,660.75)};\addlegendentry{034, limit 0}
+\addplot[thick,sea,mark=square*,dotted] coordinates {(0,654.21) (1,730.66) (2,734.51) (3,734.54) (4,734.56) (5,734.59) (6,734.61) (7,734.61) (8,734.61)};\addlegendentry{035, limit 1}
+\end{axis}
+\end{tikzpicture}
+
+\small Figure 1. Each session included an independent title request after
+turn 1. Points are post-request samples. Lines connect observations.
+\end{center}
+
+\textbf{Estimating the checkpoint contribution.}
+Each saved checkpoint in these logs reported 73.794 MiB. Let $N(t)$
+count retained snapshots after creations, removals and invalidations.
+For this engine and profile the retrospective estimate is
+\[
+ \widehat M_{\mathrm{checkpoints}}(t)=N(t)\times73.794\ \mathrm{MiB}.
+\]
+The configured limit bounds $N(t)$. It does not reserve all snapshots at
+startup. In runs 033 and 035 the calculated difference was
+$(5-1)\times73.794=295.176$ MiB. The measured difference was
+$1030.5859375-734.609375=295.9765625$ MiB. Other allocations can change
+between sessions. Both sessions began near 654 MiB after load, so the
+observed saving concerns chat growth. It cannot justify lowering the
+application's startup reserve.
+
+\newpage
+\heading{When does the engine read earlier turns again?}
+\begin{center}
+\small
+\begin{tabular}{@{}r r l r r r r r@{}}
+\toprule
+Run & Limit & History & Title (s) & Cached & Read & Read (s) & Final MiB\\
+\midrule
+028 & 32 & Live & -- & 5,170 & 183 & 14.62 & 1,028.68\\
+029 & 4 & Replay & -- & 5,170 & 183 & 13.58 & 954.49\\
+030 & 1 & Replay & -- & 5,170 & 183 & 13.32 & 732.86\\
+031 & 0 & Replay & -- & 222 & 5,131 & 360.76 & 667.24\\
+032 & 0 & Live & -- & 5,564 & 183 & 13.40 & 659.48\\
+033 & 32 & Live & 15.62 & 5,438 & 367 & 25.90 & 1,030.59\\
+034 & 0 & Live & 17.84 & 5,845 & 405 & 28.40 & 660.75\\
+035 & 1 & Live & 16.91 & 5,438 & 367 & 26.65 & 734.61\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small Table 1. Cached and read counts sum \texttt{cache\_n} and
+\texttt{prompt\_n} over turns 2--8. Reading time sums \texttt{prompt\_ms}
+divided by 1,000. Title wall time is separate. Final MiB is server
+private bytes after turn 8 divided by $2^{20}$.}
+
+\textbf{Replay and live history.} Run 031 generated a different second
+reply from 028. The next request supplied the earlier baseline reply.
+Six full rereads followed. Run 032 generated the same first two replies
+as 031 but continued with its own history. On turn 3 it reused 424 of
+448 tokens. This supports a distinction between continuing from the live
+state and recovering an earlier position. The initial wording change
+remains unexplained.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=.93\linewidth,height=5.2cm,ybar,bar width=18pt,
+xtick=data,xticklabels={028,032,033,034,035},ymin=0,ymax=20,
+ylabel={Turn 2 reading (s)},xlabel={Run},axis lines=left,
+enlarge x limits=.15,nodes near coords,point meta=y,
+every node near coord/.append style={font=\small}]
+\addplot[fill=sea!75,draw=ink] coordinates {(1,1.73) (2,1.59) (3,14.30) (4,16.84) (5,14.53)};
+\end{axis}
+\end{tikzpicture}
+
+\small Figure 2. The same 246-token second request without a title
+(028, 032) and after a title (033--035). Reading excludes generation.
+\end{center}
+
+\textbf{Interruption.} Without a title, the server read 24 tokens.
+After a title it read 208 with either checkpoint limit of 32 or 1,
+and all 246 with zero. All three title sessions read just 24 new tokens
+on turn 3. Title scheduling was sequential. User-visible delay was unmeasured.
+
+\textbf{Decision.} Repeat the one-checkpoint comparison with later
+interruptions before selecting a default. This workload reached at most
+1,560 input tokens. Neither long-session reliability nor the effect of a
+positive prompt-cache budget was tested.
+
+{\small Evidence: \href{https://github.com/asad24-dev/IBM-Granite-Edge-AI-Optimisation-using-TurboQuant/tree/main/experiments/processed-results/8gb-windows-laptop/native-chat-reuse}{E11 comparison and linked run manifests}
+\quad Engine revision \texttt{519f0c594a8e}.}
+\end{document}
