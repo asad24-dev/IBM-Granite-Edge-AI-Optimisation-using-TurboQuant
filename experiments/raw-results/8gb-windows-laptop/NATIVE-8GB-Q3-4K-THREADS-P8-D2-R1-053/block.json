@@ -1,0 +1,42 @@
+{
+  "bootUtc": "2026-12-23T13:50:09.5000000+00:00",
+  "block": "R1",
+  "runs": [
+    {
+      "id": "NATIVE-8GB-Q3-4K-THREADS-P8-D6-R1-052",
+      "position": 1,
+      "inputTokens": 139,
+      "tokens": 384,
+      "finish": "length",
+      "tokensPerSecond": 7.762973454957025,
+      "minimumAvailableBytes": 1606496256.0
+    },
+    {
+      "id": "NATIVE-8GB-Q3-4K-THREADS-P8-D2-R1-053",
+      "position": 2,
+      "inputTokens": 139,
+      "tokens": 384,
+      "finish": "length",
+      "tokensPerSecond": 6.268816039079276,
+      "minimumAvailableBytes": 1647591424.0
+    },
+    {
+      "id": "NATIVE-8GB-Q3-4K-THREADS-P8-D4-R1-054",
+      "position": 3,
+      "inputTokens": 139,
+      "tokens": 384,
+      "finish": "length",
+      "tokensPerSecond": 7.999106766411083,
+      "minimumAvailableBytes": 1935085568.0
+    },
+    {
+      "id": "NATIVE-8GB-Q3-4K-THREADS-P8-D8-R1-055",
+      "position": 4,
+      "inputTokens": 139,
+      "tokens": 384,
+      "finish": "length",
+      "tokensPerSecond": 8.96540718649763,
+      "minimumAvailableBytes": 1934970880.0
+    }
+  ]
+}

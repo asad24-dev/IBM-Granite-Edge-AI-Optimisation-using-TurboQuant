@@ -1,0 +1,120 @@
+{
+  "schema_version": "1.0",
+  "campaign_id": "8GB-WINDOWS-LAPTOP-v1",
+  "profile": "Q3-4096",
+  "repack_mode": "on",
+  "capture_sha256": "E9B5E5C36E47978B0D9ADB5DCF46E69F94FA0D34FD8D0A4821FBE2977135D1F5",
+  "model_sha256": "BB684177D546A2C6D3AEC9CC591FC8FA75D9C16A27E798CBB2400FE52D9B7E29",
+  "model_bytes": 1555472032,
+  "runtime": {
+    "source_commit": "519f0c594a8e31467d2e2f2cf17054c9e7e11536",
+    "server_sha256": "D7629CEDF44EFA2F0ED0B7A5E700B4A05B890728F18C436979E0770D1CF09917"
+  },
+  "conditions": {
+    "restart": false,
+    "normal_warmup": true,
+    "cache": "not verified cold",
+    "ac": true,
+    "settling_seconds": 180,
+    "available_floor_mib": 512,
+    "shared_boot": true,
+    "cooldown_before_seconds": 60
+  },
+  "expected_repack": {
+    "enabled_bytes": 369229824,
+    "disabled": "no buffer reported or measured zero; preserve distinction",
+    "enabled_mib": 352.125
+  },
+  "run_id": "NATIVE-8GB-Q3-4K-THREADS-P8-D4-R2-059",
+  "status": "completed",
+  "classification": "native-generation-repeat",
+  "request_format": "chat",
+  "tool_path": "experiments/scripts/8gb-windows-laptop/Invoke-NativeThreadStudy.ps1",
+  "tool_sha256": "62B32D8836243F2DBAC19219F187B09F9EA8F2C91E703899CC3C9DEED3A13BE4",
+  "protocol": "experiments/protocols/8gb-windows-laptop/native-threads.md",
+  "planned_raw_path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-THREADS-P8-D4-R2-059",
+  "prompt_threads": 8,
+  "answer_threads": 4,
+  "target_input": 256,
+  "answer_limit": 384,
+  "deadline_seconds": 900,
+  "scope": "Generation block 2, position 4. Input 128-256, minimum 256 generated tokens. Compare server generation throughput.",
+  "decode_block": "R2",
+  "position": 4,
+  "workload": "network-lesson-v1",
+  "results": {
+    "profile": "Q3-4096",
+    "repackMode": "on",
+    "requestFormat": "chat",
+    "outcome": "completed",
+    "reason": null,
+    "context": 4096,
+    "prediction": {
+      "repack_bytes": 369229824,
+      "repack_mib": 352.125,
+      "base_recurrent_mib": 73.79,
+      "kv_mib": 32
+    },
+    "healthReadySeconds": 1.3295792000000002,
+    "inputTokens": 139,
+    "predictedTokens": 384,
+    "responseNonempty": true,
+    "requestWallSeconds": 51.032457,
+    "minimumSampledAvailableBytes": 1776525312.0,
+    "availableBeforeBytes": 3914043392,
+    "afterLoadWorkingSetBytes": 2090807296,
+    "afterLoadPrivateBytes": 685862912,
+    "firstTextSeconds": 4.8187251,
+    "afterLongWorkingSetBytes": 2184355840,
+    "afterLongPrivateBytes": 766713856,
+    "finish": "length",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 139,
+      "prompt_ms": 4755.358,
+      "prompt_per_token_ms": 34.21120863309353,
+      "prompt_per_second": 29.230186244652874,
+      "predicted_n": 384,
+      "predicted_ms": 46243.859,
+      "predicted_per_token_ms": 120.42671614583332,
+      "predicted_per_second": 8.303805268500625
+    },
+    "cleanupFailures": [],
+    "threadSettingsVerified": true,
+    "allocations": {
+      "componentStatus": {
+        "weightsMiB": "reported",
+        "kvMiB": "reported",
+        "recurrentMiB": "reported",
+        "computeMiB": "reported",
+        "outputMiB": "reported",
+        "repackMiB": "reported"
+      },
+      "allocationCaptureStatus": "reported-components-extracted",
+      "issues": [],
+      "values": {
+        "weightsMiB": 1480.0,
+        "kvMiB": 32.0,
+        "recurrentMiB": 73.79,
+        "computeMiB": 70.5,
+        "outputMiB": 0.38,
+        "repackMiB": 352.12
+      }
+    },
+    "predictionMatches": {
+      "kv": true,
+      "baseRecurrent": true
+    },
+    "repackCheck": "expected-buffer-reported",
+    "sampleCount": 54,
+    "maxGapSeconds": 1.0937253,
+    "sampledPeakWorkingSetBytes": 2184355840,
+    "sampledPeakPrivateBytes": 766775296
+  },
+  "evidence": {
+    "raw_path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-THREADS-P8-D4-R2-059",
+    "checksums": "SHA256SUMS.txt",
+    "original_file_count": 15,
+    "planned_manifest": "provenance/planned-run-manifest.json"
+  }
+}

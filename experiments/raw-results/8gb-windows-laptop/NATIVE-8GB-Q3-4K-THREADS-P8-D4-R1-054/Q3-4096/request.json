@@ -1,0 +1,18 @@
+{
+  "model": "local-granite",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Granite Edge AI, a computing tutor. Give clear, accurate explanations for beginners."
+    },
+    {
+      "role": "user",
+      "content": "Write a study guide for a first-year computing student. Explain how a laptop sends a file to another computer on the same local network. Cover these eight topics in order: network adapters, wireless access points, IP addresses, address resolution, TCP connections, packet delivery, error recovery and file integrity. Give each topic a numbered heading followed by three complete sentences and a practical example. Use the same two students sharing a class project throughout. Define each technical term when it first appears. Write about 450 words. Begin directly with the first topic."
+    }
+  ],
+  "stream": true,
+  "max_tokens": 384,
+  "temperature": 0,
+  "seed": 42,
+  "cache_prompt": false
+}
