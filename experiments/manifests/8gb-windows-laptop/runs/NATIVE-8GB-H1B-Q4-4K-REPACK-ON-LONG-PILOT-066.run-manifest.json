@@ -1,0 +1,105 @@
+{
+  "schema_version": "1.0",
+  "campaign_id": "8GB-WINDOWS-LAPTOP-v1",
+  "profile": "H1B-4096",
+  "model_sha256": "DA3D737121A96F3C9A316685212376257A7F167B74380855666DD488D6AF3BCB",
+  "model_bytes": 901162208,
+  "request_format": "chat",
+  "run_id": "NATIVE-8GB-H1B-Q4-4K-REPACK-ON-LONG-PILOT-066",
+  "status": "completed",
+  "protocol": "experiments/protocols/8gb-windows-laptop/h1b-repack-long.md",
+  "tool_path": "experiments/scripts/8gb-windows-laptop/Invoke-H1BRepackLong.ps1",
+  "tool_sha256": "C4EEFCFEC86CB9995F7E14A01505012888BB3FD7239D13CAF1BAC84765B5AF1D",
+  "repack_mode": "on",
+  "planned_raw_path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-H1B-Q4-4K-REPACK-ON-LONG-PILOT-066",
+  "position": 1,
+  "previous_run": null,
+  "source_request_sha256": "3001DA7A076E177F0DDEE834272154E129D9EEEAFA3075A6423BC7441FB37369",
+  "deadline_seconds": 900,
+  "capture_sha256": "D1DE7C85C61CA5C7AFA9B159DD387B8D348DCD777152AEA48F4C0242048A7CFA",
+  "runtime": {
+    "source_commit": "519f0c594a8e31467d2e2f2cf17054c9e7e11536",
+    "server_sha256": "D7629CEDF44EFA2F0ED0B7A5E700B4A05B890728F18C436979E0770D1CF09917"
+  },
+  "results": {
+    "repackMode": "on",
+    "profile": "H1B-4096",
+    "requestFormat": "chat",
+    "outcome": "completed",
+    "reason": null,
+    "context": 4096,
+    "prediction": {
+      "kv_bytes": 33554432,
+      "recurrent_inner_dimension": 3072,
+      "total_memory_prediction": null,
+      "base_recurrent_mib": 55.37109375,
+      "recurrent_r_bytes": 1437696,
+      "recurrent_s_bytes": 56623104,
+      "attention_layers": 4,
+      "kv_mib": 32,
+      "recurrent_layers": 36,
+      "attention_head_dimension": 128,
+      "repack_prediction": null,
+      "base_recurrent_bytes": 58060800,
+      "basis": "F16 K/V on attention layers; single-cell F32 recurrent R/S layout from the pinned runtime. Excludes checkpoint copies.",
+      "context": 4096
+    },
+    "healthReadySeconds": 2.1203268,
+    "inputTokens": 3276,
+    "predictedTokens": 60,
+    "responseNonempty": true,
+    "requestWallSeconds": 47.8977547,
+    "minimumSampledAvailableBytes": 2189066240.0,
+    "availableBeforeBytes": 3938938880,
+    "afterLoadWorkingSetBytes": 1711620096,
+    "afterLoadPrivateBytes": 916873216,
+    "afterLongWorkingSetBytes": 1860190208,
+    "afterLongPrivateBytes": 1046302720,
+    "cleanupFailures": [],
+    "allocations": {
+      "issues": [],
+      "allocationCaptureStatus": "reported-components-extracted",
+      "componentStatus": {
+        "weightsMiB": "reported",
+        "kvMiB": "reported",
+        "recurrentMiB": "reported",
+        "computeMiB": "reported",
+        "outputMiB": "reported",
+        "repackMiB": "reported"
+      },
+      "values": {
+        "weightsMiB": 853.47,
+        "kvMiB": 32.0,
+        "recurrentMiB": 55.37,
+        "computeMiB": 29.5,
+        "outputMiB": 0.38,
+        "repackMiB": 632.55
+      }
+    },
+    "predictionMatches": {
+      "baseRecurrent": true,
+      "kv": true
+    },
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 3276,
+      "prompt_ms": 44299.794,
+      "prompt_per_token_ms": 13.522525641025641,
+      "prompt_per_second": 73.95068247947157,
+      "predicted_n": 60,
+      "predicted_ms": 3553.228,
+      "predicted_per_token_ms": 59.22046666666667,
+      "predicted_per_second": 16.886054033121432
+    },
+    "sampleCount": 51,
+    "maxGapSeconds": 1.1875862,
+    "sampledPeakPrivateBytes": 1046302720,
+    "sampledPeakWorkingSetBytes": 1860190208
+  },
+  "evidence": {
+    "raw_path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-H1B-Q4-4K-REPACK-ON-LONG-PILOT-066",
+    "checksums": "SHA256SUMS.txt",
+    "original_file_count": 15,
+    "planned_manifest": "provenance/planned-run-manifest.json"
+  }
+}

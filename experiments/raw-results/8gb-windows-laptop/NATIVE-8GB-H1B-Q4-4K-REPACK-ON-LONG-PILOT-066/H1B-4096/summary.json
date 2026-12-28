@@ -1,0 +1,60 @@
+{
+  "repackMode": "on",
+  "profile": "H1B-4096",
+  "requestFormat": "chat",
+  "outcome": "completed",
+  "reason": null,
+  "context": 4096,
+  "prediction": {
+    "kv_bytes": 33554432,
+    "recurrent_inner_dimension": 3072,
+    "total_memory_prediction": null,
+    "base_recurrent_mib": 55.37109375,
+    "recurrent_r_bytes": 1437696,
+    "recurrent_s_bytes": 56623104,
+    "attention_layers": 4,
+    "kv_mib": 32,
+    "recurrent_layers": 36,
+    "attention_head_dimension": 128,
+    "repack_prediction": null,
+    "base_recurrent_bytes": 58060800,
+    "basis": "F16 K/V on attention layers; single-cell F32 recurrent R/S layout from the pinned runtime. Excludes checkpoint copies.",
+    "context": 4096
+  },
+  "healthReadySeconds": 2.1203268,
+  "inputTokens": 3276,
+  "predictedTokens": 60,
+  "responseNonempty": true,
+  "requestWallSeconds": 47.8977547,
+  "minimumSampledAvailableBytes": 2189066240.0,
+  "availableBeforeBytes": 3938938880,
+  "afterLoadWorkingSetBytes": 1711620096,
+  "afterLoadPrivateBytes": 916873216,
+  "afterLongWorkingSetBytes": 1860190208,
+  "afterLongPrivateBytes": 1046302720,
+  "cleanupFailures": [],
+  "allocations": {
+    "issues": [],
+    "allocationCaptureStatus": "reported-components-extracted",
+    "componentStatus": {
+      "weightsMiB": "reported",
+      "kvMiB": "reported",
+      "recurrentMiB": "reported",
+      "computeMiB": "reported",
+      "outputMiB": "reported",
+      "repackMiB": "reported"
+    },
+    "values": {
+      "weightsMiB": 853.47,
+      "kvMiB": 32.0,
+      "recurrentMiB": 55.37,
+      "computeMiB": 29.5,
+      "outputMiB": 0.38,
+      "repackMiB": 632.55
+    }
+  },
+  "predictionMatches": {
+    "baseRecurrent": true,
+    "kv": true
+  }
+}
