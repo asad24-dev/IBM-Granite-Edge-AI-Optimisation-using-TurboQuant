@@ -3,7 +3,7 @@
 param(
     [Parameter(Mandatory)][ValidateSet('Predict','Validate','Prepare','Run')][string]$Action,
     [Parameter(Mandatory)][string]$WorkRoot,
-    [ValidateSet('H1B-4096','H350M-4096')][string]$Profile,
+    [ValidateSet('H1B-4096','H1B-Q5-4096')][string]$Profile,
     [ValidateSet('raw-completion','chat')][string]$RequestFormat='raw-completion',
     [string]$ModelPath,
     [ValidateSet('on','off')][string]$RepackMode,
@@ -76,8 +76,15 @@ function Get-SmallModelChatResult($Response,[int]$ExpectedTokens) {
         timings=$(if($Response.ContainsKey('timings')){$Response.timings}else{$null})}
 }
 $catalogRelative='experiments/protocols/8gb-windows-laptop/small-model-candidates.json'
+if($Profile -ceq 'H1B-Q5-4096'){
+    $catalogRelative='experiments/protocols/8gb-windows-laptop/h1b-q5-candidate.json'
+    if($RequestFormat -cne 'chat' -or $RepackMode -cne 'on'){throw 'Q5 check requires chat with repacking enabled.'}
+}
 $catalogPath=Join-Path $repository $catalogRelative
 $catalog=Get-Content -LiteralPath $catalogPath -Raw|ConvertFrom-Json -AsHashtable
+if($Profile -ceq 'H1B-Q5-4096' -and ($catalog.models.Count -ne 1 -or
+   $catalog.models[0].sha256 -cne '016A6E46B88FEE09F55860253F2C1A263372624BD57060DAD6C3F344C89941BA' -or
+   $catalog.models[0].bytes -ne 1048556768)){throw 'Q5 model pin mismatch.'}
 $predictions=@(foreach($candidate in $catalog.models){
     $path=Join-Path $repository $candidate.config_path
     if((Get-FileHash -LiteralPath $path).Hash -cne $candidate.config_sha256){throw 'Pinned model config changed.'}
@@ -119,7 +126,7 @@ if($Action -eq 'Validate'){
     $guard=[GraniteNativeStudy.IdleSleepGuard]::new()
     try{$ac=[GraniteNativeStudy.PowerStatus]::ReadACLineStatus()}finally{$guard.Dispose()}
     [pscustomobject]@{status='validated-without-inference';availableMiB=$memory.availableBytes/1MB;acLineStatus=$ac;
-        runtime='pinned closure verified';models='Not required by Validate; each needs Prepare before Run';profiles=$predictions.profile}
+        runtime='pinned closure verified';models='Not required by Validate; each needs Prepare before Run';profiles=@($predictions.profile | Where-Object {$_ -ne 'H350M-4096'})}
     return
 }
 if(-not $Profile){throw 'Select one bounded small-model profile.'}
@@ -144,7 +151,7 @@ if($Action -eq 'Prepare'){
 }
 if(-not $RequireFreshRestart -or -not $RunManifestPath -or $SessionId -notmatch '^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$'){throw 'Run needs a new SessionId, RunManifestPath and -RequireFreshRestart.'}
 $manifest=Get-Content -LiteralPath $RunManifestPath -Raw|ConvertFrom-Json -AsHashtable
-if($Profile -cne 'H1B-4096' -or $RequestFormat -cne 'chat' -or $RepackMode -cnotin @('on','off') -or $manifest.repack_mode -cne $RepackMode){throw 'E9 requires matching H1B chat and repack mode.'}
+if($Profile -cnotin @('H1B-4096','H1B-Q5-4096') -or $RequestFormat -cne 'chat' -or $RepackMode -cnotin @('on','off') -or $manifest.repack_mode -cne $RepackMode){throw 'E9 requires matching H1B chat and repack mode.'}
 if($manifest.status -cne 'planned-not-run' -or $manifest.run_id -cne $SessionId -or $manifest.profile -cne $Profile -or $manifest.request_format -cne $RequestFormat -or
    $manifest.model_sha256 -cne $candidate.sha256 -or $manifest.tool_sha256 -cne (Get-FileHash $PSCommandPath).Hash){throw 'Planned small-model manifest differs from this execution.'}
 $prepared=Get-Content -LiteralPath $preparedPath -Raw|ConvertFrom-Json -AsHashtable

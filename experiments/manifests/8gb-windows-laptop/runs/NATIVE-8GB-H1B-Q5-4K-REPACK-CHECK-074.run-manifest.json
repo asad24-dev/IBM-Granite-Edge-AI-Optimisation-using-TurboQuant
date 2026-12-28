@@ -1,0 +1,146 @@
+{
+  "schema_version": "1.0",
+  "campaign_id": "8GB-WINDOWS-LAPTOP-v1",
+  "profile": "H1B-Q5-4096",
+  "model_sha256": "016A6E46B88FEE09F55860253F2C1A263372624BD57060DAD6C3F344C89941BA",
+  "model_bytes": 1048556768,
+  "request_format": "chat",
+  "run_id": "NATIVE-8GB-H1B-Q5-4K-REPACK-CHECK-074",
+  "status": "completed",
+  "protocol": "experiments/protocols/8gb-windows-laptop/h1b-q5-check.md",
+  "tool_path": "experiments/scripts/8gb-windows-laptop/Invoke-H1BRepackPilot.ps1",
+  "tool_sha256": "EE47A2B7325E17FFB7A466DCCC64921DF69F833731EFB970D5B5BD701CA47185",
+  "repack_mode": "on",
+  "planned_raw_path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-H1B-Q5-4K-REPACK-CHECK-074",
+  "model_source": {
+    "attention_layers": 4,
+    "context_tokens": 4096,
+    "filename": "granite-4.0-h-1b-Q5_K_M.gguf",
+    "gguf_repository": "ibm-granite/granite-4.0-h-1b-GGUF",
+    "sha256": "016A6E46B88FEE09F55860253F2C1A263372624BD57060DAD6C3F344C89941BA",
+    "config_revision": "d18cca4c121edb87d022116d281ce212c9136f57",
+    "download_url": "https://huggingface.co/ibm-granite/granite-4.0-h-1b-GGUF/resolve/408580999f394d67b425c1e99ae9fe4a540c9672/granite-4.0-h-1b-Q5_K_M.gguf",
+    "config_sha256": "AAFBDABF9B0FF18AB18E6D22B867B1BA006305FD666A8D9F579DE7C4A98CA0B8",
+    "bytes": 1048556768,
+    "profile": "H1B-Q5-4096",
+    "config_url": "https://huggingface.co/ibm-granite/granite-4.0-h-1b/resolve/d18cca4c121edb87d022116d281ce212c9136f57/config.json",
+    "base_repository": "ibm-granite/granite-4.0-h-1b",
+    "license": "apache-2.0",
+    "quantisation": "Q5_K_M",
+    "config_path": "experiments/protocols/8gb-windows-laptop/small-model-configs/granite-4.0-h-1b.config.json",
+    "gguf_revision": "408580999f394d67b425c1e99ae9fe4a540c9672",
+    "recurrent_layers": 36
+  },
+  "descriptor_prediction": {
+    "method": "inspect_gguf_repack.py AVX2 Q4_K filter",
+    "tensor_count": 506,
+    "types": {
+      "F32": {
+        "count": 297,
+        "bytes": 3356928,
+        "candidate_bytes": 0,
+        "candidate_count": 0
+      },
+      "Q6_K": {
+        "count": 23,
+        "bytes": 230952960,
+        "candidate_bytes": 0,
+        "candidate_count": 0
+      },
+      "Q5_K": {
+        "count": 186,
+        "bytes": 810670080,
+        "candidate_bytes": 0,
+        "candidate_count": 0
+      }
+    },
+    "candidate_bytes": 0,
+    "expectation": "No CPU_REPACK buffer line. Verify independently from the runtime log."
+  },
+  "capture_sha256": "D1DE7C85C61CA5C7AFA9B159DD387B8D348DCD777152AEA48F4C0242048A7CFA",
+  "runtime": {
+    "source_commit": "519f0c594a8e31467d2e2f2cf17054c9e7e11536",
+    "server_sha256": "D7629CEDF44EFA2F0ED0B7A5E700B4A05B890728F18C436979E0770D1CF09917"
+  },
+  "results": {
+    "repackMode": "on",
+    "profile": "H1B-Q5-4096",
+    "requestFormat": "chat",
+    "outcome": "completed",
+    "reason": null,
+    "context": 4096,
+    "prediction": {
+      "attention_head_dimension": 128,
+      "kv_mib": 32,
+      "context": 4096,
+      "attention_layers": 4,
+      "total_memory_prediction": null,
+      "repack_prediction": null,
+      "kv_bytes": 33554432,
+      "base_recurrent_bytes": 58060800,
+      "recurrent_r_bytes": 1437696,
+      "recurrent_layers": 36,
+      "basis": "F16 K/V on attention layers; single-cell F32 recurrent R/S layout from the pinned runtime. Excludes checkpoint copies.",
+      "recurrent_inner_dimension": 3072,
+      "recurrent_s_bytes": 56623104,
+      "base_recurrent_mib": 55.37109375
+    },
+    "healthReadySeconds": 1.4923192,
+    "inputTokens": 41,
+    "predictedTokens": 100,
+    "responseNonempty": true,
+    "requestWallSeconds": 6.3941835000000005,
+    "minimumSampledAvailableBytes": 2496589824.0,
+    "availableBeforeBytes": 3773267968,
+    "afterLoadWorkingSetBytes": 1195659264,
+    "afterLoadPrivateBytes": 252387328,
+    "afterShortWorkingSetBytes": 1259077632,
+    "afterShortPrivateBytes": 312020992,
+    "cleanupFailures": [],
+    "allocations": {
+      "issues": [],
+      "componentStatus": {
+        "weightsMiB": "reported",
+        "kvMiB": "reported",
+        "recurrentMiB": "reported",
+        "computeMiB": "reported",
+        "outputMiB": "reported",
+        "repackMiB": "not-reported"
+      },
+      "values": {
+        "weightsMiB": 996.57,
+        "kvMiB": 32.0,
+        "recurrentMiB": 55.37,
+        "computeMiB": 29.5,
+        "outputMiB": 0.38,
+        "repackMiB": null
+      },
+      "allocationCaptureStatus": "reported-components-extracted"
+    },
+    "predictionMatches": {
+      "baseRecurrent": true,
+      "kv": true
+    },
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 41,
+      "prompt_ms": 792.838,
+      "prompt_per_token_ms": 19.33751219512195,
+      "prompt_per_second": 51.71296027687875,
+      "predicted_n": 100,
+      "predicted_ms": 5588.51,
+      "predicted_per_token_ms": 55.8851,
+      "predicted_per_second": 17.893857217755716
+    },
+    "sampleCount": 11,
+    "maxGapSeconds": 1.0744095,
+    "sampledPeakPrivateBytes": 312020992,
+    "sampledPeakWorkingSetBytes": 1259077632
+  },
+  "evidence": {
+    "raw_path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-H1B-Q5-4K-REPACK-CHECK-074",
+    "checksums": "SHA256SUMS.txt",
+    "original_file_count": 14,
+    "planned_manifest": "provenance/planned-run-manifest.json"
+  }
+}
