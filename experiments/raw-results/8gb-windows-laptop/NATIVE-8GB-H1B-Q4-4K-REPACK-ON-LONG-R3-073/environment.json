@@ -1,0 +1,88 @@
+{
+  "prediction": {
+    "total_memory_prediction": null,
+    "attention_head_dimension": 128,
+    "kv_bytes": 33554432,
+    "recurrent_inner_dimension": 3072,
+    "recurrent_layers": 36,
+    "context": 4096,
+    "recurrent_r_bytes": 1437696,
+    "repack_prediction": null,
+    "recurrent_s_bytes": 56623104,
+    "base_recurrent_mib": 55.37109375,
+    "attention_layers": 4,
+    "basis": "F16 K/V on attention layers; single-cell F32 recurrent R/S layout from the pinned runtime. Excludes checkpoint copies.",
+    "base_recurrent_bytes": 58060800,
+    "kv_mib": 32
+  },
+  "model": {
+    "prediction": {
+      "recurrent_r_bytes": 1437696,
+      "kv_bytes": 33554432,
+      "base_recurrent_mib": 55.37109375,
+      "repack_prediction": null,
+      "total_memory_prediction": null,
+      "base_recurrent_bytes": 58060800,
+      "context": 4096,
+      "recurrent_s_bytes": 56623104,
+      "basis": "F16 K/V on attention layers; single-cell F32 recurrent R/S layout from the pinned runtime. Excludes checkpoint copies.",
+      "attention_head_dimension": 128,
+      "attention_layers": 4,
+      "recurrent_inner_dimension": 3072,
+      "kv_mib": 32,
+      "recurrent_layers": 36
+    },
+    "preparedUtc": "2026-12-28T11:20:25.949802+00:00",
+    "profile": "H1B-4096",
+    "scriptSha256": "C4EEFCFEC86CB9995F7E14A01505012888BB3FD7239D13CAF1BAC84765B5AF1D",
+    "modelSha256": "DA3D737121A96F3C9A316685212376257A7F167B74380855666DD488D6AF3BCB",
+    "catalogSha256": "B9E5D1B348BB359082AC48FC96C96A1611847A3EFF14390D22B43651A6024F2D",
+    "modelLastWriteUtc": "2026-12-13T15:20:04.5594566Z",
+    "modelBytes": 901162208,
+    "requestFormat": "chat",
+    "modelPath": "%USERPROFILE%\\OneDrive\\Me\\granite-native-diagnostics.local\\small-model-checks\\models\\granite-4.0-h-1b-Q4_K_M.gguf"
+  },
+  "disk": {
+    "Used": 120570544128,
+    "Free": 5077168128
+  },
+  "requestDeadlineSeconds": 900,
+  "availableMemoryStopMiB": 512,
+  "startupDeadlineSeconds": 30,
+  "runtimeSourceCommit": "519f0c594a8e31467d2e2f2cf17054c9e7e11536",
+  "requestFormat": "chat",
+  "position": 2,
+  "os": {
+    "Caption": "Microsoft Windows 11 Home",
+    "Version": "10.0.22631",
+    "BuildNumber": "22631",
+    "LastBootUpTime": "2026-12-28T12:00:43.5+00:00"
+  },
+  "startedUtc": "2026-12-28T12:06:09.6320980+00:00",
+  "reuse": {
+    "diagnosticSha256": "E2A87587A70EAA7DF1C398C6C75BB50D954D38D22D6E3DCEC739749CD85431BE",
+    "awakeSha256": "2AC9E75693E409AE3CF73EE1D7C4C516C65989BF48EDDC239C10A8EE8D45E446"
+  },
+  "sessionId": "NATIVE-8GB-H1B-Q4-4K-REPACK-ON-LONG-R3-073",
+  "candidate": {
+    "attention_layers": 4,
+    "context_tokens": 4096,
+    "filename": "granite-4.0-h-1b-Q4_K_M.gguf",
+    "gguf_repository": "ibm-granite/granite-4.0-h-1b-GGUF",
+    "sha256": "DA3D737121A96F3C9A316685212376257A7F167B74380855666DD488D6AF3BCB",
+    "config_revision": "d18cca4c121edb87d022116d281ce212c9136f57",
+    "download_url": "https://huggingface.co/ibm-granite/granite-4.0-h-1b-GGUF/resolve/408580999f394d67b425c1e99ae9fe4a540c9672/granite-4.0-h-1b-Q4_K_M.gguf",
+    "config_sha256": "AAFBDABF9B0FF18AB18E6D22B867B1BA006305FD666A8D9F579DE7C4A98CA0B8",
+    "bytes": 901162208,
+    "profile": "H1B-4096",
+    "config_url": "https://huggingface.co/ibm-granite/granite-4.0-h-1b/resolve/d18cca4c121edb87d022116d281ce212c9136f57/config.json",
+    "base_repository": "ibm-granite/granite-4.0-h-1b",
+    "license": "apache-2.0",
+    "quantisation": "Q4_K_M",
+    "config_path": "experiments/protocols/8gb-windows-laptop/small-model-configs/granite-4.0-h-1b.config.json",
+    "gguf_revision": "408580999f394d67b425c1e99ae9fe4a540c9672",
+    "recurrent_layers": 36
+  },
+  "sampleIntervalSeconds": 1,
+  "cacheCondition": "Fresh server per condition, file cache uncontrolled"
+}
