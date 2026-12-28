@@ -1,0 +1,20 @@
+{
+  "stopType": "stop",
+  "truncated": false,
+  "tokensPredicted": 85,
+  "requestWallSeconds": 76.9093536,
+  "countedInputTokens": 3276,
+  "tokensEvaluated": 3276,
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 3276,
+    "prompt_ms": 72032.426,
+    "prompt_per_token_ms": 21.987920024420028,
+    "prompt_per_second": 45.479517793833566,
+    "predicted_n": 85,
+    "predicted_ms": 4817.177,
+    "predicted_per_token_ms": 56.67267058823529,
+    "predicted_per_second": 17.645189288249114
+  },
+  "responseNonempty": true
+}

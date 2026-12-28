@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "campaign_id": "8GB-WINDOWS-LAPTOP-v1",
+  "profile": "H1B-4096",
+  "model_sha256": "DA3D737121A96F3C9A316685212376257A7F167B74380855666DD488D6AF3BCB",
+  "model_bytes": 901162208,
+  "request_format": "chat",
+  "run_id": "NATIVE-8GB-H1B-Q4-4K-REPACK-OFF-LONG-R2-071",
+  "status": "planned-not-run",
+  "protocol": "experiments/protocols/8gb-windows-laptop/h1b-repack-long.md",
+  "tool_path": "experiments/scripts/8gb-windows-laptop/Invoke-H1BRepackLong.ps1",
+  "tool_sha256": "C4EEFCFEC86CB9995F7E14A01505012888BB3FD7239D13CAF1BAC84765B5AF1D",
+  "repack_mode": "off",
+  "planned_raw_path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-H1B-Q4-4K-REPACK-OFF-LONG-R2-071",
+  "position": 2,
+  "previous_run": "NATIVE-8GB-H1B-Q4-4K-REPACK-ON-LONG-R2-070",
+  "source_request_sha256": "3001DA7A076E177F0DDEE834272154E129D9EEEAFA3075A6423BC7441FB37369",
+  "deadline_seconds": 900,
+  "block": "R2"
+}
