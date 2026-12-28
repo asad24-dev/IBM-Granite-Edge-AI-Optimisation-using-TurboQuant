@@ -1,0 +1,65 @@
+{
+  "profile": "Q3-4096",
+  "repackMode": "on",
+  "requestFormat": "chat",
+  "outcome": "completed",
+  "reason": null,
+  "context": 4096,
+  "prediction": {
+    "base_recurrent_mib": 73.79,
+    "kv_mib": 32,
+    "repack_bytes": 369229824,
+    "repack_mib": 352.125
+  },
+  "healthReadySeconds": 2.5537592,
+  "inputTokens": 3276,
+  "predictedTokens": 91,
+  "responseNonempty": true,
+  "requestWallSeconds": 238.31844180000002,
+  "minimumSampledAvailableBytes": 1387266048.0,
+  "availableBeforeBytes": 3493371904,
+  "afterLoadWorkingSetBytes": 2091032576,
+  "afterLoadPrivateBytes": 686202880,
+  "firstTextSeconds": 222.7659763,
+  "afterLongWorkingSetBytes": 2329632768,
+  "afterLongPrivateBytes": 870903808,
+  "finish": "stop",
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 3276,
+    "prompt_ms": 222664.536,
+    "prompt_per_token_ms": 67.96841758241759,
+    "prompt_per_second": 14.712715634249003,
+    "predicted_n": 91,
+    "predicted_ms": 15542.21,
+    "predicted_per_token_ms": 170.79351648351647,
+    "predicted_per_second": 5.8550231916825215
+  },
+  "cleanupFailures": [],
+  "threadSettingsVerified": true,
+  "allocations": {
+    "componentStatus": {
+      "weightsMiB": "reported",
+      "kvMiB": "reported",
+      "recurrentMiB": "reported",
+      "computeMiB": "reported",
+      "outputMiB": "reported",
+      "repackMiB": "reported"
+    },
+    "issues": [],
+    "allocationCaptureStatus": "reported-components-extracted",
+    "values": {
+      "weightsMiB": 1480.0,
+      "kvMiB": 32.0,
+      "recurrentMiB": 73.79,
+      "computeMiB": 70.5,
+      "outputMiB": 0.38,
+      "repackMiB": 352.12
+    }
+  },
+  "predictionMatches": {
+    "kv": true,
+    "baseRecurrent": true
+  },
+  "repackCheck": "expected-buffer-reported"
+}
