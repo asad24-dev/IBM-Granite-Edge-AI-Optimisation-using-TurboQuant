@@ -1,0 +1,24 @@
+{
+  "bootUtc": "2026-12-23T13:18:02.5000000+00:00",
+  "block": "Pilot",
+  "runs": [
+    {
+      "id": "NATIVE-8GB-Q3-4K-THREADS-P8-D8-PILOT-050",
+      "position": 1,
+      "inputTokens": 139,
+      "tokens": 384,
+      "finish": "length",
+      "tokensPerSecond": 8.459103757956845,
+      "minimumAvailableBytes": 1677705216.0
+    },
+    {
+      "id": "NATIVE-8GB-Q3-4K-THREADS-P8-D6-PILOT-051",
+      "position": 2,
+      "inputTokens": 139,
+      "tokens": 384,
+      "finish": "length",
+      "tokensPerSecond": 8.144984974729866,
+      "minimumAvailableBytes": 1713475584.0
+    }
+  ]
+}
