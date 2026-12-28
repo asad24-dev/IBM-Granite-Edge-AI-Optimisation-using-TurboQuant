@@ -1,0 +1,121 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,booktabs,pgfplots}
+\pgfplotsset{compat=1.18}
+\definecolor{ink}{HTML}{14324B}
+\definecolor{sea}{HTML}{00786F}
+\definecolor{rust}{HTML}{B64520}
+\usepackage[colorlinks,urlcolor=sea]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\begin{document}
+{\color{sea}\bfseries E9 \quad Local inference on an 8 GB Windows laptop}\par
+{\LARGE\bfseries\color{ink} When a larger Granite file uses less RAM\par}
+Muhammad Asad Majeed \hfill December 2026
+
+\section*{The decision}
+Can a chat application recover memory by changing how the CPU stores the same weights? On this laptop, disabling repacking reduced the sampled peak private memory of Granite H-1B Q4 by a median of 634.17 MiB across three pairs. Reading the same 3,276 tokens took a median of 24.99 seconds longer. A separate short test showed why ranking configurations by download size can mislead.
+
+\section*{From tensor layout to a prediction}
+The CPU backend can rearrange selected weight matrices into a layout suited to its arithmetic kernels. The extra buffer can improve speed at a memory cost. A GGUF file can mix tensor types, so the quantisation label alone cannot tell us which matrices qualify.
+
+For the pinned AtomicBot CPU build (\texttt{519f0c59}) and this AVX2 route, the audit screened the tensor type, shape and intended operation. Let $E$ be the eligible tensors and $b_i$ the stored bytes for tensor $i$. The predicted buffer size in MiB is
+\[
+ \widehat B = 2^{-20}\sum_{i\in E} b_i .
+\]
+\begin{center}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Granite 4.0 file & Eligible / total & Predicted MiB & Logged MiB\\
+\midrule
+H-Micro Q2\_K & 0 / 506 & 0 & Unreported\\
+H-Micro Q3\_K\_M & 44 / 506 & 352.125 & 352.12\\
+H-1B Q4\_K\_M & 186 / 506 & 632.549 & 632.55\\
+H-1B Q5\_K\_M & 0 / 506 & 0 & Unreported\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first three entries are retrospective cross-checks. For Q5, the prediction was recorded before run 074. The file contained 186 Q5\_K, 23 Q6\_K and 297 F32 tensors. With repacking enabled, the engine reported no separate repack buffer. An absent log line is consistent with the prediction but does not measure zero bytes.
+
+\textbf{Measurement boundary.} Private bytes measure committed private memory. The working set measures resident pages and can include mapped weights. These quantities overlap. Adding them would double count memory. A buffer prediction also excludes other allocations and is not a prediction of total system RAM.
+
+\newpage
+\section*{Paired measurements}
+The Lenovo ran Windows 11 Home on an Intel Core i3-1215U with 8 GB RAM. Each condition started a fresh local CPU server with 4,096 context positions and F16 key and value caches. The short and long pilots (020--021 and 064--067) are excluded from the repeated comparisons.
+
+H-Micro Q3 used plain completion with separate restarts for each run. H-1B Q4 used chat with one restart per pair, at least 180 seconds of settling and a 60-second interval between servers. Each series used off/on, on/off, off/on order. The comparison is within each model. The different schedules and request formats preclude a controlled comparison of speed across models.
+
+For each pair, let $M$ be sampled peak server private memory in MiB and $T$ be server prompt evaluation time in seconds. Positive differences below mean that disabling repacking saved memory and increased reading time.
+\[
+ \Delta M=M_{\rm on}-M_{\rm off},\qquad
+ \Delta T=T_{\rm off}-T_{\rm on},\qquad
+ R=T_{\rm off}/T_{\rm on}.
+\]
+\begin{center}
+\small
+\begin{tabular}{llrrrrr}
+\toprule
+File & IDs (on/off) & $T_{\rm on}$ & $T_{\rm off}$ & $\Delta T$ & $R$ & $\Delta M$\\
+\midrule
+Micro Q3 & 023/022 & 222.553 & 242.982 & 20.43 & 1.092 & 353.57\\
+Micro Q3 & 024/025 & 232.891 & 248.864 & 15.97 & 1.069 & 352.72\\
+Micro Q3 & 027/026 & 243.806 & 269.208 & 25.40 & 1.104 & 352.49\\
+1B Q4 & 069/068 & 44.893 & 72.032 & 27.14 & 1.605 & 634.17\\
+1B Q4 & 070/071 & 46.378 & 71.368 & 24.99 & 1.539 & 634.07\\
+1B Q4 & 073/072 & 57.315 & 71.005 & 13.69 & 1.239 & 634.68\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=.93\linewidth,height=5.2cm,ybar,bar width=12pt,
+ymin=0,ymax=36,xtick={1,2,3},xticklabels={Pair 1,Pair 2,Pair 3},
+ylabel={Extra seconds},ymajorgrids,enlarge x limits=.26,
+legend style={draw=none,at={(.5,1.02)},anchor=south,legend columns=2}]
+\addplot[fill=sea,draw=sea] coordinates {(1,20.42897) (2,15.97225) (3,25.40139)};
+\addplot[fill=rust,draw=rust] coordinates {(1,27.13976) (2,24.99079) (3,13.68949)};
+\legend{H-Micro Q3,H-1B Q4}
+\end{axis}
+\end{tikzpicture}
+
+\small Additional prompt processing time with repacking disabled in each pair.
+\end{center}
+The original Q3 analysis reports a mean after-load private memory reduction of 352.96 MiB and a mean reading penalty of 20.60 seconds. The table uses sampled peaks for both series. All differences use unrounded inputs.
+
+\newpage
+\section*{What should the application select?}
+\textbf{Repeated H-1B Q4 measurements.} The paired peak private memory saving ranged from 634.07 to 634.68 MiB. The median reduction in sampled peak working set was 632.71 MiB. The median time ratio was 1.539. In pair three, run 073 took 57.32 seconds with repacking enabled, narrowing the difference. The logs do not establish a cause.
+
+\textbf{Short chat check.} Runs 064, 065 and 074 used the same 41-token input, a separate restart each and the same user-only chat format. The table shows memory after the reply in MiB.
+\begin{center}
+\small
+\begin{tabular}{llrrr}
+\toprule
+Run & H-1B setting & File size & Private & Working set\\
+\midrule
+064 & Q4 on & 859.42 & 931.63 & 1693.03\\
+065 & Q4 off & 859.42 & 297.19 & 1060.15\\
+074 & Q5 on & 999.98 & 297.57 & 1200.75\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=.93\linewidth,height=5.3cm,xbar,bar width=10pt,
+xmin=0,xmax=1900,ytick={1,2,3},yticklabels={Q5 on,Q4 off,Q4 on},
+xlabel={MiB},xmajorgrids,enlarge y limits=.23,
+legend style={draw=none,at={(.5,1.02)},anchor=south,legend columns=2}]
+\addplot[fill=sea,draw=sea] coordinates {(859.415,3) (859.415,2) (999.982,1)};
+\addplot[fill=rust,draw=rust] coordinates {(1693.027,3) (1060.152,2) (1200.750,1)};
+\legend{GGUF file,Server working set}
+\end{axis}
+\end{tikzpicture}
+\end{center}
+Q5 was 140.57 MiB larger on disk than Q4. Its working set was 492.28 MiB smaller than Q4 with repacking enabled but 140.60 MiB larger than Q4 with it disabled. The latter two differed by just 0.38 MiB in private bytes. A policy using only private memory would miss this resident-memory difference.
+
+\textbf{Next check.} Estimate both modes separately. Test whether disabling repacking allows a safe start under a fixed browser workload before changing admission thresholds. The samples can miss brief peaks. Starting memory varied, and a second server may benefit from cached pages. Q4 generated 60 tokens with repacking on and 85 with it off in each long pair. Response time alone therefore mixes different amounts of work. Answer quality and packaged-app headroom remain untested here.
+
+\small\textbf{Evidence.} Fork campaign \texttt{8GB-WINDOWS-LAPTOP-v1}, runs 020--027 and 064--074. See the tensor audit, Q3 repetition CSV, run manifests, original server logs and process samples indexed in the campaign.
+\end{document}

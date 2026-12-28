@@ -1418,6 +1418,56 @@ Four distinct servers on one AC-powered boot with eight prompt threads. The firs
 
 Four threads ran first and finished fastest. See the [generation comparison](../../experiments/processed-results/8gb-windows-laptop/native-threads/README.md#generation-thread-comparison).
 
+### E9 H-1B Q4 at 4K, repacking pilots (28 December 2026)
+
+Runs 064 and 065 used separate restarts. Runs 066 and 067 shared a restart with fresh servers and a 61-second gap. All four native chat requests completed. The last two used the messages from E10 run 037 with streaming disabled. Each pair ran with repacking enabled first.
+
+| Run | Repack | Input tokens | Read s | Output tokens | Output tokens/s | Peak private MiB | Peak working set MiB |
+|---|---|---:|---:|---:|---:|---:|---:|
+| [064](../../experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-H1B-Q4-4K-REPACK-ON-PILOT-064.run-manifest.json) | on | 41 | 0.494 | 100 | 18.20 | 931.63 | 1693.03 |
+| [065](../../experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-H1B-Q4-4K-REPACK-OFF-PILOT-065.run-manifest.json) | off | 41 | 0.599 | 99 | 19.95 | 297.19 | 1060.15 |
+| [066](../../experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-H1B-Q4-4K-REPACK-ON-LONG-PILOT-066.run-manifest.json) | on | 3276 | 44.300 | 60 | 16.89 | 997.83 | 1774.02 |
+| [067](../../experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-H1B-Q4-4K-REPACK-OFF-LONG-PILOT-067.run-manifest.json) | off | 3276 | 77.048 | 85 | 12.77 | 363.81 | 1141.47 |
+
+Peaks are sampled server values. The log reported a 632.55 MiB repack buffer when enabled and no corresponding line when disabled. Disabling repacking reduced sampled peak private bytes by 634.44 MiB on the short request and 634.02 MiB on the long request. Reading the long prompt took 32.75 seconds longer. Starting available RAM was 235.87 MiB higher in 067. Order and differing answer lengths limit the timing comparison. Exclude these pilots from the formal paired summaries.
+
+For configuration selection, test whether a lower-memory profile can preserve the safety reserve when the faster profile cannot fit. Use separate estimates for the two modes. The observed server difference alone cannot establish a safe application launch threshold.
+
+### E9 H-1B Q4 at 4K, paired long-input runs (28 December 2026)
+
+Three separate boots, two fresh servers per boot, AC connected at each start and at least 60 seconds between servers. Each request processed all 3,276 input tokens with zero cached tokens. All six completed. The 402 samples stayed above the 512 MiB floor. The longest sampling gap was 1.19 seconds rounded up. Memory columns show sampled server peaks and minimum system availability in MiB.
+
+| Run | Block | Repack | Read s | Output tokens | Output tokens/s | Private | Working set | Available |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| [068](../../experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-H1B-Q4-4K-REPACK-OFF-LONG-R1-068.run-manifest.json) | R1 | off | 72.032 | 85 | 17.65 | 363.70 | 1141.41 | 2323.31 |
+| [069](../../experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-H1B-Q4-4K-REPACK-ON-LONG-R1-069.run-manifest.json) | R1 | on | 44.893 | 60 | 16.78 | 997.87 | 1773.95 | 1997.73 |
+| [070](../../experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-H1B-Q4-4K-REPACK-ON-LONG-R2-070.run-manifest.json) | R2 | on | 46.378 | 60 | 16.96 | 997.82 | 1774.05 | 1891.11 |
+| [071](../../experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-H1B-Q4-4K-REPACK-OFF-LONG-R2-071.run-manifest.json) | R2 | off | 71.368 | 85 | 16.11 | 363.75 | 1141.34 | 2768.47 |
+| [072](../../experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-H1B-Q4-4K-REPACK-OFF-LONG-R3-072.run-manifest.json) | R3 | off | 71.005 | 85 | 17.37 | 363.96 | 1141.49 | 2625.83 |
+| [073](../../experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-H1B-Q4-4K-REPACK-ON-LONG-R3-073.run-manifest.json) | R3 | on | 57.315 | 60 | 12.67 | 998.63 | 1774.33 | 1841.98 |
+
+| Block | Read time off/on | Extra s with off | Private saved at load / after reply (MiB) | Working set saved at load / after reply (MiB) |
+|---|---:|---:|---:|---:|
+| R1 | 1.605 | 27.14 | 634.11 / 634.17 | 632.50 / 632.54 |
+| R2 | 1.539 | 24.99 | 634.05 / 634.07 | 632.67 / 632.71 |
+| R3 | 1.239 | 13.69 | 634.71 / 634.61 | 632.89 / 632.84 |
+
+The median paired reduction in sampled peak private memory was 634.17 MiB. The corresponding working set reduction was 632.71 MiB. The engine reported a 632.55 MiB repack buffer only when enabled. Median paired reading time increased by 24.99 seconds with repacking disabled (median ratio 1.539). Run 073 took longer to read than 069 or 070. The records do not establish why. Retain all three pairs and exclude the pilots.
+
+Output length differed consistently by mode, so total response time mixes reading cost with answer length. Starting RAM varied and the second server could benefit from cached files. Test the lower-memory mode under pressure before setting a fallback threshold. These native runs establish neither packaged application headroom nor answer quality.
+
+### E9 H-1B Q5_K_M at 4K (28 December 2026)
+
+[074](../../experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-H1B-Q5-4K-REPACK-CHECK-074.run-manifest.json) used the same short chat request as 064 and 065. With repacking enabled, the engine reported 996.57 MiB mapped and no separate CPU_REPACK buffer line. This agrees with the descriptor filter finding no eligible Q4_K tensors among 506. The request processed 41 uncached tokens in 0.793 seconds and generated 100 tokens at 17.89 tokens/s with a normal stop. Minimum sampled system availability was 2,380.93 MiB.
+
+| Run | H-1B mode | Private after load / reply (MiB) | Working set after load / reply (MiB) |
+|---|---|---:|---:|
+| 064 | Q4_K_M on | 874.75 / 931.63 | 1632.36 / 1693.03 |
+| 065 | Q4_K_M off | 240.33 / 297.19 | 999.63 / 1060.15 |
+| 074 | Q5_K_M on | 240.70 / 297.57 | 1140.27 / 1200.75 |
+
+After the reply, Q5 used 492.28 MiB less resident memory than Q4 with repacking enabled and 140.60 MiB more than Q4 with it disabled. The latter comparison differs by only 0.38 MiB in private bytes. Keep both measures separate when estimating fit. One native request per condition leaves quality and behaviour under pressure open.
+
 ## Run template
 
 ### RUN-<ID> — <model/configuration>
