@@ -68,3 +68,59 @@ and a separate title request. See the [protocol](../../protocols/8gb-windows-lap
 [runner](../../scripts/8gb-windows-laptop/Invoke-NativeChatReuse.ps1)
 and [comparison with per-run evidence](../../processed-results/8gb-windows-laptop/native-chat-reuse/README.md).
 Each run preserves its own runner and planned manifest under provenance.
+
+### E10 CPU threads
+
+[036 instrumentation pilot](NATIVE-8GB-Q3-4K-THREADS-P8-D8-PILOT-036/Q3-4096/summary.json) · [Protocol](../../protocols/8gb-windows-laptop/native-threads.md). Excluded from repeat statistics.
+
+[037 block 1, eight prompt and eight answer threads](NATIVE-8GB-Q3-4K-THREADS-P8-D8-R1-037/Q3-4096/summary.json).
+
+[038 block 1, four prompt and eight answer threads](NATIVE-8GB-Q3-4K-THREADS-P4-D8-R1-038/Q3-4096/summary.json).
+
+[039 block 1, two prompt and eight answer threads](NATIVE-8GB-Q3-4K-THREADS-P2-D8-R1-039/Q3-4096/summary.json).
+
+[040 block 1, six prompt and eight answer threads](NATIVE-8GB-Q3-4K-THREADS-P6-D8-R1-040/Q3-4096/summary.json).
+
+[041 block 2, four prompt and eight answer threads](NATIVE-8GB-Q3-4K-THREADS-P4-D8-R2-041/Q3-4096/summary.json).
+
+[042 block 2, six prompt and eight answer threads](NATIVE-8GB-Q3-4K-THREADS-P6-D8-R2-042/Q3-4096/summary.json).
+
+[043 block 2, eight prompt and eight answer threads](NATIVE-8GB-Q3-4K-THREADS-P8-D8-R2-043/Q3-4096/summary.json).
+
+[044 block 2, two prompt and eight answer threads](NATIVE-8GB-Q3-4K-THREADS-P2-D8-R2-044/Q3-4096/summary.json).
+
+[045 block 3, six prompt and eight answer threads](NATIVE-8GB-Q3-4K-THREADS-P6-D8-R3-045/Q3-4096/summary.json).
+
+[046 block 3, two prompt and eight answer threads](NATIVE-8GB-Q3-4K-THREADS-P2-D8-R3-046/Q3-4096/summary.json).
+
+[047 block 3, four prompt and eight answer threads](NATIVE-8GB-Q3-4K-THREADS-P4-D8-R3-047/Q3-4096/summary.json).
+
+[048 block 3, eight prompt and eight answer threads](NATIVE-8GB-Q3-4K-THREADS-P8-D8-R3-048/Q3-4096/summary.json). [Prompt thread comparison](../../processed-results/8gb-windows-laptop/native-threads/README.md).
+
+[NATIVE-8GB-Q3-4K-THREADS-P8-D8-PILOT-050](NATIVE-8GB-Q3-4K-THREADS-P8-D8-PILOT-050/Q3-4096/summary.json) generation pilot, excluded from formal comparisons.
+
+[NATIVE-8GB-Q3-4K-THREADS-P8-D6-PILOT-051](NATIVE-8GB-Q3-4K-THREADS-P8-D6-PILOT-051/Q3-4096/summary.json) generation pilot, excluded from formal comparisons.
+
+[NATIVE-8GB-Q3-4K-THREADS-P8-D6-R1-052](NATIVE-8GB-Q3-4K-THREADS-P8-D6-R1-052/Q3-4096/summary.json) generation block 1.
+
+[NATIVE-8GB-Q3-4K-THREADS-P8-D2-R1-053](NATIVE-8GB-Q3-4K-THREADS-P8-D2-R1-053/Q3-4096/summary.json) generation block 1.
+
+[NATIVE-8GB-Q3-4K-THREADS-P8-D4-R1-054](NATIVE-8GB-Q3-4K-THREADS-P8-D4-R1-054/Q3-4096/summary.json) generation block 1.
+
+[NATIVE-8GB-Q3-4K-THREADS-P8-D8-R1-055](NATIVE-8GB-Q3-4K-THREADS-P8-D8-R1-055/Q3-4096/summary.json) generation block 1.
+
+[NATIVE-8GB-Q3-4K-THREADS-P8-D2-R2-056](NATIVE-8GB-Q3-4K-THREADS-P8-D2-R2-056/Q3-4096/summary.json) generation block 2.
+
+[NATIVE-8GB-Q3-4K-THREADS-P8-D8-R2-057](NATIVE-8GB-Q3-4K-THREADS-P8-D8-R2-057/Q3-4096/summary.json) generation block 2.
+
+[NATIVE-8GB-Q3-4K-THREADS-P8-D6-R2-058](NATIVE-8GB-Q3-4K-THREADS-P8-D6-R2-058/Q3-4096/summary.json) generation block 2.
+
+[NATIVE-8GB-Q3-4K-THREADS-P8-D4-R2-059](NATIVE-8GB-Q3-4K-THREADS-P8-D4-R2-059/Q3-4096/summary.json) generation block 2.
+
+[NATIVE-8GB-Q3-4K-THREADS-P8-D4-R3-060](NATIVE-8GB-Q3-4K-THREADS-P8-D4-R3-060/Q3-4096/summary.json) generation block 3.
+
+[NATIVE-8GB-Q3-4K-THREADS-P8-D6-R3-061](NATIVE-8GB-Q3-4K-THREADS-P8-D6-R3-061/Q3-4096/summary.json) generation block 3.
+
+[NATIVE-8GB-Q3-4K-THREADS-P8-D8-R3-062](NATIVE-8GB-Q3-4K-THREADS-P8-D8-R3-062/Q3-4096/summary.json) generation block 3.
+
+[NATIVE-8GB-Q3-4K-THREADS-P8-D2-R3-063](NATIVE-8GB-Q3-4K-THREADS-P8-D2-R3-063/Q3-4096/summary.json) generation block 3.

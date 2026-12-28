@@ -1286,6 +1286,138 @@ Cleanup completed and the power guard was released.
 
 [Raw evidence](../../experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-CHAT-CP1-TITLE-035/README.md) | [Manifest](../../experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-Q3-4K-CHAT-CP1-TITLE-035.run-manifest.json) | [E11 comparison](../../experiments/processed-results/8gb-windows-laptop/native-chat-reuse/README.md)
 
+### NATIVE-8GB-Q3-4K-THREADS-P8-D8-PILOT-036
+
+23 December 2026. [Manifest](../../experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-Q3-4K-THREADS-P8-D8-PILOT-036.run-manifest.json) and [evidence checksums](../../experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-THREADS-P8-D8-PILOT-036/SHA256SUMS.txt). Restart on AC, Balanced power plan, normal warmup. Native Q3_K_M at 4096 with REPACK on and eight threads per phase.
+
+The server processed all 3276 tokens without reuse in 210.205 s and generated 91 tokens in 11.660 s. The client received text after 210.323 s and finished after 221.953 s. The response described file sharing and stopped normally. Two 73.794 MiB checkpoints appeared in the log.
+
+Across 212 samples the maximum gap was 1.510 s. Server working set and private bytes peaked at 2222.3 and 831.3 MiB respectively. Minimum available memory was 1497.6 MiB. Reported MHz stayed constant. Relative performance varied. Cleanup succeeded. Exclude this instrumentation pilot from comparisons. Redacted local paths in evidence copies. Original hashes are under provenance.
+
+### NATIVE-8GB-Q3-4K-THREADS-P8-D8-R1-037
+
+23 December 2026. [Manifest](../../experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-Q3-4K-THREADS-P8-D8-R1-037.run-manifest.json) and [checksums](../../experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-THREADS-P8-D8-R1-037/SHA256SUMS.txt). The first invocation stopped at the AC check before server launch. The recorded run started on AC with Balanced power and finished normally.
+
+Block 1, Q3_K_M at 4096, REPACK on, eight threads per phase. The request and answer text matched pilot 036. Prompt processing took 222.665 s for 3276 tokens with zero reuse. Generation took 15.542 s for 91 tokens. Client first text arrived at 222.766 s and completion at 238.318 s. The log records two 73.794 MiB checkpoints.
+
+Across 226 samples the longest gap was 1.591 s. Sampled server peaks were 2222.0 MiB working set and 830.6 MiB private bytes. Minimum available RAM was 1323.0 MiB. This is the first formal observation.
+
+### NATIVE-8GB-Q3-4K-THREADS-P4-D8-R1-038
+
+23 December 2026. [Manifest](../../experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-Q3-4K-THREADS-P4-D8-R1-038.run-manifest.json) and [checksums](../../experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-THREADS-P4-D8-R1-038/SHA256SUMS.txt). Block 1, Q3_K_M at 4096, REPACK on, four prompt and eight answer threads. Restart on AC, Balanced power. The request and answer text matched 037. The server processed 3276 tokens without reuse in 258.352 s and generated 91 tokens in 15.731 s. First text arrived after 258.451 s and the request finished after 274.156 s. Two 73.794 MiB checkpoints were logged.
+
+The 264 samples had a maximum gap of 1.600 s. Sampled server peaks were 2221.4 MiB working set and 830.0 MiB private bytes. Minimum available RAM was 1544.3 MiB. Between the first and last prefill samples, server CPU seconds divided by elapsed seconds averaged 3.24 logical processors versus 7.38 in 037. Prompt processing took 35.69 s longer. The remaining blocks will test repeatability.
+
+### NATIVE-8GB-Q3-4K-THREADS-P2-D8-R1-039
+
+23 December 2026. [Manifest](../../experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-Q3-4K-THREADS-P2-D8-R1-039.run-manifest.json) and [checksums](../../experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-THREADS-P2-D8-R1-039/SHA256SUMS.txt). Block 1, Q3_K_M at 4096, REPACK on, two prompt and eight answer threads. Restart on AC, Balanced power. The request and answer text matched 037 and 038. The server processed 3276 tokens without reuse in 314.774 s and generated 91 tokens in 10.667 s. First text arrived after 314.898 s and the request finished after 325.557 s. Two 73.794 MiB checkpoints were logged.
+
+Across 314 samples the longest gap was 1.700 s. Sampled server peaks were 2221.4 MiB working set and 830.3 MiB private bytes. Minimum available RAM was 1053.5 MiB. Server CPU seconds divided by elapsed seconds between the first and last prefill samples averaged 1.42 logical processors. Prompt processing took 92.11 s longer than in 037. Generation was faster despite the unchanged eight answer threads. The cause remains unresolved.
+
+### NATIVE-8GB-Q3-4K-THREADS-P6-D8-R1-040
+
+23 December 2026. [Manifest](../../experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-Q3-4K-THREADS-P6-D8-R1-040.run-manifest.json) and [checksums](../../experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-THREADS-P6-D8-R1-040/SHA256SUMS.txt). Block 1, Q3_K_M at 4096, REPACK on, six prompt and eight answer threads. Restart on AC, Balanced power. The request and answer text matched 037 through 039. The server processed 3276 tokens without reuse in 240.933 s and generated 91 tokens in 12.959 s. First text arrived after 241.042 s and the request finished after 253.959 s. Two 73.794 MiB checkpoints were logged.
+
+Across 249 samples the longest gap was 1.672 s. Sampled server peaks were 2222.0 MiB working set and 830.4 MiB private bytes. Minimum available RAM was 1495.0 MiB. Server CPU seconds divided by elapsed seconds between the first and last prefill samples averaged 4.98 logical processors. Six prompt threads took 18.27 s longer than eight in block 1. Two further blocks remain.
+
+### NATIVE-8GB-Q3-4K-THREADS-P4-D8-R2-041
+
+23 December 2026. [Manifest](../../experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-Q3-4K-THREADS-P4-D8-R2-041.run-manifest.json) and [checksums](../../experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-THREADS-P4-D8-R2-041/SHA256SUMS.txt). Block 2, Q3_K_M at 4096, REPACK on, four prompt and eight answer threads. Restart on AC, Balanced power. The request and answer text matched 038. The server processed 3276 tokens without reuse in 249.182 s and generated 91 tokens in 12.918 s. First text arrived after 249.257 s and the request finished after 262.194 s. Two 73.794 MiB checkpoints were logged.
+
+Across 252 samples the longest gap was 1.539 s. Sampled server peaks were 2222.0 MiB working set and 831.6 MiB private bytes. Minimum available RAM was 1497.6 MiB. Server CPU seconds divided by elapsed seconds between the first and last prefill samples averaged 3.04 logical processors. Prompt processing took 9.17 s less than in 038 with the same thread settings.
+
+### NATIVE-8GB-Q3-4K-THREADS-P6-D8-R2-042
+
+23 December 2026. [Manifest](../../experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-Q3-4K-THREADS-P6-D8-R2-042.run-manifest.json) and [checksums](../../experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-THREADS-P6-D8-R2-042/SHA256SUMS.txt). Block 2, Q3_K_M at 4096, REPACK on, six prompt and eight answer threads. Restart on AC, Balanced power. The request and answer text matched 040. The server processed 3276 tokens without reuse in 230.915 s and generated 91 tokens in 12.018 s. First text arrived after 231.027 s and the request finished after 243.031 s. Two 73.794 MiB checkpoints were logged.
+
+Across 234 samples the longest gap was 1.467 s. Sampled server peaks were 2221.5 MiB working set and 830.1 MiB private bytes. Minimum available RAM was 1423.3 MiB. Server CPU seconds divided by elapsed seconds between the first and last prefill samples averaged 5.09 logical processors. Prompt processing took 10.02 s less than in 040 with the same thread settings.
+
+### NATIVE-8GB-Q3-4K-THREADS-P8-D8-R2-043
+
+23 December 2026. [Manifest](../../experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-Q3-4K-THREADS-P8-D8-R2-043.run-manifest.json) and [checksums](../../experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-THREADS-P8-D8-R2-043/SHA256SUMS.txt). Block 2, Q3_K_M at 4096, REPACK on, eight prompt and eight answer threads. Restart on AC, Balanced power. The request and answer text matched 037 and 042. The server processed 3276 tokens without reuse in 226.227 s and generated 91 tokens in 11.734 s. First text arrived after 226.299 s and the request finished after 238.051 s. Two 73.794 MiB checkpoints were logged.
+
+Across 229 samples the longest gap was 1.634 s. Sampled server peaks were 2221.4 MiB working set and 829.9 MiB private bytes. Minimum available RAM was 1151.7 MiB. Server CPU seconds divided by elapsed seconds between the first and last prefill samples averaged 7.48 logical processors. Eight prompt threads saved 4.69 s relative to six in block 2, compared with 18.27 s in block 1.
+
+### NATIVE-8GB-Q3-4K-THREADS-P2-D8-R2-044
+
+23 December 2026. [Manifest](../../experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-Q3-4K-THREADS-P2-D8-R2-044.run-manifest.json) and [checksums](../../experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-THREADS-P2-D8-R2-044/SHA256SUMS.txt). Block 2, Q3_K_M at 4096, REPACK on, two prompt and eight answer threads. Restart on AC, Balanced power. The request and answer text matched 037 through 043. The server processed 3276 tokens without reuse in 283.111 s and generated 91 tokens in 14.058 s. First text arrived after 283.176 s and the request finished after 297.218 s. Two 73.794 MiB checkpoints were logged.
+
+Across 286 samples the longest gap was 1.754 s. Sampled server peaks were 2221.3 MiB working set and 830.1 MiB private bytes. Minimum available RAM was 1395.3 MiB. Server CPU seconds divided by elapsed seconds between the first and last prefill samples averaged 0.94 logical processors. Prompt processing took 31.66 s less than in 039, but two threads remained slowest in both blocks.
+
+### NATIVE-8GB-Q3-4K-THREADS-P6-D8-R3-045
+
+23 December 2026. [Manifest](../../experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-Q3-4K-THREADS-P6-D8-R3-045.run-manifest.json) and [checksums](../../experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-THREADS-P6-D8-R3-045/SHA256SUMS.txt). Block 3, Q3_K_M at 4096, REPACK on, six prompt and eight answer threads. Restart on AC, Balanced power. The request and answer text matched 040 and 042. The server processed 3276 tokens without reuse in 241.540 s and generated 91 tokens in 11.675 s. First text arrived after 241.635 s and the request finished after 253.285 s. Two 73.794 MiB checkpoints were logged.
+
+Across 248 samples the longest gap was 1.765 s. Sampled server peaks were 2222.3 MiB working set and 830.7 MiB private bytes. Minimum available RAM was 1381.5 MiB. Server CPU seconds divided by elapsed seconds between the first and last prefill samples averaged 4.98 logical processors. Across 040, 042 and 045, median prompt processing time was 240.93 s (range 230.92 to 241.54 s).
+
+### NATIVE-8GB-Q3-4K-THREADS-P2-D8-R3-046
+
+23 December 2026. [Manifest](../../experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-Q3-4K-THREADS-P2-D8-R3-046.run-manifest.json) and [checksums](../../experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-THREADS-P2-D8-R3-046/SHA256SUMS.txt). Block 3, Q3_K_M at 4096, REPACK on, two prompt and eight answer threads. Restart on AC, Balanced power. The request and answer text matched 039 and 044. The server processed 3276 tokens without reuse in 294.403 s and generated 91 tokens in 11.030 s. First text arrived after 294.476 s and the request finished after 305.561 s. Two 73.794 MiB checkpoints were logged.
+
+Across 295 samples the longest gap was 1.602 s. Sampled server peaks were 2214.5 MiB working set and 830.8 MiB private bytes. Minimum available RAM was 1497.2 MiB. Server CPU seconds divided by elapsed seconds between the first and last prefill samples averaged 0.94 logical processors. Across 039, 044 and 046, median prompt processing time was 294.40 s (range 283.11 to 314.77 s).
+
+### NATIVE-8GB-Q3-4K-THREADS-P4-D8-R3-047
+
+23 December 2026. [Manifest](../../experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-Q3-4K-THREADS-P4-D8-R3-047.run-manifest.json) and [checksums](../../experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-THREADS-P4-D8-R3-047/SHA256SUMS.txt). Block 3, Q3_K_M at 4096, REPACK on, four prompt and eight answer threads. Restart on AC, Balanced power. The request and answer text matched 038 and 041. The server processed 3276 tokens without reuse in 273.414 s and generated 91 tokens in 10.877 s. First text arrived after 273.487 s and the request finished after 284.411 s. Two 73.794 MiB checkpoints were logged.
+
+Across 275 samples the longest gap was 1.811 s. Sampled server peaks were 2214.2 MiB working set and 830.5 MiB private bytes. Minimum available RAM was 1368.2 MiB. Server CPU seconds divided by elapsed seconds between the first and last prefill samples averaged 3.11 logical processors. Across 038, 041 and 047, median prompt processing time was 258.35 s (range 249.18 to 273.41 s).
+
+### NATIVE-8GB-Q3-4K-THREADS-P8-D8-R3-048
+
+23 December 2026. [Manifest](../../experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-Q3-4K-THREADS-P8-D8-R3-048.run-manifest.json) and [checksums](../../experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-THREADS-P8-D8-R3-048/SHA256SUMS.txt). Block 3, Q3_K_M at 4096, REPACK on, eight threads per phase. Restart on AC, Balanced power. The server processed 3276 tokens without reuse in 214.805 s and generated 91 tokens in 10.839 s. First text arrived after 214.884 s and the request finished after 225.712 s. Two 73.794 MiB checkpoints were logged.
+
+Across 215 samples the longest gap was 1.568 s. Sampled server peaks were 2222.5 MiB working set and 830.8 MiB private bytes. Minimum available RAM was 1245.4 MiB. The [12-run comparison](../../experiments/processed-results/8gb-windows-laptop/native-threads/README.md) selects eight prompt threads for the generation study.
+
+### E10 generation pilot, 23 December 2026
+
+Runs [050](../../experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-Q3-4K-THREADS-P8-D8-PILOT-050.run-manifest.json) and [051](../../experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-Q3-4K-THREADS-P8-D6-PILOT-051.run-manifest.json) used the same boot on AC and separate server processes (14056 and 10140). The second guard started 60.52 s after the first ended. Both processed 139 tokens without reuse and generated identical text up to the 384-token limit. Both answers were truncated. This pilot checks throughput and cleanup only.
+
+| Run | Answer threads | Generation s | Tokens/s | Minimum available MiB | Samples | Maximum gap s |
+|---|---:|---:|---:|---:|---:|---:|
+| 050 | 8 | 45.395 | 8.459 | 1600.0 | 56 | 1.115 |
+| 051 | 6 | 47.146 | 8.145 | 1634.1 | 55 | 1.073 |
+
+Both guards released without cleanup errors. Exclude both runs from formal estimates. Proceed with the three shared-boot blocks in the protocol.
+
+### E10 generation block 1, 23 December 2026
+
+Four distinct servers on one AC-powered boot with eight prompt threads. The first session began 181 s after boot. Each subsequent session followed at least 60 s of cooldown. All four requests matched and produced identical text truncated at 384 tokens from 139 input tokens. Cleanup completed for each server.
+
+| Run | Answer threads | Generation s | Tokens/s | Minimum available MiB | Samples | Maximum gap s |
+|---|---:|---:|---:|---:|---:|---:|
+| [052](../../experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-Q3-4K-THREADS-P8-D6-R1-052.run-manifest.json) | 6 | 49.466 | 7.763 | 1532.1 | 58 | 1.552 |
+| [053](../../experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-Q3-4K-THREADS-P8-D2-R1-053.run-manifest.json) | 2 | 61.256 | 6.269 | 1571.3 | 68 | 1.074 |
+| [054](../../experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-Q3-4K-THREADS-P8-D4-R1-054.run-manifest.json) | 4 | 48.005 | 7.999 | 1845.4 | 55 | 1.069 |
+| [055](../../experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-Q3-4K-THREADS-P8-D8-R1-055.run-manifest.json) | 8 | 42.831 | 8.965 | 1845.3 | 51 | 1.082 |
+
+Eight threads were fastest in this block and ran last. Compare the rotated blocks before selecting a setting.
+
+### E10 generation block 2, 25 December 2026
+
+Four distinct servers on one AC-powered boot with eight prompt threads. The first session began 181.66 s after boot. Each subsequent session followed at least 60 s of cooldown. All four requests matched and produced identical text truncated at 384 tokens from 139 input tokens. Cleanup completed for each server.
+
+| Run | Answer threads | Generation s | Tokens/s | Minimum available MiB | Samples | Maximum gap s |
+|---|---:|---:|---:|---:|---:|---:|
+| [056](../../experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-Q3-4K-THREADS-P8-D2-R2-056.run-manifest.json) | 2 | 46.586 | 8.243 | 1683.8 | 56 | 1.221 |
+| [057](../../experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-Q3-4K-THREADS-P8-D8-R2-057.run-manifest.json) | 8 | 47.866 | 8.022 | 1569.2 | 56 | 1.078 |
+| [058](../../experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-Q3-4K-THREADS-P8-D6-R2-058.run-manifest.json) | 6 | 49.897 | 7.696 | 1564.3 | 58 | 1.083 |
+| [059](../../experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-Q3-4K-THREADS-P8-D4-R2-059.run-manifest.json) | 4 | 46.244 | 8.304 | 1694.2 | 54 | 1.094 |
+
+Four threads finished 0.34 s ahead of two. The last setting ran fastest in both blocks, with different thread counts. Order effects remain possible.
+
+### E10 generation block 3, 28 December 2026
+
+Four distinct servers on one AC-powered boot with eight prompt threads. The first session began 181.94 s after boot. Each subsequent session followed at least 60 s of cooldown. All requests matched and produced identical text truncated at 384 tokens from 139 input tokens. Cleanup completed for each server.
+
+| Run | Answer threads | Generation s | Tokens/s | Minimum available MiB | Samples | Maximum gap s |
+|---|---:|---:|---:|---:|---:|---:|
+| [060](../../experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-Q3-4K-THREADS-P8-D4-R3-060.run-manifest.json) | 4 | 43.183 | 8.892 | 1639.1 | 51 | 1.679 |
+| [061](../../experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-Q3-4K-THREADS-P8-D6-R3-061.run-manifest.json) | 6 | 46.229 | 8.307 | 1596.2 | 54 | 1.085 |
+| [062](../../experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-Q3-4K-THREADS-P8-D8-R3-062.run-manifest.json) | 8 | 45.996 | 8.349 | 1418.2 | 55 | 1.098 |
+| [063](../../experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-Q3-4K-THREADS-P8-D2-R3-063.run-manifest.json) | 2 | 51.581 | 7.445 | 1707.6 | 58 | 1.091 |
+
+Four threads ran first and finished fastest. See the [generation comparison](../../experiments/processed-results/8gb-windows-laptop/native-threads/README.md#generation-thread-comparison).
+
 ## Run template
 
 ### RUN-<ID> — <model/configuration>

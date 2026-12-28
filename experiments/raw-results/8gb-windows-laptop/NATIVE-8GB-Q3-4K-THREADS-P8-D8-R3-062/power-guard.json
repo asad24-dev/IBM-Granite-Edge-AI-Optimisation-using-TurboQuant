@@ -1,0 +1,12 @@
+{
+  "sessionId": "NATIVE-8GB-Q3-4K-THREADS-P8-D8-R3-062",
+  "repackMode": "on",
+  "startedUtc": "2026-12-28T10:28:49.9734589+00:00",
+  "lastBootUtc": "2026-12-28T10:22:01.5000000+00:00",
+  "acLineStatus": 1,
+  "scriptSha256": "62B32D8836243F2DBAC19219F187B09F9EA8F2C91E703899CC3C9DEED3A13BE4",
+  "manifestSha256": "81A78C794EE2999C03193775B4F8C31C559A90E67F4DE82308A17CAC485E4F63",
+  "released": true,
+  "activePowerScheme": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)",
+  "endedUtc": "2026-12-28T10:29:43.0316172+00:00"
+}
