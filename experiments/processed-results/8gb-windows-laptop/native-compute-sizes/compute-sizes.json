@@ -1,0 +1,277 @@
+{
+  "status": "engine-estimates-not-measurements",
+  "batch": 128,
+  "engine_files": {
+    "llama-server.exe": "D7629CEDF44EFA2F0ED0B7A5E700B4A05B890728F18C436979E0770D1CF09917",
+    "ggml-base.dll": "06FACAEBF58C5178735B7747A1B38DEF0ADE58D8B604B9D1A9AE036384026217",
+    "ggml-cpu-alderlake.dll": "6C24EF9A6910698FC111644B934E741D3C0D1C37386ED6DA6CA3279C2BC2E5E9",
+    "ggml-cpu-cannonlake.dll": "C33BD3E48E1681E60AD7A124E177B3D8AFB9A4D726E4E766820E500125A5F0A1",
+    "ggml-cpu-cascadelake.dll": "2F4D274DF698BEE5F963111A17344D6E1F511D1CC4E136BF556113887F538596",
+    "ggml-cpu-haswell.dll": "032B0EE79134E08A8CB8EABD5F24389212F6507DDD787B34BC1465C8C5471D91",
+    "ggml-cpu-icelake.dll": "380B22746796E26DA54DE6A7F3D516EB8B223FB1305AC38199E85A9966D4C541",
+    "ggml-cpu-sandybridge.dll": "FA794AA2A87C3558CD016B3E2FFC029AA3F12A55F916115886B38D3757F79A42",
+    "ggml-cpu-skylakex.dll": "9953A96E8A8390636CC96A247F081A4A813843FEA8405EB8BF466CE7215CC8FC",
+    "ggml-cpu-sse42.dll": "04D9CB2F00C2BE9CFA728E2C1D7CD78C99FFCCCB83FCCB7B4D7FF10844CFDD03",
+    "ggml-cpu-x64.dll": "C549F4EBD163C8BEDB6A081B27472E20C494093321C064C352A3839C6700C09F",
+    "ggml.dll": "5E10680BE91CD5A2748D90FB56C56C29FBAB1B8F5587BEAEDA23AE53C5A4F07D",
+    "llama-common.dll": "B715E90D25EA63A554245EB485D6F869F59CD6ED0B6DF236E3DA52AB3DBEB6F7",
+    "llama-quantize-impl.dll": "A51B4B9371043E4FD8C88B320B38B9127A562DC4EBFF025E75483EE3C789A6F2",
+    "llama-server-impl.dll": "3AAE6B0FD8DBC42A400923602437A4F00885DE40BF72ABE2430B3D8FD5356767",
+    "llama.dll": "9CB8142E207CC8B9FFF8BF79DACA4DC56367643CC615034DB5836DAF4E8168FC",
+    "mtmd.dll": "64B22BAD7A09EC2C160C24100D536EC355734D1A9137D66635ADD730D57E1F46"
+  },
+  "sizes": [
+    {
+      "filename": "granite-4.0-h-micro-Q3_K_M.gguf",
+      "context": 2048,
+      "ubatch": 64,
+      "flash": false,
+      "compute_mib": 18.75
+    },
+    {
+      "filename": "granite-4.0-h-micro-Q3_K_M.gguf",
+      "context": 2048,
+      "ubatch": 128,
+      "flash": false,
+      "compute_mib": 37.5
+    },
+    {
+      "filename": "granite-4.0-h-micro-Q3_K_M.gguf",
+      "context": 4096,
+      "ubatch": 64,
+      "flash": false,
+      "compute_mib": 35.25
+    },
+    {
+      "filename": "granite-4.0-h-micro-Q3_K_M.gguf",
+      "context": 4096,
+      "ubatch": 128,
+      "flash": false,
+      "compute_mib": 70.5
+    },
+    {
+      "filename": "granite-4.0-h-micro-Q3_K_M.gguf",
+      "context": 8192,
+      "ubatch": 64,
+      "flash": false,
+      "compute_mib": 68.25
+    },
+    {
+      "filename": "granite-4.0-h-micro-Q3_K_M.gguf",
+      "context": 8192,
+      "ubatch": 128,
+      "flash": false,
+      "compute_mib": 136.5
+    },
+    {
+      "filename": "granite-4.0-h-micro-Q3_K_M.gguf",
+      "context": 2048,
+      "ubatch": 64,
+      "flash": true,
+      "compute_mib": 9.05
+    },
+    {
+      "filename": "granite-4.0-h-micro-Q3_K_M.gguf",
+      "context": 2048,
+      "ubatch": 128,
+      "flash": true,
+      "compute_mib": 16.55
+    },
+    {
+      "filename": "granite-4.0-h-micro-Q3_K_M.gguf",
+      "context": 4096,
+      "ubatch": 64,
+      "flash": true,
+      "compute_mib": 9.3
+    },
+    {
+      "filename": "granite-4.0-h-micro-Q3_K_M.gguf",
+      "context": 4096,
+      "ubatch": 128,
+      "flash": true,
+      "compute_mib": 17.05
+    },
+    {
+      "filename": "granite-4.0-h-micro-Q3_K_M.gguf",
+      "context": 8192,
+      "ubatch": 64,
+      "flash": true,
+      "compute_mib": 9.8
+    },
+    {
+      "filename": "granite-4.0-h-micro-Q3_K_M.gguf",
+      "context": 8192,
+      "ubatch": 128,
+      "flash": true,
+      "compute_mib": 18.05
+    },
+    {
+      "filename": "granite-4.0-h-1b-Q4_K_M.gguf",
+      "context": 2048,
+      "ubatch": 64,
+      "flash": false,
+      "compute_mib": 8.25
+    },
+    {
+      "filename": "granite-4.0-h-1b-Q4_K_M.gguf",
+      "context": 2048,
+      "ubatch": 128,
+      "flash": false,
+      "compute_mib": 16.5
+    },
+    {
+      "filename": "granite-4.0-h-1b-Q4_K_M.gguf",
+      "context": 4096,
+      "ubatch": 64,
+      "flash": false,
+      "compute_mib": 14.75
+    },
+    {
+      "filename": "granite-4.0-h-1b-Q4_K_M.gguf",
+      "context": 4096,
+      "ubatch": 128,
+      "flash": false,
+      "compute_mib": 29.5
+    },
+    {
+      "filename": "granite-4.0-h-1b-Q4_K_M.gguf",
+      "context": 8192,
+      "ubatch": 64,
+      "flash": false,
+      "compute_mib": 27.75
+    },
+    {
+      "filename": "granite-4.0-h-1b-Q4_K_M.gguf",
+      "context": 8192,
+      "ubatch": 128,
+      "flash": false,
+      "compute_mib": 55.5
+    },
+    {
+      "filename": "granite-4.0-h-1b-Q4_K_M.gguf",
+      "context": 2048,
+      "ubatch": 64,
+      "flash": true,
+      "compute_mib": 6.9
+    },
+    {
+      "filename": "granite-4.0-h-1b-Q4_K_M.gguf",
+      "context": 2048,
+      "ubatch": 128,
+      "flash": true,
+      "compute_mib": 12.23
+    },
+    {
+      "filename": "granite-4.0-h-1b-Q4_K_M.gguf",
+      "context": 4096,
+      "ubatch": 64,
+      "flash": true,
+      "compute_mib": 7.15
+    },
+    {
+      "filename": "granite-4.0-h-1b-Q4_K_M.gguf",
+      "context": 4096,
+      "ubatch": 128,
+      "flash": true,
+      "compute_mib": 12.73
+    },
+    {
+      "filename": "granite-4.0-h-1b-Q4_K_M.gguf",
+      "context": 8192,
+      "ubatch": 64,
+      "flash": true,
+      "compute_mib": 7.65
+    },
+    {
+      "filename": "granite-4.0-h-1b-Q4_K_M.gguf",
+      "context": 8192,
+      "ubatch": 128,
+      "flash": true,
+      "compute_mib": 13.73
+    },
+    {
+      "filename": "granite-4.0-h-350m-Q4_K_M.gguf",
+      "context": 2048,
+      "ubatch": 64,
+      "flash": false,
+      "compute_mib": 7.38
+    },
+    {
+      "filename": "granite-4.0-h-350m-Q4_K_M.gguf",
+      "context": 2048,
+      "ubatch": 128,
+      "flash": false,
+      "compute_mib": 14.75
+    },
+    {
+      "filename": "granite-4.0-h-350m-Q4_K_M.gguf",
+      "context": 4096,
+      "ubatch": 64,
+      "flash": false,
+      "compute_mib": 13.88
+    },
+    {
+      "filename": "granite-4.0-h-350m-Q4_K_M.gguf",
+      "context": 4096,
+      "ubatch": 128,
+      "flash": false,
+      "compute_mib": 27.75
+    },
+    {
+      "filename": "granite-4.0-h-350m-Q4_K_M.gguf",
+      "context": 8192,
+      "ubatch": 64,
+      "flash": false,
+      "compute_mib": 26.88
+    },
+    {
+      "filename": "granite-4.0-h-350m-Q4_K_M.gguf",
+      "context": 8192,
+      "ubatch": 128,
+      "flash": false,
+      "compute_mib": 53.75
+    },
+    {
+      "filename": "granite-4.0-h-350m-Q4_K_M.gguf",
+      "context": 2048,
+      "ubatch": 64,
+      "flash": true,
+      "compute_mib": 3.68
+    },
+    {
+      "filename": "granite-4.0-h-350m-Q4_K_M.gguf",
+      "context": 2048,
+      "ubatch": 128,
+      "flash": true,
+      "compute_mib": 6.57
+    },
+    {
+      "filename": "granite-4.0-h-350m-Q4_K_M.gguf",
+      "context": 4096,
+      "ubatch": 64,
+      "flash": true,
+      "compute_mib": 3.93
+    },
+    {
+      "filename": "granite-4.0-h-350m-Q4_K_M.gguf",
+      "context": 4096,
+      "ubatch": 128,
+      "flash": true,
+      "compute_mib": 7.07
+    },
+    {
+      "filename": "granite-4.0-h-350m-Q4_K_M.gguf",
+      "context": 8192,
+      "ubatch": 64,
+      "flash": true,
+      "compute_mib": 4.43
+    },
+    {
+      "filename": "granite-4.0-h-350m-Q4_K_M.gguf",
+      "context": 8192,
+      "ubatch": 128,
+      "flash": true,
+      "compute_mib": 8.07
+    }
+  ]
+}

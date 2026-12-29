@@ -294,6 +294,11 @@ adds the llmfit, RAMP and app formulas and compares them all with the saved runs
 `predict_gguf_memory.py` writes the facts from the same register and headers. See the
 [results](../../processed-results/8gb-windows-laptop/native-tool-comparison/README.md).
 
+`capture_compute_sizes.py --register REGISTER_JSON --headers FOLDER --engine LLAMA_SERVER --output NEW_JSON`
+saves the compute buffer size that `--fit` reports for three models, three contexts
+and two micro-batches, with flash attention off and on. See the
+[results](../../processed-results/8gb-windows-laptop/native-compute-sizes/README.md).
+
 ## E11 native Q3/4K conversation reuse
 
 Runs 028-035 cover checkpoint limits, replay, live conversation history
