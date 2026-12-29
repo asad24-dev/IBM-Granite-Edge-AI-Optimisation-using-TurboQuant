@@ -35,8 +35,12 @@ def number(pattern, text, kind=float):
     return kind(match.group(1)) if match else None
 
 
-def replay_checkpoints(log, ubatch, minimum_step=256):
-    """Return (saved positions in the log, positions given by the save rule)."""
+def replay_checkpoints(log, batch, ubatch, minimum_step=256):
+    """Return (saved positions in the log, positions given by the save rule).
+
+    The engine stops 4 + ubatch and 4 tokens before the end of the input, but
+    never more than one batch before it.
+    """
     limit = number(r'context checkpoints enabled, max = (\d+)', log, int) or 0
     saved = [int(n) for n in re.findall(r'created context checkpoint.*?n_tokens = (\d+)', log)]
     events = re.findall(r'n_before_user=(-?\d+)|task\.n_tokens = (\d+)'
@@ -52,7 +56,7 @@ def replay_checkpoints(log, ubatch, minimum_step=256):
         else:
             tokens = int(tokens)
             wanted = {before} if 0 < before < tokens else set()
-            wanted |= {tokens - gap for gap in (min(ubatch, 4 + ubatch), 4)
+            wanted |= {tokens - gap for gap in (min(batch, 4 + ubatch), 4)
                        if tokens - gap > before}
             for position in sorted(wanted):
                 if limit and (not live or position > live[-1] + minimum_step):
@@ -92,6 +96,7 @@ def check_session(folder, facts, inputs):
 
     log = load('stderr.log')
     context = number(r'n_ctx\s+= (\d+)', log, int)
+    batch = number(r'n_batch\s+= (\d+)', log, int)
     ubatch = number(r'n_ubatch\s+= (\d+)', log, int)
     summary = json.loads(load('summary.json')) if (folder / 'summary.json').exists() else {}
     loaded = summary.get('afterLoadPrivateBytes')
@@ -116,7 +121,7 @@ def check_session(folder, facts, inputs):
         row['growth_measured'] = max(private) - row['private_measured']
         row['growth_calculated'] = growth_after_load(
             log, model, context, ubatch, expected['recurrent_state'])
-    replay = replay_checkpoints(log, ubatch)
+    replay = replay_checkpoints(log, batch, ubatch)
     if replay:
         row['checkpoints'] = ' '.join(map(str, replay[0]))
         row['checkpoints_match'] = replay[0] == replay[1]
