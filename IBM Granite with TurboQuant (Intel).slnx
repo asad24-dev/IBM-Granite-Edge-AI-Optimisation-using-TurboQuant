@@ -7,6 +7,9 @@
 
   <Folder Name="/shared/">
     <Project Path="shared/GraniteEdgeAI.OpenVino.Contracts/GraniteEdgeAI.OpenVino.Contracts.csproj" />
+    <Project Path="shared/GraniteEdgeAI.GgufFormat/GraniteEdgeAI.GgufFormat.csproj">
+      <Platform Solution="*|x64" Project="AnyCPU" />
+    </Project>
     <Project Path="shared/GraniteEdgeAI.GgufQuantization.Contracts/GraniteEdgeAI.GgufQuantization.Contracts.csproj" />
     <Project Path="shared/GraniteEdgeAI.GgufRuntime.Contracts/GraniteEdgeAI.GgufRuntime.Contracts.csproj" />
     <Project Path="shared/GraniteEdgeAI.GgufRuntime.Transport/GraniteEdgeAI.GgufRuntime.Transport.csproj" />
@@ -208,6 +211,9 @@
   <Folder Name="/tests/UnitTests/">
     <File Path="tests/UnitTests/README.md" />
     <Project Path="tests/UnitTests/GraniteEdgeAI.ChatBackend.Tests/GraniteEdgeAI.ChatBackend.Tests.csproj">
+      <Platform Solution="*|x64" Project="AnyCPU" />
+    </Project>
+    <Project Path="tests/UnitTests/GraniteEdgeAI.GgufFormat.Tests/GraniteEdgeAI.GgufFormat.Tests.csproj">
       <Platform Solution="*|x64" Project="AnyCPU" />
     </Project>
     <Project Path="tests/UnitTests/GraniteEdgeAI.GgufQuantization.Capabilities.Tests/GraniteEdgeAI.GgufQuantization.Capabilities.Tests.csproj">

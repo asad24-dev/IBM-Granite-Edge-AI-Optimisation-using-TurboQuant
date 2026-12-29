@@ -1,7 +1,7 @@
 # Shared project-owned boundaries
 
 **Status:** Gate 1 contracts and Gate 2 bounded transport implemented and tested
-**Last reviewed:** 2026-08-06
+**Last reviewed:** 2026-12-29
 
 ## Purpose
 
@@ -9,6 +9,7 @@
 
 ```text
 shared/
+├── GraniteEdgeAI.GgufFormat/
 ├── GraniteEdgeAI.ModelInspection.Contracts/
 │   ├── Evidence/
 │   └── Protocol/
@@ -17,9 +18,9 @@ shared/
 
 ## Boundary rules
 
-Shared projects may contain immutable contracts, protocol identities and limits, deterministic validation, strict JSON, and bounded UTF-8 stream primitives.
+Shared projects may contain immutable contracts, protocol identities and limits, deterministic validation, strict JSON, bounded UTF-8 stream primitives, and bounded readers of a file format over a stream that the caller opens.
 
-They must not contain WinUI/XAML, navigation, product classification policy, process launch/termination, model-file access, LLamaSharp, llama.cpp, OpenVINO, TurboQuant, native handles, pointers or executable entry points.
+They must not contain WinUI/XAML, navigation, product classification policy, process launch/termination, opening model files, LLamaSharp, llama.cpp, OpenVINO, TurboQuant, native handles, pointers or executable entry points.
 
 ## Implemented boundaries
 
@@ -42,6 +43,12 @@ They must not contain WinUI/XAML, navigation, product classification policy, pro
 - bounded standard-error retention.
 
 Both projects target pure `net8.0`, enable nullable/analyzers/deterministic builds, and treat warnings as errors.
+
+### GGUF header reader
+
+- reads metadata and the list of weights from a stream that the caller opens;
+- fixed limits and explicit problems for damaged files;
+- no file access, engine or memory estimate. See its [README](./GraniteEdgeAI.GgufFormat/README.md).
 
 ## Evidence and non-claims
 
