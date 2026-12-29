@@ -268,6 +268,15 @@ inference engine. Repeat `--model LABEL=PATH` for each verified input. Its bound
 AVX2 candidate filter and operator checks are documented in the
 [source/tensor audit](../../processed-results/8gb-windows-laptop/native-repack-tensor-audit/README.md).
 
+### Memory calculation from GGUF headers
+
+`predict_gguf_memory.py --candidates REGISTER_JSON --models FOLDER --output NEW_JSON`
+reads each GGUF header and calculates the engine memory at 4K with repacking on
+and off. It loads no weights and starts no engine, so a copy of the file cut
+after the header is enough. The rules cover the pinned engine on an AVX2 CPU
+with Granite 4.0 hybrid models only. See the
+[predictions](../../protocols/8gb-windows-laptop/memory-predictions.md).
+
 ## E11 native Q3/4K conversation reuse
 
 Runs 028-035 cover checkpoint limits, replay, live conversation history
