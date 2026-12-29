@@ -69,27 +69,12 @@ public sealed class HybridMemoryEvidenceTests
     [TestMethod]
     public void TryEstimate_MeasuredSessions_IsWithinFiveMebibytes()
     {
-        Dictionary<string, string> files = new()
-        {
-            ["Q2"] = "granite-4.0-h-micro-Q2_K.gguf",
-            ["Q3"] = MicroQ3,
-            ["H1B"] = "granite-4.0-h-1b-Q4_K_M.gguf",
-            ["H1B-Q5"] = "granite-4.0-h-1b-Q5_K_M.gguf",
-            ["H350M"] = "granite-4.0-h-350m-Q4_K_M.gguf",
-        };
         List<Dictionary<string, string>> sessions = LoadRows("sessions.csv");
         foreach (Dictionary<string, string> session in sessions)
         {
-            // A profile is a file and a context, for example H1B-Q5-4096.
-            string profile = session["profile"];
-            int split = profile.LastIndexOf('-');
-            HybridMemoryEstimate estimate = Estimate(files[profile[..split]], Settings(
-                (int)Number(profile[(split + 1)..]),
-                (int)Number(session["ubatch"]),
-                session["flash"] == "True",
-                session["repack"] == "True"));
+            HybridMemoryEstimate estimate = Estimate(FileOf(session), SettingsOf(session));
 
-            string run = $"run {session["run"]} {profile}";
+            string run = $"run {session["run"]} {session["profile"]}";
             Assert.AreEqual(Number(session["private_measured"]), Mib(estimate.PrivateMemory), 5, run);
             Assert.AreEqual(Number(session["working_set_measured"]), Mib(estimate.RamAfterLoading), 5, run);
         }

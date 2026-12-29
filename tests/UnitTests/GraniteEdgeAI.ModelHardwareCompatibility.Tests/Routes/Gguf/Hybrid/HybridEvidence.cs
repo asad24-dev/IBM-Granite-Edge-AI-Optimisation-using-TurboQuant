@@ -59,6 +59,24 @@ internal static class HybridEvidence
 
     internal static double Number(string text) => double.Parse(text, CultureInfo.InvariantCulture);
 
+    /// <summary>The model file of a saved run. A profile is a file and a context, such as H1B-Q5-4096.</summary>
+    internal static string FileOf(Dictionary<string, string> run) =>
+        run["profile"][..run["profile"].LastIndexOf('-')] switch
+        {
+            "Q2" => "granite-4.0-h-micro-Q2_K.gguf",
+            "Q3" => MicroQ3,
+            "H1B" => "granite-4.0-h-1b-Q4_K_M.gguf",
+            "H1B-Q5" => "granite-4.0-h-1b-Q5_K_M.gguf",
+            "H350M" => "granite-4.0-h-350m-Q4_K_M.gguf",
+            string other => throw new InvalidDataException(other)
+        };
+
+    internal static HybridEngineSettings SettingsOf(Dictionary<string, string> run) => Settings(
+        (int)Number(run["profile"].Split('-')[^1]),
+        (int)Number(run["ubatch"]),
+        run["flash"] == "True",
+        run["repack"] == "True");
+
     internal static HybridModelFacts Facts(string fileName)
     {
         JsonElement facts = Models[fileName];

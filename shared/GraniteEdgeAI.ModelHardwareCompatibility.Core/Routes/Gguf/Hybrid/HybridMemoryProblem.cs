@@ -12,5 +12,10 @@ internal enum HybridMemoryProblem
     UncheckedModel,
 
     /// <summary>A setting is outside the checked range.</summary>
-    UncheckedSettings
+    UncheckedSettings,
+
+    /// <summary>
+    /// A request does not fit in the context, or cannot follow the one before it.
+    /// </summary>
+    ImpossibleChat
 }

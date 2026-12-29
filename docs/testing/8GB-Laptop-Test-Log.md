@@ -1481,6 +1481,7 @@ Offline work on saved runs. No new inference and no model loaded.
 - The [formula check](../../experiments/processed-results/8gb-windows-laptop/native-memory-formula-check/README.md) now covers runs 002-084 (87 sessions). Runs 077-079, 082 and 083 showed that its checkpoint rule was wrong when batch and micro-batch differ. With the rule corrected, all 80 sessions with token records match. The results for runs 002-074 did not change.
 - The [tool comparison](../../experiments/processed-results/8gb-windows-laptop/native-tool-comparison/README.md) sets gguf-parser, the engine's `--fit` option, llmfit, RAMP and the app's estimate next to the measured values. None of them counts the repacked copy. It also records every estimate for the E6 files before they are run.
 - The [compute sizes](../../experiments/processed-results/8gb-windows-laptop/native-compute-sizes/README.md) list the engine's own compute buffer size for 36 settings. The formula for flash attention off gives the same values. With flash attention on, the size is 2 bytes per context token and micro-batch token plus a fixed amount.
+- The [chat requests](../../experiments/processed-results/8gb-windows-laptop/native-chat-requests/README.md) list what the engine did with its checkpoints in all 161 saved requests. A chat forecast that gets only the token counts, and how much of each input was already known, gives the same checkpoints. It works out which ones are erased instead of taking that from the log.
 
 ## Run template
 
