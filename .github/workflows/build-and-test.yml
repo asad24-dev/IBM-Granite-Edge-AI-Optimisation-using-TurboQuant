@@ -112,6 +112,41 @@ jobs:
             throw "Memory tool comparison tests failed with exit code $LASTEXITCODE."
           }
 
+  gguf-format-tests:
+    name: Test GGUF header reader without models
+    runs-on: windows-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: .
+    steps:
+      - name: Check out header reader and tests
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+        with:
+          sparse-checkout: |
+            shared/GraniteEdgeAI.GgufFormat
+            tests/UnitTests/GraniteEdgeAI.GgufFormat.Tests
+            experiments/protocols/8gb-windows-laptop
+
+      # The tests target .NET 8. The SDK version comes from global.json.
+      - name: Set up .NET
+        uses: actions/setup-dotnet@d4c94342e560b34958eacfc5d055d21461ed1c5d
+        with:
+          dotnet-version: 8.0.x
+          global-json-file: global.json
+
+      # The comparison with published files needs their headers, so it runs locally.
+      - name: Run header reader tests
+        run: |
+          dotnet run --project ./tests/UnitTests/GraniteEdgeAI.GgufFormat.Tests `
+            --configuration Release -- `
+            --filter "TestCategory!=RequiresGgufHeaders" `
+            --minimum-expected-tests 73
+          if ($LASTEXITCODE -ne 0) {
+            throw "Header reader tests failed with exit code $LASTEXITCODE."
+          }
+
   build-and-test:
     # Keep this name stable. It will later be selected as a required
     # status check for the protected main branch.
