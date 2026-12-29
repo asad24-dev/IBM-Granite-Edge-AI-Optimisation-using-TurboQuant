@@ -281,6 +281,15 @@ with Granite 4.0 hybrid models only. See the
 those rules with the saved native runs. See the
 [results](../../processed-results/8gb-windows-laptop/native-memory-formula-check/README.md).
 
+### Comparison with other memory estimates
+
+`capture_memory_tools.py --register REGISTER_JSON --headers FOLDER --engine LLAMA_SERVER --parser GGUF_PARSER --output NEW_JSON`
+saves the estimates of gguf-parser and the engine's own `--fit` option. It uses
+the GGUF headers with an empty tail, so no weights are needed or loaded.
+`compare_memory_tools.py` adds the llmfit, RAMP and app formulas and compares
+them all with the saved runs. See the
+[results](../../processed-results/8gb-windows-laptop/native-tool-comparison/README.md).
+
 ## E11 native Q3/4K conversation reuse
 
 Runs 028-035 cover checkpoint limits, replay, live conversation history

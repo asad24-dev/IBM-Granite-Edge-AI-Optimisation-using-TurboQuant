@@ -53,6 +53,7 @@ jobs:
             experiments/protocols/8gb-windows-laptop
             experiments/manifests/8gb-windows-laptop
             experiments/raw-results/8gb-windows-laptop
+            experiments/processed-results/8gb-windows-laptop
             tests/testing/8gb
             shared/GraniteEdgeAI.ModelHardwareCompatibility.Core
       - name: Test configuration guards, monitoring and process cleanup
@@ -102,6 +103,13 @@ jobs:
           python ./tests/testing/8gb/test_memory_formula_check.py
           if ($LASTEXITCODE -ne 0) {
             throw "Memory formula check tests failed with exit code $LASTEXITCODE."
+          }
+
+      - name: Test memory tool comparison without models
+        run: |
+          python ./tests/testing/8gb/test_memory_tool_comparison.py
+          if ($LASTEXITCODE -ne 0) {
+            throw "Memory tool comparison tests failed with exit code $LASTEXITCODE."
           }
 
   build-and-test:
