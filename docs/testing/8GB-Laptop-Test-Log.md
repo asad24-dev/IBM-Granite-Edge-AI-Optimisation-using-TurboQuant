@@ -1472,7 +1472,7 @@ After the reply, Q5 used 492.28 MiB less resident memory than Q4 with repacking 
 
 Offline check of saved logs and samples. No new inference. The [comparison](../../experiments/processed-results/8gb-windows-laptop/native-memory-formula-check/README.md) covers 77 sessions. Calculated buffers matched the engine log within rounding. In the 47 sessions not used to set the fixed private amount, private memory after loading was within 3.5 MiB. The checkpoint save rule gave the logged positions in all 70 sessions with token records.
 
-This follows up the E11 question about the number of checkpoints kept. The replay still uses token counts and invalidations from each log, so it does not forecast a new chat. E6 will test the calculation on files that have not been run.
+This follows up the E11 question about the number of checkpoints kept. The replay still uses token counts and invalidations from each log, so it does not forecast a new chat. The larger H-Micro files not run yet (E6, see the [experiment labels](../../experiments/protocols/8gb-windows-laptop/memory-predictions.md#experiment-labels)) will test the calculation on new data.
 
 ## Run template
 

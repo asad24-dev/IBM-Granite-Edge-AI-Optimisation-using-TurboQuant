@@ -33,7 +33,8 @@ two decimals. The checkpoint save rule gave the same positions as the log in all
 ## Limits
 
 - The rules were worked out while looking at these runs. This is a check on past
-  data, not a test on new data. E6 will be that test.
+  data, not a test on new data. That test will be the larger H-Micro files not run
+  yet (E6, see the [experiment labels](../../../protocols/8gb-windows-laptop/memory-predictions.md#experiment-labels)).
 - The 43.4 MiB was fitted to H-Micro and H-1B runs up to 027. The compute base
   was read from the logs, and the 56 MiB in the working set was chosen from all
   the runs. The "other sessions" row is therefore the only partly separate one.
