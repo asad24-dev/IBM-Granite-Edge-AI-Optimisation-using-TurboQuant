@@ -56,5 +56,30 @@ class HeaderTests(unittest.TestCase):
         self.assertEqual(memory.mapped_span([first]), 880)
 
 
+class PredictionTests(unittest.TestCase):
+    def setUp(self):
+        self.report = json.loads((PROTOCOLS / 'memory-predictions.json').read_text(encoding='utf-8'))
+
+    def test_recorded_values_match_the_calculator(self):
+        self.assertEqual(self.report['status'], 'predictions-not-measurements')
+        for model in self.report['models']:
+            for row in model['predictions']:
+                values = memory.calculate(model['facts'], row['context'], row['ubatch'], row['repack'])
+                self.assertEqual(row['mib'], {k: round(v, 2) for k, v in values.items()})
+
+    def test_files_match_the_register(self):
+        register = json.loads((PROTOCOLS / 'memory-prediction-candidates.json').read_text(encoding='utf-8'))
+        self.assertEqual([(m['filename'], m['sha256']) for m in register['models']],
+                         [(m['filename'], m['sha256']) for m in self.report['models']])
+
+    def test_known_h_micro_buffers(self):
+        facts = self.report['models'][0]['facts']
+        values = memory.calculate(facts, 4096, 128)
+        for name, logged in (('repack', 352.12), ('attention_cache', 32), ('recurrent_state', 73.79),
+                             ('compute', 70.5), ('output', 0.38)):
+            self.assertAlmostEqual(values[name], logged, delta=0.01)
+        self.assertEqual(memory.calculate(facts, 8192)['attention_cache'], 64)
+
+
 if __name__ == '__main__':
     unittest.main()

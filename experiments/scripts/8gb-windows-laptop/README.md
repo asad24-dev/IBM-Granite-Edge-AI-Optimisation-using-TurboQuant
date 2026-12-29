@@ -274,7 +274,8 @@ AVX2 candidate filter and operator checks are documented in the
 reads each GGUF header and calculates the engine memory at 4K with repacking on
 and off. It loads no weights and starts no engine, so a copy of the file cut
 after the header is enough. The rules cover the pinned engine on an AVX2 CPU
-with Granite 4.0 hybrid models only.
+with Granite 4.0 hybrid models only. See the
+[predictions](../../protocols/8gb-windows-laptop/memory-predictions.md).
 
 ## E11 native Q3/4K conversation reuse
 

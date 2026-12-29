@@ -1,0 +1,374 @@
+{
+  "status": "predictions-not-measurements",
+  "purpose": "Memory predictions for E6 and the E9 original-page test at 4K",
+  "engine_commit": "519f0c594a8e31467d2e2f2cf17054c9e7e11536",
+  "generator_sha256": "0B1545A97A8B718687FFBFC30E8B50227DF675B4E1BA78CDC5A50AC6680D5AE1",
+  "models": [
+    {
+      "filename": "granite-4.0-h-micro-Q3_K_M.gguf",
+      "sha256": "BB684177D546A2C6D3AEC9CC591FC8FA75D9C16A27E798CBB2400FE52D9B7E29",
+      "header_sha256": "ADFAF1B86E565EA1A35E2BED871AB2013489C4559E0B72FEE53EBFB42558384D",
+      "facts": {
+        "embedding": 2048,
+        "heads": 32,
+        "head_dimension": 64,
+        "attention_layers": 4,
+        "kv_heads": 8,
+        "recurrent_layers": 36,
+        "state_size": 128,
+        "conv_width": 4,
+        "inner": 4096,
+        "groups": 1,
+        "vocabulary": 100352,
+        "tensor_count": 506,
+        "weight_bytes": 1551895552,
+        "repack_bytes": 369229824,
+        "mapped_bytes": 1551895552,
+        "mapped_bytes_with_repack": 1551895552
+      },
+      "predictions": [
+        {
+          "repack": true,
+          "context": 4096,
+          "ubatch": 128,
+          "mib": {
+            "weights": 1480.0,
+            "mapped": 1480.0,
+            "repack": 352.12,
+            "attention_cache": 32.0,
+            "recurrent_state": 73.79,
+            "compute": 70.5,
+            "output": 0.38,
+            "scheduler": 81.59,
+            "private_after_load": 653.8,
+            "working_set_after_load": 1993.92,
+            "file_pages_still_read": 1127.88
+          }
+        },
+        {
+          "repack": false,
+          "context": 4096,
+          "ubatch": 128,
+          "mib": {
+            "weights": 1480.0,
+            "mapped": 1480.0,
+            "repack": 0.0,
+            "attention_cache": 32.0,
+            "recurrent_state": 73.79,
+            "compute": 70.5,
+            "output": 0.38,
+            "scheduler": 81.59,
+            "private_after_load": 301.67,
+            "working_set_after_load": 1641.8,
+            "file_pages_still_read": 1480.0
+          }
+        }
+      ]
+    },
+    {
+      "filename": "granite-4.0-h-1b-Q4_K_M.gguf",
+      "sha256": "DA3D737121A96F3C9A316685212376257A7F167B74380855666DD488D6AF3BCB",
+      "header_sha256": "3C9F5EA9E34EFA6B25D9F6CC8CC1BA606569C9C697035AD3A41B108CB11329C7",
+      "facts": {
+        "embedding": 1536,
+        "heads": 12,
+        "head_dimension": 128,
+        "attention_layers": 4,
+        "kv_heads": 4,
+        "recurrent_layers": 36,
+        "state_size": 128,
+        "conv_width": 4,
+        "inner": 3072,
+        "groups": 1,
+        "vocabulary": 100352,
+        "tensor_count": 506,
+        "weight_bytes": 897585408,
+        "repack_bytes": 663275520,
+        "mapped_bytes": 897585408,
+        "mapped_bytes_with_repack": 894931200
+      },
+      "predictions": [
+        {
+          "repack": true,
+          "context": 4096,
+          "ubatch": 128,
+          "mib": {
+            "weights": 856.0,
+            "mapped": 853.47,
+            "repack": 632.55,
+            "attention_cache": 32.0,
+            "recurrent_state": 55.37,
+            "compute": 29.5,
+            "output": 0.38,
+            "scheduler": 81.59,
+            "private_after_load": 874.8,
+            "working_set_after_load": 1631.92,
+            "file_pages_still_read": 223.46
+          }
+        },
+        {
+          "repack": false,
+          "context": 4096,
+          "ubatch": 128,
+          "mib": {
+            "weights": 856.0,
+            "mapped": 856.0,
+            "repack": 0.0,
+            "attention_cache": 32.0,
+            "recurrent_state": 55.37,
+            "compute": 29.5,
+            "output": 0.38,
+            "scheduler": 81.59,
+            "private_after_load": 242.25,
+            "working_set_after_load": 999.38,
+            "file_pages_still_read": 856.0
+          }
+        }
+      ]
+    },
+    {
+      "filename": "granite-4.0-h-micro-Q3_K_L.gguf",
+      "sha256": "42588A27C064D756C13D7E2F8172788A43CBBFB47786B6F3E89326A7E79522A8",
+      "header_sha256": "2B5C90A7C1CF6787C950431D9BA3608A8FDA8A1864D5DC93879E41E3D3F1FE52",
+      "facts": {
+        "embedding": 2048,
+        "heads": 32,
+        "head_dimension": 64,
+        "attention_layers": 4,
+        "kv_heads": 8,
+        "recurrent_layers": 36,
+        "state_size": 128,
+        "conv_width": 4,
+        "inner": 4096,
+        "groups": 1,
+        "vocabulary": 100352,
+        "tensor_count": 506,
+        "weight_bytes": 1633946624,
+        "repack_bytes": 0,
+        "mapped_bytes": 1633946624,
+        "mapped_bytes_with_repack": 1633946624
+      },
+      "predictions": [
+        {
+          "repack": true,
+          "context": 4096,
+          "ubatch": 128,
+          "mib": {
+            "weights": 1558.25,
+            "mapped": 1558.25,
+            "repack": 0.0,
+            "attention_cache": 32.0,
+            "recurrent_state": 73.79,
+            "compute": 70.5,
+            "output": 0.38,
+            "scheduler": 81.59,
+            "private_after_load": 301.67,
+            "working_set_after_load": 1720.05,
+            "file_pages_still_read": 1558.25
+          }
+        },
+        {
+          "repack": false,
+          "context": 4096,
+          "ubatch": 128,
+          "mib": {
+            "weights": 1558.25,
+            "mapped": 1558.25,
+            "repack": 0.0,
+            "attention_cache": 32.0,
+            "recurrent_state": 73.79,
+            "compute": 70.5,
+            "output": 0.38,
+            "scheduler": 81.59,
+            "private_after_load": 301.67,
+            "working_set_after_load": 1720.05,
+            "file_pages_still_read": 1558.25
+          }
+        }
+      ]
+    },
+    {
+      "filename": "granite-4.0-h-micro-Q4_K_M.gguf",
+      "sha256": "C698C78E895740F0E707EB7F8E92894F83F6D5B3F2F2F0B446DFE9635FA0063E",
+      "header_sha256": "3B8612AE023F5316209D4AEEC660A1A5731B89DC44E3F1EDF15AE6108B447341",
+      "facts": {
+        "embedding": 2048,
+        "heads": 32,
+        "head_dimension": 64,
+        "attention_layers": 4,
+        "kv_heads": 8,
+        "recurrent_layers": 36,
+        "state_size": 128,
+        "conv_width": 4,
+        "inner": 4096,
+        "groups": 1,
+        "vocabulary": 100352,
+        "tensor_count": 506,
+        "weight_bytes": 1938988032,
+        "repack_bytes": 1489010688,
+        "mapped_bytes": 1938988032,
+        "mapped_bytes_with_repack": 1934269440
+      },
+      "predictions": [
+        {
+          "repack": true,
+          "context": 4096,
+          "ubatch": 128,
+          "mib": {
+            "weights": 1849.16,
+            "mapped": 1844.66,
+            "repack": 1420.03,
+            "attention_cache": 32.0,
+            "recurrent_state": 73.79,
+            "compute": 70.5,
+            "output": 0.38,
+            "scheduler": 81.59,
+            "private_after_load": 1721.7,
+            "working_set_after_load": 3430.99,
+            "file_pages_still_read": 429.13
+          }
+        },
+        {
+          "repack": false,
+          "context": 4096,
+          "ubatch": 128,
+          "mib": {
+            "weights": 1849.16,
+            "mapped": 1849.16,
+            "repack": 0.0,
+            "attention_cache": 32.0,
+            "recurrent_state": 73.79,
+            "compute": 70.5,
+            "output": 0.38,
+            "scheduler": 81.59,
+            "private_after_load": 301.67,
+            "working_set_after_load": 2010.96,
+            "file_pages_still_read": 1849.16
+          }
+        }
+      ]
+    },
+    {
+      "filename": "granite-4.0-h-micro-Q5_K_M.gguf",
+      "sha256": "69857575412143EA74D66E4D54AD70EC420D42452EADFFF4A7CC043FE445ED4C",
+      "header_sha256": "3EB523192B689D49E4F3BD149B105C0AFECA77759C458985237D3D59B202D875",
+      "facts": {
+        "embedding": 2048,
+        "heads": 32,
+        "head_dimension": 64,
+        "attention_layers": 4,
+        "kv_heads": 8,
+        "recurrent_layers": 36,
+        "state_size": 128,
+        "conv_width": 4,
+        "inner": 4096,
+        "groups": 1,
+        "vocabulary": 100352,
+        "tensor_count": 506,
+        "weight_bytes": 2269879296,
+        "repack_bytes": 0,
+        "mapped_bytes": 2269879296,
+        "mapped_bytes_with_repack": 2269879296
+      },
+      "predictions": [
+        {
+          "repack": true,
+          "context": 4096,
+          "ubatch": 128,
+          "mib": {
+            "weights": 2164.73,
+            "mapped": 2164.73,
+            "repack": 0.0,
+            "attention_cache": 32.0,
+            "recurrent_state": 73.79,
+            "compute": 70.5,
+            "output": 0.38,
+            "scheduler": 81.59,
+            "private_after_load": 301.67,
+            "working_set_after_load": 2326.52,
+            "file_pages_still_read": 2164.73
+          }
+        },
+        {
+          "repack": false,
+          "context": 4096,
+          "ubatch": 128,
+          "mib": {
+            "weights": 2164.73,
+            "mapped": 2164.73,
+            "repack": 0.0,
+            "attention_cache": 32.0,
+            "recurrent_state": 73.79,
+            "compute": 70.5,
+            "output": 0.38,
+            "scheduler": 81.59,
+            "private_after_load": 301.67,
+            "working_set_after_load": 2326.52,
+            "file_pages_still_read": 2164.73
+          }
+        }
+      ]
+    },
+    {
+      "filename": "granite-4.0-h-micro-Q8_0.gguf",
+      "sha256": "A009111ABF2865B7AAD1E66326A6C772CDDC29BCCD22898F470292068B27BB59",
+      "header_sha256": "B4D9424856F65681372220FBFDB3B2E1868341044BCF6DB0D44AA250B2721641",
+      "facts": {
+        "embedding": 2048,
+        "heads": 32,
+        "head_dimension": 64,
+        "attention_layers": 4,
+        "kv_heads": 8,
+        "recurrent_layers": 36,
+        "state_size": 128,
+        "conv_width": 4,
+        "inner": 4096,
+        "groups": 1,
+        "vocabulary": 100352,
+        "tensor_count": 506,
+        "weight_bytes": 3394100224,
+        "repack_bytes": 0,
+        "mapped_bytes": 3394100224,
+        "mapped_bytes_with_repack": 3394100224
+      },
+      "predictions": [
+        {
+          "repack": true,
+          "context": 4096,
+          "ubatch": 128,
+          "mib": {
+            "weights": 3236.87,
+            "mapped": 3236.87,
+            "repack": 0.0,
+            "attention_cache": 32.0,
+            "recurrent_state": 73.79,
+            "compute": 70.5,
+            "output": 0.38,
+            "scheduler": 81.59,
+            "private_after_load": 301.67,
+            "working_set_after_load": 3398.66,
+            "file_pages_still_read": 3236.87
+          }
+        },
+        {
+          "repack": false,
+          "context": 4096,
+          "ubatch": 128,
+          "mib": {
+            "weights": 3236.87,
+            "mapped": 3236.87,
+            "repack": 0.0,
+            "attention_cache": 32.0,
+            "recurrent_state": 73.79,
+            "compute": 70.5,
+            "output": 0.38,
+            "scheduler": 81.59,
+            "private_after_load": 301.67,
+            "working_set_after_load": 3398.66,
+            "file_pages_still_read": 3236.87
+          }
+        }
+      ]
+    }
+  ]
+}
