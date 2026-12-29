@@ -1,0 +1,38 @@
+{
+  "unit": "MiB, calculated minus measured",
+  "sessions": 77,
+  "sessions_skipped": [
+    "NATIVE-8GB-ALLOC-PILOT-001/Q2-2048"
+  ],
+  "largest_buffer_error": 0.005,
+  "private_after_load": {
+    "used_in_fit": {
+      "sessions": 30,
+      "lowest": -0.98,
+      "median": 0.01,
+      "highest": 1.38
+    },
+    "not_used_in_fit": {
+      "sessions": 47,
+      "lowest": -1.29,
+      "median": -0.42,
+      "highest": 3.44
+    }
+  },
+  "working_set_after_load": {
+    "sessions": 77,
+    "lowest": -0.78,
+    "median": -0.31,
+    "highest": 4.1
+  },
+  "growth": {
+    "sessions": 70,
+    "lowest": -4.1,
+    "median": -0.5,
+    "highest": 2.69
+  },
+  "checkpoint_positions": {
+    "sessions": 70,
+    "identical": 70
+  }
+}
