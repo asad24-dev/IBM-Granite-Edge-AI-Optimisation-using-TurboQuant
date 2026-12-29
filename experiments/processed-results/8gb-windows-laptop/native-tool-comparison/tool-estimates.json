@@ -1,0 +1,323 @@
+{
+  "status": "estimates-not-measurements",
+  "engine_files": {
+    "llama-server.exe": "D7629CEDF44EFA2F0ED0B7A5E700B4A05B890728F18C436979E0770D1CF09917",
+    "ggml-base.dll": "06FACAEBF58C5178735B7747A1B38DEF0ADE58D8B604B9D1A9AE036384026217",
+    "ggml-cpu-alderlake.dll": "6C24EF9A6910698FC111644B934E741D3C0D1C37386ED6DA6CA3279C2BC2E5E9",
+    "ggml-cpu-cannonlake.dll": "C33BD3E48E1681E60AD7A124E177B3D8AFB9A4D726E4E766820E500125A5F0A1",
+    "ggml-cpu-cascadelake.dll": "2F4D274DF698BEE5F963111A17344D6E1F511D1CC4E136BF556113887F538596",
+    "ggml-cpu-haswell.dll": "032B0EE79134E08A8CB8EABD5F24389212F6507DDD787B34BC1465C8C5471D91",
+    "ggml-cpu-icelake.dll": "380B22746796E26DA54DE6A7F3D516EB8B223FB1305AC38199E85A9966D4C541",
+    "ggml-cpu-sandybridge.dll": "FA794AA2A87C3558CD016B3E2FFC029AA3F12A55F916115886B38D3757F79A42",
+    "ggml-cpu-skylakex.dll": "9953A96E8A8390636CC96A247F081A4A813843FEA8405EB8BF466CE7215CC8FC",
+    "ggml-cpu-sse42.dll": "04D9CB2F00C2BE9CFA728E2C1D7CD78C99FFCCCB83FCCB7B4D7FF10844CFDD03",
+    "ggml-cpu-x64.dll": "C549F4EBD163C8BEDB6A081B27472E20C494093321C064C352A3839C6700C09F",
+    "ggml.dll": "5E10680BE91CD5A2748D90FB56C56C29FBAB1B8F5587BEAEDA23AE53C5A4F07D",
+    "llama-common.dll": "B715E90D25EA63A554245EB485D6F869F59CD6ED0B6DF236E3DA52AB3DBEB6F7",
+    "llama-quantize-impl.dll": "A51B4B9371043E4FD8C88B320B38B9127A562DC4EBFF025E75483EE3C789A6F2",
+    "llama-server-impl.dll": "3AAE6B0FD8DBC42A400923602437A4F00885DE40BF72ABE2430B3D8FD5356767",
+    "llama.dll": "9CB8142E207CC8B9FFF8BF79DACA4DC56367643CC615034DB5836DAF4E8168FC",
+    "mtmd.dll": "64B22BAD7A09EC2C160C24100D536EC355734D1A9137D66635ADD730D57E1F46"
+  },
+  "gguf_parser_commit": "a424f9a956c755762799eb73818d297046343b82",
+  "gguf_parser_sha256": "CB74B15154DC50203E0A6657FA9D632FDB64C9563B4BE8A908D8F03E632A558E",
+  "models": [
+    {
+      "filename": "granite-4.0-h-micro-Q2_K.gguf",
+      "settings": {
+        "128/off": {
+          "fit": {
+            "counted_mib": 1342.0,
+            "compute_mib": 70.5,
+            "left_out_mib": null
+          },
+          "gguf_parser": {
+            "mapped_mib": 242.46,
+            "unmapped_mib": 1569.27
+          }
+        },
+        "64/on": {
+          "fit": {
+            "counted_mib": 1281.0,
+            "compute_mib": 9.3,
+            "left_out_mib": null
+          },
+          "gguf_parser": {
+            "mapped_mib": 190.46,
+            "unmapped_mib": 1517.27
+          }
+        }
+      }
+    },
+    {
+      "filename": "granite-4.0-h-micro-Q3_K_M.gguf",
+      "settings": {
+        "128/off": {
+          "fit": {
+            "counted_mib": 1304.0,
+            "compute_mib": 70.5,
+            "left_out_mib": 352.0
+          },
+          "gguf_parser": {
+            "mapped_mib": 242.46,
+            "unmapped_mib": 1883.24
+          }
+        },
+        "64/on": {
+          "fit": {
+            "counted_mib": 1242.0,
+            "compute_mib": 9.3,
+            "left_out_mib": 352.0
+          },
+          "gguf_parser": {
+            "mapped_mib": 190.46,
+            "unmapped_mib": 1831.24
+          }
+        }
+      }
+    },
+    {
+      "filename": "granite-4.0-h-1b-Q4_K_M.gguf",
+      "settings": {
+        "128/off": {
+          "fit": {
+            "counted_mib": 340.0,
+            "compute_mib": 29.5,
+            "left_out_mib": 632.0
+          },
+          "gguf_parser": {
+            "mapped_mib": 223.29,
+            "unmapped_mib": 1199.88
+          }
+        },
+        "64/on": {
+          "fit": {
+            "counted_mib": 317.0,
+            "compute_mib": 7.15,
+            "left_out_mib": 632.0
+          },
+          "gguf_parser": {
+            "mapped_mib": 171.66,
+            "unmapped_mib": 1148.25
+          }
+        }
+      }
+    },
+    {
+      "filename": "granite-4.0-h-350m-Q4_K_M.gguf",
+      "settings": {
+        "128/off": {
+          "fit": {
+            "counted_mib": 146.0,
+            "compute_mib": 27.75,
+            "left_out_mib": 127.0
+          },
+          "gguf_parser": {
+            "mapped_mib": 171.92,
+            "unmapped_mib": 441.15
+          }
+        },
+        "64/on": {
+          "fit": {
+            "counted_mib": 123.0,
+            "compute_mib": 3.93,
+            "left_out_mib": 127.0
+          },
+          "gguf_parser": {
+            "mapped_mib": 120.86,
+            "unmapped_mib": 390.09
+          }
+        }
+      }
+    },
+    {
+      "filename": "granite-4.0-h-1b-Q5_K_M.gguf",
+      "settings": {
+        "128/off": {
+          "fit": {
+            "counted_mib": 1113.0,
+            "compute_mib": 29.5,
+            "left_out_mib": null
+          },
+          "gguf_parser": {
+            "mapped_mib": 223.29,
+            "unmapped_mib": 1340.44
+          }
+        },
+        "64/on": {
+          "fit": {
+            "counted_mib": 1091.0,
+            "compute_mib": 7.15,
+            "left_out_mib": null
+          },
+          "gguf_parser": {
+            "mapped_mib": 171.66,
+            "unmapped_mib": 1288.82
+          }
+        }
+      }
+    },
+    {
+      "filename": "granite-4.0-h-micro-Q3_K_L.gguf",
+      "settings": {
+        "128/off": {
+          "fit": {
+            "counted_mib": 1734.0,
+            "compute_mib": 70.5,
+            "left_out_mib": null
+          },
+          "gguf_parser": {
+            "mapped_mib": 242.46,
+            "unmapped_mib": 1961.49
+          }
+        },
+        "64/on": {
+          "fit": {
+            "counted_mib": 1673.0,
+            "compute_mib": 9.3,
+            "left_out_mib": null
+          },
+          "gguf_parser": {
+            "mapped_mib": 190.46,
+            "unmapped_mib": 1909.49
+          }
+        }
+      }
+    },
+    {
+      "filename": "granite-4.0-h-micro-Q4_K_M.gguf",
+      "settings": {
+        "128/off": {
+          "fit": {
+            "counted_mib": 605.0,
+            "compute_mib": 70.5,
+            "left_out_mib": 1420.0
+          },
+          "gguf_parser": {
+            "mapped_mib": 242.46,
+            "unmapped_mib": 2252.4
+          }
+        },
+        "64/on": {
+          "fit": {
+            "counted_mib": 544.0,
+            "compute_mib": 9.3,
+            "left_out_mib": 1420.0
+          },
+          "gguf_parser": {
+            "mapped_mib": 190.46,
+            "unmapped_mib": 2200.4
+          }
+        }
+      }
+    },
+    {
+      "filename": "granite-4.0-h-micro-Q5_K_M.gguf",
+      "settings": {
+        "128/off": {
+          "fit": {
+            "counted_mib": 2341.0,
+            "compute_mib": 70.5,
+            "left_out_mib": null
+          },
+          "gguf_parser": {
+            "mapped_mib": 242.46,
+            "unmapped_mib": 2567.97
+          }
+        },
+        "64/on": {
+          "fit": {
+            "counted_mib": 2279.0,
+            "compute_mib": 9.3,
+            "left_out_mib": null
+          },
+          "gguf_parser": {
+            "mapped_mib": 190.46,
+            "unmapped_mib": 2515.96
+          }
+        }
+      }
+    },
+    {
+      "filename": "granite-4.0-h-micro-Q8_0.gguf",
+      "settings": {
+        "128/off": {
+          "fit": {
+            "counted_mib": 3413.0,
+            "compute_mib": 70.5,
+            "left_out_mib": null
+          },
+          "gguf_parser": {
+            "mapped_mib": 242.46,
+            "unmapped_mib": 3687.57
+          }
+        },
+        "64/on": {
+          "fit": {
+            "counted_mib": 3351.0,
+            "compute_mib": 9.3,
+            "left_out_mib": null
+          },
+          "gguf_parser": {
+            "mapped_mib": 190.46,
+            "unmapped_mib": 3635.57
+          }
+        }
+      }
+    },
+    {
+      "filename": "granite-4.0-h-1b-Q4_0.gguf",
+      "settings": {
+        "128/off": {
+          "fit": {
+            "counted_mib": 240.0,
+            "compute_mib": 29.5,
+            "left_out_mib": 700.0
+          },
+          "gguf_parser": {
+            "mapped_mib": 223.29,
+            "unmapped_mib": 1168.55
+          }
+        },
+        "64/on": {
+          "fit": {
+            "counted_mib": 218.0,
+            "compute_mib": 7.15,
+            "left_out_mib": 700.0
+          },
+          "gguf_parser": {
+            "mapped_mib": 171.66,
+            "unmapped_mib": 1116.93
+          }
+        }
+      }
+    },
+    {
+      "filename": "granite-4.0-h-1b-Q4_1.gguf",
+      "settings": {
+        "128/off": {
+          "fit": {
+            "counted_mib": 1019.0,
+            "compute_mib": 29.5,
+            "left_out_mib": null
+          },
+          "gguf_parser": {
+            "mapped_mib": 223.29,
+            "unmapped_mib": 1246.43
+          }
+        },
+        "64/on": {
+          "fit": {
+            "counted_mib": 997.0,
+            "compute_mib": 7.15,
+            "left_out_mib": null
+          },
+          "gguf_parser": {
+            "mapped_mib": 171.66,
+            "unmapped_mib": 1194.8
+          }
+        }
+      }
+    }
+  ]
+}

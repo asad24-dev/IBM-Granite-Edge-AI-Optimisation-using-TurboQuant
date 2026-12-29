@@ -1474,6 +1474,13 @@ Offline check of saved logs and samples. No new inference. The [comparison](../.
 
 This follows up the E11 question about the number of checkpoints kept. The replay still uses token counts and invalidations from each log, so it does not forecast a new chat. The larger H-Micro files not run yet (E6, see the [experiment labels](../../experiments/protocols/8gb-windows-laptop/memory-predictions.md#experiment-labels)) will test the calculation on new data.
 
+### Checkpoint rule corrected and other tools compared (29 December 2026)
+
+Offline work on saved runs. No new inference and no model loaded.
+
+- The [formula check](../../experiments/processed-results/8gb-windows-laptop/native-memory-formula-check/README.md) now covers runs 002-084 (87 sessions). Runs 077-079, 082 and 083 showed that its checkpoint rule was wrong when batch and micro-batch differ. With the rule corrected, all 80 sessions with token records match. The results for runs 002-074 did not change.
+- The [tool comparison](../../experiments/processed-results/8gb-windows-laptop/native-tool-comparison/README.md) sets gguf-parser, the engine's `--fit` option, llmfit, RAMP and the app's estimate next to the measured values. None of them counts the repacked copy. It also records every estimate for the E6 files before they are run.
+
 ## Run template
 
 ### RUN-<ID> — <model/configuration>

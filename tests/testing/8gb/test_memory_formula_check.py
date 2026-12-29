@@ -1,5 +1,7 @@
 """Model-free checks for the comparison with saved runs."""
+import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -21,22 +23,28 @@ class ReplayTests(unittest.TestCase):
 
     def test_first_and_spaced_positions(self):
         log = self.start + request(6, 3277) + saved(1, 6) + saved(2, 3149)
-        self.assertEqual(check.replay_checkpoints(log, 128), ([6, 3149], [6, 3149]))
+        self.assertEqual(check.replay_checkpoints(log, 128, 128), ([6, 3149], [6, 3149]))
+
+    def test_batch_limits_the_gap_before_the_end(self):
+        # Runs 075 and 077 read the same input and saved at 3148 and 3208.
+        log = self.start + request(38, 3276)
+        self.assertEqual(check.replay_checkpoints(log, 128, 128)[1], [38, 3148])
+        self.assertEqual(check.replay_checkpoints(log, 128, 64)[1], [38, 3208])
 
     def test_step_of_256_is_not_enough(self):
         log = self.start + request(100, 200) + request(356, 358)
-        self.assertEqual(check.replay_checkpoints(log, 128)[1], [100])
+        self.assertEqual(check.replay_checkpoints(log, 128, 128)[1], [100])
         log = self.start + request(100, 200) + request(357, 400)
-        self.assertEqual(check.replay_checkpoints(log, 128)[1], [100, 357])
+        self.assertEqual(check.replay_checkpoints(log, 128, 128)[1], [100, 357])
 
     def test_invalidated_checkpoint_is_forgotten(self):
         erased = 'erased invalidated context checkpoint (n_tokens = 1000)\n'
-        log = self.start + request(1000, 1100) + erased + request(500, 600)
-        self.assertEqual(check.replay_checkpoints(log, 128)[1], [1000, 500])
+        log = self.start + request(1000, 1100) + request(500, 600) + erased
+        self.assertEqual(check.replay_checkpoints(log, 128, 128)[1], [1000, 500])
 
     def test_disabled_and_missing(self):
-        self.assertEqual(check.replay_checkpoints(request(100, 900), 128), ([], []))
-        self.assertIsNone(check.replay_checkpoints(self.start, 128))
+        self.assertEqual(check.replay_checkpoints(request(100, 900), 128, 128), ([], []))
+        self.assertIsNone(check.replay_checkpoints(self.start, 128, 128))
 
 
 class GrowthTests(unittest.TestCase):
@@ -45,11 +53,25 @@ class GrowthTests(unittest.TestCase):
                + 'stop processing: n_tokens = 3300\n')
         growth = check.growth_after_load(log, {'heads': 32}, 4096, 128, 73.79)
         self.assertAlmostEqual(growth, 2 * 73.79 + 26)
+        growth = check.growth_after_load(log, {'heads': 32}, 4096, 128, 73.79, flash=True)
+        self.assertAlmostEqual(growth, 2 * 73.79)
 
     def test_spread_is_calculated_minus_measured(self):
         rows = [dict(x_calculated=3.0, x_measured=1.0), dict(x_calculated=1.0, x_measured=None),
                 dict(x_calculated=1.0, x_measured=2.0)]
         self.assertEqual(check.spread(rows, 'x'), dict(sessions=2, lowest=-1.0, median=0.5, highest=2.0))
+
+
+class PublishedResultTests(unittest.TestCase):
+    def test_results_can_be_rebuilt_from_the_saved_logs(self):
+        with tempfile.TemporaryDirectory() as folder:
+            output = Path(folder) / 'new'
+            subprocess.run([sys.executable, check.__file__, '--output', output, '--facts',
+                            ROOT / 'experiments/protocols/8gb-windows-laptop/memory-check-facts.json'],
+                           check=True, capture_output=True)
+            for name in ('sessions.csv', 'summary.json'):
+                published = ROOT / 'experiments/processed-results/8gb-windows-laptop/native-memory-formula-check' / name
+                self.assertEqual((output / name).read_text(encoding='utf-8'), published.read_text(encoding='utf-8'))
 
 
 if __name__ == '__main__':

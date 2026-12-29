@@ -64,7 +64,7 @@ combine compute and attention work. Compare these with the logged compute
 buffer plus the residual growth after subtracting two logged checkpoint sizes.
 The residual is a proxy that includes other process changes. It cannot
 identify a separate allocation. The earlier [formula check](../native-memory-formula-check/README.md)
-covered 128/off only.
+covered 128/off only when this was written.
 
 | Settings | Predicted MiB | Compute MiB | Residual MiB | Combined proxy MiB |
 | --- | ---: | ---: | ---: | ---: |
