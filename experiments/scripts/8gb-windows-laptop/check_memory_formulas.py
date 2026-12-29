@@ -67,8 +67,11 @@ def replay_checkpoints(log, batch, ubatch, minimum_step=256):
     return saved, expected
 
 
-def growth_after_load(log, facts, context, ubatch, checkpoint_mib):
-    """Highest checkpoint memory plus the attention work buffer, in log order."""
+def growth_after_load(log, facts, context, ubatch, checkpoint_mib, flash=False):
+    """Highest checkpoint memory plus the attention work buffer, in log order.
+
+    Flash attention does not use the work buffer.
+    """
     kept = read = 0
     highest = 0.0
     for line in log.splitlines():
@@ -81,7 +84,7 @@ def growth_after_load(log, facts, context, ubatch, checkpoint_mib):
             read = int(timing.group(1))
         work = 0.0
         stop = re.search(r'stop processing: n_tokens = (\d+)', line)
-        if stop:
+        if stop and not flash:
             cells = math.ceil(min(int(stop.group(1)), context) / 256) * 256
             work = 2 * facts['heads'] * min(ubatch, read) * cells / MIB
         highest = max(highest, kept * checkpoint_mib + work)
@@ -98,6 +101,7 @@ def check_session(folder, facts, inputs):
     context = number(r'n_ctx\s+= (\d+)', log, int)
     batch = number(r'n_batch\s+= (\d+)', log, int)
     ubatch = number(r'n_ubatch\s+= (\d+)', log, int)
+    flash = bool(re.search(r'flash_attn\s+= enabled', log))
     summary = json.loads(load('summary.json')) if (folder / 'summary.json').exists() else {}
     loaded = summary.get('afterLoadPrivateBytes')
     if not context or not ubatch or not loaded:
@@ -106,9 +110,14 @@ def check_session(folder, facts, inputs):
     model = facts[MODEL_FILES[profile]]
     reported = {name: number(pattern, log) for name, pattern in BUFFERS.items()}
     expected = memory.calculate(model, context, ubatch, reported['repack'] is not None)
+    if flash:
+        # The compute rule covers flash attention off, so use the logged size here.
+        expected['private_after_load'] += reported['compute'] - expected['compute']
+        expected['compute'] = reported['compute']
     run = int(re.search(r'-(\d{3})$', folder.parent.name).group(1))
     row = dict(
         run=run, profile=folder.name, repack=reported['repack'] is not None,
+        ubatch=ubatch, flash=flash,
         used_in_fit=run <= LAST_FITTED_RUN and profile != 'H350M',
         largest_buffer_error=max(abs(expected[k] - v) for k, v in reported.items() if v is not None),
         private_measured=loaded / MIB, private_calculated=expected['private_after_load'],
@@ -120,7 +129,7 @@ def check_session(folder, facts, inputs):
     if len(private) >= 4:
         row['growth_measured'] = max(private) - row['private_measured']
         row['growth_calculated'] = growth_after_load(
-            log, model, context, ubatch, expected['recurrent_state'])
+            log, model, context, ubatch, expected['recurrent_state'], flash)
     replay = replay_checkpoints(log, batch, ubatch)
     if replay:
         row['checkpoints'] = ' '.join(map(str, replay[0]))

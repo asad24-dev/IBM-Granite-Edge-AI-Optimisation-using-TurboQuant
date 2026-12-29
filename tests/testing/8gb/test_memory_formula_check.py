@@ -51,6 +51,8 @@ class GrowthTests(unittest.TestCase):
                + 'stop processing: n_tokens = 3300\n')
         growth = check.growth_after_load(log, {'heads': 32}, 4096, 128, 73.79)
         self.assertAlmostEqual(growth, 2 * 73.79 + 26)
+        growth = check.growth_after_load(log, {'heads': 32}, 4096, 128, 73.79, flash=True)
+        self.assertAlmostEqual(growth, 2 * 73.79)
 
     def test_spread_is_calculated_minus_measured(self):
         rows = [dict(x_calculated=3.0, x_measured=1.0), dict(x_calculated=1.0, x_measured=None),
