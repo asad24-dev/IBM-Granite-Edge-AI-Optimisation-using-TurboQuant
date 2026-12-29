@@ -14,8 +14,9 @@ import threading
 from pathlib import Path
 
 HEADER_BYTES = 4_000_000
-COMMON = ['--ctx-size', '4096', '--batch-size', '128', '--cache-type-k', 'f16',
+COMMON = ['--batch-size', '128', '--cache-type-k', 'f16',
           '--cache-type-v', 'f16', '--parallel', '1', '--gpu-layers', '0']
+CONTEXT = 4096
 SETTINGS = {'128/off': (128, False), '64/on': (64, True)}
 FIT_LINES = {
     'counted_mib': r'projected to use (\d+) MiB of host memory',
@@ -38,8 +39,9 @@ def read_fit(log):
     return {name: float(match.group(1)) if match else None for name, match in found.items()}
 
 
-def run_fit(engine, model, ubatch, flash):
-    command = [str(engine), '--model', str(model), *COMMON, '--ubatch-size', str(ubatch),
+def run_fit(engine, model, ubatch, flash, context=CONTEXT):
+    command = [str(engine), '--model', str(model), '--ctx-size', str(context),
+               *COMMON, '--ubatch-size', str(ubatch),
                '--flash-attn', 'on' if flash else 'off', '--threads', '8', '--cache-ram', '0',
                '--host', '127.0.0.1', '--port', '49877', '--no-ui', '--offline',
                '--fit', 'on', '--log-verbosity', '5', '--log-colors', 'off']
@@ -68,7 +70,8 @@ def run_parser(parser, model, ubatch, flash):
     """RAM without the tool's fixed 150 MiB allowance, with and without file mapping."""
     result = {}
     for name, extra in (('mapped_mib', []), ('unmapped_mib', ['--no-mmap'])):
-        command = [str(parser), '--path', str(model), *COMMON, '--ubatch-size', str(ubatch),
+        command = [str(parser), '--path', str(model), '--ctx-size', str(CONTEXT),
+                   *COMMON, '--ubatch-size', str(ubatch),
                    '--platform-footprint', '0,0', '--estimate', '--json', *extra]
         if flash:
             command.append('--flash-attention')

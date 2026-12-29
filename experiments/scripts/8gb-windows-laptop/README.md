@@ -274,7 +274,9 @@ AVX2 candidate filter and operator checks are documented in the
 reads each GGUF header and calculates the engine memory at 4K with repacking on
 and off. It loads no weights and starts no engine, so a copy of the file cut
 after the header is enough. The rules cover the pinned engine on an AVX2 CPU
-with Granite 4.0 hybrid models only. See the
+with Granite 4.0 hybrid models only. They never count a second copy of the word
+table. That is right for the 11 recorded files, but too low for a file that
+stores this table as Q4_K or Q4_0. See the
 [predictions](../../protocols/8gb-windows-laptop/memory-predictions.md).
 
 `check_memory_formulas.py --facts FACTS_JSON --output NEW_DIRECTORY` compares
@@ -293,6 +295,11 @@ under its filename: `curl -L -r 0-3999999 -o FILENAME DOWNLOAD_URL`.
 adds the llmfit, RAMP and app formulas and compares them all with the saved runs.
 `predict_gguf_memory.py` writes the facts from the same register and headers. See the
 [results](../../processed-results/8gb-windows-laptop/native-tool-comparison/README.md).
+
+`capture_compute_sizes.py --register REGISTER_JSON --headers FOLDER --engine LLAMA_SERVER --output NEW_JSON`
+saves the compute buffer size that `--fit` reports for three models, three contexts
+and two micro-batches, with flash attention off and on. See the
+[results](../../processed-results/8gb-windows-laptop/native-compute-sizes/README.md).
 
 ## E11 native Q3/4K conversation reuse
 
