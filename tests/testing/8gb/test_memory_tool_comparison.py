@@ -56,6 +56,12 @@ class SummaryTests(unittest.TestCase):
 
 
 class CaptureTests(unittest.TestCase):
+    def test_register_names_cannot_reach_other_folders(self):
+        capture.check_names([dict(filename=Q3)])
+        for name in ('C:/models/' + Q3, '../' + Q3, 'models/' + Q3):
+            with self.assertRaises(ValueError):
+                capture.check_names([dict(filename=name)])
+
     def test_fit_projection_and_the_part_it_leaves_out(self):
         log = ('CPU compute buffer size =    29.50 MiB\n'
                '|   - Host               |                  340 =   223 +      87 +      29 |\n'

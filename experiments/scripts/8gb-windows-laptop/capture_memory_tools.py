@@ -2,7 +2,7 @@
 
 Each model is replaced by its header and an empty tail of the original length.
 Both tools read the sizes they need, but there are no weights to load. The
-engine is stopped as soon as it prints its projection.
+engine is stopped as soon as it prints its projection. Windows only (fsutil).
 """
 import argparse
 import hashlib
@@ -27,10 +27,8 @@ FIT_LINES = {
 def make_stub(header, size, target):
     """Write the header, then extend the file without storing the missing weights."""
     with open(header, 'rb') as stream:
-        start = stream.read(HEADER_BYTES)
-    target.touch()
+        target.write_bytes(stream.read(HEADER_BYTES))
     subprocess.run(['fsutil', 'sparse', 'setflag', str(target)], check=True, capture_output=True)
-    target.write_bytes(start)
     subprocess.run(['fsutil', 'file', 'seteof', str(target), str(size)], check=True, capture_output=True)
 
 
@@ -62,7 +60,7 @@ def run_fit(engine, model, ubatch, flash):
         limit.cancel()
     result = read_fit(''.join(lines))
     if result['counted_mib'] is None:
-        raise RuntimeError(f'No projection for {model.name}')
+        raise RuntimeError(f'No projection for {model.name}:\n' + ''.join(lines[-5:]))
     return result
 
 
@@ -78,6 +76,17 @@ def run_parser(parser, model, ubatch, flash):
         ram = json.loads(output)['estimate']['items'][0]['ram']['nonuma']
         result[name] = round(ram / 1024 ** 2, 2)
     return result
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest().upper()
+
+
+def check_names(register):
+    """Stand-ins are overwritten and deleted, so a name must not lead to another folder."""
+    for entry in register:
+        if Path(entry['filename']).name != entry['filename']:
+            raise ValueError(f"Not a plain filename: {entry['filename']}")
 
 
 def build_commit(program):
@@ -98,9 +107,14 @@ def main():
     args = arguments.parse_args()
     if args.output.exists():
         raise ValueError('Output exists; choose a new output file')
+    if not args.output.parent.is_dir():
+        raise ValueError('Output folder does not exist')
+    register = json.loads(args.register.read_text(encoding='utf-8'))['models']
+    check_names(register)
+    commit = build_commit(args.parser.read_bytes())
     models = []
     with tempfile.TemporaryDirectory() as folder:
-        for entry in json.loads(args.register.read_text(encoding='utf-8'))['models']:
+        for entry in register:
             stub = Path(folder) / entry['filename']
             make_stub(args.headers / entry['filename'], entry['bytes'], stub)
             models.append(dict(filename=entry['filename'], settings={
@@ -110,8 +124,8 @@ def main():
             stub.unlink()
     report = dict(
         status='estimates-not-measurements',
-        engine_sha256=hashlib.sha256(args.engine.read_bytes()).hexdigest().upper(),
-        gguf_parser_commit=build_commit(args.parser.read_bytes()), models=models)
+        engine_files={p.name: digest(p) for p in [args.engine, *sorted(args.engine.parent.glob('*.dll'))]},
+        gguf_parser_commit=commit, gguf_parser_sha256=digest(args.parser), models=models)
     args.output.write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8', newline='\n')
 
 

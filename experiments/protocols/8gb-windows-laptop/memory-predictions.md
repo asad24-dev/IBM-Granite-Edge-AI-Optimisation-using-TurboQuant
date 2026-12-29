@@ -10,7 +10,7 @@ are MiB.
 | --- | --- |
 | E4/E10 | Batch size, flash attention and thread count |
 | E9 | Weight repacking on and off |
-| E6 | Larger H-Micro files on the 8 GB laptop |
+| E6 | Larger H-Micro files on the 8 GB laptop, and H-1B Q4_0 and Q4_1 ([estimates](../../processed-results/8gb-windows-laptop/native-tool-comparison/README.md)) |
 
 These are the labels of the 8 GB experiments. They are not the evidence numbers
 in `docs/testing/application-verification`.
