@@ -2,7 +2,8 @@
 
 **Status:** Byte arithmetic, planning context, phase composition, safety policy, fit
 classification, candidate vocabulary and the GGUF resource estimator implemented and tested.
-A second GGUF estimate for Granite 4.0 hybrid models is implemented but not used yet.
+A second GGUF estimate for Granite 4.0 hybrid models, with a chat forecast, is implemented but
+not used yet.
 Support matrix, candidate generation, mode selection, orchestration, screens and owner adapters
 remain later gates.
 **Last reviewed:** 2026-12-29
@@ -104,6 +105,49 @@ It is a central estimate, up to 1.6 MiB below the measured private memory, and n
 upper limit. The section on conservative numbers below is about version 1.
 
 None of the totals includes memory added during a chat, the app itself or a safety margin.
+
+### Growth during a chat
+
+`HybridChatForecaster` calculates how much private memory a chat adds on top of that. It
+follows the engine request by request, from token counts only.
+
+- **Checkpoints:** the engine saves copies of the recurrent state, so that it can go back
+  in a chat without reading everything again. In each request it saves at most one at the
+  start of the last user message and one near the end of the input, and only if more than
+  256 tokens have passed since the last one. Each is as large as the recurrent state:
+  73.8 MiB on H-Micro.
+- **Working space for attention scores**, with flash attention off: 2 x heads x new tokens
+  x chat length bytes, with at most one micro-batch of new tokens and the length rounded
+  up to 256.
+
+It gives two numbers:
+
+- `Growth`: for a known list of requests.
+- `LargestPossibleGrowth`: the most that these two parts can add in any chat, for when the
+  messages are not known. The checkpoint limit decides most of it. For a 4K context,
+  micro-batch 128 and flash attention off (calculated, in MiB):
+
+| Model | Limit 32 (engine default) | Limit 1 |
+| --- | ---: | ---: |
+| H-Micro | 1,213 | 106 |
+| H-1B | 898 | 67 |
+| H-350M | 357 | 34 |
+
+**Both numbers need a margin.** They leave out small parts such as the engine's lists of
+tokens and text. Measured growth was 1.2 to 4.2 MiB higher in all 80 saved sessions, and
+the gap may be larger with more checkpoints.
+
+The caller must give every request since the engine started, also hidden ones such as a
+request for a chat title, because they can erase checkpoints. All counts must be the
+engine's own. A 0 for an unknown value makes `Growth` much too low, so use
+`LargestPossibleGrowth` when a value is not known. The engine's prompt cache must be off
+(`--cache-ram 0`), because it keeps whole chats in memory.
+
+The forecast gives the same checkpoints as the engine's log for all 161
+[saved requests](../../experiments/processed-results/8gb-windows-laptop/native-chat-requests/README.md).
+How much of each input was already known is taken from that log. The sessions repeat the
+same few inputs and never held more than 5 checkpoints, so the largest possible growth has
+not been measured.
 
 ## Forbidden responsibilities
 
