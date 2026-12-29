@@ -24,4 +24,10 @@
     <ProjectReference Include="..\..\..\shared\GraniteEdgeAI.GgufFormat\GraniteEdgeAI.GgufFormat.csproj" />
   </ItemGroup>
 
+  <!-- Values that the Python calculator read from the published Granite files. -->
+  <ItemGroup>
+    <Content Include="..\..\..\experiments\protocols\8gb-windows-laptop\memory-tool-facts.json" Link="memory-tool-facts.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\..\experiments\protocols\8gb-windows-laptop\memory-tool-files.json" Link="memory-tool-files.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>

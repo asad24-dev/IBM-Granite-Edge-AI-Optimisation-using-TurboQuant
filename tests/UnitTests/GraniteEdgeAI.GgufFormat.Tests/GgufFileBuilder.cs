@@ -86,6 +86,18 @@ internal sealed class GgufFileBuilder
         return this;
     }
 
+    internal GgufFileBuilder Without(string key)
+    {
+        _metadata.RemoveAll(item => Encoding.UTF8.GetString(item.Key) == key);
+        return this;
+    }
+
+    internal GgufFileBuilder WithoutTensors()
+    {
+        _tensors.Clear();
+        return this;
+    }
+
     internal byte[] Build() => Write(writer =>
     {
         writer.Write(Magic);

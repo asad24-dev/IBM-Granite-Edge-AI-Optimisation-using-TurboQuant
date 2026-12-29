@@ -417,6 +417,10 @@ public sealed class GgufHeaderReaderTests
         bool read = GgufHeaderReader.TryRead(stream, out GgufHeader? header, out GgufHeaderProblem problem);
         Assert.AreEqual(read, header is not null);
         Assert.AreEqual(read, problem == GgufHeaderProblem.None);
+        if (header is not null)
+        {
+            GraniteHybridShape.TryCreate(header, out _);
+        }
     }
 
     private static void AssertProblem(GgufHeaderProblem expected, GgufFileBuilder file) =>
