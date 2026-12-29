@@ -1,5 +1,7 @@
 """Model-free checks for the comparison with saved runs."""
+import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -37,7 +39,7 @@ class ReplayTests(unittest.TestCase):
 
     def test_invalidated_checkpoint_is_forgotten(self):
         erased = 'erased invalidated context checkpoint (n_tokens = 1000)\n'
-        log = self.start + request(1000, 1100) + erased + request(500, 600)
+        log = self.start + request(1000, 1100) + request(500, 600) + erased
         self.assertEqual(check.replay_checkpoints(log, 128, 128)[1], [1000, 500])
 
     def test_disabled_and_missing(self):
@@ -58,6 +60,18 @@ class GrowthTests(unittest.TestCase):
         rows = [dict(x_calculated=3.0, x_measured=1.0), dict(x_calculated=1.0, x_measured=None),
                 dict(x_calculated=1.0, x_measured=2.0)]
         self.assertEqual(check.spread(rows, 'x'), dict(sessions=2, lowest=-1.0, median=0.5, highest=2.0))
+
+
+class PublishedResultTests(unittest.TestCase):
+    def test_results_can_be_rebuilt_from_the_saved_logs(self):
+        with tempfile.TemporaryDirectory() as folder:
+            output = Path(folder) / 'new'
+            subprocess.run([sys.executable, check.__file__, '--output', output, '--facts',
+                            ROOT / 'experiments/protocols/8gb-windows-laptop/memory-check-facts.json'],
+                           check=True, capture_output=True)
+            for name in ('sessions.csv', 'summary.json'):
+                published = ROOT / 'experiments/processed-results/8gb-windows-laptop/native-memory-formula-check' / name
+                self.assertEqual((output / name).read_text(encoding='utf-8'), published.read_text(encoding='utf-8'))
 
 
 if __name__ == '__main__':

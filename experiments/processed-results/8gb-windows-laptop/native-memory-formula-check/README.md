@@ -14,7 +14,8 @@ Differences are calculated minus measured, in MiB.
 | Peak private growth after load | 80 | -4.10 | -0.69 | 2.69 |
 
 Every calculated engine buffer was within 0.005 MiB of its log line, which prints
-two decimals. The checkpoint save rule gave the same positions as the log in all
+two decimals. This excludes the compute buffer of the five flash attention
+sessions, which is taken from the log. The checkpoint save rule gave the same positions as the log in all
 80 sessions that record them.
 
 The first version covered runs 002-074. Its checkpoint rule was wrong when the
@@ -40,8 +41,8 @@ at 3,208. All earlier runs used 128 for both, so their results did not change.
   data, not a test on new data. That test will be the larger H-Micro files not run
   yet (E6, see the [experiment labels](../../../protocols/8gb-windows-laptop/memory-predictions.md#experiment-labels)).
 - The 43.4 MiB was fitted to H-Micro and H-1B runs up to 027. The compute base
-  was read from the logs, and the 56 MiB in the working set was chosen from all
-  the runs. The "other sessions" row is therefore the only partly separate one.
+  was read from the logs, and the 56 MiB in the working set was chosen from
+  runs 002-074. The "other sessions" row is therefore the only partly separate one.
 - Growth uses the number of checkpoints in each log. The replay uses the token
   counts and invalidations in the log. Neither forecasts a new chat.
 - The compute rule covers flash attention off. For the five sessions with it on

@@ -6,6 +6,7 @@ tests the save rule, not a forecast made before the chat.
 import argparse
 import csv
 import hashlib
+import itertools
 import json
 import math
 import re
@@ -48,13 +49,14 @@ def replay_checkpoints(log, batch, ubatch, minimum_step=256):
     if not any(tokens for _, tokens, _ in events):
         return None
     live, expected, before = [], [], 0
-    for before_user, tokens, erased in events:
+    for index, (before_user, tokens, _) in enumerate(events):
         if before_user:
             before = max(0, int(before_user))
-        elif erased:
-            live = [n for n in live if n != int(erased)]
-        else:
+        elif tokens:
             tokens = int(tokens)
+            # The engine logs the request, erases old checkpoints, then saves new ones.
+            erased = {int(e[2]) for e in itertools.takewhile(lambda e: e[2], events[index + 1:])}
+            live = [n for n in live if n not in erased]
             wanted = {before} if 0 < before < tokens else set()
             wanted |= {tokens - gap for gap in (min(batch, 4 + ubatch), 4)
                        if tokens - gap > before}
@@ -70,7 +72,7 @@ def replay_checkpoints(log, batch, ubatch, minimum_step=256):
 def growth_after_load(log, facts, context, ubatch, checkpoint_mib, flash=False):
     """Highest checkpoint memory plus the attention work buffer, in log order.
 
-    Flash attention does not use the work buffer.
+    The attention work buffer is only counted with flash attention off.
     """
     kept = read = 0
     highest = 0.0
@@ -101,11 +103,14 @@ def check_session(folder, facts, inputs):
     context = number(r'n_ctx\s+= (\d+)', log, int)
     batch = number(r'n_batch\s+= (\d+)', log, int)
     ubatch = number(r'n_ubatch\s+= (\d+)', log, int)
-    flash = bool(re.search(r'flash_attn\s+= enabled', log))
+    flash = re.search(r'flash_attn\s+= (\w+)', log)
     summary = json.loads(load('summary.json')) if (folder / 'summary.json').exists() else {}
     loaded = summary.get('afterLoadPrivateBytes')
-    if not context or not ubatch or not loaded:
+    if not context or not batch or not ubatch or not loaded:
         return None
+    if not flash or flash.group(1) not in ('enabled', 'disabled'):
+        raise ValueError(f'Unknown flash attention setting in {folder}')
+    flash = flash.group(1) == 'enabled'
     profile = re.sub(r'-\d+$', '', folder.name)
     model = facts[MODEL_FILES[profile]]
     reported = {name: number(pattern, log) for name, pattern in BUFFERS.items()}
