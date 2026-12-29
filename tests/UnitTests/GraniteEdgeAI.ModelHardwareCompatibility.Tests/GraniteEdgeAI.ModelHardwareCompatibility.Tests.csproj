@@ -27,10 +27,11 @@
     <ProjectReference Include="..\..\..\shared\GraniteEdgeAI.ModelHardwareCompatibility.Core\GraniteEdgeAI.ModelHardwareCompatibility.Core.csproj" />
   </ItemGroup>
 
-  <!-- Saved evidence for the hybrid memory estimate. -->
+  <!-- Saved evidence for the hybrid memory estimate and chat forecast. -->
   <ItemGroup>
     <Content Include="..\..\..\experiments\protocols\8gb-windows-laptop\memory-tool-facts.json" Link="Evidence\memory-tool-facts.json" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="..\..\..\experiments\processed-results\8gb-windows-laptop\native-compute-sizes\compute-sizes.json" Link="Evidence\compute-sizes.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\..\experiments\processed-results\8gb-windows-laptop\native-chat-requests\requests.csv" Link="Evidence\requests.csv" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="..\..\..\experiments\processed-results\8gb-windows-laptop\native-memory-formula-check\sessions.csv" Link="Evidence\sessions.csv" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="..\..\..\experiments\processed-results\8gb-windows-laptop\native-repack-tensor-audit\tensor-inventories.json" Link="Evidence\tensor-inventories.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
