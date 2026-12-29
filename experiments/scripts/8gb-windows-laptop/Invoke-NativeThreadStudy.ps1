@@ -10,6 +10,7 @@ param(
     [string]$SessionId,
     [string]$RunManifestPath,
     [ValidateSet("Pilot","R1","R2","R3")][string]$DecodeBlock,
+    [ValidateSet('FlashPilot','Micro64Pilot','SettingsR1','SettingsR2','SettingsR3')][string]$SettingsBlock,
     [switch]$RequireFreshRestart
 )
 $ErrorActionPreference='Stop'
@@ -34,14 +35,38 @@ function Get-RepackArguments([string[]]$Captured,[string]$Mode,[string]$Path,[in
     $result.Add('--repack')
     return ,$result.ToArray()
 }
+function Get-SettingsPlan($Block) {
+    switch -CaseSensitive ($Block) {
+        'FlashPilot' { return @('NATIVE-8GB-Q3-4K-B128-U128-FAOFF-075', 'NATIVE-8GB-Q3-4K-B128-U128-FAON-076') }
+        'Micro64Pilot' { return @('NATIVE-8GB-Q3-4K-B128-U64-FAOFF-077', 'NATIVE-8GB-Q3-4K-B128-U64-FAON-078') }
+        'SettingsR1' { return @('NATIVE-8GB-Q3-4K-B128-U64-FAON-079', 'NATIVE-8GB-Q3-4K-B128-U128-FAOFF-080') }
+        'SettingsR2' { return @('NATIVE-8GB-Q3-4K-B128-U128-FAOFF-081', 'NATIVE-8GB-Q3-4K-B128-U64-FAON-082') }
+        'SettingsR3' { return @('NATIVE-8GB-Q3-4K-B128-U64-FAON-083', 'NATIVE-8GB-Q3-4K-B128-U128-FAOFF-084') }
+        default { throw 'Unknown settings block' }
+    }
+}
 function Assert-ThreadManifest($Manifest,$Id,$SourceHash) {
     $decode=$Manifest.ContainsKey('decode_block')
     if($decode -and ($Manifest.workload -cne 'network-lesson-v1' -or $Manifest.prompt_threads -ne 8)){throw 'Invalid generation workload'}
-    if($Id -cnotmatch '^NATIVE-8GB-Q3-4K-THREADS-P([2468])-D([2468])-(PILOT|R[123])-([0-9]{3})$'){
+    if($Manifest.ContainsKey('settings_block')){
+        $planned=@(Get-SettingsPlan $Manifest.settings_block)
+        if($decode -or $Id -cnotin $planned){throw 'Unexpected settings session ID'}
+        $first=$Id -ceq $planned[0]
+        $small=$Id.Contains('-U64-')
+        if($Manifest.position -ne $(if($first){1}else{2}) -or
+           $Manifest.flash_attention -cne $(if($Id.Contains('-FAOFF-')){'off'}else{'on'}) -or
+           $Manifest.batch_size -ne 128 -or $Manifest.ubatch_size -ne $(if($small){64}else{128}) -or
+           $Manifest.source_request_sha256 -cne '3001DA7A076E177F0DDEE834272154E129D9EEEAFA3075A6423BC7441FB37369'){
+            throw 'Settings pilot mismatch'
+        }
+        $promptThreads=8
+        $decodeThreads=8
+    }elseif($Id -cnotmatch '^NATIVE-8GB-Q3-4K-THREADS-P([2468])-D([2468])-(PILOT|R[123])-([0-9]{3})$'){
         throw 'Unexpected thread session ID.'
+    }else{
+        $promptThreads=[int]$Matches[1]
+        $decodeThreads=[int]$Matches[2]
     }
-    $promptThreads=[int]$Matches[1]
-    $decodeThreads=[int]$Matches[2]
     if($Manifest.status -cne 'planned-not-run' -or $Manifest.run_id -cne $Id -or
        $Manifest.profile -cne 'Q3-4096' -or $Manifest.repack_mode -cne 'on' -or
        $Manifest.tool_sha256 -cne $SourceHash -or $Manifest.request_format -cne 'chat' -or
@@ -58,12 +83,31 @@ function Get-ThreadArguments($Captured,$Path,$Port,$Manifest){
     if($index -lt 0 -or $values[$index+1] -ne '8' -or $values -contains '--threads-batch' -or
         @($values|Where-Object {$_ -eq '--threads'}).Count -ne 1){throw 'Unexpected thread flags'}
     $values[$index+1]=[string]$Manifest.answer_threads
+    if($Manifest.ContainsKey('settings_block')){
+        foreach($flag in '--batch-size','--flash-attn'){
+            $at=[array]::IndexOf($values,$flag)
+            if($at -lt 0 -or @($values -ceq $flag).Count -ne 1 -or
+               $values[$at+1] -cne $(if($flag -eq '--batch-size'){'128'}else{'off'})){throw 'Unexpected baseline batch or flash arguments'}
+            $values[$at+1]=if($flag -eq '--batch-size'){[string]$Manifest.batch_size}else{$Manifest.flash_attention}
+        }
+        if($values -contains '--ubatch-size'){throw 'Duplicate microbatch override'}
+        $values+=@('--ubatch-size',[string]$Manifest.ubatch_size)
+    }
     return ,($values + @('--threads-batch',[string]$Manifest.prompt_threads))
 }
 function Test-ThreadLog($Lines,$Manifest){
     $pattern='n_threads\s*=\s*(\d+)\s*\(n_threads_batch\s*=\s*(\d+)\)'
     $info=@($Lines -match $pattern)
     if($info.Count -ne 1 -or $info[0] -notmatch $pattern){return $false}
+    if([int]$Matches[1] -ne $Manifest.answer_threads -or [int]$Matches[2] -ne $Manifest.prompt_threads){return $false}
+    if($Manifest.ContainsKey('settings_block')){
+        $expected=@{n_batch=$Manifest.batch_size;n_ubatch=$Manifest.ubatch_size;flash_attn=$(if($Manifest.flash_attention -eq 'on'){'enabled'}else{'disabled'})}
+        foreach($key in $expected.Keys){
+            $entries=@($Lines -match "\b$key\s*=")
+            if($entries.Count -ne 1 -or $entries[0] -cnotmatch "\b$key\s*=\s*$($expected[$key])\b"){return $false}
+        }
+        return $true
+    }
     return ([int]$Matches[1] -eq $Manifest.answer_threads -and [int]$Matches[2] -eq $Manifest.prompt_threads -and
         ($Lines -match 'n_batch\s*=\s*128\b').Count -ge 1 -and ($Lines -match 'n_ubatch\s*=\s*128\b').Count -ge 1)
 }
@@ -233,6 +277,7 @@ if(-not $RequireFreshRestart -or -not $RunManifestPath -or $SessionId -notmatch 
 $manifest=Get-Content -LiteralPath $RunManifestPath -Raw|ConvertFrom-Json -AsHashtable
 if((Get-FileHash $capturePath).Hash -cne $manifest.capture_sha256){throw 'Capture mismatch'}
 Assert-ThreadManifest $manifest $SessionId $sourceHash
+if([bool]$SettingsBlock -ne $manifest.ContainsKey('settings_block')){throw 'Wrong settings mode'}
 if([bool]$DecodeBlock -ne $manifest.ContainsKey('decode_block')){throw 'Wrong experiment mode'}
 $prepared=Get-Content -LiteralPath $preparedPath -Raw|ConvertFrom-Json -AsHashtable
 if($prepared.requestFormat -cne $RequestFormat -or $prepared.modelSha256 -cne $candidate.sha256 -or $prepared.captureSha256 -cne (Get-FileHash $capturePath).Hash -or $manifest.capture_sha256 -cne (Get-FileHash $capturePath).Hash -or
@@ -256,7 +301,7 @@ try{
     Write-NewJson @{sessionId=$SessionId;startedUtc=[DateTimeOffset]::UtcNow.ToString('o');os=($os|Select-Object Caption,Version,BuildNumber,LastBootUpTime);
         disk=(Get-PSDrive C|Select-Object Used,Free);model=$prepared;candidate=$candidate;runtimeSourceCommit=$base.sourceCommit;prediction=$prediction;
         reuse=@{diagnosticSha256=$nativeHash;awakeSha256=$awakeHash};sampleIntervalSeconds=1;availableMemoryStopMiB=512;
-        startupDeadlineSeconds=30;longDeadlineSeconds=900;promptThreads=$manifest.prompt_threads;answerThreads=$manifest.answer_threads;repackMode=$RepackMode;requestFormat=$RequestFormat;block=$DecodeBlock;position=$position;cacheCondition='Fresh server, normal warmup, OS cache uncontrolled'} (Join-Path $sessionRoot 'environment.json')
+        startupDeadlineSeconds=30;longDeadlineSeconds=900;promptThreads=$manifest.prompt_threads;answerThreads=$manifest.answer_threads;repackMode=$RepackMode;requestFormat=$RequestFormat;block=$blockName;position=$position;cacheCondition='Fresh server, normal warmup, OS cache uncontrolled'} (Join-Path $sessionRoot 'environment.json')
     $self=[Diagnostics.Process]::GetCurrentProcess();$script:clock=[Diagnostics.Stopwatch]::StartNew();$script:nextSample=0.0;$script:minimumAvailable=[double]::PositiveInfinity;$script:phase='before_start'
     $script:samples=[IO.StreamWriter]::new([IO.File]::Open((Join-Path $runRoot 'samples.jsonl'),[IO.FileMode]::CreateNew,[IO.FileAccess]::Write,[IO.FileShare]::Read),[Text.UTF8Encoding]::new($false));$script:samples.AutoFlush=$true
     $before=Sample-Now -Force;$row.availableBeforeBytes=$before.availableBytes
@@ -270,7 +315,13 @@ try{
     if(-not $healthy){throw 'deadline:startup_30_seconds'}
     $row.healthReadySeconds=$script:clock.Elapsed.TotalSeconds-$start;$afterLoad=Sample-Now -Force;$row.afterLoadWorkingSetBytes=$afterLoad.workingSetBytes;$row.afterLoadPrivateBytes=$afterLoad.privateBytes
     # One independent, cold-history request. Use the model's actual chat template.
-    if($DecodeBlock){
+    if($SettingsBlock){
+        $script:phase='count_long_prompt'
+        $body=Get-Content -LiteralPath $referenceRequest -Raw -Encoding utf8|ConvertFrom-Json -AsHashtable
+        $count=Request-Json '/v1/chat/completions/input_tokens' $body 30
+        $bestCount=$count.input_tokens
+        if($count.object -cne 'response.input_tokens' -or $bestCount -ne 3276){throw 'Reference prompt token count changed'}
+    }elseif($DecodeBlock){
         $script:phase='count_generation_prompt'
         $body=New-DecodeRequest
         $count=Request-Json '/v1/chat/completions/input_tokens' $body 30
@@ -368,7 +419,7 @@ try{
         $row.repackCheck=Get-RepackReportStatus $RepackMode $row.allocations.values.repackMiB
         if($row.outcome -ceq 'completed' -and ($row.repackCheck -ceq 'unexpected-repack-report' -or -not $row.predictionMatches.kv -or -not $row.predictionMatches.baseRecurrent)){$row.outcome='completed-allocation-mismatch-needs-review'}
         Write-NewJson $row (Join-Path $runRoot 'summary.json')
-        Write-NewJson @{sessionId=$SessionId;endedUtc=[DateTimeOffset]::UtcNow.ToString('o');outcome=$row.outcome;powerGuardReleased=$power.released;scope='E10 native chat thread study'} (Join-Path $sessionRoot 'session-end.json')
+        Write-NewJson @{sessionId=$SessionId;endedUtc=[DateTimeOffset]::UtcNow.ToString('o');outcome=$row.outcome;powerGuardReleased=$power.released;scope=$(if($SettingsBlock){'E4 and E10 native settings study'}else{'E10 native chat thread study'})} (Join-Path $sessionRoot 'session-end.json')
         $power.endedUtc=[DateTimeOffset]::UtcNow.ToString('o');[IO.File]::WriteAllText($guardPath,($power|ConvertTo-Json -Depth 8)+[Environment]::NewLine,[Text.UTF8Encoding]::new($false))
     }
 
@@ -378,9 +429,14 @@ if($row.outcome -ne 'completed'){throw 'E10 thread study needs review; do not re
 
 }
 if(!$RequireFreshRestart){throw 'Specify -RequireFreshRestart'}
-if($DecodeBlock){
+if($SettingsBlock -and $DecodeBlock){throw 'Choose one block type'}
+$blockName=if($SettingsBlock){$SettingsBlock}else{$DecodeBlock}
+if($blockName){
     if($SessionId -or $RunManifestPath){throw 'Block determines run IDs'}
-    $ids=@(Get-DecodePlan $DecodeBlock)
+    if($SettingsBlock){
+        $ids=@(Get-SettingsPlan $SettingsBlock)
+        $referenceRequest=Join-Path $repository 'experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-THREADS-P8-D8-R1-037/Q3-4096/request.json'
+    }else{$ids=@(Get-DecodePlan $DecodeBlock)}
     $paths=@(foreach($id in $ids){Join-Path $repository "experiments/manifests/8gb-windows-laptop/runs/$id.run-manifest.json"})
 }else{
     $ids=@($SessionId);$paths=@($RunManifestPath)
@@ -393,6 +449,8 @@ for($i=0;$i -lt $ids.Count;$i++){
     $id=$ids[$i]
     $plan=Get-Content -LiteralPath $paths[$i] -Raw | ConvertFrom-Json -AsHashtable
     Assert-ThreadManifest $plan $id $sourceHash
+    if($SettingsBlock -and ($plan.settings_block -cne $SettingsBlock -or $plan.position -ne ($i+1) -or
+        $plan.source_request_sha256 -cne (Get-FileHash $referenceRequest).Hash)){throw 'Settings plan or reference request changed'}
     if($DecodeBlock -and ($plan.decode_block -cne $DecodeBlock -or $plan.position -ne ($i+1))){throw 'Unexpected block order'}
     if((Test-Path "$WorkRoot/results/$id") -or (Test-Path "$WorkRoot/power-guards/$id.json")){throw 'Existing run in block'}
 }
@@ -417,7 +475,7 @@ if(Test-Path (Join-Path $WorkRoot 'power-guards')){
     }
 }
 
-if($DecodeBlock){
+if($blockName){
     $summaryPath=Join-Path $WorkRoot "e10-threads/$($ids[0]).block.json"
     if(Test-Path $summaryPath){throw 'Block summary already exists'}
 }
@@ -431,11 +489,11 @@ for($i=0;$i -lt $ids.Count;$i++){
     Write-Host "Starting $id"
     Invoke-ThreadSession $id $paths[$i] ($i+1)
     Assert-DecodeReady
-    if($DecodeBlock){
+    if($blockName){
         $result=Get-Content "$WorkRoot/results/$id/Q3-4096/summary.json" -Raw | ConvertFrom-Json
         if($i -and $result.inputTokens -ne $records[0].inputTokens){throw 'Prompt count changed'}
         $records+=[ordered]@{id=$id;position=$i+1;inputTokens=$result.inputTokens;tokens=$result.predictedTokens;finish=$result.finish;tokensPerSecond=$result.timings.predicted_per_second;minimumAvailableBytes=$result.minimumSampledAvailableBytes}
     }
 }
-if($DecodeBlock){Write-NewJson @{block=$DecodeBlock;bootUtc=$boot.ToString('o');runs=$records} $summaryPath;Write-Host "Block complete. Review $summaryPath"}
+if($blockName){Write-NewJson @{block=$blockName;bootUtc=$boot.ToString('o');runs=$records} $summaryPath;Write-Host "Block complete. Review $summaryPath"}
 }finally{$lock.Dispose()}

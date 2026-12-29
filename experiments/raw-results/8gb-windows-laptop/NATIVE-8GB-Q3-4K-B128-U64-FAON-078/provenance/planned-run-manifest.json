@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "campaign_id": "8GB-WINDOWS-LAPTOP-v1",
+  "profile": "Q3-4096",
+  "repack_mode": "on",
+  "capture_sha256": "E9B5E5C36E47978B0D9ADB5DCF46E69F94FA0D34FD8D0A4821FBE2977135D1F5",
+  "model_sha256": "BB684177D546A2C6D3AEC9CC591FC8FA75D9C16A27E798CBB2400FE52D9B7E29",
+  "model_bytes": 1555472032,
+  "runtime": {
+    "source_commit": "519f0c594a8e31467d2e2f2cf17054c9e7e11536",
+    "server_sha256": "D7629CEDF44EFA2F0ED0B7A5E700B4A05B890728F18C436979E0770D1CF09917"
+  },
+  "conditions": {
+    "restart": false,
+    "normal_warmup": true,
+    "cache": "not verified cold",
+    "ac": true,
+    "settling_seconds": 180,
+    "available_floor_mib": 512,
+    "shared_boot": true,
+    "cooldown_before_seconds": 60
+  },
+  "expected_repack": {
+    "enabled_bytes": 369229824,
+    "disabled": "no buffer reported or measured zero; preserve distinction",
+    "enabled_mib": 352.125
+  },
+  "run_id": "NATIVE-8GB-Q3-4K-B128-U64-FAON-078",
+  "status": "planned-not-run",
+  "classification": "settings-pilot",
+  "request_format": "chat",
+  "tool_path": "experiments/scripts/8gb-windows-laptop/Invoke-NativeThreadStudy.ps1",
+  "tool_sha256": "908759743EC88772A1E0FBC1F701346D4D1419F46459EC480423FDC967BD495B",
+  "protocol": "experiments/protocols/8gb-windows-laptop/native-batch-flash.md",
+  "planned_raw_path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-B128-U64-FAON-078",
+  "prompt_threads": 8,
+  "answer_threads": 8,
+  "target_input": 3276,
+  "answer_limit": 128,
+  "deadline_seconds": 900,
+  "scope": "Compare effective Flash Attention at fixed batch limits",
+  "settings_block": "Micro64Pilot",
+  "position": 2,
+  "flash_attention": "on",
+  "batch_size": 128,
+  "ubatch_size": 64,
+  "source_request_sha256": "3001DA7A076E177F0DDEE834272154E129D9EEEAFA3075A6423BC7441FB37369"
+}

@@ -1,0 +1,12 @@
+{
+  "sessionId": "NATIVE-8GB-Q3-4K-B128-U64-FAON-079",
+  "repackMode": "on",
+  "startedUtc": "2026-12-29T07:52:21.9055241+00:00",
+  "lastBootUtc": "2026-12-29T07:48:09.5000000+00:00",
+  "acLineStatus": 1,
+  "scriptSha256": "7298B347D3CD68668DE04CAE60D8421EE76F08D94D53776078F2F77EDD50822F",
+  "manifestSha256": "64476E8C869C12DD2569387983C28CB0D69A3A23829C679E96B9A05AB3BAB80F",
+  "released": true,
+  "activePowerScheme": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)",
+  "endedUtc": "2026-12-29T07:56:20.0855648+00:00"
+}

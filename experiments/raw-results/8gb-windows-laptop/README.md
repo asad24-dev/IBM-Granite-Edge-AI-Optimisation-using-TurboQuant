@@ -124,3 +124,27 @@ Each run preserves its own runner and planned manifest under provenance.
 [NATIVE-8GB-Q3-4K-THREADS-P8-D8-R3-062](NATIVE-8GB-Q3-4K-THREADS-P8-D8-R3-062/Q3-4096/summary.json) generation block 3.
 
 [NATIVE-8GB-Q3-4K-THREADS-P8-D2-R3-063](NATIVE-8GB-Q3-4K-THREADS-P8-D2-R3-063/Q3-4096/summary.json) generation block 3.
+
+### E4/E10 Q3 at 4K, microbatch and Flash Attention
+
+[Comparison and session table](../../processed-results/8gb-windows-laptop/native-batch-flash/README.md)
+
+[NATIVE-8GB-Q3-4K-B128-U128-FAOFF-075](NATIVE-8GB-Q3-4K-B128-U128-FAOFF-075/Q3-4096/summary.json) FlashPilot, position 1.
+
+[NATIVE-8GB-Q3-4K-B128-U128-FAON-076](NATIVE-8GB-Q3-4K-B128-U128-FAON-076/Q3-4096/summary.json) FlashPilot, position 2.
+
+[NATIVE-8GB-Q3-4K-B128-U64-FAOFF-077](NATIVE-8GB-Q3-4K-B128-U64-FAOFF-077/Q3-4096/summary.json) Micro64Pilot, position 1.
+
+[NATIVE-8GB-Q3-4K-B128-U64-FAON-078](NATIVE-8GB-Q3-4K-B128-U64-FAON-078/Q3-4096/summary.json) Micro64Pilot, position 2.
+
+[NATIVE-8GB-Q3-4K-B128-U64-FAON-079](NATIVE-8GB-Q3-4K-B128-U64-FAON-079/Q3-4096/summary.json) SettingsR1, position 1.
+
+[NATIVE-8GB-Q3-4K-B128-U128-FAOFF-080](NATIVE-8GB-Q3-4K-B128-U128-FAOFF-080/Q3-4096/summary.json) SettingsR1, position 2.
+
+[NATIVE-8GB-Q3-4K-B128-U128-FAOFF-081](NATIVE-8GB-Q3-4K-B128-U128-FAOFF-081/Q3-4096/summary.json) SettingsR2, position 1.
+
+[NATIVE-8GB-Q3-4K-B128-U64-FAON-082](NATIVE-8GB-Q3-4K-B128-U64-FAON-082/Q3-4096/summary.json) SettingsR2, position 2.
+
+[NATIVE-8GB-Q3-4K-B128-U64-FAON-083](NATIVE-8GB-Q3-4K-B128-U64-FAON-083/Q3-4096/summary.json) SettingsR3, position 1.
+
+[NATIVE-8GB-Q3-4K-B128-U128-FAOFF-084](NATIVE-8GB-Q3-4K-B128-U128-FAOFF-084/Q3-4096/summary.json) SettingsR3, position 2.

@@ -6,7 +6,7 @@ $tool=Join-Path $root 'experiments/scripts/8gb-windows-laptop/Invoke-NativeThrea
 $errors=$null
 $tree=[Management.Automation.Language.Parser]::ParseFile($tool,[ref]$null,[ref]$errors)
 if($errors){throw ($errors -join [Environment]::NewLine)}
-foreach($name in 'Get-RepackArguments','Get-ThreadArguments','Assert-ThreadManifest','Test-ThreadLog','Get-DecodePlan','New-DecodeRequest'){
+foreach($name in 'Get-RepackArguments','Get-ThreadArguments','Assert-ThreadManifest','Test-ThreadLog','Get-DecodePlan','New-DecodeRequest','Get-SettingsPlan'){
     $fn=$tree.Find({param($n) $n -is [Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -eq $name},$true)
     . ([scriptblock]::Create($fn.Extent.Text))
 }
@@ -57,6 +57,23 @@ foreach($block in 'Pilot','R1','R2','R3'){
 }
 'PASS: generation schedule, pilot manifests and chat settings'
 
+foreach($block in 'FlashPilot','Micro64Pilot','SettingsR1','SettingsR2','SettingsR3'){
+    $position=0
+    foreach($id in Get-SettingsPlan $block){
+        $position++
+        $dir=Join-Path $root "experiments/raw-results/8gb-windows-laptop/$id"
+        $plan=Get-Content "$dir/provenance/planned-run-manifest.json" -Raw | ConvertFrom-Json -AsHashtable
+        $runnerHash=(Get-FileHash "$dir/provenance/runner.ps1").Hash
+        Assert-ThreadManifest $plan $id $runnerHash
+        if($plan.position -ne $position -or $plan.settings_block -cne $block){throw "Wrong settings order for $id"}
+        $log=Get-Content "$dir/Q3-4096/stderr.log"
+        if(!(Test-ThreadLog $log $plan)){throw "Unexpected engine settings for $id"}
+        $plan.ubatch_size=256
+        if(Test-ThreadLog $log $plan){throw "Accepted wrong microbatch for $id"}
+    }
+}
+'PASS: five settings blocks, archived runners and effective settings'
+
 # Exercise the dispatch loop with no server, sleep or file writes.
 $source=Get-Content $tool -Raw
 $begin=$source.IndexOf('for($i=0;$i -lt $ids.Count;$i++){', $source.IndexOf('Block summary already exists'))
@@ -66,6 +83,7 @@ function Test-Dispatch([bool]$fail){
     $ids=@(Get-DecodePlan Pilot)
     $paths=@('one','two')
     $DecodeBlock='Pilot'
+    $blockName='Pilot'
     $WorkRoot='mock'
     $summaryPath='mock'
     $records=@()

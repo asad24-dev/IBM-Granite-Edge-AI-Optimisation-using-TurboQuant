@@ -288,3 +288,11 @@ and a separate title request. See the [protocol](../../protocols/8gb-windows-lap
 [runner](../../scripts/8gb-windows-laptop/Invoke-NativeChatReuse.ps1)
 and [comparison with per-run evidence](../../processed-results/8gb-windows-laptop/native-chat-reuse/README.md).
 Each run preserves its own runner and planned manifest under provenance.
+
+### E4/E10 batch and Flash Attention
+
+See the [protocol](../../protocols/8gb-windows-laptop/native-batch-flash.md)
+and [results](../../processed-results/8gb-windows-laptop/native-batch-flash/README.md).
+The thread runner uses the settings block to select the fixed pair. Each
+evidence directory preserves its own runner and planned manifest. The
+completed manifests describe historical runs and cannot be replayed in place.

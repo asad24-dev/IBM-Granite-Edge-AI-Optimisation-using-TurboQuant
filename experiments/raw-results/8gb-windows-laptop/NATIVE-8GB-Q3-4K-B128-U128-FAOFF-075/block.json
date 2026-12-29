@@ -1,0 +1,24 @@
+{
+  "block": "FlashPilot",
+  "bootUtc": "2026-12-29T07:00:50.5000000+00:00",
+  "runs": [
+    {
+      "id": "NATIVE-8GB-Q3-4K-B128-U128-FAOFF-075",
+      "position": 1,
+      "inputTokens": 3276,
+      "tokens": 91,
+      "finish": "stop",
+      "tokensPerSecond": 5.975153211792588,
+      "minimumAvailableBytes": 846909440.0
+    },
+    {
+      "id": "NATIVE-8GB-Q3-4K-B128-U128-FAON-076",
+      "position": 2,
+      "inputTokens": 3276,
+      "tokens": 97,
+      "finish": "stop",
+      "tokensPerSecond": 6.743980962228424,
+      "minimumAvailableBytes": 1585618944.0
+    }
+  ]
+}
