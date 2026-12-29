@@ -52,6 +52,7 @@ jobs:
             experiments/scripts/8gb-windows-laptop
             experiments/protocols/8gb-windows-laptop
             experiments/manifests/8gb-windows-laptop
+            experiments/raw-results/8gb-windows-laptop
             tests/testing/8gb
             shared/GraniteEdgeAI.ModelHardwareCompatibility.Core
       - name: Test configuration guards, monitoring and process cleanup

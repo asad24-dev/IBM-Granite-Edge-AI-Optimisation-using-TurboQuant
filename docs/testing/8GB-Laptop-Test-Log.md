@@ -1496,3 +1496,18 @@ This follows up the E11 question about the number of checkpoints kept. The repla
 | Result and full error text | |
 | Screenshot/log paths | |
 | Interpretation and next safe action | |
+
+### E4/E10 Q3 at 4K, 29 December 2026
+
+The [ten native sessions](../../experiments/processed-results/8gb-windows-laptop/native-batch-flash/README.md)
+used the same 3,276-token input. Runs 075–078 were pilots. Three fresh boots
+covered the comparisons 079/080, 081/082 and 083/084. Each request completed
+with two checkpoints and a non-empty answer. The engine confirmed all
+settings. The lowest sampled available memory was 807.7 MiB in 075.
+
+The 64/on configuration reduced sampled peak server private memory by 87.8,
+87.2 and 87.3 MiB. The engine reported a 9.30 MiB compute buffer, compared
+with 70.50 MiB at 128/off. Average prompt rates were 14.85 and 14.79 tokens/s
+respectively. Generation averaged 6.92 and 8.24 tokens/s. The candidate
+produced 115 tokens per answer and the baseline produced 91. Use the measured
+buffers for these profiles and retain the original predictions for comparison.

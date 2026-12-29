@@ -1,0 +1,24 @@
+{
+  "block": "SettingsR2",
+  "runs": [
+    {
+      "id": "NATIVE-8GB-Q3-4K-B128-U128-FAOFF-081",
+      "position": 1,
+      "inputTokens": 3276,
+      "tokens": 91,
+      "finish": "stop",
+      "tokensPerSecond": 8.209973222856565,
+      "minimumAvailableBytes": 1793695744.0
+    },
+    {
+      "id": "NATIVE-8GB-Q3-4K-B128-U64-FAON-082",
+      "position": 2,
+      "inputTokens": 3276,
+      "tokens": 115,
+      "finish": "stop",
+      "tokensPerSecond": 8.14256195728497,
+      "minimumAvailableBytes": 1817415680.0
+    }
+  ],
+  "bootUtc": "2026-12-29T08:08:43.5000000+00:00"
+}

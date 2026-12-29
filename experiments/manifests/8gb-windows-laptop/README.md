@@ -248,3 +248,27 @@ Each run preserves its own runner and planned manifest under provenance.
 ### E9 H-1B Q5 allocation check
 
 [NATIVE-8GB-H1B-Q5-4K-REPACK-CHECK-074](runs/NATIVE-8GB-H1B-Q5-4K-REPACK-CHECK-074.run-manifest.json)
+
+### E4/E10 Q3 at 4K, microbatch and Flash Attention
+
+[Comparison and session table](../../processed-results/8gb-windows-laptop/native-batch-flash/README.md)
+
+[NATIVE-8GB-Q3-4K-B128-U128-FAOFF-075](runs/NATIVE-8GB-Q3-4K-B128-U128-FAOFF-075.run-manifest.json) FlashPilot, position 1.
+
+[NATIVE-8GB-Q3-4K-B128-U128-FAON-076](runs/NATIVE-8GB-Q3-4K-B128-U128-FAON-076.run-manifest.json) FlashPilot, position 2.
+
+[NATIVE-8GB-Q3-4K-B128-U64-FAOFF-077](runs/NATIVE-8GB-Q3-4K-B128-U64-FAOFF-077.run-manifest.json) Micro64Pilot, position 1.
+
+[NATIVE-8GB-Q3-4K-B128-U64-FAON-078](runs/NATIVE-8GB-Q3-4K-B128-U64-FAON-078.run-manifest.json) Micro64Pilot, position 2.
+
+[NATIVE-8GB-Q3-4K-B128-U64-FAON-079](runs/NATIVE-8GB-Q3-4K-B128-U64-FAON-079.run-manifest.json) SettingsR1, position 1.
+
+[NATIVE-8GB-Q3-4K-B128-U128-FAOFF-080](runs/NATIVE-8GB-Q3-4K-B128-U128-FAOFF-080.run-manifest.json) SettingsR1, position 2.
+
+[NATIVE-8GB-Q3-4K-B128-U128-FAOFF-081](runs/NATIVE-8GB-Q3-4K-B128-U128-FAOFF-081.run-manifest.json) SettingsR2, position 1.
+
+[NATIVE-8GB-Q3-4K-B128-U64-FAON-082](runs/NATIVE-8GB-Q3-4K-B128-U64-FAON-082.run-manifest.json) SettingsR2, position 2.
+
+[NATIVE-8GB-Q3-4K-B128-U64-FAON-083](runs/NATIVE-8GB-Q3-4K-B128-U64-FAON-083.run-manifest.json) SettingsR3, position 1.
+
+[NATIVE-8GB-Q3-4K-B128-U128-FAOFF-084](runs/NATIVE-8GB-Q3-4K-B128-U128-FAOFF-084.run-manifest.json) SettingsR3, position 2.
