@@ -1,0 +1,304 @@
+{
+  "status": "estimates-not-measurements",
+  "engine_sha256": "D7629CEDF44EFA2F0ED0B7A5E700B4A05B890728F18C436979E0770D1CF09917",
+  "gguf_parser_commit": "a424f9a956c755762799eb73818d297046343b82",
+  "models": [
+    {
+      "filename": "granite-4.0-h-micro-Q2_K.gguf",
+      "settings": {
+        "128/off": {
+          "fit": {
+            "counted_mib": 1342.0,
+            "compute_mib": 70.5,
+            "left_out_mib": null
+          },
+          "gguf_parser": {
+            "mapped_mib": 242.46,
+            "unmapped_mib": 1569.27
+          }
+        },
+        "64/on": {
+          "fit": {
+            "counted_mib": 1281.0,
+            "compute_mib": 9.3,
+            "left_out_mib": null
+          },
+          "gguf_parser": {
+            "mapped_mib": 190.46,
+            "unmapped_mib": 1517.27
+          }
+        }
+      }
+    },
+    {
+      "filename": "granite-4.0-h-micro-Q3_K_M.gguf",
+      "settings": {
+        "128/off": {
+          "fit": {
+            "counted_mib": 1304.0,
+            "compute_mib": 70.5,
+            "left_out_mib": 352.0
+          },
+          "gguf_parser": {
+            "mapped_mib": 242.46,
+            "unmapped_mib": 1883.24
+          }
+        },
+        "64/on": {
+          "fit": {
+            "counted_mib": 1242.0,
+            "compute_mib": 9.3,
+            "left_out_mib": 352.0
+          },
+          "gguf_parser": {
+            "mapped_mib": 190.46,
+            "unmapped_mib": 1831.24
+          }
+        }
+      }
+    },
+    {
+      "filename": "granite-4.0-h-1b-Q4_K_M.gguf",
+      "settings": {
+        "128/off": {
+          "fit": {
+            "counted_mib": 340.0,
+            "compute_mib": 29.5,
+            "left_out_mib": 632.0
+          },
+          "gguf_parser": {
+            "mapped_mib": 223.29,
+            "unmapped_mib": 1199.88
+          }
+        },
+        "64/on": {
+          "fit": {
+            "counted_mib": 317.0,
+            "compute_mib": 7.15,
+            "left_out_mib": 632.0
+          },
+          "gguf_parser": {
+            "mapped_mib": 171.66,
+            "unmapped_mib": 1148.25
+          }
+        }
+      }
+    },
+    {
+      "filename": "granite-4.0-h-350m-Q4_K_M.gguf",
+      "settings": {
+        "128/off": {
+          "fit": {
+            "counted_mib": 146.0,
+            "compute_mib": 27.75,
+            "left_out_mib": 127.0
+          },
+          "gguf_parser": {
+            "mapped_mib": 171.92,
+            "unmapped_mib": 441.15
+          }
+        },
+        "64/on": {
+          "fit": {
+            "counted_mib": 123.0,
+            "compute_mib": 3.93,
+            "left_out_mib": 127.0
+          },
+          "gguf_parser": {
+            "mapped_mib": 120.86,
+            "unmapped_mib": 390.09
+          }
+        }
+      }
+    },
+    {
+      "filename": "granite-4.0-h-1b-Q5_K_M.gguf",
+      "settings": {
+        "128/off": {
+          "fit": {
+            "counted_mib": 1113.0,
+            "compute_mib": 29.5,
+            "left_out_mib": null
+          },
+          "gguf_parser": {
+            "mapped_mib": 223.29,
+            "unmapped_mib": 1340.44
+          }
+        },
+        "64/on": {
+          "fit": {
+            "counted_mib": 1091.0,
+            "compute_mib": 7.15,
+            "left_out_mib": null
+          },
+          "gguf_parser": {
+            "mapped_mib": 171.66,
+            "unmapped_mib": 1288.82
+          }
+        }
+      }
+    },
+    {
+      "filename": "granite-4.0-h-micro-Q3_K_L.gguf",
+      "settings": {
+        "128/off": {
+          "fit": {
+            "counted_mib": 1734.0,
+            "compute_mib": 70.5,
+            "left_out_mib": null
+          },
+          "gguf_parser": {
+            "mapped_mib": 242.46,
+            "unmapped_mib": 1961.49
+          }
+        },
+        "64/on": {
+          "fit": {
+            "counted_mib": 1673.0,
+            "compute_mib": 9.3,
+            "left_out_mib": null
+          },
+          "gguf_parser": {
+            "mapped_mib": 190.46,
+            "unmapped_mib": 1909.49
+          }
+        }
+      }
+    },
+    {
+      "filename": "granite-4.0-h-micro-Q4_K_M.gguf",
+      "settings": {
+        "128/off": {
+          "fit": {
+            "counted_mib": 605.0,
+            "compute_mib": 70.5,
+            "left_out_mib": 1420.0
+          },
+          "gguf_parser": {
+            "mapped_mib": 242.46,
+            "unmapped_mib": 2252.4
+          }
+        },
+        "64/on": {
+          "fit": {
+            "counted_mib": 544.0,
+            "compute_mib": 9.3,
+            "left_out_mib": 1420.0
+          },
+          "gguf_parser": {
+            "mapped_mib": 190.46,
+            "unmapped_mib": 2200.4
+          }
+        }
+      }
+    },
+    {
+      "filename": "granite-4.0-h-micro-Q5_K_M.gguf",
+      "settings": {
+        "128/off": {
+          "fit": {
+            "counted_mib": 2341.0,
+            "compute_mib": 70.5,
+            "left_out_mib": null
+          },
+          "gguf_parser": {
+            "mapped_mib": 242.46,
+            "unmapped_mib": 2567.97
+          }
+        },
+        "64/on": {
+          "fit": {
+            "counted_mib": 2279.0,
+            "compute_mib": 9.3,
+            "left_out_mib": null
+          },
+          "gguf_parser": {
+            "mapped_mib": 190.46,
+            "unmapped_mib": 2515.96
+          }
+        }
+      }
+    },
+    {
+      "filename": "granite-4.0-h-micro-Q8_0.gguf",
+      "settings": {
+        "128/off": {
+          "fit": {
+            "counted_mib": 3413.0,
+            "compute_mib": 70.5,
+            "left_out_mib": null
+          },
+          "gguf_parser": {
+            "mapped_mib": 242.46,
+            "unmapped_mib": 3687.57
+          }
+        },
+        "64/on": {
+          "fit": {
+            "counted_mib": 3351.0,
+            "compute_mib": 9.3,
+            "left_out_mib": null
+          },
+          "gguf_parser": {
+            "mapped_mib": 190.46,
+            "unmapped_mib": 3635.57
+          }
+        }
+      }
+    },
+    {
+      "filename": "granite-4.0-h-1b-Q4_0.gguf",
+      "settings": {
+        "128/off": {
+          "fit": {
+            "counted_mib": 240.0,
+            "compute_mib": 29.5,
+            "left_out_mib": 700.0
+          },
+          "gguf_parser": {
+            "mapped_mib": 223.29,
+            "unmapped_mib": 1168.55
+          }
+        },
+        "64/on": {
+          "fit": {
+            "counted_mib": 218.0,
+            "compute_mib": 7.15,
+            "left_out_mib": 700.0
+          },
+          "gguf_parser": {
+            "mapped_mib": 171.66,
+            "unmapped_mib": 1116.93
+          }
+        }
+      }
+    },
+    {
+      "filename": "granite-4.0-h-1b-Q4_1.gguf",
+      "settings": {
+        "128/off": {
+          "fit": {
+            "counted_mib": 1019.0,
+            "compute_mib": 29.5,
+            "left_out_mib": null
+          },
+          "gguf_parser": {
+            "mapped_mib": 223.29,
+            "unmapped_mib": 1246.43
+          }
+        },
+        "64/on": {
+          "fit": {
+            "counted_mib": 997.0,
+            "compute_mib": 7.15,
+            "left_out_mib": null
+          },
+          "gguf_parser": {
+            "mapped_mib": 171.66,
+            "unmapped_mib": 1194.8
+          }
+        }
+      }
+    }
+  ]
+}
