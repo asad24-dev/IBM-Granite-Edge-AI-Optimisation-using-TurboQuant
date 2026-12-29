@@ -112,6 +112,13 @@ jobs:
             throw "Memory tool comparison tests failed with exit code $LASTEXITCODE."
           }
 
+      - name: Test chat request table without models
+        run: |
+          python ./tests/testing/8gb/test_chat_requests.py
+          if ($LASTEXITCODE -ne 0) {
+            throw "Chat request table tests failed with exit code $LASTEXITCODE."
+          }
+
   gguf-format-tests:
     name: Test GGUF header reader without models
     runs-on: windows-latest
