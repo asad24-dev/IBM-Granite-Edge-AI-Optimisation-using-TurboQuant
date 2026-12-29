@@ -4,6 +4,19 @@ Recorded 29 December 2026. These are calculations, not measurements. All use the
 pinned AtomicBot engine, 4K context, F16 cache, one slot and 8 threads. Values
 are MiB.
 
+## Experiment labels
+
+| Label | Experiment |
+| --- | --- |
+| E4/E10 | Batch size, flash attention and thread count |
+| E9 | Weight repacking on and off |
+| E6 | Larger H-Micro files on the 8 GB laptop |
+
+These are the labels of the 8 GB experiments. They are not the evidence numbers
+in `docs/testing/application-verification`.
+
+## Files and rules
+
 `memory-prediction-candidates.json` fixes the model files. The H-Micro files come
 from the October 2025 revision, which has the same Q2 and Q3 hashes as the files
 already tested. `memory-predictions.json` is the output of
