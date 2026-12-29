@@ -96,6 +96,13 @@ jobs:
             throw "Memory calculation tests failed with exit code $LASTEXITCODE."
           }
 
+      - name: Test memory formula check without models
+        run: |
+          python ./tests/testing/8gb/test_memory_formula_check.py
+          if ($LASTEXITCODE -ne 0) {
+            throw "Memory formula check tests failed with exit code $LASTEXITCODE."
+          }
+
   build-and-test:
     # Keep this name stable. It will later be selected as a required
     # status check for the protected main branch.

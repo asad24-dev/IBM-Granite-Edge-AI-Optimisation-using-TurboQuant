@@ -1,0 +1,313 @@
+{
+  "status": "predictions-not-measurements",
+  "purpose": "Models already measured in runs 002-074",
+  "engine_commit": "519f0c594a8e31467d2e2f2cf17054c9e7e11536",
+  "generator_sha256": "0B1545A97A8B718687FFBFC30E8B50227DF675B4E1BA78CDC5A50AC6680D5AE1",
+  "models": [
+    {
+      "filename": "granite-4.0-h-micro-Q2_K.gguf",
+      "sha256": "E60B313FC0CE2A0A2C3903F4399AC61FE1048C38F219BCBD9F7A708E168B8EAD",
+      "header_sha256": "78CB8594B0A68D14EA281CF2DD26290616B4BB3D3504EEF1888305BC0957D122",
+      "facts": {
+        "embedding": 2048,
+        "heads": 32,
+        "head_dimension": 64,
+        "attention_layers": 4,
+        "kv_heads": 8,
+        "recurrent_layers": 36,
+        "state_size": 128,
+        "conv_width": 4,
+        "inner": 4096,
+        "groups": 1,
+        "vocabulary": 100352,
+        "tensor_count": 506,
+        "weight_bytes": 1222671360,
+        "repack_bytes": 0,
+        "mapped_bytes": 1222671360,
+        "mapped_bytes_with_repack": 1222671360
+      },
+      "predictions": [
+        {
+          "repack": true,
+          "context": 4096,
+          "ubatch": 128,
+          "mib": {
+            "weights": 1166.03,
+            "mapped": 1166.03,
+            "repack": 0.0,
+            "attention_cache": 32.0,
+            "recurrent_state": 73.79,
+            "compute": 70.5,
+            "output": 0.38,
+            "scheduler": 81.59,
+            "private_after_load": 301.67,
+            "working_set_after_load": 1327.82,
+            "file_pages_still_read": 1166.03
+          }
+        },
+        {
+          "repack": false,
+          "context": 4096,
+          "ubatch": 128,
+          "mib": {
+            "weights": 1166.03,
+            "mapped": 1166.03,
+            "repack": 0.0,
+            "attention_cache": 32.0,
+            "recurrent_state": 73.79,
+            "compute": 70.5,
+            "output": 0.38,
+            "scheduler": 81.59,
+            "private_after_load": 301.67,
+            "working_set_after_load": 1327.82,
+            "file_pages_still_read": 1166.03
+          }
+        }
+      ]
+    },
+    {
+      "filename": "granite-4.0-h-micro-Q3_K_M.gguf",
+      "sha256": "BB684177D546A2C6D3AEC9CC591FC8FA75D9C16A27E798CBB2400FE52D9B7E29",
+      "header_sha256": "ADFAF1B86E565EA1A35E2BED871AB2013489C4559E0B72FEE53EBFB42558384D",
+      "facts": {
+        "embedding": 2048,
+        "heads": 32,
+        "head_dimension": 64,
+        "attention_layers": 4,
+        "kv_heads": 8,
+        "recurrent_layers": 36,
+        "state_size": 128,
+        "conv_width": 4,
+        "inner": 4096,
+        "groups": 1,
+        "vocabulary": 100352,
+        "tensor_count": 506,
+        "weight_bytes": 1551895552,
+        "repack_bytes": 369229824,
+        "mapped_bytes": 1551895552,
+        "mapped_bytes_with_repack": 1551895552
+      },
+      "predictions": [
+        {
+          "repack": true,
+          "context": 4096,
+          "ubatch": 128,
+          "mib": {
+            "weights": 1480.0,
+            "mapped": 1480.0,
+            "repack": 352.12,
+            "attention_cache": 32.0,
+            "recurrent_state": 73.79,
+            "compute": 70.5,
+            "output": 0.38,
+            "scheduler": 81.59,
+            "private_after_load": 653.8,
+            "working_set_after_load": 1993.92,
+            "file_pages_still_read": 1127.88
+          }
+        },
+        {
+          "repack": false,
+          "context": 4096,
+          "ubatch": 128,
+          "mib": {
+            "weights": 1480.0,
+            "mapped": 1480.0,
+            "repack": 0.0,
+            "attention_cache": 32.0,
+            "recurrent_state": 73.79,
+            "compute": 70.5,
+            "output": 0.38,
+            "scheduler": 81.59,
+            "private_after_load": 301.67,
+            "working_set_after_load": 1641.8,
+            "file_pages_still_read": 1480.0
+          }
+        }
+      ]
+    },
+    {
+      "filename": "granite-4.0-h-1b-Q4_K_M.gguf",
+      "sha256": "DA3D737121A96F3C9A316685212376257A7F167B74380855666DD488D6AF3BCB",
+      "header_sha256": "3C9F5EA9E34EFA6B25D9F6CC8CC1BA606569C9C697035AD3A41B108CB11329C7",
+      "facts": {
+        "embedding": 1536,
+        "heads": 12,
+        "head_dimension": 128,
+        "attention_layers": 4,
+        "kv_heads": 4,
+        "recurrent_layers": 36,
+        "state_size": 128,
+        "conv_width": 4,
+        "inner": 3072,
+        "groups": 1,
+        "vocabulary": 100352,
+        "tensor_count": 506,
+        "weight_bytes": 897585408,
+        "repack_bytes": 663275520,
+        "mapped_bytes": 897585408,
+        "mapped_bytes_with_repack": 894931200
+      },
+      "predictions": [
+        {
+          "repack": true,
+          "context": 4096,
+          "ubatch": 128,
+          "mib": {
+            "weights": 856.0,
+            "mapped": 853.47,
+            "repack": 632.55,
+            "attention_cache": 32.0,
+            "recurrent_state": 55.37,
+            "compute": 29.5,
+            "output": 0.38,
+            "scheduler": 81.59,
+            "private_after_load": 874.8,
+            "working_set_after_load": 1631.92,
+            "file_pages_still_read": 223.46
+          }
+        },
+        {
+          "repack": false,
+          "context": 4096,
+          "ubatch": 128,
+          "mib": {
+            "weights": 856.0,
+            "mapped": 856.0,
+            "repack": 0.0,
+            "attention_cache": 32.0,
+            "recurrent_state": 55.37,
+            "compute": 29.5,
+            "output": 0.38,
+            "scheduler": 81.59,
+            "private_after_load": 242.25,
+            "working_set_after_load": 999.38,
+            "file_pages_still_read": 856.0
+          }
+        }
+      ]
+    },
+    {
+      "filename": "granite-4.0-h-350m-Q4_K_M.gguf",
+      "sha256": "0A8D6A7373602FADFBA274A640BA784B86CC6847F1C67F1B0A90FA2EC266B7FB",
+      "header_sha256": "8C1F0ABC8EA9BE9F6E10AFF2C26D61E2BA6494E1784FFF76DB061E4A4AC889A8",
+      "facts": {
+        "embedding": 768,
+        "heads": 12,
+        "head_dimension": 64,
+        "attention_layers": 4,
+        "kv_heads": 4,
+        "recurrent_layers": 28,
+        "state_size": 128,
+        "conv_width": 4,
+        "inner": 1536,
+        "groups": 1,
+        "vocabulary": 100352,
+        "tensor_count": 402,
+        "weight_bytes": 219091712,
+        "repack_bytes": 133512192,
+        "mapped_bytes": 219091712,
+        "mapped_bytes_with_repack": 218428160
+      },
+      "predictions": [
+        {
+          "repack": true,
+          "context": 4096,
+          "ubatch": 128,
+          "mib": {
+            "weights": 208.94,
+            "mapped": 208.31,
+            "repack": 127.33,
+            "attention_cache": 16.0,
+            "recurrent_state": 21.57,
+            "compute": 27.75,
+            "output": 0.38,
+            "scheduler": 64.82,
+            "private_after_load": 301.26,
+            "working_set_after_load": 429.84,
+            "file_pages_still_read": 81.61
+          }
+        },
+        {
+          "repack": false,
+          "context": 4096,
+          "ubatch": 128,
+          "mib": {
+            "weights": 208.94,
+            "mapped": 208.94,
+            "repack": 0.0,
+            "attention_cache": 16.0,
+            "recurrent_state": 21.57,
+            "compute": 27.75,
+            "output": 0.38,
+            "scheduler": 64.82,
+            "private_after_load": 173.93,
+            "working_set_after_load": 302.52,
+            "file_pages_still_read": 208.94
+          }
+        }
+      ]
+    },
+    {
+      "filename": "granite-4.0-h-1b-Q5_K_M.gguf",
+      "sha256": "016A6E46B88FEE09F55860253F2C1A263372624BD57060DAD6C3F344C89941BA",
+      "header_sha256": "6EFEAA2475140A5B922CA442DD341353823261FD68A8E694F64D8C0054742D15",
+      "facts": {
+        "embedding": 1536,
+        "heads": 12,
+        "head_dimension": 128,
+        "attention_layers": 4,
+        "kv_heads": 4,
+        "recurrent_layers": 36,
+        "state_size": 128,
+        "conv_width": 4,
+        "inner": 3072,
+        "groups": 1,
+        "vocabulary": 100352,
+        "tensor_count": 506,
+        "weight_bytes": 1044979968,
+        "repack_bytes": 0,
+        "mapped_bytes": 1044979968,
+        "mapped_bytes_with_repack": 1044979968
+      },
+      "predictions": [
+        {
+          "repack": true,
+          "context": 4096,
+          "ubatch": 128,
+          "mib": {
+            "weights": 996.57,
+            "mapped": 996.57,
+            "repack": 0.0,
+            "attention_cache": 32.0,
+            "recurrent_state": 55.37,
+            "compute": 29.5,
+            "output": 0.38,
+            "scheduler": 81.59,
+            "private_after_load": 242.25,
+            "working_set_after_load": 1139.94,
+            "file_pages_still_read": 996.57
+          }
+        },
+        {
+          "repack": false,
+          "context": 4096,
+          "ubatch": 128,
+          "mib": {
+            "weights": 996.57,
+            "mapped": 996.57,
+            "repack": 0.0,
+            "attention_cache": 32.0,
+            "recurrent_state": 55.37,
+            "compute": 29.5,
+            "output": 0.38,
+            "scheduler": 81.59,
+            "private_after_load": 242.25,
+            "working_set_after_load": 1139.94,
+            "file_pages_still_read": 996.57
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "purpose": "Models already measured in runs 002-074",
+  "models": [
+    {
+      "filename": "granite-4.0-h-micro-Q2_K.gguf",
+      "gguf_repository": "ibm-granite/granite-4.0-h-micro-GGUF",
+      "gguf_revision": "c53751aa584c84b985748fb15c89863be11d182b",
+      "download_url": "https://huggingface.co/ibm-granite/granite-4.0-h-micro-GGUF/resolve/c53751aa584c84b985748fb15c89863be11d182b/granite-4.0-h-micro-Q2_K.gguf",
+      "bytes": 1226247840,
+      "sha256": "E60B313FC0CE2A0A2C3903F4399AC61FE1048C38F219BCBD9F7A708E168B8EAD",
+      "quantisation": "Q2_K",
+      "license": "apache-2.0"
+    },
+    {
+      "filename": "granite-4.0-h-micro-Q3_K_M.gguf",
+      "gguf_repository": "ibm-granite/granite-4.0-h-micro-GGUF",
+      "gguf_revision": "c53751aa584c84b985748fb15c89863be11d182b",
+      "download_url": "https://huggingface.co/ibm-granite/granite-4.0-h-micro-GGUF/resolve/c53751aa584c84b985748fb15c89863be11d182b/granite-4.0-h-micro-Q3_K_M.gguf",
+      "bytes": 1555472032,
+      "sha256": "BB684177D546A2C6D3AEC9CC591FC8FA75D9C16A27E798CBB2400FE52D9B7E29",
+      "quantisation": "Q3_K_M",
+      "license": "apache-2.0"
+    },
+    {
+      "filename": "granite-4.0-h-1b-Q4_K_M.gguf",
+      "gguf_repository": "ibm-granite/granite-4.0-h-1b-GGUF",
+      "gguf_revision": "408580999f394d67b425c1e99ae9fe4a540c9672",
+      "download_url": "https://huggingface.co/ibm-granite/granite-4.0-h-1b-GGUF/resolve/408580999f394d67b425c1e99ae9fe4a540c9672/granite-4.0-h-1b-Q4_K_M.gguf",
+      "bytes": 901162208,
+      "sha256": "DA3D737121A96F3C9A316685212376257A7F167B74380855666DD488D6AF3BCB",
+      "quantisation": "Q4_K_M",
+      "license": "apache-2.0"
+    },
+    {
+      "filename": "granite-4.0-h-350m-Q4_K_M.gguf",
+      "gguf_repository": "ibm-granite/granite-4.0-h-350m-GGUF",
+      "gguf_revision": "ddc201ef6faff3b04a26f28055fe61cba9a8f9e7",
+      "download_url": "https://huggingface.co/ibm-granite/granite-4.0-h-350m-GGUF/resolve/ddc201ef6faff3b04a26f28055fe61cba9a8f9e7/granite-4.0-h-350m-Q4_K_M.gguf",
+      "bytes": 222662560,
+      "sha256": "0A8D6A7373602FADFBA274A640BA784B86CC6847F1C67F1B0A90FA2EC266B7FB",
+      "quantisation": "Q4_K_M",
+      "license": "apache-2.0"
+    },
+    {
+      "filename": "granite-4.0-h-1b-Q5_K_M.gguf",
+      "gguf_repository": "ibm-granite/granite-4.0-h-1b-GGUF",
+      "gguf_revision": "408580999f394d67b425c1e99ae9fe4a540c9672",
+      "download_url": "https://huggingface.co/ibm-granite/granite-4.0-h-1b-GGUF/resolve/408580999f394d67b425c1e99ae9fe4a540c9672/granite-4.0-h-1b-Q5_K_M.gguf",
+      "bytes": 1048556768,
+      "sha256": "016A6E46B88FEE09F55860253F2C1A263372624BD57060DAD6C3F344C89941BA",
+      "quantisation": "Q5_K_M",
+      "license": "apache-2.0"
+    }
+  ]
+}

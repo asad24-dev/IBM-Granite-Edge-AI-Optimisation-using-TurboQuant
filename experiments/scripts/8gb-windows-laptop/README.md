@@ -277,6 +277,10 @@ after the header is enough. The rules cover the pinned engine on an AVX2 CPU
 with Granite 4.0 hybrid models only. See the
 [predictions](../../protocols/8gb-windows-laptop/memory-predictions.md).
 
+`check_memory_formulas.py --facts FACTS_JSON --output NEW_DIRECTORY` compares
+those rules with the saved native runs. See the
+[results](../../processed-results/8gb-windows-laptop/native-memory-formula-check/README.md).
+
 ## E11 native Q3/4K conversation reuse
 
 Runs 028-035 cover checkpoint limits, replay, live conversation history
