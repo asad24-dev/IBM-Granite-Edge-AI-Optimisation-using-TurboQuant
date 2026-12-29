@@ -16,7 +16,7 @@ import predict_gguf_memory as memory
 MIB = 1024 ** 2
 CONTEXT = 4096
 SOURCES = {
-    'llmfit': 'AlexsJones/llmfit 52006df04b82, llmfit-core/src/models.rs',
+    'llmfit': 'AlexsJones/llmfit 52006df04b82, llmfit-core/src/models.rs and data/hf_models.json',
     'ramp': 'shivapreetham/resource-aware-model-proxy 19620756dc32, src/ramp/autoconfig.py',
     'app': 'EstimatorPolicy.ProvisionalV1 and the GGUF estimators in this repository',
 }
@@ -42,8 +42,10 @@ def cache_mib(facts, layers):
 
 
 def llmfit(facts, parameters, quantisation):
+    """The catalogue does not say which Granite layers use attention, so all are counted."""
+    layers = facts['attention_layers'] + facts['recurrent_layers']
     weights = parameters * LLMFIT_BYTES.get(quantisation, LLMFIT_DEFAULT_BYTES) / MIB
-    return weights + cache_mib(facts, facts['attention_layers']) + 512
+    return weights + cache_mib(facts, layers) + 512
 
 
 def ramp(file_bytes):
@@ -96,7 +98,12 @@ def summarise(rows, method):
     errors = [estimate - real for estimate, real in known]
     pairs = list(itertools.combinations(known, 2))
     return dict(files=len(known), lowest=round(min(errors), 1), highest=round(max(errors), 1),
-                pairs=len(pairs), wrong_order=sum((a[0] - b[0]) * (a[1] - b[1]) <= 0 for a, b in pairs))
+                pairs=len(pairs), wrong_order=sum((a[0] - b[0]) * (a[1] - b[1]) < 0 for a, b in pairs))
+
+
+def build_summary(rows):
+    return dict(unit='MiB, estimate minus measured', context=CONTEXT, sources=SOURCES,
+                methods={method: summarise(rows, method) for method in METHODS})
 
 
 def main():
@@ -107,6 +114,9 @@ def main():
     parser.add_argument('--sessions', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
+    if (args.output / 'comparison.csv').exists():
+        raise ValueError('Comparison exists; choose a new directory')
+    args.output.mkdir(parents=True, exist_ok=True)
 
     def models(path):
         return json.loads(path.read_text(encoding='utf-8'))['models']
@@ -117,9 +127,7 @@ def main():
         writer = csv.DictWriter(stream, fieldnames=list(rows[0]), lineterminator='\n')
         writer.writeheader()
         writer.writerows({k: round(v, 1) if isinstance(v, float) else v for k, v in r.items()} for r in rows)
-    summary = dict(unit='MiB, estimate minus measured', context=CONTEXT, sources=SOURCES,
-                   methods={method: summarise(rows, method) for method in METHODS})
-    (args.output / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n', encoding='utf-8', newline='\n')
+    (args.output / 'summary.json').write_text(json.dumps(build_summary(rows), indent=2) + '\n', encoding='utf-8', newline='\n')
 
 
 if __name__ == '__main__':

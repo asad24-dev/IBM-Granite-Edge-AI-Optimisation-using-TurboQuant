@@ -2,7 +2,7 @@
   "unit": "MiB, estimate minus measured",
   "context": 4096,
   "sources": {
-    "llmfit": "AlexsJones/llmfit 52006df04b82, llmfit-core/src/models.rs",
+    "llmfit": "AlexsJones/llmfit 52006df04b82, llmfit-core/src/models.rs and data/hf_models.json",
     "ramp": "shivapreetham/resource-aware-model-proxy 19620756dc32, src/ramp/autoconfig.py",
     "app": "EstimatorPolicy.ProvisionalV1 and the GGUF estimators in this repository"
   },
@@ -30,8 +30,8 @@
     },
     "llmfit": {
       "files": 5,
-      "lowest": -279.9,
-      "highest": 351.5,
+      "lowest": 8.1,
+      "highest": 639.5,
       "pairs": 10,
       "wrong_order": 2
     },

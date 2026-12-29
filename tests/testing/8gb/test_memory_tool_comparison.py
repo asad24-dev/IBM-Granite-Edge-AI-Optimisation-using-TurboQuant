@@ -32,11 +32,11 @@ class FormulaTests(unittest.TestCase):
         name = 'granite-4.0-h-1b-Q4_K_M.gguf'
         self.assertIsNone(tools.app(name, 901162208, self.facts[name]))
 
-    def test_llmfit_counts_attention_layers_and_has_a_default(self):
-        facts = dict(attention_layers=4, kv_heads=8, head_dimension=64)
+    def test_llmfit_counts_every_layer_and_has_a_default(self):
+        facts = dict(attention_layers=4, recurrent_layers=36, kv_heads=8, head_dimension=64)
         parameters = 1000 * 1024 ** 2
-        self.assertAlmostEqual(tools.llmfit(facts, parameters, 'Q2_K'), 370 + 32 + 512)
-        self.assertAlmostEqual(tools.llmfit(facts, parameters, 'Q4_1'), 580 + 32 + 512)
+        self.assertAlmostEqual(tools.llmfit(facts, parameters, 'Q2_K'), 370 + 320 + 512)
+        self.assertAlmostEqual(tools.llmfit(facts, parameters, 'Q4_1'), 580 + 320 + 512)
 
     def test_ramp_uses_file_size_only(self):
         self.assertAlmostEqual(tools.ramp(1000 * 1024 ** 2), 1500)
@@ -48,6 +48,11 @@ class SummaryTests(unittest.TestCase):
                 dict(measured=None, x=5.0), dict(measured=300.0, x=None)]
         self.assertEqual(tools.summarise(rows, 'x'),
                          dict(files=2, lowest=-120.0, highest=-10.0, pairs=1, wrong_order=1))
+
+
+    def test_a_tie_is_not_the_wrong_order(self):
+        rows = [dict(measured=100.0, x=90.0), dict(measured=200.0, x=90.0)]
+        self.assertEqual(tools.summarise(rows, 'x')['wrong_order'], 0)
 
 
 class CaptureTests(unittest.TestCase):
@@ -80,6 +85,8 @@ class PublishedResultTests(unittest.TestCase):
         rebuilt = [{k: '' if v is None else str(round(v, 1) if isinstance(v, float) else v)
                     for k, v in row.items()} for row in rows]
         self.assertEqual(rebuilt, published)
+        summary = json.loads((RESULTS / 'native-tool-comparison/summary.json').read_text(encoding='utf-8'))
+        self.assertEqual(tools.build_summary(rows), summary)
 
 
 if __name__ == '__main__':
