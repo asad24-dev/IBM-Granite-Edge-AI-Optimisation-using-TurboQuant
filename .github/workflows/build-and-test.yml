@@ -89,6 +89,13 @@ jobs:
             throw "Paired-analysis statistics failed with exit code $LASTEXITCODE."
           }
 
+      - name: Test GGUF memory calculation without models
+        run: |
+          python ./tests/testing/8gb/test_gguf_memory_prediction.py
+          if ($LASTEXITCODE -ne 0) {
+            throw "Memory calculation tests failed with exit code $LASTEXITCODE."
+          }
+
   build-and-test:
     # Keep this name stable. It will later be selected as a required
     # status check for the protected main branch.
