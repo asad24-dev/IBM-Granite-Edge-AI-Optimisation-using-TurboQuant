@@ -147,6 +147,44 @@ jobs:
             throw "Header reader tests failed with exit code $LASTEXITCODE."
           }
 
+  memory-estimator-tests:
+    name: Test memory estimator library without models
+    runs-on: windows-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: .
+    steps:
+      # The tests link one app file and compare the estimates with saved results. An
+      # older test in the same project needs the atomicbot-turboquant folder.
+      - name: Check out estimator library, tests and saved results
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+        with:
+          sparse-checkout: |
+            shared/GraniteEdgeAI.ModelHardwareCompatibility.Core
+            tests/UnitTests/GraniteEdgeAI.ModelHardwareCompatibility.Tests
+            IBM Granite with TurboQuant (Intel)/Features/ModelHardwareCompatibility/Contracts
+            experiments/protocols/8gb-windows-laptop
+            experiments/processed-results/8gb-windows-laptop
+            experiments/raw-results/atomicbot-turboquant/2026-07-17/quality-all-rows
+
+      # The tests target .NET 8. The SDK version comes from global.json.
+      - name: Set up .NET
+        uses: actions/setup-dotnet@d4c94342e560b34958eacfc5d055d21461ed1c5d
+        with:
+          dotnet-version: 8.0.x
+          global-json-file: global.json
+
+      - name: Run memory estimator tests
+        run: |
+          dotnet run --project ./tests/UnitTests/GraniteEdgeAI.ModelHardwareCompatibility.Tests `
+            --configuration Release -- `
+            --minimum-expected-tests 1300
+          if ($LASTEXITCODE -ne 0) {
+            throw "Memory estimator tests failed with exit code $LASTEXITCODE."
+          }
+
   build-and-test:
     # Keep this name stable. It will later be selected as a required
     # status check for the protected main branch.

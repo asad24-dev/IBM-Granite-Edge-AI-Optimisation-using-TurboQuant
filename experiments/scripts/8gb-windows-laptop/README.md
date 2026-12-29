@@ -274,7 +274,9 @@ AVX2 candidate filter and operator checks are documented in the
 reads each GGUF header and calculates the engine memory at 4K with repacking on
 and off. It loads no weights and starts no engine, so a copy of the file cut
 after the header is enough. The rules cover the pinned engine on an AVX2 CPU
-with Granite 4.0 hybrid models only. See the
+with Granite 4.0 hybrid models only. They never count a second copy of the word
+table. That is right for the 11 recorded files, but too low for a file that
+stores this table as Q4_K or Q4_0. See the
 [predictions](../../protocols/8gb-windows-laptop/memory-predictions.md).
 
 `check_memory_formulas.py --facts FACTS_JSON --output NEW_DIRECTORY` compares
