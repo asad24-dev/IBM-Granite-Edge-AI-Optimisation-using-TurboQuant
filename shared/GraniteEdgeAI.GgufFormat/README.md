@@ -11,12 +11,13 @@ list, because the engine makes a second copy of some weight types. The file size
 alone does not show how large that copy is.
 
 ```text
-stream  →  GgufHeaderReader  →  GgufHeader  →  GraniteHybridShape  →  memory calculation (later)
+stream  →  GgufHeaderReader  →  GgufHeader  →  GraniteHybridShape  →  memory calculation
 ```
 
 It takes a stream. The caller opens the file, so this library has no paths and no
 file access. It does not read the weights, start an engine or estimate memory. The
-app will pass the facts on to the compatibility library, which must not parse files.
+[memory forecast tool](../../tools/GraniteEdgeAI.MemoryForecast/README.md) passes the facts
+on to the compatibility library, which must not parse files.
 
 The import screen keeps its own `GgufQuickScanner`. That class is internal to the
 WinUI app, returns only the fields shown there and stops before the list of

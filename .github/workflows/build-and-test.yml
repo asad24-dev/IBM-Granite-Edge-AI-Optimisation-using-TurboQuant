@@ -192,6 +192,44 @@ jobs:
             throw "Memory estimator tests failed with exit code $LASTEXITCODE."
           }
 
+  memory-forecast-tool-tests:
+    name: Test memory forecast tool without models
+    runs-on: windows-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: .
+    steps:
+      # The tests share the GGUF file builder of the header reader tests.
+      - name: Check out tool, libraries and saved results
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+        with:
+          sparse-checkout: |
+            tools/GraniteEdgeAI.MemoryForecast
+            tools/GraniteEdgeAI.MemoryForecast.Tests
+            shared/GraniteEdgeAI.GgufFormat
+            shared/GraniteEdgeAI.ModelHardwareCompatibility.Core
+            tests/UnitTests/GraniteEdgeAI.GgufFormat.Tests
+            experiments/protocols/8gb-windows-laptop
+            experiments/processed-results/8gb-windows-laptop
+
+      # The tests target .NET 8. The SDK version comes from global.json.
+      - name: Set up .NET
+        uses: actions/setup-dotnet@d4c94342e560b34958eacfc5d055d21461ed1c5d
+        with:
+          dotnet-version: 8.0.x
+          global-json-file: global.json
+
+      - name: Run memory forecast tool tests
+        run: |
+          dotnet run --project ./tools/GraniteEdgeAI.MemoryForecast.Tests `
+            --configuration Release -- `
+            --minimum-expected-tests 50
+          if ($LASTEXITCODE -ne 0) {
+            throw "Memory forecast tool tests failed with exit code $LASTEXITCODE."
+          }
+
   build-and-test:
     # Keep this name stable. It will later be selected as a required
     # status check for the protected main branch.

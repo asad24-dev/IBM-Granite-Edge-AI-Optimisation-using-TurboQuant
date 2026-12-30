@@ -289,7 +289,7 @@ those rules with the saved native runs. See the
 saves the estimates of gguf-parser and the engine's own `--fit` option. It uses
 the GGUF headers with an empty tail, so no weights are needed or loaded. It needs
 Windows. For each file in `memory-tool-files.json`, save the first 4,000,000 bytes
-under its filename: `curl -L -r 0-3999999 -o FILENAME DOWNLOAD_URL`.
+under its filename: `curl.exe -L -r 0-3999999 -o FILENAME DOWNLOAD_URL`.
 
 `compare_memory_tools.py --register REGISTER_JSON --facts FACTS_JSON --tools TOOLS_JSON --sessions SESSIONS_CSV --output NEW_DIRECTORY`
 adds the llmfit, RAMP and app formulas and compares them all with the saved runs.
