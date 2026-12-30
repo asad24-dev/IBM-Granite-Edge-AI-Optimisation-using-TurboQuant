@@ -1483,6 +1483,10 @@ Offline work on saved runs. No new inference and no model loaded.
 - The [compute sizes](../../experiments/processed-results/8gb-windows-laptop/native-compute-sizes/README.md) list the engine's own compute buffer size for 36 settings. The formula for flash attention off gives the same values. With flash attention on, the size is 2 bytes per context token and micro-batch token plus a fixed amount.
 - The [chat requests](../../experiments/processed-results/8gb-windows-laptop/native-chat-requests/README.md) list what the engine did with its checkpoints in all 161 saved requests. A chat forecast that gets only the token counts, and how much of each input was already known, gives the same checkpoints. It works out which ones are erased instead of taking that from the log.
 
+### Memory forecast tool (30 December 2026)
+
+Offline work. No new inference and no model loaded. The [memory forecast tool](../../tools/GraniteEdgeAI.MemoryForecast/README.md) prints the calculated memory for a model file and the chosen settings. The [saved forecasts](../../experiments/processed-results/8gb-windows-laptop/native-memory-forecast/README.md) cover 11 published files at 4K, with the app's current settings and with micro-batch 64 and flash attention on. RAM after loading is the same as in the tool comparison.
+
 ## Run template
 
 ### RUN-<ID> — <model/configuration>

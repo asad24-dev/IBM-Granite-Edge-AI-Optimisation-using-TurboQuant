@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <EnableMSTestRunner>true</EnableMSTestRunner>
+    <TestingPlatformDotnetTestSupport>true</TestingPlatformDotnetTestSupport>
+    <TestingPlatformShowTestsFailure>true</TestingPlatformShowTestsFailure>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.8.1" />
+    <PackageReference Include="Microsoft.Testing.Extensions.TrxReport" Version="2.3.2" />
+    <PackageReference Include="MSTest.TestAdapter" Version="4.3.2" />
+    <PackageReference Include="MSTest.TestFramework" Version="4.3.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\GraniteEdgeAI.MemoryForecast\GraniteEdgeAI.MemoryForecast.csproj" />
+  </ItemGroup>
+
+  <!-- Writes small GGUF headers. Shared with the tests of the header reader. -->
+  <ItemGroup>
+    <Compile Include="..\..\tests\UnitTests\GraniteEdgeAI.GgufFormat.Tests\GgufFileBuilder.cs" Link="GgufFileBuilder.cs" />
+  </ItemGroup>
+
+  <!-- Facts and block lists of published files, and the saved forecasts. -->
+  <ItemGroup>
+    <Content Include="..\..\experiments\protocols\8gb-windows-laptop\memory-tool-facts.json" Link="Evidence\memory-tool-facts.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\experiments\processed-results\8gb-windows-laptop\native-repack-tensor-audit\tensor-inventories.json" Link="Evidence\tensor-inventories.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\experiments\processed-results\8gb-windows-laptop\native-tool-comparison\comparison.csv" Link="Evidence\comparison.csv" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\experiments\processed-results\8gb-windows-laptop\native-memory-forecast\*.csv" Link="Evidence\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

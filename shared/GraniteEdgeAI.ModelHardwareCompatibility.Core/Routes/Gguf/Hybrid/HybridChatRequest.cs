@@ -22,6 +22,36 @@ namespace GraniteEdgeAI.ModelHardwareCompatibility.Core.Routes.Gguf.Hybrid;
 internal readonly record struct HybridChatRequest(int Input, int BeforeLastMessage, int Shared, int Answer)
 {
     /// <summary>
+    /// The engine does not read the last token of an answer, and the Granite chat template
+    /// adds a new line after it. Both come before the next message.
+    /// </summary>
+    private const int TokensBetweenMessages = 2;
+
+    /// <summary>The first request of a chat.</summary>
+    /// <param name="system">Tokens before the first user message, such as the system prompt.</param>
+    /// <param name="message">
+    /// Tokens of the user message, with the tokens that the chat template adds around it.
+    /// </param>
+    /// <param name="answer">Length of the answer, with its end token.</param>
+    internal static HybridChatRequest First(int system, int message, int answer) =>
+        new(checked(system + message), system, 0, answer);
+
+    /// <summary>
+    /// The next message in the same chat, when nothing else was sent to the engine in
+    /// between and the earlier messages did not change.
+    /// </summary>
+    /// <remarks>
+    /// The chat template adds an end token to an answer that was cut or cancelled. Count it
+    /// in the answer of the request before, or this message starts one token too early.
+    /// </remarks>
+    internal HybridChatRequest Next(int message, int answer)
+    {
+        int held = checked((int)Held);
+        int before = checked(held + TokensBetweenMessages);
+        return new HybridChatRequest(checked(before + message), before, held, answer);
+    }
+
+    /// <summary>
     /// Tokens that the engine holds after the answer. It does not read the last token
     /// of the answer.
     /// </summary>

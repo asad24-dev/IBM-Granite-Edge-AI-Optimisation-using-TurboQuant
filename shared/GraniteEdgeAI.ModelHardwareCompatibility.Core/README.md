@@ -2,11 +2,11 @@
 
 **Status:** Byte arithmetic, planning context, phase composition, safety policy, fit
 classification, candidate vocabulary and the GGUF resource estimator implemented and tested.
-A second GGUF estimate for Granite 4.0 hybrid models, with a chat forecast, is implemented but
-not used yet.
+A second GGUF estimate for Granite 4.0 hybrid models, with a chat forecast, is used by the
+[memory forecast tool](../../tools/GraniteEdgeAI.MemoryForecast/README.md) but not by the app.
 Support matrix, candidate generation, mode selection, orchestration, screens and owner adapters
 remain later gates.
-**Last reviewed:** 2026-12-29
+**Last reviewed:** 2026-12-30
 
 ## Purpose
 
@@ -99,7 +99,8 @@ draft model and no LoRA adapter.
 Version 1 adds up parts per memory pool and phase, so it cannot show private memory, RAM
 and needed memory separately, and its model facts have no recurrent layers or weight
 blocks. The types look like those of the file reader, `GraniteEdgeAI.GgufFormat`, because
-this library does not depend on a file format. A later change will map one to the other.
+this library does not depend on a file format. The memory
+forecast tool maps one to the other.
 
 It is a central estimate, up to 1.6 MiB below the measured private memory, and not an
 upper limit. The section on conservative numbers below is about version 1.
@@ -140,7 +141,9 @@ the gap may be larger with more checkpoints.
 The caller must give every request since the engine started, also hidden ones such as a
 request for a chat title, because they can erase checkpoints. All counts must be the
 engine's own. A 0 for an unknown value makes `Growth` much too low, so use
-`LargestPossibleGrowth` when a value is not known. The engine's prompt cache must be off
+`LargestPossibleGrowth` when a value is not known. `HybridChatRequest.First` and `Next` fill
+in the counts for a chat that simply continues. Count one more token for an answer that was
+cut or cancelled, because the chat template adds its end token. The engine's prompt cache must be off
 (`--cache-ram 0`), because it keeps whole chats in memory.
 
 The forecast gives the same checkpoints as the engine's log for all 161
