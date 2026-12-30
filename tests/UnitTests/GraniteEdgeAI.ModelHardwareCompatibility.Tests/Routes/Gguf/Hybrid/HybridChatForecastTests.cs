@@ -47,6 +47,41 @@ public sealed class HybridChatForecastTests
     }
 
     [TestMethod]
+    public void Next_ContinuedSavedChats_GivesTheLoggedRequest()
+    {
+        int continued = 0;
+        foreach (var run in LoadRows("requests.csv").GroupBy(row => $"{row["run"]} {row["profile"]}"))
+        {
+            HybridChatRequest[] requests = [.. run.Select(ReadRequest)];
+            HybridChatRequest first = requests[0];
+            Assert.AreEqual(
+                first,
+                HybridChatRequest.First(first.BeforeLastMessage, first.Input - first.BeforeLastMessage, first.Answer));
+
+            // In the other requests the chat was changed or interrupted.
+            foreach ((HybridChatRequest previous, HybridChatRequest next) in requests.Zip(requests.Skip(1))
+                .Where(pair => pair.Second.Shared == pair.First.Held))
+            {
+                Assert.AreEqual(next, previous.Next(next.Input - next.BeforeLastMessage, next.Answer), run.Key);
+                continued++;
+            }
+        }
+
+        Assert.AreEqual(47, continued);
+    }
+
+    [TestMethod]
+    public void Next_AnswerCutAtTheLimit_StartsAfterTheAddedEndToken()
+    {
+        // The engine holds 149 + 127 tokens of a cut answer of 128. Its last token, the
+        // end token that the template adds and a new line come before the next message.
+        HybridChatRequest next = HybridChatRequest.First(38, 111, 128 + 1).Next(20, 5);
+
+        Assert.AreEqual(149 + 127 + 3, next.BeforeLastMessage);
+        Assert.AreEqual(next.BeforeLastMessage + 20, next.Input);
+    }
+
+    [TestMethod]
     public void Follow_LongInput_SavesAtTheMessageAndNearTheEnd()
     {
         // The second position is a batch, or 4 + micro-batch when that is less, before the end.
