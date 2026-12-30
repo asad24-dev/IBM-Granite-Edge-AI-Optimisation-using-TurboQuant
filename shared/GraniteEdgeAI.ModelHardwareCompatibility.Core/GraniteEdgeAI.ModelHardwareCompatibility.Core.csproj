@@ -9,6 +9,8 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <InternalsVisibleTo Include="GraniteEdgeAI.MemoryForecast" />
+    <InternalsVisibleTo Include="GraniteEdgeAI.MemoryForecast.Tests" />
     <InternalsVisibleTo Include="GraniteEdgeAI.ModelHardwareCompatibility.Tests" />
     <InternalsVisibleTo Include="GraniteEdgeAI.OpenVino.Tests" />
     <InternalsVisibleTo Include="GraniteEdgeAI.OpenVino.WorkerProcess.Tests" />
