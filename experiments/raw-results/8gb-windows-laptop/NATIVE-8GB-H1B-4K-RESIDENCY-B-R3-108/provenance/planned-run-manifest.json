@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "campaign_id": "8GB-WINDOWS-LAPTOP-v1",
+  "profile": "H1B-4096",
+  "model_sha256": "DA3D737121A96F3C9A316685212376257A7F167B74380855666DD488D6AF3BCB",
+  "model_bytes": 901162208,
+  "runtime": {
+    "source_commit": "519f0c594a8e31467d2e2f2cf17054c9e7e11536",
+    "server_sha256": "D7629CEDF44EFA2F0ED0B7A5E700B4A05B890728F18C436979E0770D1CF09917"
+  },
+  "run_id": "NATIVE-8GB-H1B-4K-RESIDENCY-B-R3-108",
+  "status": "planned-not-run",
+  "classification": "residency-repeat",
+  "tool_path": "experiments/scripts/8gb-windows-laptop/Invoke-NativeRepackResidency.ps1",
+  "tool_sha256": "F540856C83AFFBE4F4CBD2E0F57D279643D7E9CFA4D7D36A0CD7E744175BC36A",
+  "helper_sha256": "0F7951F73AA137BBF5BFF38E1CECA49154F1E1EEAC130D2D99FE3FCF639C0F0D",
+  "protocol": "experiments/protocols/8gb-windows-laptop/native-repack-residency.md",
+  "protocol_sha256": "AAAEF78DBEF9C4B2CBDEB7067C30697FF6D46196AA9AECF0A0F4A272244E60F5",
+  "capture_sha256": "E9B5E5C36E47978B0D9ADB5DCF46E69F94FA0D34FD8D0A4821FBE2977135D1F5",
+  "request_format": "chat",
+  "request_sha256": "F15A1FBE5A5EDF79F39ED2BAC9D4DDF5D7F3406CBC637D5EA35C946A57DCC253",
+  "block": "R3",
+  "position": 3,
+  "condition": "B",
+  "repack_mode": "off",
+  "mmap": true,
+  "deadline_seconds": 120,
+  "planned_raw_path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-H1B-4K-RESIDENCY-B-R3-108",
+  "conditions": {
+    "restart": false,
+    "shared_boot": true,
+    "settling_seconds": 180,
+    "cooldown_before_seconds": 60,
+    "available_floor_mib": 512,
+    "ac": true,
+    "cache": "not verified cold",
+    "normal_warmup": true
+  }
+}

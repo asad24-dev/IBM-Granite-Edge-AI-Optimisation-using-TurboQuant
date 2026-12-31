@@ -1,0 +1,36 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "A computer network is a collection of computers, peripherals, and devices connected together to share resources, communicate, and process information. It typically consists of network devices like routers, switches, and servers that facilitate communication and data transfer between connected computers. Networks can be wired (using Ethernet cables) or wireless (using radio signals), and they can range from small local area networks (LANs) to large global networks like the internet."
+      }
+    }
+  ],
+  "created": 1798713785,
+  "model": "granite-4.0-h-1b-Q4_K_M.gguf",
+  "system_fingerprint": "b1-519f0c5",
+  "object": "chat.completion",
+  "usage": {
+    "completion_tokens": 86,
+    "prompt_tokens": 57,
+    "total_tokens": 143,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "id": "chatcmpl-56AJ5mRwpIDN3UKklmjL3lqWh6HyNdPL",
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 57,
+    "prompt_ms": 883.223,
+    "prompt_per_token_ms": 15.495140350877191,
+    "prompt_per_second": 64.53636284381182,
+    "predicted_n": 86,
+    "predicted_ms": 5201.982,
+    "predicted_per_token_ms": 60.48816279069767,
+    "predicted_per_second": 16.532160242000067
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "bootUtc": "2026-12-31T10:39:50.5000000+00:00",
+  "model": "H1B",
+  "block": "R2",
+  "runs": [
+    {
+      "position": 1,
+      "residentProxyBytes": 901464064,
+      "condition": "B",
+      "minimumAvailableBytes": 2743353344.0,
+      "id": "NATIVE-8GB-H1B-4K-RESIDENCY-B-R2-103"
+    },
+    {
+      "position": 2,
+      "residentProxyBytes": 3907584,
+      "condition": "C",
+      "minimumAvailableBytes": 2824929280.0,
+      "id": "NATIVE-8GB-H1B-4K-RESIDENCY-C-R2-104"
+    },
+    {
+      "position": 3,
+      "residentProxyBytes": 238895104,
+      "condition": "A",
+      "minimumAvailableBytes": 2007371776.0,
+      "id": "NATIVE-8GB-H1B-4K-RESIDENCY-A-R2-105"
+    }
+  ]
+}
