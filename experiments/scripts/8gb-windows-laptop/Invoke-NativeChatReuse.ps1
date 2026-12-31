@@ -45,11 +45,11 @@ function New-TitleMessages($Conversation){
     return @($Conversation[0],@{role='user';content=$instruction})
 }
 function Read-ChatStream([string]$Raw){
-    $text='';$finish=$null
+    $text='';$finish=$null;$done=$false
     foreach($line in $Raw.Split([char]10)){
         if(-not $line.StartsWith('data:')){continue}
         $data=$line.Substring(5).Trim()
-        if($data -eq '[DONE]'){break}
+        if($data -eq '[DONE]'){$done=$true;break}
         $event=ConvertFrom-Json -InputObject $data -AsHashtable -DateKind String
         if($event.ContainsKey('error')){throw 'chat stream error'}
         if($event['choices'].Count -eq 0){continue}
@@ -57,7 +57,7 @@ function Read-ChatStream([string]$Raw){
         $text+=[string]$choice['delta']['content']
         if($choice['finish_reason']){$finish=$choice['finish_reason']}
     }
-    if(($finish -eq 'stop' -and [string]::IsNullOrWhiteSpace($text)) -or $finish -cnotin @('stop','length')){throw 'Incomplete or empty chat'}
+    if(!$done -or ($finish -eq 'stop' -and [string]::IsNullOrWhiteSpace($text)) -or $finish -cnotin @('stop','length')){throw 'Incomplete or empty chat'}
     return @{text=$text;finish=$finish}
 }
 function Get-RepackArguments([string[]]$Captured,[string]$Mode,[string]$Path,[int]$Port) {
@@ -78,13 +78,35 @@ function Get-RepackArguments([string[]]$Captured,[string]$Mode,[string]$Path,[in
     # Keep the captured engine default. Check the reported buffer after shutdown.
     return ,$result.ToArray()
 }
+function Get-LateTitlePlan {
+    $limits = @(1,32,32,1,1,32)
+    for ($index=0; $index -lt $limits.Count; $index++) {
+        $pair = 1 + [Math]::Floor($index / 2)
+        $id = 'NATIVE-8GB-Q3-4K-CHAT-CP{0}-LATE-R{1}-{2:000}' -f $limits[$index],$pair,($index+109)
+        [pscustomobject]@{Id=$id; Limit=$limits[$index]; Pair=$pair; Position=1+($index%2)}
+    }
+}
 function Assert-RepackManifest($Manifest,[string]$Id,[string]$Mode,[string]$SourceHash) {
+    $late = Get-LateTitlePlan | Where-Object Id -CEQ $Id
+    if ($late) {
+        if ($Manifest.turns -ne 20 -or $Manifest.title_after_turn -ne 4 -or
+            $Manifest.target_input_tokens -ne 3000 -or $Manifest.checkpoint_limit -ne $late.Limit -or
+            $Manifest.pair -ne $late.Pair -or $Manifest.position -ne $late.Position -or
+            $Manifest.history_mode -cne 'live' -or !$Manifest.title_request -or
+            $Manifest.title_budget -ne 32 -or $Manifest.title_delay_ms -ne 1000 -or
+            $Manifest.cache_ram -ne 0 -or !$Manifest.conditions.restart -or
+            !$Manifest.conditions.ac -or $Manifest.conditions.settling_seconds -ne 180 -or
+            $Manifest.conditions.available_floor_mib -ne 512 -or
+            $Manifest.protocol_sha256 -cne (Get-FileHash (Join-Path $repository 'experiments/protocols/8gb-windows-laptop/native-chat-late-title.md')).Hash) {
+            throw 'Invalid late-title plan'
+        }
+    }
     if($Manifest.status -cne 'planned-not-run' -or $Manifest.run_id -cne $Id -or
        $Manifest.profile -cne 'Q3-4096' -or $Manifest.repack_mode -cne $Mode -or
        $Manifest.tool_sha256 -cne $SourceHash -or $Manifest.request_format -cne 'chat' -or
        $Manifest.model_sha256 -cne 'BB684177D546A2C6D3AEC9CC591FC8FA75D9C16A27E798CBB2400FE52D9B7E29' -or
-       $Manifest.turn_deadline_seconds -ne 600 -or $Manifest.turns -ne 8 -or
-       $Id -cnotin @('NATIVE-8GB-Q3-4K-CHAT-REUSE-028','NATIVE-8GB-Q3-4K-CHAT-CP4-029','NATIVE-8GB-Q3-4K-CHAT-CP1-030','NATIVE-8GB-Q3-4K-CHAT-CP0-031','NATIVE-8GB-Q3-4K-CHAT-CP0-LIVE-032','NATIVE-8GB-Q3-4K-CHAT-TITLE-033','NATIVE-8GB-Q3-4K-CHAT-CP0-TITLE-034','NATIVE-8GB-Q3-4K-CHAT-CP1-TITLE-035') -or $Manifest.capture_sha256 -cne 'E9B5E5C36E47978B0D9ADB5DCF46E69F94FA0D34FD8D0A4821FBE2977135D1F5'){throw 'Planned REPACK condition differs from execution.'}
+       $Manifest.turn_deadline_seconds -ne 600 -or (!$late -and $Manifest.turns -ne 8) -or
+       (!$late -and $Id -cnotin @('NATIVE-8GB-Q3-4K-CHAT-REUSE-028','NATIVE-8GB-Q3-4K-CHAT-CP4-029','NATIVE-8GB-Q3-4K-CHAT-CP1-030','NATIVE-8GB-Q3-4K-CHAT-CP0-031','NATIVE-8GB-Q3-4K-CHAT-CP0-LIVE-032','NATIVE-8GB-Q3-4K-CHAT-TITLE-033','NATIVE-8GB-Q3-4K-CHAT-CP0-TITLE-034','NATIVE-8GB-Q3-4K-CHAT-CP1-TITLE-035')) -or $Manifest.capture_sha256 -cne 'E9B5E5C36E47978B0D9ADB5DCF46E69F94FA0D34FD8D0A4821FBE2977135D1F5'){throw 'Planned REPACK condition differs from execution.'}
 }
 function Get-RepackReportStatus([string]$Mode,$MiB) {
     if($Mode -ceq 'on'){
@@ -131,6 +153,15 @@ foreach($file in $base.runtimeFiles){if((Get-FileHash -LiteralPath $file.staged)
 $capturePath=Join-Path $WorkRoot 'captured-settings/Q3-4096.json'
 $capture=Get-Content -LiteralPath $capturePath -Raw|ConvertFrom-Json -AsHashtable
 Assert-CpuOptions $capture.options
+$sourceHash=(Get-FileHash $PSCommandPath).Hash
+if ($Action -ne 'Run') {
+    foreach ($item in Get-LateTitlePlan) {
+        $path = Join-Path $repository "experiments/manifests/8gb-windows-laptop/runs/$($item.Id).run-manifest.json"
+        $plan = Get-Content $path -Raw | ConvertFrom-Json -AsHashtable
+        Assert-RepackManifest $plan $item.Id 'on' $sourceHash
+    }
+    Write-Host 'Verified six late-title manifests.'
+}
 if($Action -eq 'Validate'){
     $memory=Read-Memory
     $guard=[GraniteNativeStudy.IdleSleepGuard]::new()
@@ -142,7 +173,6 @@ if($Action -eq 'Validate'){
 $candidate=@{sha256='BB684177D546A2C6D3AEC9CC591FC8FA75D9C16A27E798CBB2400FE52D9B7E29';bytes=1555472032}
 $prediction=@{kv_mib=32;base_recurrent_mib=73.79;repack_bytes=369229824;repack_mib=352.125}
 $preparedFolder=Join-Path $WorkRoot 'chat-reuse-study/prepared'
-$sourceHash=(Get-FileHash $PSCommandPath).Hash
 $preparedPath=Join-Path $preparedFolder "Q3-4096.$($sourceHash.Substring(0,12)).json"
 if($Action -eq 'Prepare'){
     if(-not $ModelPath){$ModelPath=$base.models.Q3.path}
@@ -162,11 +192,13 @@ if(-not $RequireFreshRestart -or -not $RunManifestPath -or $SessionId -notmatch 
 $manifest=Get-Content -LiteralPath $RunManifestPath -Raw|ConvertFrom-Json -AsHashtable
 if(-not $RepackMode){throw 'Select REPACK on or off.'}
 Assert-RepackManifest $manifest $SessionId $RepackMode $sourceHash
+$late = Get-LateTitlePlan | Where-Object Id -CEQ $SessionId
+$titleAfter = if ($late) {4} else {1}
 $replay=$SessionId -cmatch '-CP([410])-0(29|30|31)$'
 $liveZero=$SessionId -ceq 'NATIVE-8GB-Q3-4K-CHAT-CP0-LIVE-032'
 $titleZero=$SessionId -ceq 'NATIVE-8GB-Q3-4K-CHAT-CP0-TITLE-034'
-$titleOne=$SessionId -ceq 'NATIVE-8GB-Q3-4K-CHAT-CP1-TITLE-035'
-$withTitle=$titleOne -or $titleZero -or $SessionId -ceq 'NATIVE-8GB-Q3-4K-CHAT-TITLE-033'
+$titleOne=($late -and $late.Limit -eq 1) -or $SessionId -ceq 'NATIVE-8GB-Q3-4K-CHAT-CP1-TITLE-035'
+$withTitle=[bool]$late -or $titleOne -or $titleZero -or $SessionId -ceq 'NATIVE-8GB-Q3-4K-CHAT-TITLE-033'
 $expectedCheckpointSetting='engine default (expected 32)'
 $checkpointLogPattern='context checkpoints enabled, max = 32,'
 if($titleOne){
@@ -178,6 +210,7 @@ if($titleOne){
     $checkpointLogPattern='context checkpoints disabled'
     $limit=0
 }
+if ($late -and $late.Limit -eq 32) { $expectedCheckpointSetting = 32 }
 if($withTitle -and ($manifest.history_mode -cne 'live' -or $manifest.title_request -ne $true -or
     $manifest.title_budget -ne 32 -or $manifest.title_delay_ms -ne 1000 -or
     $manifest.cache_ram -ne 0 -or $manifest.checkpoint_limit -cne $expectedCheckpointSetting)){
@@ -205,7 +238,12 @@ if((Get-Item $prepared.modelPath).LastWriteTimeUtc -ne ([DateTimeOffset]$prepare
 $os=Get-CimInstance Win32_OperatingSystem;$boot=([DateTimeOffset]$os.LastBootUpTime).ToUniversalTime()
 $latest=[DateTimeOffset]$prepared.preparedUtc
 foreach($path in @($PSCommandPath,$RunManifestPath,$capturePath,$preparedPath)){$modified=[DateTimeOffset](Get-Item $path).LastWriteTimeUtc;if($modified -gt $latest){$latest=$modified}}
-if($boot -le $latest -or ([DateTimeOffset]::UtcNow-$boot).TotalSeconds -lt 180){throw 'Restart after final preparation and wait at least three minutes.'}
+if($boot -le $latest){throw 'Restart after final preparation.'}
+Write-Host 'Waiting for 180 seconds of uptime if needed.'
+while (([DateTimeOffset]::UtcNow-$boot).TotalSeconds -lt 180) {
+    if ([GraniteNativeStudy.PowerStatus]::ReadACLineStatus() -ne 1) { throw 'Connect the charger.' }
+    Start-Sleep -Seconds 1
+}
 if(@([Diagnostics.Process]::GetProcessesByName('llama-server')).Count -or @([Diagnostics.Process]::GetProcessesByName('IBM Granite with TurboQuant (Intel)')).Count){throw 'Close Granite and existing model servers first.'}
 foreach($record in Get-ChildItem (Join-Path $WorkRoot 'results') -Filter environment.json -Recurse -File){$old=Get-Content $record.FullName -Raw|ConvertFrom-Json -AsHashtable;if(([DateTimeOffset]$old.os.LastBootUpTime).UtcTicks -eq $boot.UtcTicks){throw 'This boot already has a native attempt; Restart for a separate chat check.'}}
 if(Test-Path (Join-Path $WorkRoot 'power-guards')){
@@ -232,7 +270,7 @@ try{
     Write-NewJson @{sessionId=$SessionId;startedUtc=[DateTimeOffset]::UtcNow.ToString('o');os=($os|Select-Object Caption,Version,BuildNumber,LastBootUpTime);
         disk=(Get-PSDrive C|Select-Object Used,Free);model=$prepared;candidate=$candidate;runtimeSourceCommit=$base.sourceCommit;prediction=$prediction;
         reuse=@{diagnosticSha256=$nativeHash;awakeSha256=$awakeHash};sampleIntervalSeconds=1;availableMemoryStopMiB=512;
-        startupDeadlineSeconds=30;turnDeadlineSeconds=600;turnCount=8;repackMode=$RepackMode;requestFormat=$RequestFormat;cacheCondition='Restart-first-use; file cache not verified cold; normal engine warmup enabled'} (Join-Path $sessionRoot 'environment.json')
+        startupDeadlineSeconds=30;turnDeadlineSeconds=600;turnCount=$manifest.turns;repackMode=$RepackMode;requestFormat=$RequestFormat;cacheCondition='Restart-first-use; file cache not verified cold; normal engine warmup enabled'} (Join-Path $sessionRoot 'environment.json')
     $self=[Diagnostics.Process]::GetCurrentProcess();$script:clock=[Diagnostics.Stopwatch]::StartNew();$script:nextSample=0.0;$script:minimumAvailable=[double]::PositiveInfinity;$script:phase='before_start'
     $script:samples=[IO.StreamWriter]::new([IO.File]::Open((Join-Path $runRoot 'samples.jsonl'),[IO.FileMode]::CreateNew,[IO.FileAccess]::Write,[IO.FileShare]::Read),[Text.UTF8Encoding]::new($false));$script:samples.AutoFlush=$true
     $before=Sample-Now -Force;$row.availableBeforeBytes=$before.availableBytes
@@ -261,9 +299,28 @@ try{
         'Can you show me how to check that in PowerShell if the file is called Group Notes.pdf?'
         'Could you turn the USB method we settled on into a short checklist for my classmate?'
     )
+    if ($late) {
+        $prompts += @(
+            'My classmate has two versions of the PDF. How can we tell which one is newer without relying on its filename?'
+            'The dates differ because we copied the file. What would you check inside the document?'
+            'We need to compare two versions of our references page. Can you suggest a simple manual method?'
+            'One page looks blurry on the other laptop. How can we check whether the problem is the file or the viewer?'
+            'The PDF opens in a browser but we need to annotate it offline. What are our options on Windows?'
+            'We want to keep the original and a marked copy. How should we name the files so nobody overwrites either version?'
+            'Could you give us an example of a short version history for this assignment?'
+            'Our teacher asked for one final PDF. How can we check the page order and readability before submission?'
+            'What should we do if the USB drive runs out of space while copying the final file?'
+            'Can you explain why safely ejecting the drive matters for this assignment?'
+            'The internet is back. What should we double-check before uploading the final version?'
+            'Can you summarise our offline workflow in a short handover note for our group?'
+        )
+        if ($prompts.Count -ne $manifest.turns) { throw 'Prompt count differs from plan.' }
+        $row.checkpointLimit = $late.Limit
+        $row.titleAfterTurn = $titleAfter
+    }
     Write-NewJson @{prompts=$prompts;system=$history[0].content} (Join-Path $runRoot 'workload.json')
-    $steps=1..8
-    if($withTitle){$steps=@(1,'title') + (2..8)}
+    $steps=1..$prompts.Count
+    if($withTitle){$steps=@(1..$titleAfter) + @('title') + (($titleAfter+1)..$prompts.Count)}
     $timedRequests=@()
     foreach($i in $steps){
         $isTitle=$i -is [string] -and $i -ceq 'title'
@@ -285,7 +342,7 @@ try{
         }
         $body=[ordered]@{model='local-granite';messages=$history;stream=$true;max_tokens=4096;temperature=0.2;seed=42}
         if($isTitle){
-            $body.messages=@(New-TitleMessages $history)
+            $body.messages=@(New-TitleMessages ($history[0..2]))
             $body.max_tokens=32
         }
         $count=Request-Json '/v1/chat/completions/input_tokens' $body 30
@@ -338,6 +395,11 @@ try{
             $row.reason="Answer reached the generation budget at turn $i"
             break
         }
+        if ($late -and !$isTitle -and $count.input_tokens -ge $manifest.target_input_tokens) { break }
+    }
+    if ($late -and $row.outcome -eq 'incomplete' -and $row.turns[-1].inputTokens -lt $manifest.target_input_tokens) {
+        $row.outcome='target-not-reached'
+        $row.reason='The prompt list ended below 3000 input tokens.'
     }
     if($row.outcome -eq 'incomplete'){$row.outcome='completed'}
 }catch{$row.reason=$_.Exception.Message;$row.outcome=if($row.reason -match 'memory_floor'){'stopped-low-memory'}elseif($row.reason -match 'deadline|cancelled|canceled'){'stopped-deadline'}else{'failed'}}finally{
@@ -359,7 +421,7 @@ try{
                 $allMetrics=Get-ChatMetrics $lines $timedRequests
                 $row.metrics=@($allMetrics | Where-Object { $_.turn -isnot [string] })
                 if($withTitle -and $row.Contains('title')){
-                    $row.titleMetrics=$allMetrics[1]
+                    $row.titleMetrics=$allMetrics[$titleAfter]
                     if($row.titleMetrics.turn -cne 'title' -or $row.metrics.Count -ne $row.turns.Count){throw 'Title metric alignment failed.'}
                     if(-not ($lines -match $checkpointLogPattern)){throw 'Unexpected checkpoint setting.'}
                 }
@@ -369,11 +431,11 @@ try{
             }
         }
         Write-NewJson $row (Join-Path $runRoot 'summary.json')
-        Write-NewJson @{sessionId=$SessionId;endedUtc=[DateTimeOffset]::UtcNow.ToString('o');outcome=$row.outcome;powerGuardReleased=$power.released;scope='E11 native eight-turn chat, app request format, no UI';titleScheduled=$withTitle} (Join-Path $sessionRoot 'session-end.json')
+        Write-NewJson @{sessionId=$SessionId;endedUtc=[DateTimeOffset]::UtcNow.ToString('o');outcome=$row.outcome;powerGuardReleased=$power.released;scope='E11 native chat, app request format, no UI';titleScheduled=$withTitle} (Join-Path $sessionRoot 'session-end.json')
         $power.endedUtc=[DateTimeOffset]::UtcNow.ToString('o');[IO.File]::WriteAllText($guardPath,($power|ConvertTo-Json -Depth 8)+[Environment]::NewLine,[Text.UTF8Encoding]::new($false))
     }
     }finally{$lock.Dispose()}
 }
 Write-Output "Finished E11 $Profile REPACK ${RepackMode}: $($row.outcome). Reason: $($row.reason). Review $sessionRoot before another run."
-if($row.outcome -eq 'stopped-context-limit'){Write-Warning $row.reason;return}
+if(!$late -and $row.outcome -eq 'stopped-context-limit'){Write-Warning $row.reason;return}
 if($row.outcome -ne 'completed'){throw 'Chat reuse study needs review; do not retry the same ID.'}
