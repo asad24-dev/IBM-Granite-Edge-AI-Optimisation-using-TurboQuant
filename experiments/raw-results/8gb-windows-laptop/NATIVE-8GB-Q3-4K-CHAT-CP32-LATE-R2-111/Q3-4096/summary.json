@@ -1,0 +1,170 @@
+{
+  "profile": "Q3-4096",
+  "repackMode": "on",
+  "requestFormat": "chat",
+  "outcome": "stopped-low-memory",
+  "reason": "memory_floor_below_512_MiB",
+  "context": 4096,
+  "prediction": {
+    "base_recurrent_mib": 73.79,
+    "repack_bytes": 369229824,
+    "kv_mib": 32,
+    "repack_mib": 352.125
+  },
+  "healthReadySeconds": 2.6240031000000004,
+  "turns": [
+    {
+      "turn": 1,
+      "historyMatchesPriorOutput": true,
+      "inputTokens": 86,
+      "wallSeconds": 23.813526200000002,
+      "finish": "stop",
+      "privateBytes": 766197760,
+      "workingSetBytes": 2179997696,
+      "availableBytes": 1669103616
+    },
+    {
+      "turn": 2,
+      "historyMatchesPriorOutput": true,
+      "inputTokens": 246,
+      "wallSeconds": 24.282288700000002,
+      "finish": "stop",
+      "privateBytes": 766164992,
+      "workingSetBytes": 2179661824,
+      "availableBytes": 1407938560
+    },
+    {
+      "turn": 3,
+      "historyMatchesPriorOutput": true,
+      "inputTokens": 431,
+      "wallSeconds": 21.5207999,
+      "finish": "stop",
+      "privateBytes": 843685888,
+      "workingSetBytes": 2257047552,
+      "availableBytes": 1272737792
+    },
+    {
+      "turn": 4,
+      "historyMatchesPriorOutput": true,
+      "inputTokens": 585,
+      "wallSeconds": 20.87519420000001,
+      "finish": "stop",
+      "privateBytes": 844845056,
+      "workingSetBytes": 2258231296,
+      "availableBytes": 1320304640
+    },
+    {
+      "turn": 5,
+      "historyMatchesPriorOutput": true,
+      "inputTokens": 724,
+      "wallSeconds": 73.12507120000001,
+      "finish": "stop",
+      "privateBytes": 850071552,
+      "workingSetBytes": 2241167360,
+      "availableBytes": 1389240320
+    },
+    {
+      "turn": 6,
+      "historyMatchesPriorOutput": true,
+      "inputTokens": 907,
+      "wallSeconds": 31.019325400000014,
+      "finish": "stop",
+      "privateBytes": 850096128,
+      "workingSetBytes": 2242248704,
+      "availableBytes": 1238872064
+    },
+    {
+      "turn": 7,
+      "historyMatchesPriorOutput": true,
+      "inputTokens": 1118,
+      "wallSeconds": 37.147016699999995,
+      "finish": "stop",
+      "privateBytes": 927629312,
+      "workingSetBytes": 2320527360,
+      "availableBytes": 1097048064
+    },
+    {
+      "turn": 8,
+      "historyMatchesPriorOutput": true,
+      "inputTokens": 1366,
+      "wallSeconds": 28.166796799999986,
+      "finish": "stop",
+      "privateBytes": 1005162496,
+      "workingSetBytes": 2398965760,
+      "availableBytes": 1102745600
+    },
+    {
+      "turn": 9,
+      "historyMatchesPriorOutput": true,
+      "inputTokens": 1588,
+      "wallSeconds": 39.220556699999975,
+      "finish": "stop",
+      "privateBytes": 1005203456,
+      "workingSetBytes": 2408472576,
+      "availableBytes": 951853056
+    },
+    {
+      "turn": 10,
+      "historyMatchesPriorOutput": true,
+      "inputTokens": 1851,
+      "wallSeconds": 43.76872119999996,
+      "finish": "stop",
+      "privateBytes": 1082732544,
+      "workingSetBytes": 2486910976,
+      "availableBytes": 890302464
+    },
+    {
+      "turn": 11,
+      "historyMatchesPriorOutput": true,
+      "inputTokens": 2154,
+      "wallSeconds": 60.629884000000004,
+      "finish": "stop",
+      "privateBytes": 1160228864,
+      "workingSetBytes": 2565337088,
+      "availableBytes": 841879552
+    }
+  ],
+  "minimumSampledAvailableBytes": 477470720.0,
+  "availableBeforeBytes": 3660988416,
+  "afterLoadWorkingSetBytes": 2091069440,
+  "afterLoadPrivateBytes": 686055424,
+  "checkpointLimit": 32,
+  "titleAfterTurn": 4,
+  "title": {
+    "turn": "title",
+    "historyMatchesPriorOutput": true,
+    "inputTokens": 286,
+    "wallSeconds": 17.954137599999996,
+    "finish": "stop",
+    "privateBytes": 770273280,
+    "workingSetBytes": 2188148736,
+    "availableBytes": 1413521408,
+    "titleTextValid": true
+  },
+  "cleanupFailures": [],
+  "allocations": {
+    "issues": [],
+    "componentStatus": {
+      "weightsMiB": "reported",
+      "kvMiB": "reported",
+      "recurrentMiB": "reported",
+      "computeMiB": "reported",
+      "outputMiB": "reported",
+      "repackMiB": "reported"
+    },
+    "values": {
+      "weightsMiB": 1480.0,
+      "kvMiB": 32.0,
+      "recurrentMiB": 73.79,
+      "computeMiB": 70.5,
+      "outputMiB": 0.38,
+      "repackMiB": 352.12
+    },
+    "allocationCaptureStatus": "reported-components-extracted"
+  },
+  "predictionMatches": {
+    "kv": true,
+    "baseRecurrent": true
+  },
+  "repackCheck": "expected-buffer-reported"
+}

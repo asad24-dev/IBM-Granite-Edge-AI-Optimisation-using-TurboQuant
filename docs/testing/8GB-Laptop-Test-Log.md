@@ -1538,3 +1538,15 @@ predicted size of the original weight pages that the engine could leave behind.
 The total working set after the second chat stayed near 1,663 MiB for Q3 and
 999 MiB for H-1B across all settings. Changes in available system memory
 varied by block. The forced trim tests page reuse under controlled conditions.
+
+### E11 delayed title, 31 December 2026
+
+[Runs 109–114](../../experiments/processed-results/8gb-windows-laptop/native-chat-reuse/late-title.md)
+used six fresh boots with Q3 at 4K. The one-checkpoint setting completed
+all three sessions. The default completed two. Run 111 stopped during
+turn 12 at 455.35 MiB available. All six produced identical answers
+through turn 11. At that point one checkpoint saved about 370 MiB of
+server private memory in every pair. The title processed 286 tokens
+with one checkpoint and 248 with the default. Both settings processed
+686 of 724 tokens on the next turn. The system memory drop in 111
+occurred while server private memory was steady.

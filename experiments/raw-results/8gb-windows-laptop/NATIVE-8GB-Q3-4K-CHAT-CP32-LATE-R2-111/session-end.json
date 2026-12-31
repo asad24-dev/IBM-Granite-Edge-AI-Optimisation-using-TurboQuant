@@ -1,0 +1,8 @@
+{
+  "endedUtc": "2026-12-31T13:03:02.9315067+00:00",
+  "powerGuardReleased": true,
+  "outcome": "stopped-low-memory",
+  "titleScheduled": true,
+  "sessionId": "NATIVE-8GB-Q3-4K-CHAT-CP32-LATE-R2-111",
+  "scope": "E11 native chat, app request format, no UI"
+}

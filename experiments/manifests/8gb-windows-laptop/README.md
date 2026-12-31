@@ -324,3 +324,19 @@ Each run preserves its own runner and planned manifest under provenance.
 [NATIVE-8GB-H1B-4K-RESIDENCY-A-R3-107](runs/NATIVE-8GB-H1B-4K-RESIDENCY-A-R3-107.run-manifest.json) R3, position 2.
 
 [NATIVE-8GB-H1B-4K-RESIDENCY-B-R3-108](runs/NATIVE-8GB-H1B-4K-RESIDENCY-B-R3-108.run-manifest.json) R3, position 3.
+
+## E11 delayed title, runs 109–114
+
+
+
+[NATIVE-8GB-Q3-4K-CHAT-CP1-LATE-R1-109](runs/NATIVE-8GB-Q3-4K-CHAT-CP1-LATE-R1-109.run-manifest.json) Pair 1, position 1. Completed.
+
+[NATIVE-8GB-Q3-4K-CHAT-CP32-LATE-R1-110](runs/NATIVE-8GB-Q3-4K-CHAT-CP32-LATE-R1-110.run-manifest.json) Pair 1, position 2. Completed.
+
+[NATIVE-8GB-Q3-4K-CHAT-CP32-LATE-R2-111](runs/NATIVE-8GB-Q3-4K-CHAT-CP32-LATE-R2-111.run-manifest.json) Pair 2, position 1. Stopped below the memory floor during turn 12.
+
+[NATIVE-8GB-Q3-4K-CHAT-CP1-LATE-R2-112](runs/NATIVE-8GB-Q3-4K-CHAT-CP1-LATE-R2-112.run-manifest.json) Pair 2, position 2. Completed.
+
+[NATIVE-8GB-Q3-4K-CHAT-CP1-LATE-R3-113](runs/NATIVE-8GB-Q3-4K-CHAT-CP1-LATE-R3-113.run-manifest.json) Pair 3, position 1. Completed.
+
+[NATIVE-8GB-Q3-4K-CHAT-CP32-LATE-R3-114](runs/NATIVE-8GB-Q3-4K-CHAT-CP32-LATE-R3-114.run-manifest.json) Pair 3, position 2. Completed.

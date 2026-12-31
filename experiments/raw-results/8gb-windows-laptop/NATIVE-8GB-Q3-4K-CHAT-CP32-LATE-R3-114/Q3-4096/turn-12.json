@@ -1,0 +1,10 @@
+{
+  "turn": 12,
+  "historyMatchesPriorOutput": true,
+  "inputTokens": 2565,
+  "wallSeconds": 53.50485040000001,
+  "finish": "stop",
+  "privateBytes": 1238294528,
+  "workingSetBytes": 2645213184,
+  "availableBytes": 1719390208
+}
