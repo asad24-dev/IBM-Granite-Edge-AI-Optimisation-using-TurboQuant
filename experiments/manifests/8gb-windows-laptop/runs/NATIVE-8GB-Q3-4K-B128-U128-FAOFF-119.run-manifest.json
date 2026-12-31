@@ -26,7 +26,7 @@
     "enabled_mib": 352.125
   },
   "run_id": "NATIVE-8GB-Q3-4K-B128-U128-FAOFF-119",
-  "status": "planned-not-run",
+  "status": "completed",
   "classification": "paired-settings-repeat",
   "request_format": "chat",
   "tool_path": "experiments/scripts/8gb-windows-laptop/Invoke-NativeThreadStudy.ps1",
@@ -45,5 +45,76 @@
   "batch_size": 128,
   "ubatch_size": 128,
   "source_request_sha256": "3001DA7A076E177F0DDEE834272154E129D9EEEAFA3075A6423BC7441FB37369",
-  "protocol_sha256": "6DA7C5DAFDD72E3C202B0A91C7FE01D4F7239BBEF9C9131D2CA0CF4EE8E4AFB2"
+  "protocol_sha256": "6DA7C5DAFDD72E3C202B0A91C7FE01D4F7239BBEF9C9131D2CA0CF4EE8E4AFB2",
+  "evidence": {
+    "raw_path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-B128-U128-FAOFF-119",
+    "checksums": "SHA256SUMS.txt",
+    "original_file_count": 15,
+    "planned_manifest": "provenance/planned-run-manifest.json"
+  },
+  "results": {
+    "profile": "Q3-4096",
+    "repackMode": "on",
+    "requestFormat": "chat",
+    "outcome": "completed",
+    "reason": null,
+    "context": 4096,
+    "prediction": {
+      "base_recurrent_mib": 73.79,
+      "repack_mib": 352.125,
+      "kv_mib": 32,
+      "repack_bytes": 369229824
+    },
+    "healthReadySeconds": 2.8895058000000002,
+    "inputTokens": 3276,
+    "predictedTokens": 91,
+    "responseNonempty": true,
+    "requestWallSeconds": 242.4772125,
+    "minimumSampledAvailableBytes": 1077833728.0,
+    "availableBeforeBytes": 3567816704,
+    "afterLoadWorkingSetBytes": 2091024384,
+    "afterLoadPrivateBytes": 686022656,
+    "firstTextSeconds": 226.95112070000002,
+    "afterLongWorkingSetBytes": 2323103744,
+    "afterLongPrivateBytes": 870940672,
+    "finish": "stop",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 3276,
+      "prompt_ms": 226857.156,
+      "prompt_per_token_ms": 69.24821611721612,
+      "prompt_per_second": 14.440805208719095,
+      "predicted_n": 91,
+      "predicted_ms": 15493.858,
+      "predicted_per_token_ms": 170.2621758241758,
+      "predicted_per_second": 5.873295082477199
+    },
+    "cleanupFailures": [],
+    "threadSettingsVerified": true,
+    "allocations": {
+      "allocationCaptureStatus": "reported-components-extracted",
+      "componentStatus": {
+        "weightsMiB": "reported",
+        "kvMiB": "reported",
+        "recurrentMiB": "reported",
+        "computeMiB": "reported",
+        "outputMiB": "reported",
+        "repackMiB": "reported"
+      },
+      "issues": [],
+      "values": {
+        "weightsMiB": 1480.0,
+        "kvMiB": 32.0,
+        "recurrentMiB": 73.79,
+        "computeMiB": 70.5,
+        "outputMiB": 0.38,
+        "repackMiB": 352.12
+      }
+    },
+    "predictionMatches": {
+      "kv": true,
+      "baseRecurrent": true
+    },
+    "repackCheck": "expected-buffer-reported"
+  }
 }

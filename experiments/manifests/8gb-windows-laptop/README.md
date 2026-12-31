@@ -340,3 +340,23 @@ Each run preserves its own runner and planned manifest under provenance.
 [NATIVE-8GB-Q3-4K-CHAT-CP1-LATE-R3-113](runs/NATIVE-8GB-Q3-4K-CHAT-CP1-LATE-R3-113.run-manifest.json) Pair 3, position 1. Completed.
 
 [NATIVE-8GB-Q3-4K-CHAT-CP32-LATE-R3-114](runs/NATIVE-8GB-Q3-4K-CHAT-CP32-LATE-R3-114.run-manifest.json) Pair 3, position 2. Completed.
+
+## E4/E10 settings confirmation, runs 115–122
+
+
+
+[NATIVE-8GB-Q3-4K-B128-U128-FAOFF-115](runs/NATIVE-8GB-Q3-4K-B128-U128-FAOFF-115.run-manifest.json) Confirmation pair 1, position 1.
+
+[NATIVE-8GB-Q3-4K-B128-U64-FAON-116](runs/NATIVE-8GB-Q3-4K-B128-U64-FAON-116.run-manifest.json) Confirmation pair 1, position 2.
+
+[NATIVE-8GB-Q3-4K-B128-U64-FAON-117](runs/NATIVE-8GB-Q3-4K-B128-U64-FAON-117.run-manifest.json) Confirmation pair 2, position 1.
+
+[NATIVE-8GB-Q3-4K-B128-U128-FAOFF-118](runs/NATIVE-8GB-Q3-4K-B128-U128-FAOFF-118.run-manifest.json) Confirmation pair 2, position 2.
+
+[NATIVE-8GB-Q3-4K-B128-U128-FAOFF-119](runs/NATIVE-8GB-Q3-4K-B128-U128-FAOFF-119.run-manifest.json) Confirmation pair 3, position 1.
+
+[NATIVE-8GB-Q3-4K-B128-U64-FAON-120](runs/NATIVE-8GB-Q3-4K-B128-U64-FAON-120.run-manifest.json) Confirmation pair 3, position 2.
+
+[NATIVE-8GB-H1B-Q4-4K-U64-FAON-121](runs/NATIVE-8GB-H1B-Q4-4K-U64-FAON-121.run-manifest.json) Short chat at 64/on.
+
+[NATIVE-8GB-H350M-Q4-4K-U64-FAON-122](runs/NATIVE-8GB-H350M-Q4-4K-U64-FAON-122.run-manifest.json) Short chat at 64/on.

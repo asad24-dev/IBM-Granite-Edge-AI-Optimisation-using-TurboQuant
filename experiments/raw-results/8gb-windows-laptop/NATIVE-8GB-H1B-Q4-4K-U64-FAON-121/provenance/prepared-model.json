@@ -1,0 +1,27 @@
+{
+  "scriptSha256": "25F2E49A52CE4D5AD0C9E1CD5DE5E417962CE2E9E270C7BF2B5F8690CE6F198A",
+  "requestFormat": "chat",
+  "preparedUtc": "2026-12-31T14:38:07.3401915+00:00",
+  "prediction": {
+    "attention_layers": 4,
+    "base_recurrent_bytes": 58060800,
+    "kv_bytes": 33554432,
+    "recurrent_r_bytes": 1437696,
+    "repack_prediction": null,
+    "recurrent_layers": 36,
+    "attention_head_dimension": 128,
+    "context": 4096,
+    "recurrent_s_bytes": 56623104,
+    "kv_mib": 32,
+    "recurrent_inner_dimension": 3072,
+    "total_memory_prediction": null,
+    "base_recurrent_mib": 55.37109375,
+    "basis": "F16 K/V on attention layers; single-cell F32 recurrent R/S layout from the pinned runtime. Excludes checkpoint copies."
+  },
+  "modelLastWriteUtc": "2026-12-13T15:20:04.5594566Z",
+  "profile": "H1B-4096",
+  "modelBytes": 901162208,
+  "modelPath": "%WORKROOT%\\small-model-checks\\models\\granite-4.0-h-1b-Q4_K_M.gguf",
+  "modelSha256": "DA3D737121A96F3C9A316685212376257A7F167B74380855666DD488D6AF3BCB",
+  "catalogSha256": "B9E5D1B348BB359082AC48FC96C96A1611847A3EFF14390D22B43651A6024F2D"
+}
