@@ -1,0 +1,11 @@
+{
+  "turn": "title",
+  "historyMatchesPriorOutput": true,
+  "inputTokens": 286,
+  "wallSeconds": 20.861504100000005,
+  "finish": "stop",
+  "privateBytes": 770293760,
+  "workingSetBytes": 2188152832,
+  "availableBytes": 1799602176,
+  "titleTextValid": true
+}

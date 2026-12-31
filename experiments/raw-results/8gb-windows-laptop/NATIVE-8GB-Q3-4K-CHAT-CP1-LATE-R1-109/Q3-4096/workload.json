@@ -1,0 +1,25 @@
+{
+  "prompts": [
+    "My classmate and I need to share a PDF for a group assignment. We both have Windows 11 laptops on the same Wi-Fi, but the internet is down. Can we still send it?",
+    "How can we tell whether the two laptops can actually reach each other?",
+    "The school network blocks that. Could we use a USB stick instead?",
+    "My friend only needs the PDF. How do I avoid copying the rest of my project folder?",
+    "What should we check before opening the copy on the other laptop?",
+    "The files have the same name and size. Does that prove they are identical?",
+    "Can you show me how to check that in PowerShell if the file is called Group Notes.pdf?",
+    "Could you turn the USB method we settled on into a short checklist for my classmate?",
+    "My classmate has two versions of the PDF. How can we tell which one is newer without relying on its filename?",
+    "The dates differ because we copied the file. What would you check inside the document?",
+    "We need to compare two versions of our references page. Can you suggest a simple manual method?",
+    "One page looks blurry on the other laptop. How can we check whether the problem is the file or the viewer?",
+    "The PDF opens in a browser but we need to annotate it offline. What are our options on Windows?",
+    "We want to keep the original and a marked copy. How should we name the files so nobody overwrites either version?",
+    "Could you give us an example of a short version history for this assignment?",
+    "Our teacher asked for one final PDF. How can we check the page order and readability before submission?",
+    "What should we do if the USB drive runs out of space while copying the final file?",
+    "Can you explain why safely ejecting the drive matters for this assignment?",
+    "The internet is back. What should we double-check before uploading the final version?",
+    "Can you summarise our offline workflow in a short handover note for our group?"
+  ],
+  "system": "You are Granite Edge AI, a concise general-purpose assistant. Answer the user's question directly and accurately. Distinguish facts from uncertainty and state when you are unsure."
+}
