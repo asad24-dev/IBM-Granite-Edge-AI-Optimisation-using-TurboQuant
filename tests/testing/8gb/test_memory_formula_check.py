@@ -1,4 +1,5 @@
 """Model-free checks for the comparison with saved runs."""
+import json
 import subprocess
 import sys
 import tempfile
@@ -66,12 +67,17 @@ class PublishedResultTests(unittest.TestCase):
     def test_results_can_be_rebuilt_from_the_saved_logs(self):
         with tempfile.TemporaryDirectory() as folder:
             output = Path(folder) / 'new'
-            subprocess.run([sys.executable, check.__file__, '--output', output, '--facts',
+            published = ROOT / 'experiments/processed-results/8gb-windows-laptop/native-memory-formula-check'
+            subprocess.run([sys.executable, check.__file__, '--output', output, '--through-run', '84', '--facts',
                             ROOT / 'experiments/protocols/8gb-windows-laptop/memory-check-facts.json'],
                            check=True, capture_output=True)
             for name in ('sessions.csv', 'summary.json'):
-                published = ROOT / 'experiments/processed-results/8gb-windows-laptop/native-memory-formula-check' / name
-                self.assertEqual((output / name).read_text(encoding='utf-8'), published.read_text(encoding='utf-8'))
+                self.assertEqual((output / name).read_text(encoding='utf-8'),
+                                 (published / name).read_text(encoding='utf-8'))
+            # The generator changed, so compare the archived inputs independently of its hash.
+            original = json.loads((published / 'provenance.json').read_text(encoding='utf-8'))
+            rebuilt = json.loads((output / 'provenance.json').read_text(encoding='utf-8'))
+            self.assertEqual(rebuilt['inputs'], original['inputs'])
 
 
 if __name__ == '__main__':

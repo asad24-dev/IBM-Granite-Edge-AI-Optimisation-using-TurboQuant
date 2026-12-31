@@ -279,7 +279,7 @@ table. That is right for the 11 recorded files, but too low for a file that
 stores this table as Q4_K or Q4_0. See the
 [predictions](../../protocols/8gb-windows-laptop/memory-predictions.md).
 
-`check_memory_formulas.py --facts FACTS_JSON --output NEW_DIRECTORY` compares
+`check_memory_formulas.py --facts FACTS_JSON --output NEW_DIRECTORY --through-run 84` compares
 those rules with the saved native runs. See the
 [results](../../processed-results/8gb-windows-laptop/native-memory-formula-check/README.md).
 
