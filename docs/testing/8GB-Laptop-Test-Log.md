@@ -1550,3 +1550,15 @@ server private memory in every pair. The title processed 286 tokens
 with one checkpoint and 248 with the default. Both settings processed
 686 of 724 tokens on the next turn. The system memory drop in 111
 occurred while server private memory was steady.
+
+### E4/E10 settings confirmation, 31 December 2026
+
+[Runs 115–122](../../experiments/processed-results/8gb-windows-laptop/native-batch-flash/README.md)
+completed on five boots. All requests used seed 42. The new Q3 pairs
+balanced the order of the earlier three. Across all six, 64/on saved
+87.15–87.82 MiB in sampled peak private memory. Its median paired
+generation speed was 11.09% lower, so the 10% rule retains 128/off for E6.
+
+At 64/on the H-1B and H-350M compute buffers matched the frozen forecasts
+at 7.15 and 3.93 MiB. Private memory after loading was 853.24 and 274.65
+MiB, respectively, compared with forecasts of 852.45 and 277.44 MiB.
