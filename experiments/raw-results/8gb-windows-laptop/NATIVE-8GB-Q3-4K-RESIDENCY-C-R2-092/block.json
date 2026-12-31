@@ -1,0 +1,28 @@
+{
+  "runs": [
+    {
+      "position": 1,
+      "id": "NATIVE-8GB-Q3-4K-RESIDENCY-B-R2-091",
+      "minimumAvailableBytes": 2238185472.0,
+      "residentProxyBytes": 1555824640,
+      "condition": "B"
+    },
+    {
+      "position": 2,
+      "id": "NATIVE-8GB-Q3-4K-RESIDENCY-C-R2-092",
+      "minimumAvailableBytes": 2292756480.0,
+      "residentProxyBytes": 3964928,
+      "condition": "C"
+    },
+    {
+      "position": 3,
+      "id": "NATIVE-8GB-Q3-4K-RESIDENCY-A-R2-093",
+      "minimumAvailableBytes": 1807994880.0,
+      "residentProxyBytes": 1186775040,
+      "condition": "A"
+    }
+  ],
+  "bootUtc": "2026-12-31T10:05:49.5000000+00:00",
+  "block": "R2",
+  "model": "Q3"
+}
