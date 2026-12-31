@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "prepared_utc": "2026-12-13T14:01:34.2597389+00:00",
+  "status": "metadata-verified-models-not-downloaded",
+  "purpose": "Bounded Step 3 startup and short-request checks with the existing pinned CPU runtime",
+  "models": [
+    {
+      "attention_layers": 4,
+      "context_tokens": 4096,
+      "filename": "granite-4.0-h-1b-Q4_K_M.gguf",
+      "gguf_repository": "ibm-granite/granite-4.0-h-1b-GGUF",
+      "sha256": "DA3D737121A96F3C9A316685212376257A7F167B74380855666DD488D6AF3BCB",
+      "config_revision": "d18cca4c121edb87d022116d281ce212c9136f57",
+      "download_url": "https://huggingface.co/ibm-granite/granite-4.0-h-1b-GGUF/resolve/408580999f394d67b425c1e99ae9fe4a540c9672/granite-4.0-h-1b-Q4_K_M.gguf",
+      "config_sha256": "AAFBDABF9B0FF18AB18E6D22B867B1BA006305FD666A8D9F579DE7C4A98CA0B8",
+      "bytes": 901162208,
+      "profile": "H1B-4096",
+      "config_url": "https://huggingface.co/ibm-granite/granite-4.0-h-1b/resolve/d18cca4c121edb87d022116d281ce212c9136f57/config.json",
+      "base_repository": "ibm-granite/granite-4.0-h-1b",
+      "license": "apache-2.0",
+      "quantisation": "Q4_K_M",
+      "config_path": "experiments/protocols/8gb-windows-laptop/small-model-configs/granite-4.0-h-1b.config.json",
+      "gguf_revision": "408580999f394d67b425c1e99ae9fe4a540c9672",
+      "recurrent_layers": 36
+    },
+    {
+      "attention_layers": 4,
+      "context_tokens": 4096,
+      "filename": "granite-4.0-h-350m-Q4_K_M.gguf",
+      "gguf_repository": "ibm-granite/granite-4.0-h-350m-GGUF",
+      "sha256": "0A8D6A7373602FADFBA274A640BA784B86CC6847F1C67F1B0A90FA2EC266B7FB",
+      "config_revision": "3b17b717b8f2f5d305b0a92c1491e239aeda19c8",
+      "download_url": "https://huggingface.co/ibm-granite/granite-4.0-h-350m-GGUF/resolve/ddc201ef6faff3b04a26f28055fe61cba9a8f9e7/granite-4.0-h-350m-Q4_K_M.gguf",
+      "config_sha256": "C11BE93F2E5F83096042B19C3DF3B0D982819B63C5378E0B6A82C4FDBE017FAC",
+      "bytes": 222662560,
+      "profile": "H350M-4096",
+      "config_url": "https://huggingface.co/ibm-granite/granite-4.0-h-350m/resolve/3b17b717b8f2f5d305b0a92c1491e239aeda19c8/config.json",
+      "base_repository": "ibm-granite/granite-4.0-h-350m",
+      "license": "apache-2.0",
+      "quantisation": "Q4_K_M",
+      "config_path": "experiments/protocols/8gb-windows-laptop/small-model-configs/granite-4.0-h-350m.config.json",
+      "gguf_revision": "ddc201ef6faff3b04a26f28055fe61cba9a8f9e7",
+      "recurrent_layers": 28
+    }
+  ]
+}

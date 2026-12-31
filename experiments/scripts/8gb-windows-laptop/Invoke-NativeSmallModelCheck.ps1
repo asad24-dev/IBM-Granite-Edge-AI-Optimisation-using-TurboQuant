@@ -8,6 +8,7 @@ param(
     [string]$ModelPath,
     [string]$SessionId,
     [string]$RunManifestPath,
+    [switch]$Flash64,
     [switch]$RequireFreshRestart
 )
 $ErrorActionPreference='Stop'
@@ -126,7 +127,9 @@ $candidate=@($catalog.models|Where-Object {$_['profile'] -ceq $Profile})[0]
 $prediction=@($predictions|Where-Object {$_['profile'] -ceq $Profile})[0].prediction
 $preparedFolder=Join-Path $WorkRoot 'small-model-checks/prepared'
 $sourceHash=(Get-FileHash -LiteralPath $PSCommandPath).Hash
-$preparedPath=Join-Path $preparedFolder "$Profile.$RequestFormat.$($sourceHash.Substring(0,12)).json"
+if ($Flash64 -and $RequestFormat -cne 'chat') { throw 'Flash64 requires chat.' }
+$setting = if ($Flash64) { '.flash64' } else { '' }
+$preparedPath=Join-Path $preparedFolder "$Profile.$RequestFormat$setting.$($sourceHash.Substring(0,12)).json"
 if($Action -eq 'Prepare'){
     if(-not $ModelPath){throw 'Prepare needs the downloaded official ModelPath.'}
     $ModelPath=[IO.Path]::GetFullPath($ModelPath)
@@ -145,6 +148,23 @@ if(-not $RequireFreshRestart -or -not $RunManifestPath -or $SessionId -notmatch 
 $manifest=Get-Content -LiteralPath $RunManifestPath -Raw|ConvertFrom-Json -AsHashtable
 if($manifest.status -cne 'planned-not-run' -or $manifest.run_id -cne $SessionId -or $manifest.profile -cne $Profile -or $manifest.request_format -cne $RequestFormat -or
    $manifest.model_sha256 -cne $candidate.sha256 -or $manifest.tool_sha256 -cne (Get-FileHash $PSCommandPath).Hash){throw 'Planned small-model manifest differs from this execution.'}
+$expectedId = switch ($Profile) {
+    'H1B-4096' { 'NATIVE-8GB-H1B-Q4-4K-U64-FAON-121' }
+    'H350M-4096' { 'NATIVE-8GB-H350M-Q4-4K-U64-FAON-122' }
+}
+if ($Flash64) {
+    $protocol = 'experiments/protocols/8gb-windows-laptop/native-settings-confirmation.md'
+    $fixed = $manifest.fixed_settings
+    if ($SessionId -cne $expectedId -or $manifest.protocol -cne $protocol -or
+        $manifest.protocol_sha256 -cne (Get-FileHash (Join-Path $repository $protocol)).Hash -or
+        $fixed.effective_microbatch -ne 64 -or $fixed.flash_attention -cne 'on' -or
+        $fixed.batch -ne 128 -or $fixed.threads -ne 8 -or $fixed.context_tokens -ne 4096 -or
+        $manifest.bounds.available_memory_stop_mib -ne 512 -or $manifest.conditions.settling_seconds -ne 180) {
+        throw 'Unexpected Flash64 manifest or protocol.'
+    }
+} elseif ($SessionId -ceq $expectedId -or $manifest.fixed_settings.flash_attention -ne 'off') {
+    throw 'Unexpected model settings. Check the requested profile.'
+}
 $prepared=Get-Content -LiteralPath $preparedPath -Raw|ConvertFrom-Json -AsHashtable
 if($prepared.requestFormat -cne $RequestFormat -or $prepared.modelSha256 -cne $candidate.sha256 -or $prepared.catalogSha256 -cne (Get-FileHash $catalogPath).Hash -or
    $prepared.scriptSha256 -cne (Get-FileHash $PSCommandPath).Hash){throw 'Small-model preparation changed; review and prepare a new condition.'}
@@ -153,7 +173,14 @@ if((Get-Item $prepared.modelPath).LastWriteTimeUtc -ne ([DateTimeOffset]$prepare
 $os=Get-CimInstance Win32_OperatingSystem;$boot=([DateTimeOffset]$os.LastBootUpTime).ToUniversalTime()
 $latest=[DateTimeOffset]$prepared.preparedUtc
 foreach($path in @($PSCommandPath,$RunManifestPath,$catalogPath,$preparedPath)){$modified=[DateTimeOffset](Get-Item $path).LastWriteTimeUtc;if($modified -gt $latest){$latest=$modified}}
-if($boot -le $latest -or ([DateTimeOffset]::UtcNow-$boot).TotalSeconds -lt 180){throw 'Restart after final preparation and wait at least three minutes.'}
+if ($boot -le $latest) { throw 'Restart after final preparation.' }
+if ($Flash64) {
+    Write-Host 'Waiting for 180 seconds of uptime if needed.'
+    while (([DateTimeOffset]::UtcNow-$boot).TotalSeconds -lt 180) {
+        if ([GraniteNativeStudy.PowerStatus]::ReadACLineStatus() -ne 1) { throw 'Connect the charger.' }
+        Start-Sleep -Seconds 1
+    }
+} elseif (([DateTimeOffset]::UtcNow-$boot).TotalSeconds -lt 180) { throw 'Wait at least three minutes after restart.' }
 if(@([Diagnostics.Process]::GetProcessesByName('llama-server')).Count -or @([Diagnostics.Process]::GetProcessesByName('IBM Granite with TurboQuant (Intel)')).Count){throw 'Close Granite and existing model servers first.'}
 foreach($record in Get-ChildItem (Join-Path $WorkRoot 'results') -Filter environment.json -Recurse -File){$old=Get-Content $record.FullName -Raw|ConvertFrom-Json -AsHashtable;if(([DateTimeOffset]$old.os.LastBootUpTime).UtcTicks -eq $boot.UtcTicks){throw 'This boot already has a native attempt; Restart for a separate small-model check.'}}
 $ac=[GraniteNativeStudy.PowerStatus]::ReadACLineStatus();if($ac -ne 1){throw 'Connect the charger; confirmed AC power is required.'}
@@ -181,6 +208,15 @@ try{
     $listener=[Net.Sockets.TcpListener]::new([Net.IPAddress]::Loopback,0);$listener.Start();$port=$listener.LocalEndpoint.Port;$listener.Stop()
     $arguments=[Collections.Generic.List[string]]::new()
     for($i=0;$i -lt $capture.arguments.Count;$i++){$arg=[string]$capture.arguments[$i];$arguments.Add($arg);if($arg -in @('--port','--model','--ctx-size')){$i++;$arguments.Add($(switch($arg){'--port'{[string]$port};'--model'{$prepared.modelPath};'--ctx-size'{'4096'}}))}}
+    if ($Flash64) {
+        $at = $arguments.IndexOf('--flash-attn')
+        if ($at -lt 0 -or $arguments[$at+1] -cne 'off' -or $arguments.Contains('--ubatch-size')) {
+            throw 'Unexpected captured settings.'
+        }
+        $arguments[$at+1] = 'on'
+        $arguments.Add('--ubatch-size')
+        $arguments.Add('64')
+    }
     $arguments.Add('--log-verbosity');$arguments.Add('4')
     $executable=Join-Path $WorkRoot 'runtime-cpu/llama-server.exe'
     Write-NewJson @{executable=$executable;arguments=$arguments.ToArray();sourceCaptureSha256=(Get-FileHash $capturePath).Hash} (Join-Path $runRoot 'command.json')
@@ -225,6 +261,16 @@ try{
         $row.minimumSampledAvailableBytes=if([double]::IsPositiveInfinity($script:minimumAvailable)){$null}else{$script:minimumAvailable}
         $lines=@(foreach($name in @('stdout.log','stderr.log')){if(Test-Path (Join-Path $runRoot $name)){Get-Content (Join-Path $runRoot $name)}})
         $row.allocations=Read-NativeAllocations $lines
+        if ($Flash64 -and $row.outcome -ceq 'completed') {
+            $checks = @('llama_context:\s*n_ctx\s*=\s*4096\b','n_batch\s*=\s*128\b','n_ubatch\s*=\s*64\b',
+                'flash_attn\s*=\s*enabled\b','n_threads\s*=\s*8\s*\(n_threads_batch\s*=\s*8\)')
+            foreach ($pattern in $checks) {
+                if (@($lines -match $pattern).Count -ne 1) { $row.outcome='completed-settings-need-review' }
+            }
+            if ($null -eq $row.allocations.values.computeMiB -or $row.allocations.values.computeMiB -le 0) {
+                $row.outcome='completed-compute-buffer-needs-review'
+            }
+        }
         if($row.outcome -eq 'completed' -and $row.allocations.allocationCaptureStatus -ne 'reported-components-extracted'){$row.outcome='completed-allocation-incomplete-needs-review'}
         $row.predictionMatches=@{kv=($null -ne $row.allocations.values.kvMiB -and [math]::Abs($row.allocations.values.kvMiB-$prediction.kv_mib) -le 0.0051);
             baseRecurrent=($null -ne $row.allocations.values.recurrentMiB -and [math]::Abs($row.allocations.values.recurrentMiB-$prediction.base_recurrent_mib) -le 0.0051)}

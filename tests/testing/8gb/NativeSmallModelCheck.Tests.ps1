@@ -73,5 +73,8 @@ Assert-Rejected {Get-SmallModelChatResult $response 25} 'mismatch'
 $response.choices[0].finish_reason='tool_calls'
 Assert-Rejected {Get-SmallModelChatResult $response 24} 'finish reason'
 $followUp=Get-Content (Join-Path $repository 'experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-H1B-Q4-4K-COMPAT-018.run-manifest.json') -Raw|ConvertFrom-Json -AsHashtable
-if($followUp.status -cnotin @('planned-not-run','completed') -or $followUp.request_format -cne 'chat' -or $followUp.tool_sha256 -cne (Get-FileHash $tool).Hash -or -not $followUp.ContainsKey('review_gate')){throw '018 request/source identity changed.'}
+$followUpTool = if ($followUp.status -ceq 'completed') {
+    Join-Path $repository "$($followUp.evidence.raw_path)/provenance/checker.ps1"
+} else { $tool }
+if($followUp.status -cnotin @('planned-not-run','completed') -or $followUp.request_format -cne 'chat' -or $followUp.tool_sha256 -cne (Get-FileHash $followUpTool).Hash -or -not $followUp.ContainsKey('review_gate')){throw '018 request/source identity changed.'}
 'PASS: source/config/manifest identities, independent predictions, size/hash rejection, cleanup failures and chat request/count/response contracts. No model weights downloaded or executed.'

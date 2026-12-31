@@ -1,0 +1,26 @@
+{
+  "requestFormat": "chat",
+  "temperature": 0,
+  "nPredict": 128,
+  "endpoint": "/v1/chat/completions",
+  "seed": 42,
+  "cachePrompt": false,
+  "countMethod": "server chat-template input_tokens endpoint",
+  "request": {
+    "temperature": 0,
+    "model": "local-granite",
+    "max_tokens": 128,
+    "messages": [
+      {
+        "content": "Explain what a computer network is in three sentences.",
+        "role": "user"
+      }
+    ],
+    "stream": false,
+    "cache_prompt": false,
+    "seed": 42
+  },
+  "countedTokens": 41,
+  "prompt": "Explain what a computer network is in three sentences.",
+  "deadlineSeconds": 120
+}

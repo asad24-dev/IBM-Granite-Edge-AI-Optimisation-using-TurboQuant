@@ -1,0 +1,57 @@
+{
+  "os": {
+    "Caption": "Microsoft Windows 11 Home",
+    "Version": "10.0.22631",
+    "BuildNumber": "22631",
+    "LastBootUpTime": "2026-12-31T15:13:01.5+00:00"
+  },
+  "sampleIntervalSeconds": 1,
+  "cacheCondition": "Fresh server, normal warmup, OS cache uncontrolled",
+  "answerThreads": 8,
+  "reuse": {
+    "diagnosticSha256": "E2A87587A70EAA7DF1C398C6C75BB50D954D38D22D6E3DCEC739749CD85431BE",
+    "awakeSha256": "2AC9E75693E409AE3CF73EE1D7C4C516C65989BF48EDDC239C10A8EE8D45E446"
+  },
+  "candidate": {
+    "bytes": 1555472032,
+    "sha256": "BB684177D546A2C6D3AEC9CC591FC8FA75D9C16A27E798CBB2400FE52D9B7E29"
+  },
+  "startedUtc": "2026-12-31T15:21:12.8285602+00:00",
+  "position": 2,
+  "sessionId": "NATIVE-8GB-Q3-4K-B128-U64-FAON-120",
+  "availableMemoryStopMiB": 512,
+  "longDeadlineSeconds": 900,
+  "promptThreads": 8,
+  "disk": {
+    "Used": 112268861440,
+    "Free": 13378850816
+  },
+  "block": "ConfirmR3",
+  "repackMode": "on",
+  "runtimeSourceCommit": "519f0c594a8e31467d2e2f2cf17054c9e7e11536",
+  "requestFormat": "chat",
+  "model": {
+    "scriptSha256": "0AB7B49322EC4671F139E26F540ECE2F61E76ACAA2780635010039EDBCE2FF5A",
+    "profile": "Q3-4096",
+    "requestFormat": "chat",
+    "modelSha256": "BB684177D546A2C6D3AEC9CC591FC8FA75D9C16A27E798CBB2400FE52D9B7E29",
+    "modelBytes": 1555472032,
+    "modelLastWriteUtc": "2026-11-21T18:44:20.8150314Z",
+    "prediction": {
+      "repack_mib": 352.125,
+      "kv_mib": 32,
+      "repack_bytes": 369229824,
+      "base_recurrent_mib": 73.79
+    },
+    "modelPath": "%USERPROFILE%\\AppData\\Local\\Packages\\GraniteEdgeAI.Asad.Context2048Experiment_mzyd3a5swg3k4\\LocalState\\GraniteEdgeAI\\Models\\Models\\granite-4.0-h-micro-Q3_K_M.gguf",
+    "preparedUtc": "2026-12-31T14:38:00.872827+00:00",
+    "captureSha256": "E9B5E5C36E47978B0D9ADB5DCF46E69F94FA0D34FD8D0A4821FBE2977135D1F5"
+  },
+  "startupDeadlineSeconds": 30,
+  "prediction": {
+    "base_recurrent_mib": 73.79,
+    "repack_mib": 352.125,
+    "kv_mib": 32,
+    "repack_bytes": 369229824
+  }
+}

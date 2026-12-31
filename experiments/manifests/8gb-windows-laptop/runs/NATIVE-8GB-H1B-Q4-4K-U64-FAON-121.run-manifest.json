@@ -1,0 +1,175 @@
+{
+  "schema_version": "1.0",
+  "run_id": "NATIVE-8GB-H1B-Q4-4K-U64-FAON-121",
+  "status": "completed",
+  "campaign_id": "8GB-WINDOWS-LAPTOP-v1",
+  "profile": "H1B-4096",
+  "protocol": "experiments/protocols/8gb-windows-laptop/native-settings-confirmation.md",
+  "tool_path": "experiments/scripts/8gb-windows-laptop/Invoke-NativeSmallModelCheck.ps1",
+  "tool_sha256": "25F2E49A52CE4D5AD0C9E1CD5DE5E417962CE2E9E270C7BF2B5F8690CE6F198A",
+  "model_sha256": "DA3D737121A96F3C9A316685212376257A7F167B74380855666DD488D6AF3BCB",
+  "model_bytes": 901162208,
+  "model_source": {
+    "attention_layers": 4,
+    "context_tokens": 4096,
+    "filename": "granite-4.0-h-1b-Q4_K_M.gguf",
+    "gguf_repository": "ibm-granite/granite-4.0-h-1b-GGUF",
+    "sha256": "DA3D737121A96F3C9A316685212376257A7F167B74380855666DD488D6AF3BCB",
+    "config_revision": "d18cca4c121edb87d022116d281ce212c9136f57",
+    "download_url": "https://huggingface.co/ibm-granite/granite-4.0-h-1b-GGUF/resolve/408580999f394d67b425c1e99ae9fe4a540c9672/granite-4.0-h-1b-Q4_K_M.gguf",
+    "config_sha256": "AAFBDABF9B0FF18AB18E6D22B867B1BA006305FD666A8D9F579DE7C4A98CA0B8",
+    "bytes": 901162208,
+    "profile": "H1B-4096",
+    "config_url": "https://huggingface.co/ibm-granite/granite-4.0-h-1b/resolve/d18cca4c121edb87d022116d281ce212c9136f57/config.json",
+    "base_repository": "ibm-granite/granite-4.0-h-1b",
+    "license": "apache-2.0",
+    "quantisation": "Q4_K_M",
+    "config_path": "experiments/protocols/8gb-windows-laptop/small-model-configs/granite-4.0-h-1b.config.json",
+    "gguf_revision": "408580999f394d67b425c1e99ae9fe4a540c9672",
+    "recurrent_layers": 36
+  },
+  "prediction": {
+    "repack_prediction": null,
+    "context": 4096,
+    "base_recurrent_bytes": 58060800,
+    "recurrent_s_bytes": 56623104,
+    "recurrent_inner_dimension": 3072,
+    "kv_bytes": 33554432,
+    "basis": "F16 K/V on attention layers; single-cell F32 recurrent R/S layout from the pinned runtime. Excludes checkpoint copies.",
+    "attention_layers": 4,
+    "recurrent_layers": 36,
+    "total_memory_prediction": null,
+    "kv_mib": 32,
+    "base_recurrent_mib": 55.37109375,
+    "attention_head_dimension": 128,
+    "recurrent_r_bytes": 1437696
+  },
+  "runtime": {
+    "source_commit": "519f0c594a8e31467d2e2f2cf17054c9e7e11536",
+    "server_sha256": "D7629CEDF44EFA2F0ED0B7A5E700B4A05B890728F18C436979E0770D1CF09917"
+  },
+  "fixed_settings": {
+    "parallel": 1,
+    "cache_ram": 0,
+    "fit": "off",
+    "cache_k": "f16",
+    "flash_attention": "on",
+    "log_verbosity": 4,
+    "threads": 8,
+    "cache_v": "f16",
+    "batch": 128,
+    "context_tokens": 4096,
+    "effective_microbatch": 64,
+    "warmup": "normal"
+  },
+  "conditions": {
+    "settling_seconds": 180,
+    "cache": "not verified cold",
+    "one_attempt_per_boot": true,
+    "require_ac": true,
+    "require_windows_restart": true
+  },
+  "bounds": {
+    "startup_seconds": 30,
+    "available_memory_stop_mib": 512,
+    "sample_interval_seconds": 1,
+    "tokenizer_seconds": 30,
+    "short_request_seconds": 120
+  },
+  "request": {
+    "endpoint": "/v1/chat/completions",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Explain what a computer network is in three sentences."
+      }
+    ],
+    "seed": 42,
+    "max_tokens": 128,
+    "token_count_endpoint": "/v1/chat/completions/input_tokens",
+    "temperature": 0,
+    "cache_prompt": false,
+    "input_tokens": "server counts chat-templated messages; not assumed equal to raw prompt",
+    "stream": false
+  },
+  "planned_raw_path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-H1B-Q4-4K-U64-FAON-121",
+  "scope": "Measure compute buffer and post-load memory at 64/on with one short chat.",
+  "request_format": "chat",
+  "review_gate": "Request-format diagnostic reviewed; use Windows Restart after final preparation before execution.",
+  "request_protocol_basis": "Reuse the single user-only chat from the compatibility check.",
+  "protocol_sha256": "6DA7C5DAFDD72E3C202B0A91C7FE01D4F7239BBEF9C9131D2CA0CF4EE8E4AFB2",
+  "frozen_forecast": {
+    "source_commit": "373f15902a620accba5cefa8b68a078409eadd74",
+    "csv_path": "experiments/processed-results/8gb-windows-laptop/native-memory-forecast/ubatch-64-flash-on.csv",
+    "csv_sha256": "82E8ED50CAD58DE9A0BB48B2EBBFE4A600659CE711AC1B0B91C8D4EE3258B9CD",
+    "private_after_load_mib": 852.45,
+    "compute_mib": 7.15
+  },
+  "evidence": {
+    "raw_path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-H1B-Q4-4K-U64-FAON-121",
+    "checksums": "SHA256SUMS.txt",
+    "original_file_count": 17,
+    "planned_manifest": "provenance/planned-run-manifest.json"
+  },
+  "outcome": "completed",
+  "observations": {
+    "profile": "H1B-4096",
+    "requestFormat": "chat",
+    "outcome": "completed",
+    "reason": null,
+    "context": 4096,
+    "prediction": {
+      "attention_head_dimension": 128,
+      "kv_bytes": 33554432,
+      "recurrent_layers": 36,
+      "repack_prediction": null,
+      "base_recurrent_bytes": 58060800,
+      "context": 4096,
+      "recurrent_r_bytes": 1437696,
+      "base_recurrent_mib": 55.37109375,
+      "basis": "F16 K/V on attention layers; single-cell F32 recurrent R/S layout from the pinned runtime. Excludes checkpoint copies.",
+      "recurrent_inner_dimension": 3072,
+      "total_memory_prediction": null,
+      "recurrent_s_bytes": 56623104,
+      "attention_layers": 4,
+      "kv_mib": 32
+    },
+    "healthReadySeconds": 3.6225896,
+    "inputTokens": 41,
+    "predictedTokens": 102,
+    "responseNonempty": true,
+    "requestWallSeconds": 6.875994199999999,
+    "minimumSampledAvailableBytes": 1998176256.0,
+    "availableBeforeBytes": 3634077696,
+    "afterLoadWorkingSetBytes": 1708703744,
+    "afterLoadPrivateBytes": 894685184,
+    "afterShortWorkingSetBytes": 1771401216,
+    "afterShortPrivateBytes": 954126336,
+    "cleanupFailures": [],
+    "allocations": {
+      "allocationCaptureStatus": "reported-components-extracted",
+      "issues": [],
+      "componentStatus": {
+        "weightsMiB": "reported",
+        "kvMiB": "reported",
+        "recurrentMiB": "reported",
+        "computeMiB": "reported",
+        "outputMiB": "reported",
+        "repackMiB": "reported"
+      },
+      "values": {
+        "weightsMiB": 853.47,
+        "kvMiB": 32.0,
+        "recurrentMiB": 55.37,
+        "computeMiB": 7.15,
+        "outputMiB": 0.38,
+        "repackMiB": 632.55
+      }
+    },
+    "predictionMatches": {
+      "baseRecurrent": true,
+      "kv": true
+    }
+  },
+  "interpretation": "One short chat at 64/on. Compare the reported compute buffer and post-load private bytes with the frozen forecast."
+}

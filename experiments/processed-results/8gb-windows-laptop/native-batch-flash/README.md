@@ -1,12 +1,12 @@
 # E4/E10 Q3_K_M at 4K on the 8 GB laptop
 
-29 December 2026. [Protocol](../../protocols/8gb-windows-laptop/native-batch-flash.md) ·
+29–31 December 2026. [Protocol](../../protocols/8gb-windows-laptop/native-batch-flash.md) ·
 [Run manifests](../../manifests/8gb-windows-laptop/README.md) ·
 [Raw evidence](../../raw-results/8gb-windows-laptop/README.md) ·
 [Session data](sessions.csv)
 
-The native CPU server processed the same 3,276-token chat request in all ten
-runs. Logical batch 128, eight threads for each phase, F16 cache, repacking
+The native CPU server processed the same 3,276-token chat request in all sixteen
+Q3 runs. Logical batch 128, eight threads for each phase, F16 cache, repacking
 on and one slot. The settings column gives physical microbatch and Flash
 Attention. The server reported the compute buffer and token rates. Peaks
 are maxima of sampled server private bytes, converted to MiB. The largest
@@ -25,7 +25,7 @@ sampling gap was 1.70 seconds. Each run had two checkpoints and a normal stop.
 | 083 | 64/on | 9.30 | 743.32 | 15.04 | 6.28 | 115 |
 | 084 | 128/off | 70.50 | 830.60 | 14.76 | 8.26 | 91 |
 
-## Three paired repeats
+## First three paired repeats
 
 The four pilots are excluded. Each pair shared a boot with separate servers.
 The candidate ran first twice. The table uses arithmetic means of unrounded
@@ -52,10 +52,10 @@ alone cannot establish a safe launch threshold.
 The candidate processed the prompt faster twice and generated more slowly in
 all three pairs. It generated 115 tokens each time against 91 for the baseline.
 The longer answer and lower generation rate both affect completion time.
-The candidate ran second only once, so the data cannot isolate an order effect.
+In these first three pairs the candidate ran second only once.
 The two pilots at each microbatch used off then on. The paired comparison
 changes both settings. It supports a memory-saving option for this workload,
-with a generation-speed cost. Quality and packaged launch remain open.
+with a possible generation-speed cost. The six-pair decision follows below.
 
 ## Prediction check
 
@@ -80,10 +80,43 @@ The 256 and 512 predictions remain untested.
 
 ## Evidence
 
-Each directory contains the request, streamed response, server logs, samples,
-summary, environment, session end, power record, block record and provenance.
-The original hashes cover the 15 inputs before path substitution. The archive
-checksums cover all 16 files including the original hash list. The protocol
-snapshot is the shared pilot note at collection. Each planned manifest and
-runner is bound to its own power record by SHA-256. The local working directory
-and user profile are represented by placeholders in the archive.
+The Q3 directories contain the request, streamed response, samples,
+server logs and paired block record. The small-model checks retain the
+request and response timings. Each run includes a summary, environment,
+session end, power record and provenance. The checksum lists cover the
+archived files, with separate hashes for the originals before path
+substitution. Each planned manifest and runner is bound to its own
+power record by SHA-256.
+
+## Six-pair decision for E6
+
+31 December 2026. The [confirmation protocol](../../protocols/8gb-windows-laptop/native-settings-confirmation.md) added three pairs in reverse order to balance which setting went first. The four pilots are excluded. All twelve runs used the same 3,276-token request with seed 42. Each pair shared a boot and used separate servers.
+
+| Runs | First | 128/off answer tok/s | 64/on answer tok/s | Change | Peak private saving (MiB) |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 079–080 | 64/on | 8.25 | 6.33 | -23.24% | 87.82 |
+| 081–082 | 128/off | 8.21 | 8.14 | -0.82% | 87.21 |
+| 083–084 | 64/on | 8.26 | 6.28 | -23.89% | 87.28 |
+| 115–116 | 128/off | 5.97 | 7.04 | +17.85% | 87.15 |
+| 117–118 | 64/on | 6.71 | 5.27 | -21.36% | 87.40 |
+| 119–120 | 128/off | 5.87 | 6.37 | +8.39% | 87.26 |
+
+The median paired change was **−11.09%**. The rule permits a slowdown of at most 10%, so retain **128/off for E6**. The candidate saved 87.15–87.82 MiB of peak private memory. It produced 115 answer tokens in each paired session, versus 91 for the baseline. The [session data](sessions.csv) include prompt speeds, first text and total request times.
+
+| Position | Median 128/off tok/s | Median 64/on tok/s |
+| --- | ---: | ---: |
+| First | 5.97 | 6.28 |
+| Second | 8.25 | 7.04 |
+
+The median paired change was −23.24% when the candidate ran first and +8.39% when it ran second. Each order has only three pairs. The direction of the speed difference varied between boots.
+
+## Small-model checks at 64/on
+
+Runs 121 and 122 each used one 41-token chat with seed 42. The differences below are measured minus forecast, in MiB. The [protocol](../../protocols/8gb-windows-laptop/native-settings-confirmation.md) pins the original CSV and its SHA-256.
+
+| Run | Model | Private forecast | Private measured | Difference | Compute forecast | Compute measured | Difference |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 121 | H1B-4096 | 852.45 | 853.24 | +0.79 | 7.15 | 7.15 | +0.00 |
+| 122 | H350M-4096 | 277.44 | 274.65 | -2.79 | 3.93 | 3.93 | +0.00 |
+
+Both compute buffers matched at the reported precision. Each model was measured once. These runs check memory at 64/on and do not establish a speed comparison for the smaller models.

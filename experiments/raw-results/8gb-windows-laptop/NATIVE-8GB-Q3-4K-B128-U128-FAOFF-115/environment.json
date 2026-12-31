@@ -1,0 +1,57 @@
+{
+  "promptThreads": 8,
+  "runtimeSourceCommit": "519f0c594a8e31467d2e2f2cf17054c9e7e11536",
+  "model": {
+    "scriptSha256": "0AB7B49322EC4671F139E26F540ECE2F61E76ACAA2780635010039EDBCE2FF5A",
+    "profile": "Q3-4096",
+    "requestFormat": "chat",
+    "modelSha256": "BB684177D546A2C6D3AEC9CC591FC8FA75D9C16A27E798CBB2400FE52D9B7E29",
+    "modelBytes": 1555472032,
+    "modelLastWriteUtc": "2026-11-21T18:44:20.8150314Z",
+    "prediction": {
+      "repack_mib": 352.125,
+      "kv_mib": 32,
+      "repack_bytes": 369229824,
+      "base_recurrent_mib": 73.79
+    },
+    "modelPath": "%USERPROFILE%\\AppData\\Local\\Packages\\GraniteEdgeAI.Asad.Context2048Experiment_mzyd3a5swg3k4\\LocalState\\GraniteEdgeAI\\Models\\Models\\granite-4.0-h-micro-Q3_K_M.gguf",
+    "preparedUtc": "2026-12-31T14:38:00.872827+00:00",
+    "captureSha256": "E9B5E5C36E47978B0D9ADB5DCF46E69F94FA0D34FD8D0A4821FBE2977135D1F5"
+  },
+  "requestFormat": "chat",
+  "availableMemoryStopMiB": 512,
+  "os": {
+    "Caption": "Microsoft Windows 11 Home",
+    "Version": "10.0.22631",
+    "BuildNumber": "22631",
+    "LastBootUpTime": "2026-12-31T14:45:48.5+00:00"
+  },
+  "block": "ConfirmR1",
+  "disk": {
+    "Used": 112718905344,
+    "Free": 12928815104
+  },
+  "position": 1,
+  "candidate": {
+    "bytes": 1555472032,
+    "sha256": "BB684177D546A2C6D3AEC9CC591FC8FA75D9C16A27E798CBB2400FE52D9B7E29"
+  },
+  "prediction": {
+    "base_recurrent_mib": 73.79,
+    "kv_mib": 32,
+    "repack_mib": 352.125,
+    "repack_bytes": 369229824
+  },
+  "repackMode": "on",
+  "startedUtc": "2026-12-31T14:48:50.5058583+00:00",
+  "reuse": {
+    "awakeSha256": "2AC9E75693E409AE3CF73EE1D7C4C516C65989BF48EDDC239C10A8EE8D45E446",
+    "diagnosticSha256": "E2A87587A70EAA7DF1C398C6C75BB50D954D38D22D6E3DCEC739749CD85431BE"
+  },
+  "sessionId": "NATIVE-8GB-Q3-4K-B128-U128-FAOFF-115",
+  "startupDeadlineSeconds": 30,
+  "cacheCondition": "Fresh server, normal warmup, OS cache uncontrolled",
+  "sampleIntervalSeconds": 1,
+  "longDeadlineSeconds": 900,
+  "answerThreads": 8
+}

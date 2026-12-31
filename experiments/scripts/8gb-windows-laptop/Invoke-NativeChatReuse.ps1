@@ -138,7 +138,7 @@ foreach($pair in @(@($ast,'public static class NativeStudy'),@([Management.Autom
     Add-Type -TypeDefinition $source[0].Value
 }
 $shared=Join-Path $PSScriptRoot 'Invoke-NativeSmallModelCheck.ps1'
-if((Get-FileHash $shared).Hash -cne 'CF67E13573F2D6F8326593E128AA6C76FF93383281F701254783B24FEE7FD5A1'){throw 'Shared cleanup/model identity helpers changed.'}
+if((Get-FileHash $shared).Hash -cne '25F2E49A52CE4D5AD0C9E1CD5DE5E417962CE2E9E270C7BF2B5F8690CE6F198A'){throw 'Shared cleanup/model identity helpers changed.'}
 $sharedAst=[Management.Automation.Language.Parser]::ParseFile($shared,[ref]$tokens,[ref]$errors)
 foreach($name in @('Assert-SmallModelFile','Close-SmallModelResources')){
     $helper=@($sharedAst.FindAll({param($n)$n -is [Management.Automation.Language.FunctionDefinitionAst]},$true)|Where-Object Name -eq $name)

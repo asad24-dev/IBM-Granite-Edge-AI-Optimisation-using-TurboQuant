@@ -10,7 +10,7 @@ param(
     [string]$SessionId,
     [string]$RunManifestPath,
     [ValidateSet("Pilot","R1","R2","R3")][string]$DecodeBlock,
-    [ValidateSet('FlashPilot','Micro64Pilot','SettingsR1','SettingsR2','SettingsR3')][string]$SettingsBlock,
+    [ValidateSet('FlashPilot','Micro64Pilot','SettingsR1','SettingsR2','SettingsR3','ConfirmR1','ConfirmR2','ConfirmR3')][string]$SettingsBlock,
     [switch]$RequireFreshRestart
 )
 $ErrorActionPreference='Stop'
@@ -41,6 +41,9 @@ function Get-SettingsPlan($Block) {
         'Micro64Pilot' { return @('NATIVE-8GB-Q3-4K-B128-U64-FAOFF-077', 'NATIVE-8GB-Q3-4K-B128-U64-FAON-078') }
         'SettingsR1' { return @('NATIVE-8GB-Q3-4K-B128-U64-FAON-079', 'NATIVE-8GB-Q3-4K-B128-U128-FAOFF-080') }
         'SettingsR2' { return @('NATIVE-8GB-Q3-4K-B128-U128-FAOFF-081', 'NATIVE-8GB-Q3-4K-B128-U64-FAON-082') }
+        'ConfirmR1' { return @('NATIVE-8GB-Q3-4K-B128-U128-FAOFF-115', 'NATIVE-8GB-Q3-4K-B128-U64-FAON-116') }
+        'ConfirmR2' { return @('NATIVE-8GB-Q3-4K-B128-U64-FAON-117', 'NATIVE-8GB-Q3-4K-B128-U128-FAOFF-118') }
+        'ConfirmR3' { return @('NATIVE-8GB-Q3-4K-B128-U128-FAOFF-119', 'NATIVE-8GB-Q3-4K-B128-U64-FAON-120') }
         'SettingsR3' { return @('NATIVE-8GB-Q3-4K-B128-U64-FAON-083', 'NATIVE-8GB-Q3-4K-B128-U128-FAOFF-084') }
         default { throw 'Unknown settings block' }
     }
@@ -58,6 +61,17 @@ function Assert-ThreadManifest($Manifest,$Id,$SourceHash) {
            $Manifest.batch_size -ne 128 -or $Manifest.ubatch_size -ne $(if($small){64}else{128}) -or
            $Manifest.source_request_sha256 -cne '3001DA7A076E177F0DDEE834272154E129D9EEEAFA3075A6423BC7441FB37369'){
             throw 'Settings pilot mismatch'
+        }
+        if ($Manifest.settings_block -clike 'ConfirmR*') {
+            $protocol = 'experiments/protocols/8gb-windows-laptop/native-settings-confirmation.md'
+            $conditions = $Manifest.conditions
+            if ($Manifest.protocol -cne $protocol -or
+                $Manifest.protocol_sha256 -cne (Get-FileHash (Join-Path $repository $protocol)).Hash -or
+                !$conditions.ac -or !$conditions.shared_boot -or $conditions.restart -ne $first -or
+                $conditions.cooldown_before_seconds -ne $(if ($first) {0} else {60}) -or
+                $conditions.settling_seconds -ne 180 -or $conditions.available_floor_mib -ne 512) {
+                throw 'Unexpected confirmation protocol or boot conditions.'
+            }
         }
         $promptThreads=8
         $decodeThreads=8
@@ -141,7 +155,7 @@ foreach($pair in @(@($ast,'public static class NativeStudy'),@([Management.Autom
     Add-Type -TypeDefinition $source[0].Value
 }
 $shared=Join-Path $PSScriptRoot 'Invoke-NativeSmallModelCheck.ps1'
-if((Get-FileHash $shared).Hash -cne 'CF67E13573F2D6F8326593E128AA6C76FF93383281F701254783B24FEE7FD5A1'){throw 'Shared cleanup/model identity helpers changed.'}
+if((Get-FileHash $shared).Hash -cne '25F2E49A52CE4D5AD0C9E1CD5DE5E417962CE2E9E270C7BF2B5F8690CE6F198A'){throw 'Shared cleanup/model identity helpers changed.'}
 $sharedAst=[Management.Automation.Language.Parser]::ParseFile($shared,[ref]$tokens,[ref]$errors)
 foreach($name in @('Assert-SmallModelFile','Close-SmallModelResources')){
     $helper=@($sharedAst.FindAll({param($n)$n -is [Management.Automation.Language.FunctionDefinitionAst]},$true)|Where-Object Name -eq $name)
@@ -449,6 +463,9 @@ for($i=0;$i -lt $ids.Count;$i++){
     $id=$ids[$i]
     $plan=Get-Content -LiteralPath $paths[$i] -Raw | ConvertFrom-Json -AsHashtable
     Assert-ThreadManifest $plan $id $sourceHash
+    if ($SettingsBlock -clike 'ConfirmR*' -and $plan.settings_block -cne $SettingsBlock) {
+        throw 'Unexpected confirmation block.'
+    }
     if($SettingsBlock -and ($plan.settings_block -cne $SettingsBlock -or $plan.position -ne ($i+1) -or
         $plan.source_request_sha256 -cne (Get-FileHash $referenceRequest).Hash)){throw 'Settings plan or reference request changed'}
     if($DecodeBlock -and ($plan.decode_block -cne $DecodeBlock -or $plan.position -ne ($i+1))){throw 'Unexpected block order'}
