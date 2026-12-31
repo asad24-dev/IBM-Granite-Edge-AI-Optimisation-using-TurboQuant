@@ -272,3 +272,55 @@ Each run preserves its own runner and planned manifest under provenance.
 [NATIVE-8GB-Q3-4K-B128-U64-FAON-083](runs/NATIVE-8GB-Q3-4K-B128-U64-FAON-083.run-manifest.json) SettingsR3, position 1.
 
 [NATIVE-8GB-Q3-4K-B128-U128-FAOFF-084](runs/NATIVE-8GB-Q3-4K-B128-U128-FAOFF-084.run-manifest.json) SettingsR3, position 2.
+
+### E9 part C, model weight residency
+
+[Comparison and session table](../../processed-results/8gb-windows-laptop/native-repack-residency/README.md)
+
+[NATIVE-8GB-Q3-4K-RESIDENCY-A-Pilot-085](runs/NATIVE-8GB-Q3-4K-RESIDENCY-A-Pilot-085.run-manifest.json) Pilot, position 1.
+
+[NATIVE-8GB-Q3-4K-RESIDENCY-B-Pilot-086](runs/NATIVE-8GB-Q3-4K-RESIDENCY-B-Pilot-086.run-manifest.json) Pilot, position 2.
+
+[NATIVE-8GB-Q3-4K-RESIDENCY-C-Pilot-087](runs/NATIVE-8GB-Q3-4K-RESIDENCY-C-Pilot-087.run-manifest.json) Pilot, position 3.
+
+[NATIVE-8GB-Q3-4K-RESIDENCY-A-R1-088](runs/NATIVE-8GB-Q3-4K-RESIDENCY-A-R1-088.run-manifest.json) R1, position 1.
+
+[NATIVE-8GB-Q3-4K-RESIDENCY-B-R1-089](runs/NATIVE-8GB-Q3-4K-RESIDENCY-B-R1-089.run-manifest.json) R1, position 2.
+
+[NATIVE-8GB-Q3-4K-RESIDENCY-C-R1-090](runs/NATIVE-8GB-Q3-4K-RESIDENCY-C-R1-090.run-manifest.json) R1, position 3.
+
+[NATIVE-8GB-Q3-4K-RESIDENCY-B-R2-091](runs/NATIVE-8GB-Q3-4K-RESIDENCY-B-R2-091.run-manifest.json) R2, position 1.
+
+[NATIVE-8GB-Q3-4K-RESIDENCY-C-R2-092](runs/NATIVE-8GB-Q3-4K-RESIDENCY-C-R2-092.run-manifest.json) R2, position 2.
+
+[NATIVE-8GB-Q3-4K-RESIDENCY-A-R2-093](runs/NATIVE-8GB-Q3-4K-RESIDENCY-A-R2-093.run-manifest.json) R2, position 3.
+
+[NATIVE-8GB-Q3-4K-RESIDENCY-C-R3-094](runs/NATIVE-8GB-Q3-4K-RESIDENCY-C-R3-094.run-manifest.json) R3, position 1.
+
+[NATIVE-8GB-Q3-4K-RESIDENCY-A-R3-095](runs/NATIVE-8GB-Q3-4K-RESIDENCY-A-R3-095.run-manifest.json) R3, position 2.
+
+[NATIVE-8GB-Q3-4K-RESIDENCY-B-R3-096](runs/NATIVE-8GB-Q3-4K-RESIDENCY-B-R3-096.run-manifest.json) R3, position 3.
+
+[NATIVE-8GB-H1B-4K-RESIDENCY-A-Pilot-097](runs/NATIVE-8GB-H1B-4K-RESIDENCY-A-Pilot-097.run-manifest.json) Pilot, position 1.
+
+[NATIVE-8GB-H1B-4K-RESIDENCY-B-Pilot-098](runs/NATIVE-8GB-H1B-4K-RESIDENCY-B-Pilot-098.run-manifest.json) Pilot, position 2.
+
+[NATIVE-8GB-H1B-4K-RESIDENCY-C-Pilot-099](runs/NATIVE-8GB-H1B-4K-RESIDENCY-C-Pilot-099.run-manifest.json) Pilot, position 3.
+
+[NATIVE-8GB-H1B-4K-RESIDENCY-A-R1-100](runs/NATIVE-8GB-H1B-4K-RESIDENCY-A-R1-100.run-manifest.json) R1, position 1.
+
+[NATIVE-8GB-H1B-4K-RESIDENCY-B-R1-101](runs/NATIVE-8GB-H1B-4K-RESIDENCY-B-R1-101.run-manifest.json) R1, position 2.
+
+[NATIVE-8GB-H1B-4K-RESIDENCY-C-R1-102](runs/NATIVE-8GB-H1B-4K-RESIDENCY-C-R1-102.run-manifest.json) R1, position 3.
+
+[NATIVE-8GB-H1B-4K-RESIDENCY-B-R2-103](runs/NATIVE-8GB-H1B-4K-RESIDENCY-B-R2-103.run-manifest.json) R2, position 1.
+
+[NATIVE-8GB-H1B-4K-RESIDENCY-C-R2-104](runs/NATIVE-8GB-H1B-4K-RESIDENCY-C-R2-104.run-manifest.json) R2, position 2.
+
+[NATIVE-8GB-H1B-4K-RESIDENCY-A-R2-105](runs/NATIVE-8GB-H1B-4K-RESIDENCY-A-R2-105.run-manifest.json) R2, position 3.
+
+[NATIVE-8GB-H1B-4K-RESIDENCY-C-R3-106](runs/NATIVE-8GB-H1B-4K-RESIDENCY-C-R3-106.run-manifest.json) R3, position 1.
+
+[NATIVE-8GB-H1B-4K-RESIDENCY-A-R3-107](runs/NATIVE-8GB-H1B-4K-RESIDENCY-A-R3-107.run-manifest.json) R3, position 2.
+
+[NATIVE-8GB-H1B-4K-RESIDENCY-B-R3-108](runs/NATIVE-8GB-H1B-4K-RESIDENCY-B-R3-108.run-manifest.json) R3, position 3.
