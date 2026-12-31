@@ -1,0 +1,36 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "A computer network is a collection of interconnected devices, such as computers, servers, and other hardware, that communicate and share resources with each other. These connections are typically established through communication protocols like TCP/IP, enabling data transfer over various media like cables, fiber optics, or wireless signals. Networks facilitate resource sharing, such as printers, storage, and applications, enhancing collaboration and efficiency in both personal and enterprise environments."
+      }
+    }
+  ],
+  "created": 1798712389,
+  "model": "granite-4.0-h-micro-Q3_K_M.gguf",
+  "system_fingerprint": "b1-519f0c5",
+  "object": "chat.completion",
+  "usage": {
+    "completion_tokens": 83,
+    "prompt_tokens": 57,
+    "total_tokens": 140,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "id": "chatcmpl-R3e4NtYX4N15iDDiH8rWtk0BOjFgZfZN",
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 57,
+    "prompt_ms": 4359.714,
+    "prompt_per_token_ms": 76.48621052631579,
+    "prompt_per_second": 13.074252118372904,
+    "predicted_n": 83,
+    "predicted_ms": 9763.758,
+    "predicted_per_token_ms": 117.63563855421687,
+    "predicted_per_second": 8.500825194561356
+  }
+}

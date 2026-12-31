@@ -154,12 +154,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--facts', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--through-run', type=int, help='Last run ID to include in a historical comparison')
     args = parser.parse_args()
     if args.output.exists():
         raise ValueError('Output exists; choose a new directory')
     facts = {m['filename']: m['facts'] for m in json.loads(args.facts.read_text(encoding='utf-8'))['models']}
     raw, inputs, rows, skipped = root / 'experiments/raw-results/8gb-windows-laptop', [], [], []
     for log in sorted(raw.glob('NATIVE-*/*/stderr.log')):
+        if args.through_run is not None and int(log.parent.parent.name.rsplit('-', 1)[-1]) > args.through_run:
+            continue
         row = check_session(log.parent, facts, inputs)
         if row:
             rows.append(row)

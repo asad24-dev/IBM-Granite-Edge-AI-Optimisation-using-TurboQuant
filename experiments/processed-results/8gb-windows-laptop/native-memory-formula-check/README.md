@@ -54,4 +54,6 @@ at 3,208. All earlier runs used 128 for both, so their results did not change.
 `sessions.csv` has one row per session, `summary.json` the table above and
 `provenance.json` the input hashes. To repeat, pass
 `experiments/protocols/8gb-windows-laptop/memory-check-facts.json` and a new
-output directory to `check_memory_formulas.py`.
+output directory to `check_memory_formulas.py` with `--through-run 84`.
+The cutoff includes run 001 in the skipped list and keeps later experiments
+out of this historical comparison.

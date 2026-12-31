@@ -1,0 +1,36 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "A computer network is a collection of computers and other devices connected together to share resources, communicate, and process information. Networks can be wired, like Ethernet cables, or wireless, using technologies such as Wi-Fi. They can be local, connecting devices within a small area, or wide-area, spanning across cities or countries."
+      }
+    }
+  ],
+  "created": 1798714194,
+  "model": "granite-4.0-h-1b-Q4_K_M.gguf",
+  "system_fingerprint": "b1-519f0c5",
+  "object": "chat.completion",
+  "usage": {
+    "completion_tokens": 65,
+    "prompt_tokens": 57,
+    "total_tokens": 122,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "id": "chatcmpl-vii0FwF6Hj8sWZLwyTxgCV9c3v2SDQgc",
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 57,
+    "prompt_ms": 728.898,
+    "prompt_per_token_ms": 12.787684210526317,
+    "prompt_per_second": 78.20024200917001,
+    "predicted_n": 65,
+    "predicted_ms": 3285.203,
+    "predicted_per_token_ms": 50.541584615384615,
+    "predicted_per_second": 19.785687520679847
+  }
+}

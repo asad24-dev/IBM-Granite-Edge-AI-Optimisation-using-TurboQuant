@@ -1524,3 +1524,17 @@ with 70.50 MiB at 128/off. Average prompt rates were 14.85 and 14.79 tokens/s
 respectively. Generation averaged 6.92 and 8.24 tokens/s. The candidate
 produced 115 tokens per answer and the baseline produced 91. Use the measured
 buffers for these profiles and retain the original predictions for comparison.
+
+### E9 part C, 31 December 2026
+
+[Runs 085–108](../../experiments/processed-results/8gb-windows-laptop/native-repack-residency/README.md)
+covered eight fresh boots and 48 completed chats. Each model had a pilot and
+three rotated blocks. The server processed all 57 input tokens on both requests.
+All 24 trims succeeded. The minimum sampled available memory was 1,267.89 MiB.
+
+Across the repeats, repacking reduced the non-private working set that returned
+after the trim by 352.00 MiB for Q3 and 631.94 MiB for H-1B. This matches the
+predicted size of the original weight pages that the engine could leave behind.
+The total working set after the second chat stayed near 1,663 MiB for Q3 and
+999 MiB for H-1B across all settings. Changes in available system memory
+varied by block. The forced trim tests page reuse under controlled conditions.

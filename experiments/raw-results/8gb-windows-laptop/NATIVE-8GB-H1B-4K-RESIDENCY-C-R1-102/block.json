@@ -1,0 +1,28 @@
+{
+  "runs": [
+    {
+      "id": "NATIVE-8GB-H1B-4K-RESIDENCY-A-R1-100",
+      "position": 1,
+      "minimumAvailableBytes": 2183454720.0,
+      "residentProxyBytes": 238854144,
+      "condition": "A"
+    },
+    {
+      "id": "NATIVE-8GB-H1B-4K-RESIDENCY-B-R1-101",
+      "position": 2,
+      "minimumAvailableBytes": 2884747264.0,
+      "residentProxyBytes": 901459968,
+      "condition": "B"
+    },
+    {
+      "id": "NATIVE-8GB-H1B-4K-RESIDENCY-C-R1-102",
+      "position": 3,
+      "minimumAvailableBytes": 2562994176.0,
+      "residentProxyBytes": 4546560,
+      "condition": "C"
+    }
+  ],
+  "bootUtc": "2026-12-31T10:33:01.5000000+00:00",
+  "model": "H1B",
+  "block": "R1"
+}

@@ -279,7 +279,7 @@ table. That is right for the 11 recorded files, but too low for a file that
 stores this table as Q4_K or Q4_0. See the
 [predictions](../../protocols/8gb-windows-laptop/memory-predictions.md).
 
-`check_memory_formulas.py --facts FACTS_JSON --output NEW_DIRECTORY` compares
+`check_memory_formulas.py --facts FACTS_JSON --output NEW_DIRECTORY --through-run 84` compares
 those rules with the saved native runs. See the
 [results](../../processed-results/8gb-windows-laptop/native-memory-formula-check/README.md).
 
@@ -321,3 +321,12 @@ and [results](../../processed-results/8gb-windows-laptop/native-batch-flash/READ
 The thread runner uses the settings block to select the fixed pair. Each
 evidence directory preserves its own runner and planned manifest. The
 completed manifests describe historical runs and cannot be replayed in place.
+
+### E9 part C, model weight residency
+
+[Invoke-NativeRepackResidency.ps1](Invoke-NativeRepackResidency.ps1) uses
+[NativeResidencyMemory.cs](NativeResidencyMemory.cs) to sample the owned
+server and trim its working set between two identical chat requests. See
+the [protocol](../../protocols/8gb-windows-laptop/native-repack-residency.md)
+and [results](../../processed-results/8gb-windows-laptop/native-repack-residency/README.md).
+The archived plans identify the settings and source hashes used in each run.
