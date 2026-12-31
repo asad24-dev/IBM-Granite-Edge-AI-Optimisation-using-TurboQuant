@@ -300,8 +300,8 @@ $small = Join-Path $PSScriptRoot 'Invoke-NativeSmallModelCheck.ps1'
 $repack = Join-Path $PSScriptRoot 'Invoke-NativeRepackComparison.ps1'
 $smallHash = (Get-FileHash $small).Hash
 $repackHash = (Get-FileHash $repack).Hash
-if ($smallHash -cne 'CF67E13573F2D6F8326593E128AA6C76FF93383281F701254783B24FEE7FD5A1' -or
-    $repackHash -cne '0654D0AB9321C1916B78206D9947B19D8C210584EF58985E2DD787A50F2A4609') {
+if ($smallHash -cne '25F2E49A52CE4D5AD0C9E1CD5DE5E417962CE2E9E270C7BF2B5F8690CE6F198A' -or
+    $repackHash -cne '9758F4D285EF136F30B83048195F6FE228070CB638AED6CC512AAE3AB4D86886') {
     throw 'Reviewed model or argument helpers changed'
 }
 foreach ($path in $small,$repack) {

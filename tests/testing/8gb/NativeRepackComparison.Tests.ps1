@@ -9,6 +9,12 @@ foreach($name in @('Get-RepackArguments','Assert-RepackManifest','Get-RepackRepo
     $helper=@($tree.FindAll({param($n)$n -is [Management.Automation.Language.FunctionDefinitionAst]},$true)|Where-Object Name -eq $name)
     if($helper.Count -ne 1){throw 'Missing tested helper.'};Invoke-Expression $helper[0].Extent.Text
 }
+function Get-ContractHash($Manifest) {
+    if ($Manifest.status -ceq 'completed') {
+        return (Get-FileHash (Join-Path $root "$($Manifest.evidence.raw_path)/provenance/runner.ps1")).Hash
+    }
+    return (Get-FileHash $tool).Hash
+}
 function Reject([scriptblock]$Action){try{& $Action|Out-Null}catch{return};throw 'Expected rejection.'}
 $capture=@('--host','127.0.0.1','--port','1234','--model','old.gguf','--ctx-size','4096','--threads','8','--batch-size','128','--cache-type-k','f16','--cache-type-v','f16','--fit','off')
 $before=$capture -join '|'
@@ -29,8 +35,9 @@ foreach($id in @('NATIVE-8GB-Q3-4K-REPACK-ON-020','NATIVE-8GB-Q3-4K-REPACK-OFF-0
     if($m.status -cnotin @('planned-not-run','completed')){throw 'Unexpected record status.'}
     # Completed evidence retains its pre-run input contract. Check that contract
     # without requiring the published record to pretend execution is pending.
+    $hash=Get-ContractHash $m
     $m=$m.Clone();$m.status='planned-not-run'
-    $mode=$m.repack_mode;$hash=(Get-FileHash $tool).Hash
+    $mode=$m.repack_mode
     Assert-RepackManifest $m $id $mode $hash
     $copy=$m.Clone();$copy.repack_mode=if($mode -ceq 'on'){'off'}else{'on'}
     Reject {Assert-RepackManifest $copy $id $mode $hash}
@@ -50,8 +57,9 @@ foreach($pair in 1..3){
         if($m.status -cnotin @('planned-not-run','completed') -or $m.analysis_group -cne 'three-fresh-pairs' -or $m.pair_index -ne $pair){throw 'Repetition status or analysis group differs.'}
         if($m.status -ceq 'planned-not-run' -and $m.ContainsKey('observations')){throw 'A prospective repetition contains observations.'}
         if($m.status -ceq 'completed' -and (-not $m.ContainsKey('observations') -or -not $m.ContainsKey('evidence'))){throw 'Completed repetition lacks observed evidence.'}
+        $hash=Get-ContractHash $m
         $m=$m.Clone();$m.status='planned-not-run'
-        Assert-RepackManifest $m $entry.run_id $entry.mode (Get-FileHash $tool).Hash
+        Assert-RepackManifest $m $entry.run_id $entry.mode $hash
     }
 }
 'PASS: six repetition contracts, three on/off pairs, fixed ordering and pilot exclusion. No inference.'
