@@ -67,3 +67,7 @@ From the repository root, run
 `python experiments/scripts/8gb-windows-laptop/verify_chat_reuse.py`
 to verify the published files, reconstruct replies and recalculate the
 token counts, prompt times and final private memory without inference.
+
+## Delayed title follow-up
+
+[Runs 109–114](late-title.md) compare one checkpoint with the default across three pairs of longer conversations. The title followed turn four. Run 111 stopped at the memory floor.

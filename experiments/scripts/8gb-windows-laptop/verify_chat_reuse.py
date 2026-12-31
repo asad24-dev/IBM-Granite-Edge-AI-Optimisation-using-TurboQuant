@@ -42,16 +42,35 @@ def verify(number):
     raw = folder / "Q3-4096"
     summary = read(raw / "summary.json")
     assert summary == record["observations"]
-    assert summary["outcome"] == record["status"] == "completed"
+    late = 109 <= number <= 114
+    stopped = number == 111
+    assert summary["outcome"] == record["status"] == ("stopped-low-memory" if stopped else "completed")
     samples = [json.loads(line) for line in (raw / "samples.jsonl").read_bytes().splitlines()]
-    assert min(row["availableBytes"] for row in samples) >= 512 * 2**20
+    minimum = min(row["availableBytes"] for row in samples)
+    assert minimum == summary["minimumSampledAvailableBytes"]
+    assert (minimum < 512 * 2**20) == stopped
+    if late:
+        assert record["protocol_sha256"] == hashes["provenance/protocol.md"]
+        assert summary["checkpointLimit"] == record["checkpoint_limit"]
+        assert summary["titleAfterTurn"] == record["title_after_turn"] == 4
+        assert guard["acLineStatus"] == 1 and not summary["cleanupFailures"]
+        if stopped:
+            assert samples[-1]["phase"] == "chat_12" and len(summary["turns"]) == 11
+            assert (raw / "turn-12-request.json").exists() and not (raw / "turn-12.sse").exists()
+        else:
+            assert summary["turns"][-2]["inputTokens"] < 3000 <= summary["turns"][-1]["inputTokens"]
     answers, pairs = [], []
     cached = evaluated = milliseconds = 0
-    for turn in ([1, "title"] if number >= 33 else [1]) + list(range(2, 9)):
+    order = list(range(1, len(summary["turns"]) + 1))
+    if number >= 33:
+        order.insert(4 if late else 1, "title")
+    for turn in order:
         title = turn == "title"
         request = read(raw / f"turn-{turn}-request.json")
         result = read(raw / f"turn-{turn}.json")
-        metrics = summary["titleMetrics"] if title else summary["metrics"][turn - 1]
+        # The safety stop precedes the summary's timing aggregation in 111.
+        if not stopped:
+            metrics = summary["titleMetrics"] if title else summary["metrics"][turn - 1]
         assert result == (summary["title"] if title else summary["turns"][turn - 1])
         sample, = [row for row in samples if row["phase"] == f"after_{turn}"]
         for key in ("privateBytes", "workingSetBytes", "availableBytes"):
@@ -62,8 +81,15 @@ def verify(number):
         assert text and events[-1]["choices"][0]["finish_reason"] == "stop"
         timing = events[-1]["timings"]
         assert timing["cache_n"] + timing["prompt_n"] == result["inputTokens"]
-        assert timing["prompt_n"] == metrics["processed"]
-        assert abs(timing["prompt_ms"] - metrics["prefillMs"]) < 0.006
+        if not stopped:
+            assert timing["prompt_n"] == metrics["processed"]
+            assert abs(timing["prompt_ms"] - metrics["prefillMs"]) < 0.006
+        if late:
+            assert "cache_prompt" not in request
+            if title:
+                assert timing["prompt_n"] == (286 if record["checkpoint_limit"] == 1 else 248)
+            elif turn == 5:
+                assert timing["prompt_n"] == 686
         pairs.append((request, text))
         if title:
             assert len(request["messages"]) == 2 and request["max_tokens"] == 32
@@ -92,3 +118,7 @@ if __name__ == "__main__":
     assert runs[33] == runs[35]
     assert runs[33][:2] == runs[34][:2]
     assert all(runs[n][2 if n >= 33 else 1][0] == runs[28][1][0] for n in runs)
+    late_runs = {n: verify(n) for n in range(109, 115)}
+    runs_for_comparison = late_runs[109]
+    for pairs in late_runs.values():
+        assert pairs == runs_for_comparison[:len(pairs)]
