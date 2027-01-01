@@ -18,7 +18,7 @@ import predict_gguf_memory as memory
 MIB = 1024 ** 2
 LAST_FITTED_RUN = 27  # the fixed private constant came from H-Micro and H-1B runs up to here
 BUFFERS = {
-    'mapped': r'CPU_Mapped model buffer size =\s*([\d.]+)',
+    'mapped': r'CPU(?:_Mapped)? model buffer size =\s*([\d.]+)',
     'repack': r'CPU_REPACK model buffer size =\s*([\d.]+)',
     'attention_cache': r'CPU KV buffer size =\s*([\d.]+)',
     'recurrent_state': r'CPU RS buffer size =\s*([\d.]+)',
@@ -105,7 +105,10 @@ def check_session(folder, facts, inputs):
     ubatch = number(r'n_ubatch\s+= (\d+)', log, int)
     flash = re.search(r'flash_attn\s+= (\w+)', log)
     summary = json.loads(load('summary.json')) if (folder / 'summary.json').exists() else {}
-    loaded = summary.get('afterLoadPrivateBytes')
+    # The runs that clear the working set (085-108) save one record per moment.
+    moment = summary.get('checkpoints', {}).get('afterLoad', {})
+    loaded = summary.get('afterLoadPrivateBytes') or moment.get('privateBytes')
+    working_set = summary.get('afterLoadWorkingSetBytes') or moment.get('workingSetBytes')
     if not context or not batch or not ubatch or not loaded:
         return None
     if not flash or flash.group(1) not in ('enabled', 'disabled'):
@@ -119,6 +122,13 @@ def check_session(folder, facts, inputs):
         # The compute rule covers flash attention off, so use the logged size here.
         expected['private_after_load'] += reported['compute'] - expected['compute']
         expected['compute'] = reported['compute']
+    mmap = 'mmap = false' not in log
+    if not mmap:
+        # Every weight is in private memory once: copied, or read as it is in the file.
+        # There is no RAM rule for this setting.
+        expected['mapped'] = expected['weights'] - expected['repack']
+        expected['private_after_load'] += expected['mapped']
+        expected['working_set_after_load'] = None
     run = int(re.search(r'-(\d{3})$', folder.parent.name).group(1))
     row = dict(
         run=run, profile=folder.name, repack=reported['repack'] is not None,
@@ -126,9 +136,10 @@ def check_session(folder, facts, inputs):
         used_in_fit=run <= LAST_FITTED_RUN and profile != 'H350M',
         largest_buffer_error=max(abs(expected[k] - v) for k, v in reported.items() if v is not None),
         private_measured=loaded / MIB, private_calculated=expected['private_after_load'],
-        working_set_measured=summary['afterLoadWorkingSetBytes'] / MIB,
+        working_set_measured=working_set / MIB,
         working_set_calculated=expected['working_set_after_load'],
-        growth_measured=None, growth_calculated=None, checkpoints=None, checkpoints_match=None)
+        growth_measured=None, growth_calculated=None, checkpoints=None, checkpoints_match=None,
+        mmap=mmap)
     samples = [json.loads(line) for line in load('samples.jsonl').splitlines() if line.strip()]
     private = [s['privateBytes'] / MIB for s in samples if s.get('privateBytes')]
     if len(private) >= 4:
@@ -144,7 +155,9 @@ def check_session(folder, facts, inputs):
 
 def spread(rows, name):
     values = [r[f'{name}_calculated'] - r[f'{name}_measured']
-              for r in rows if r[f'{name}_measured'] is not None]
+              for r in rows if None not in (r[f'{name}_calculated'], r[f'{name}_measured'])]
+    if not values:
+        return dict(sessions=0)
     return dict(sessions=len(values), lowest=round(min(values), 2),
                 median=round(statistics.median(values), 2), highest=round(max(values), 2))
 
@@ -154,6 +167,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--facts', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--from-run', type=int, default=1, help='First run ID to include')
     parser.add_argument('--through-run', type=int, help='Last run ID to include in a historical comparison')
     args = parser.parse_args()
     if args.output.exists():
@@ -161,7 +175,8 @@ def main():
     facts = {m['filename']: m['facts'] for m in json.loads(args.facts.read_text(encoding='utf-8'))['models']}
     raw, inputs, rows, skipped = root / 'experiments/raw-results/8gb-windows-laptop', [], [], []
     for log in sorted(raw.glob('NATIVE-*/*/stderr.log')):
-        if args.through_run is not None and int(log.parent.parent.name.rsplit('-', 1)[-1]) > args.through_run:
+        run = int(log.parent.parent.name.rsplit('-', 1)[-1])
+        if run < args.from_run or (args.through_run is not None and run > args.through_run):
             continue
         row = check_session(log.parent, facts, inputs)
         if row:
@@ -169,6 +184,9 @@ def main():
         else:
             skipped.append(log.parent.relative_to(raw).as_posix())
     rows.sort(key=lambda r: (r['run'], r['profile']))
+    if all(r['mmap'] for r in rows):
+        for row in rows:  # Keeps the columns of the first table, where every file was mapped.
+            del row['mmap']
     replayed = [r for r in rows if r['checkpoints_match'] is not None]
     summary = dict(
         unit='MiB, calculated minus measured', sessions=len(rows), sessions_skipped=skipped,

@@ -31,8 +31,9 @@ The fixed part is what is left after the first term. It is the same at all three
 contexts. The first rule was known before this table; the second was found from it.
 The fixed parts for flash attention on have no formula.
 
-The values for H-Micro at 4K match the engine logs of runs 075-084. The other
-settings with flash attention on have not been used in a run.
+The values for H-Micro at 4K match the engine logs of runs 075-084. H-1B and H-350M with
+micro-batch 64 and flash attention on were used later, in runs 121 and 122, and match too.
+The other settings with flash attention on have not been used in a run.
 
 ## Repeat
 

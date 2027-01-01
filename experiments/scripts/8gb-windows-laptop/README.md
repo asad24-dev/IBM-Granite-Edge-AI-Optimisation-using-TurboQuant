@@ -280,7 +280,7 @@ stores this table as Q4_K or Q4_0. See the
 [predictions](../../protocols/8gb-windows-laptop/memory-predictions.md).
 
 `check_memory_formulas.py --facts FACTS_JSON --output NEW_DIRECTORY --through-run 84` compares
-those rules with the saved native runs. See the
+those rules with the saved native runs. `--from-run` sets the first run. See the
 [results](../../processed-results/8gb-windows-laptop/native-memory-formula-check/README.md).
 
 ### Comparison with other memory estimates

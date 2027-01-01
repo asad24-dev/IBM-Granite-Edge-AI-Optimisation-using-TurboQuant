@@ -62,13 +62,20 @@ class GrowthTests(unittest.TestCase):
                 dict(x_calculated=1.0, x_measured=2.0)]
         self.assertEqual(check.spread(rows, 'x'), dict(sessions=2, lowest=-1.0, median=0.5, highest=2.0))
 
+    def test_spread_leaves_out_rows_without_a_rule(self):
+        self.assertEqual(check.spread([dict(x_calculated=None, x_measured=1.0)], 'x'), dict(sessions=0))
+
 
 class PublishedResultTests(unittest.TestCase):
     def test_results_can_be_rebuilt_from_the_saved_logs(self):
+        published = ROOT / 'experiments/processed-results/8gb-windows-laptop/native-memory-formula-check'
+        self.rebuild(published, '--through-run', '84')
+        self.rebuild(published / 'runs-085-122', '--from-run', '85', '--through-run', '122')
+
+    def rebuild(self, published, *runs):
         with tempfile.TemporaryDirectory() as folder:
             output = Path(folder) / 'new'
-            published = ROOT / 'experiments/processed-results/8gb-windows-laptop/native-memory-formula-check'
-            subprocess.run([sys.executable, check.__file__, '--output', output, '--through-run', '84', '--facts',
+            subprocess.run([sys.executable, check.__file__, '--output', output, *runs, '--facts',
                             ROOT / 'experiments/protocols/8gb-windows-laptop/memory-check-facts.json'],
                            check=True, capture_output=True)
             for name in ('sessions.csv', 'summary.json'):
