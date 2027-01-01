@@ -1,0 +1,80 @@
+{
+  "profile": "MICRO-Q8_0-ON-4096",
+  "repackMode": "on",
+  "requestFormat": "chat",
+  "outcome": "completed",
+  "reason": null,
+  "context": 4096,
+  "prediction": {
+    "kv_mib": 32.0,
+    "base_recurrent_mib": 73.79,
+    "repack_mib": 0.0,
+    "private_after_load_mib": 302,
+    "working_set_after_load_mib": 3399,
+    "growth_mib": 100,
+    "needed_after_load_mib": 3539
+  },
+  "healthReadySeconds": 4.8917211,
+  "inputTokens": 3276,
+  "predictedTokens": 128,
+  "responseNonempty": true,
+  "requestWallSeconds": 224.9226407,
+  "minimumSampledAvailableBytes": 564822016.0,
+  "e6Attempt": {
+    "sessionId": "NATIVE-8GB-E6-MICRO-Q8_0-4K-ON-128",
+    "plannedId": "NATIVE-8GB-E6-MICRO-Q8_0-4K-ON-128",
+    "attempt": 1,
+    "repeat": false,
+    "continueAfterReview": false,
+    "previousSessionId": "NATIVE-8GB-E6-MICRO-Q5_K_M-4K-ON-127",
+    "previousOutcome": "completed",
+    "previousReason": null
+  },
+  "availableBeforeBytes": 3950632960,
+  "fitForecast": "Does not fit",
+  "afterLoadWorkingSetBytes": 3563896832,
+  "afterLoadPrivateBytes": 319397888,
+  "firstTextSeconds": 201.793343,
+  "afterLongWorkingSetBytes": 3704619008,
+  "afterLongPrivateBytes": 426758144,
+  "finish": "length",
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 3276,
+    "prompt_ms": 201680.594,
+    "prompt_per_token_ms": 61.563062881562885,
+    "prompt_per_second": 16.24350630383407,
+    "predicted_n": 128,
+    "predicted_ms": 23182.323,
+    "predicted_per_token_ms": 181.1118984375,
+    "predicted_per_second": 5.521448389792516
+  },
+  "cleanupFailures": [],
+  "threadSettingsVerified": true,
+  "allocations": {
+    "values": {
+      "weightsMiB": 3236.87,
+      "kvMiB": 32.0,
+      "recurrentMiB": 73.79,
+      "computeMiB": 70.5,
+      "outputMiB": 0.38,
+      "repackMiB": null
+    },
+    "issues": [],
+    "componentStatus": {
+      "weightsMiB": "reported",
+      "kvMiB": "reported",
+      "recurrentMiB": "reported",
+      "computeMiB": "reported",
+      "outputMiB": "reported",
+      "repackMiB": "not-reported"
+    },
+    "allocationCaptureStatus": "reported-components-extracted"
+  },
+  "predictionMatches": {
+    "kv": true,
+    "baseRecurrent": true
+  },
+  "repackCheck": "no-buffer-reported",
+  "e6Result": "finished"
+}
