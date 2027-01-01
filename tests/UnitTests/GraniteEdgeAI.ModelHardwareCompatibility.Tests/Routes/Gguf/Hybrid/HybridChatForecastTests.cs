@@ -9,15 +9,19 @@ public sealed class HybridChatForecastTests
 {
     /// <summary>
     /// Each saved run is followed from its token counts and shared starts only. The log
-    /// says what the engine really restored, erased, dropped, saved and read.
+    /// says what the engine really restored, erased, dropped, saved and read. The later runs
+    /// were made after this forecast was written.
     /// </summary>
     [TestMethod]
-    public void TryForecast_SavedRuns_MatchesTheEngineLogAndMeasuredGrowth()
+    [DataRow("requests.csv", "sessions.csv", 80, 161)]
+    [DataRow("later-requests.csv", "later-sessions.csv", 38, 139)]
+    public void TryForecast_SavedRuns_MatchesTheEngineLogAndMeasuredGrowth(
+        string requestFile, string sessionFile, int runs, int count)
     {
         ILookup<string, Dictionary<string, string>> requests =
-            LoadRows("requests.csv").ToLookup(row => $"{row["run"]} {row["profile"]}");
+            LoadRows(requestFile).ToLookup(row => $"{row["run"]} {row["profile"]}");
         Dictionary<string, Dictionary<string, string>> sessions =
-            LoadRows("sessions.csv").ToDictionary(row => $"{row["run"]} {row["profile"]}");
+            LoadRows(sessionFile).ToDictionary(row => $"{row["run"]} {row["profile"]}");
 
         foreach (IGrouping<string, Dictionary<string, string>> run in requests)
         {
@@ -35,22 +39,29 @@ public sealed class HybridChatForecastTests
                 Assert.AreEqual(logged["erased"], string.Join(' ', step.Erased), $"{request} erased");
                 Assert.AreEqual(logged["dropped"], string.Join(' ', step.Dropped), $"{request} dropped");
                 Assert.AreEqual(logged["saved"], string.Join(' ', step.Saved), $"{request} saved");
-                Assert.AreEqual(logged["read"], $"{step.Read}", $"{request} read");
+
+                // The safety stop ended run 111 before the engine logged this for its last request.
+                if (logged["run"] != "111" || logged != run.Last())
+                {
+                    Assert.AreEqual(logged["read"], $"{step.Read}", $"{request} read");
+                }
             }
 
             Assert.AreEqual(Number(session["growth_measured"]), Mib(forecast.Growth), 5, run.Key);
             Assert.IsLessThanOrEqualTo(forecast.LargestPossibleGrowth.Bytes, forecast.Growth.Bytes, run.Key);
         }
 
-        Assert.HasCount(80, requests);
-        Assert.AreEqual(161, requests.Sum(run => run.Count()));
+        Assert.HasCount(runs, requests);
+        Assert.AreEqual(count, requests.Sum(run => run.Count()));
     }
 
     [TestMethod]
-    public void Next_ContinuedSavedChats_GivesTheLoggedRequest()
+    [DataRow("requests.csv", 47)]
+    [DataRow("later-requests.csv", 65)]
+    public void Next_ContinuedSavedChats_GivesTheLoggedRequest(string requestFile, int count)
     {
         int continued = 0;
-        foreach (var run in LoadRows("requests.csv").GroupBy(row => $"{row["run"]} {row["profile"]}"))
+        foreach (var run in LoadRows(requestFile).GroupBy(row => $"{row["run"]} {row["profile"]}"))
         {
             HybridChatRequest[] requests = [.. run.Select(ReadRequest)];
             HybridChatRequest first = requests[0];
@@ -67,7 +78,7 @@ public sealed class HybridChatForecastTests
             }
         }
 
-        Assert.AreEqual(47, continued);
+        Assert.AreEqual(count, continued);
     }
 
     [TestMethod]

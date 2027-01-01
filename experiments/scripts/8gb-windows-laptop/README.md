@@ -303,7 +303,7 @@ and two micro-batches, with flash attention off and on. See the
 
 `extract_chat_requests.py --output NEW_CSV` lists every chat request in the saved engine
 logs, with the checkpoints that the engine restored, erased, dropped and saved. The tests of the
-chat forecast use it. See the
+chat forecast use it. `--sessions` takes the table of other runs. See the
 [results](../../processed-results/8gb-windows-laptop/native-chat-requests/README.md).
 
 ## E11 native Q3/4K conversation reuse
