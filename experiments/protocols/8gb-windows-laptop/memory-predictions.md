@@ -142,11 +142,16 @@ How a run counts:
 - **It is stopped** when a sample is below 512 MiB.
 - **Anything else**, such as a time limit, a crash or a lost charger, gives no result.
   Keep the files and repeat the run.
+- **Time limit twice:** if the repeat also reaches the time limit, the run counts as not
+  finished. A model can be this slow because memory is short. The limit is 900 seconds.
+  The longest earlier run with this request took 326, on H-Micro Q3_K_M with only two
+  threads for reading.
 
-"Fits" is wrong if the run is stopped. "Does not fit" is wrong if it finishes. "Tight"
-makes no promise, but the result is still reported. For H-Micro Q4_K_M with repacking on
-it is a test of its own: with less than 4,043 MiB free (3,431 + 100 + 512) the run can only
-finish if Windows makes room, for example by dropping the originals of the copied weights.
+"Fits" is wrong if the run is stopped or not finished. "Does not fit" is wrong if it
+finishes. "Tight" makes no promise, but the result is still reported. For H-Micro Q4_K_M
+with repacking on it is a test of its own: with less than 4,043 MiB free (3,431 + 100 +
+512) the run can only finish if Windows makes room, for example by dropping the originals
+of the copied weights.
 
 **Known weakness:** the margin does not cover other programs that start to use memory. In
 18 of 117 earlier sessions, free memory fell by more than 50 MiB more than the engine
