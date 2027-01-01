@@ -1,0 +1,80 @@
+{
+  "runtimeSourceCommit": "519f0c594a8e31467d2e2f2cf17054c9e7e11536",
+  "reuse": {
+    "awakeSha256": "2AC9E75693E409AE3CF73EE1D7C4C516C65989BF48EDDC239C10A8EE8D45E446",
+    "diagnosticSha256": "E2A87587A70EAA7DF1C398C6C75BB50D954D38D22D6E3DCEC739749CD85431BE"
+  },
+  "longDeadlineSeconds": 900,
+  "disk": {
+    "Used": 119272054784,
+    "Free": 6375657472
+  },
+  "model": {
+    "modelPath": "%WORKROOT%\\e6\\models\\granite-4.0-h-1b-Q4_0.gguf",
+    "profile": "H1B-Q4_0-ON-4096",
+    "requestFormat": "chat",
+    "prediction": {
+      "kv_mib": 32.0,
+      "base_recurrent_mib": 55.37,
+      "repack_mib": 700.89,
+      "private_after_load_mib": 943,
+      "working_set_after_load_mib": 1669,
+      "growth_mib": 65,
+      "needed_after_load_mib": 1067
+    },
+    "preparedUtc": "2027-01-01T11:39:54.2009246+00:00",
+    "modelBytes": 868316384,
+    "scriptSha256": "D3303A03FA859C077A42D2D760D273C70A21AD3EB8C1917C8612EDD1AAC9BBA0",
+    "modelSha256": "23B20864C9544BD98AC6D5B8C53DEC61992CC7ADD09FDD5F6B77472A4679A148",
+    "modelLastWriteUtc": "2027-01-01T11:39:46.841032Z",
+    "captureSha256": "E9B5E5C36E47978B0D9ADB5DCF46E69F94FA0D34FD8D0A4821FBE2977135D1F5"
+  },
+  "position": 1,
+  "block": "",
+  "availableMemoryStopMiB": 512,
+  "candidate": {
+    "filename": "granite-4.0-h-1b-Q4_0.gguf",
+    "gguf_repository": "ibm-granite/granite-4.0-h-1b-GGUF",
+    "gguf_revision": "408580999f394d67b425c1e99ae9fe4a540c9672",
+    "download_url": "https://huggingface.co/ibm-granite/granite-4.0-h-1b-GGUF/resolve/408580999f394d67b425c1e99ae9fe4a540c9672/granite-4.0-h-1b-Q4_0.gguf",
+    "bytes": 868316384,
+    "sha256": "23B20864C9544BD98AC6D5B8C53DEC61992CC7ADD09FDD5F6B77472A4679A148",
+    "quantisation": "Q4_0",
+    "license": "apache-2.0",
+    "parameters": 1461538368
+  },
+  "os": {
+    "Caption": "Microsoft Windows 11 Home",
+    "Version": "10.0.22631",
+    "BuildNumber": "22631",
+    "LastBootUpTime": "2027-01-01T14:48:53.5+00:00"
+  },
+  "sampleIntervalSeconds": 1,
+  "promptThreads": 8,
+  "repackMode": "on",
+  "requestFormat": "chat",
+  "startupDeadlineSeconds": 30,
+  "sessionId": "NATIVE-8GB-E6-H1B-Q4_0-4K-ON-124",
+  "answerThreads": 8,
+  "startedUtc": "2027-01-01T14:51:56.3547111+00:00",
+  "e6Attempt": {
+    "sessionId": "NATIVE-8GB-E6-H1B-Q4_0-4K-ON-124",
+    "plannedId": "NATIVE-8GB-E6-H1B-Q4_0-4K-ON-124",
+    "attempt": 1,
+    "repeat": false,
+    "continueAfterReview": false,
+    "previousSessionId": "NATIVE-8GB-E6-H1B-Q4_1-4K-ON-123",
+    "previousOutcome": "completed",
+    "previousReason": null
+  },
+  "prediction": {
+    "kv_mib": 32.0,
+    "base_recurrent_mib": 55.37,
+    "repack_mib": 700.89,
+    "private_after_load_mib": 943,
+    "working_set_after_load_mib": 1669,
+    "growth_mib": 65,
+    "needed_after_load_mib": 1067
+  },
+  "cacheCondition": "Fresh server, normal warmup, OS cache uncontrolled"
+}

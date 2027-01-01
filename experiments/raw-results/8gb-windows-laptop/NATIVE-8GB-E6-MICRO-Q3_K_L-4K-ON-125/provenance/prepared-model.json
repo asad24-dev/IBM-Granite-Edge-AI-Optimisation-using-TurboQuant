@@ -1,0 +1,20 @@
+{
+  "modelSha256": "42588A27C064D756C13D7E2F8172788A43CBBFB47786B6F3E89326A7E79522A8",
+  "preparedUtc": "2027-01-01T12:04:44.6509966+00:00",
+  "modelBytes": 1637523104,
+  "prediction": {
+    "kv_mib": 32.0,
+    "base_recurrent_mib": 73.79,
+    "repack_mib": 0.0,
+    "private_after_load_mib": 302,
+    "working_set_after_load_mib": 1720,
+    "growth_mib": 100,
+    "needed_after_load_mib": 1860
+  },
+  "modelPath": "%WORKROOT%\\e6\\models\\granite-4.0-h-micro-Q3_K_L.gguf",
+  "profile": "MICRO-Q3_K_L-ON-4096",
+  "modelLastWriteUtc": "2027-01-01T12:04:37.7482086Z",
+  "requestFormat": "chat",
+  "scriptSha256": "D3303A03FA859C077A42D2D760D273C70A21AD3EB8C1917C8612EDD1AAC9BBA0",
+  "captureSha256": "E9B5E5C36E47978B0D9ADB5DCF46E69F94FA0D34FD8D0A4821FBE2977135D1F5"
+}

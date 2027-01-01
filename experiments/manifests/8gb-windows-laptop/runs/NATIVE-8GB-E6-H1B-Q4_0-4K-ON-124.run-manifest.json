@@ -17,7 +17,7 @@
   "target_input": 3276,
   "answer_limit": 128,
   "deadline_seconds": 900,
-  "status": "planned-not-run",
+  "status": "completed",
   "run_id": "NATIVE-8GB-E6-H1B-Q4_0-4K-ON-124",
   "profile": "H1B-Q4_0-ON-4096",
   "classification": "native-e6-forecast",
@@ -54,5 +54,92 @@
     "working_set_after_load_mib": 1669,
     "growth_mib": 65,
     "needed_after_load_mib": 1067
+  },
+  "outcome": "completed",
+  "observations": {
+    "profile": "H1B-Q4_0-ON-4096",
+    "repackMode": "on",
+    "requestFormat": "chat",
+    "outcome": "completed",
+    "reason": null,
+    "context": 4096,
+    "prediction": {
+      "kv_mib": 32.0,
+      "base_recurrent_mib": 55.37,
+      "repack_mib": 700.89,
+      "private_after_load_mib": 943,
+      "working_set_after_load_mib": 1669,
+      "growth_mib": 65,
+      "needed_after_load_mib": 1067
+    },
+    "healthReadySeconds": 2.0297571999999997,
+    "inputTokens": 3276,
+    "predictedTokens": 99,
+    "responseNonempty": true,
+    "requestWallSeconds": 51.490814,
+    "minimumSampledAvailableBytes": 2008920064.0,
+    "e6Attempt": {
+      "sessionId": "NATIVE-8GB-E6-H1B-Q4_0-4K-ON-124",
+      "plannedId": "NATIVE-8GB-E6-H1B-Q4_0-4K-ON-124",
+      "attempt": 1,
+      "repeat": false,
+      "continueAfterReview": false,
+      "previousSessionId": "NATIVE-8GB-E6-H1B-Q4_1-4K-ON-123",
+      "previousOutcome": "completed",
+      "previousReason": null
+    },
+    "availableBeforeBytes": 3794243584,
+    "fitForecast": "Fits",
+    "afterLoadWorkingSetBytes": 1750380544,
+    "afterLoadPrivateBytes": 988729344,
+    "firstTextSeconds": 45.6694491,
+    "afterLongWorkingSetBytes": 1841025024,
+    "afterLongPrivateBytes": 1059999744,
+    "finish": "stop",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 3276,
+      "prompt_ms": 45614.396,
+      "prompt_per_token_ms": 13.923808302808302,
+      "prompt_per_second": 71.81943174255777,
+      "predicted_n": 99,
+      "predicted_ms": 5768.128,
+      "predicted_per_token_ms": 58.263919191919186,
+      "predicted_per_second": 17.163280703895616
+    },
+    "cleanupFailures": [],
+    "threadSettingsVerified": true,
+    "allocations": {
+      "componentStatus": {
+        "weightsMiB": "reported",
+        "kvMiB": "reported",
+        "recurrentMiB": "reported",
+        "computeMiB": "reported",
+        "outputMiB": "reported",
+        "repackMiB": "reported"
+      },
+      "values": {
+        "weightsMiB": 822.15,
+        "kvMiB": 32.0,
+        "recurrentMiB": 55.37,
+        "computeMiB": 29.5,
+        "outputMiB": 0.38,
+        "repackMiB": 700.89
+      },
+      "allocationCaptureStatus": "reported-components-extracted",
+      "issues": []
+    },
+    "predictionMatches": {
+      "kv": true,
+      "baseRecurrent": true
+    },
+    "repackCheck": "expected-buffer-reported",
+    "e6Result": "finished"
+  },
+  "evidence": {
+    "raw_path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-E6-H1B-Q4_0-4K-ON-124",
+    "checksums": "SHA256SUMS.txt",
+    "original_file_count": 18,
+    "planned_manifest": "provenance/planned-run-manifest.json"
   }
 }
