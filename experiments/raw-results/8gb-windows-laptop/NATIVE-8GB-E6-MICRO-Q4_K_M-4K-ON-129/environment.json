@@ -1,0 +1,80 @@
+{
+  "e6Attempt": {
+    "sessionId": "NATIVE-8GB-E6-MICRO-Q4_K_M-4K-ON-129",
+    "plannedId": "NATIVE-8GB-E6-MICRO-Q4_K_M-4K-ON-129",
+    "attempt": 1,
+    "repeat": false,
+    "continueAfterReview": false,
+    "previousSessionId": "NATIVE-8GB-E6-MICRO-Q8_0-4K-ON-128",
+    "previousOutcome": "completed",
+    "previousReason": null
+  },
+  "runtimeSourceCommit": "519f0c594a8e31467d2e2f2cf17054c9e7e11536",
+  "cacheCondition": "Fresh server, normal warmup, OS cache uncontrolled",
+  "candidate": {
+    "filename": "granite-4.0-h-micro-Q4_K_M.gguf",
+    "gguf_repository": "ibm-granite/granite-4.0-h-micro-GGUF",
+    "gguf_revision": "c53751aa584c84b985748fb15c89863be11d182b",
+    "download_url": "https://huggingface.co/ibm-granite/granite-4.0-h-micro-GGUF/resolve/c53751aa584c84b985748fb15c89863be11d182b/granite-4.0-h-micro-Q4_K_M.gguf",
+    "bytes": 1942564512,
+    "sha256": "C698C78E895740F0E707EB7F8E92894F83F6D5B3F2F2F0B446DFE9635FA0063E",
+    "quantisation": "Q4_K_M",
+    "license": "apache-2.0",
+    "parameters": 3191396096
+  },
+  "reuse": {
+    "diagnosticSha256": "E2A87587A70EAA7DF1C398C6C75BB50D954D38D22D6E3DCEC739749CD85431BE",
+    "awakeSha256": "2AC9E75693E409AE3CF73EE1D7C4C516C65989BF48EDDC239C10A8EE8D45E446"
+  },
+  "prediction": {
+    "kv_mib": 32.0,
+    "base_recurrent_mib": 73.79,
+    "repack_mib": 1420.03,
+    "private_after_load_mib": 1722,
+    "working_set_after_load_mib": 3431,
+    "growth_mib": 100,
+    "needed_after_load_mib": 2151
+  },
+  "sessionId": "NATIVE-8GB-E6-MICRO-Q4_K_M-4K-ON-129",
+  "block": "",
+  "model": {
+    "requestFormat": "chat",
+    "scriptSha256": "D3303A03FA859C077A42D2D760D273C70A21AD3EB8C1917C8612EDD1AAC9BBA0",
+    "prediction": {
+      "kv_mib": 32.0,
+      "base_recurrent_mib": 73.79,
+      "repack_mib": 1420.03,
+      "private_after_load_mib": 1722,
+      "working_set_after_load_mib": 3431,
+      "growth_mib": 100,
+      "needed_after_load_mib": 2151
+    },
+    "profile": "MICRO-Q4_K_M-ON-4096",
+    "captureSha256": "E9B5E5C36E47978B0D9ADB5DCF46E69F94FA0D34FD8D0A4821FBE2977135D1F5",
+    "preparedUtc": "2027-01-01T12:42:49.1809783+00:00",
+    "modelBytes": 1942564512,
+    "modelPath": "%WORKROOT%\\e6\\models\\granite-4.0-h-micro-Q4_K_M.gguf",
+    "modelSha256": "C698C78E895740F0E707EB7F8E92894F83F6D5B3F2F2F0B446DFE9635FA0063E",
+    "modelLastWriteUtc": "2027-01-01T12:42:30.8139456Z"
+  },
+  "position": 1,
+  "requestFormat": "chat",
+  "sampleIntervalSeconds": 1,
+  "repackMode": "on",
+  "promptThreads": 8,
+  "answerThreads": 8,
+  "disk": {
+    "Used": 120470810624,
+    "Free": 5176901632
+  },
+  "availableMemoryStopMiB": 512,
+  "os": {
+    "Caption": "Microsoft Windows 11 Home",
+    "Version": "10.0.22631",
+    "BuildNumber": "22631",
+    "LastBootUpTime": "2027-01-01T16:49:50.5+00:00"
+  },
+  "startupDeadlineSeconds": 30,
+  "startedUtc": "2027-01-01T16:52:52.6272364+00:00",
+  "longDeadlineSeconds": 900
+}

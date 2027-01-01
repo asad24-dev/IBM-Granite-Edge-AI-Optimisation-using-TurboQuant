@@ -1,0 +1,22 @@
+{
+  "sessionId": "NATIVE-8GB-E6-MICRO-Q4_K_M-4K-ON-129",
+  "repackMode": "on",
+  "startedUtc": "2027-01-01T16:52:52.5699780+00:00",
+  "lastBootUtc": "2027-01-01T16:49:50.5000000+00:00",
+  "acLineStatus": 1,
+  "scriptSha256": "D3303A03FA859C077A42D2D760D273C70A21AD3EB8C1917C8612EDD1AAC9BBA0",
+  "manifestSha256": "5F6E991D7841AB9F476B1B7FA430FA402825610C352AECB3C0FA530E2F98BA87",
+  "released": true,
+  "e6Attempt": {
+    "sessionId": "NATIVE-8GB-E6-MICRO-Q4_K_M-4K-ON-129",
+    "plannedId": "NATIVE-8GB-E6-MICRO-Q4_K_M-4K-ON-129",
+    "attempt": 1,
+    "repeat": false,
+    "continueAfterReview": false,
+    "previousSessionId": "NATIVE-8GB-E6-MICRO-Q8_0-4K-ON-128",
+    "previousOutcome": "completed",
+    "previousReason": null
+  },
+  "activePowerScheme": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)",
+  "endedUtc": "2027-01-01T16:55:06.3003261+00:00"
+}

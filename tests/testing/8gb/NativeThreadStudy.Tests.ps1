@@ -6,7 +6,7 @@ $tool=Join-Path $root 'experiments/scripts/8gb-windows-laptop/Invoke-NativeThrea
 $errors=$null
 $tree=[Management.Automation.Language.Parser]::ParseFile($tool,[ref]$null,[ref]$errors)
 if($errors){throw ($errors -join [Environment]::NewLine)}
-foreach($name in 'Get-RepackArguments','Get-ThreadArguments','Assert-ThreadManifest','Test-ThreadLog','Get-DecodePlan','New-DecodeRequest','Get-SettingsPlan'){
+foreach($name in 'Get-RepackArguments','Get-ThreadArguments','Assert-ThreadManifest','Test-ThreadLog','Get-DecodePlan','New-DecodeRequest','Get-SettingsPlan','Assert-E6Manifest','Get-E6Attempt','Get-E6Result'){
     $fn=$tree.Find({param($n) $n -is [Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -eq $name},$true)
     . ([scriptblock]::Create($fn.Extent.Text))
 }
@@ -73,6 +73,88 @@ foreach($block in 'FlashPilot','Micro64Pilot','SettingsR1','SettingsR2','Setting
     }
 }
 'PASS: five settings blocks, archived runners and effective settings'
+
+# Exercise E6 setup and follow-up decisions with temporary records only.
+$repository = $root
+$protocolDir = Join-Path $root 'experiments/protocols/8gb-windows-laptop'
+$catalogPath = Join-Path $protocolDir 'memory-tool-files.json'
+$protocolPath = Join-Path $protocolDir 'native-e6-forecast.md'
+$predictionPath = Join-Path $protocolDir 'memory-predictions.md'
+$referenceRequest = (Get-Item (Join-Path $root 'experiments/raw-results/8gb-windows-laptop/*-037/Q3-4096/request.json')).FullName
+$catalog = Get-Content $catalogPath -Raw | ConvertFrom-Json -AsHashtable
+$plans = @{}
+foreach ($E6 in 123..129) {
+    $path = Get-Item (Join-Path $root "experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-E6-*-$E6.run-manifest.json")
+    $plan = Get-Content $path.FullName -Raw | ConvertFrom-Json -AsHashtable
+    $plans[$E6] = $plan
+    $candidate = $catalog.models | Where-Object filename -CEQ $plan.model_file
+    $Profile = $plan.profile
+    $RepackMode = $plan.repack_mode
+    if ($plan.status -eq 'planned-not-run') {
+        Assert-E6Manifest $plan $plan.run_id $hash
+    } else {
+        $evidence = Join-Path $root $plan.evidence.raw_path
+        $snapshot = Join-Path $evidence 'provenance/planned-run-manifest.json'
+        $plan = Get-Content $snapshot -Raw | ConvertFrom-Json -AsHashtable
+        Assert-E6Manifest $plan $plan.run_id (Get-FileHash (Join-Path $evidence 'provenance/runner.ps1')).Hash
+    }
+    $argsE6 = Get-ThreadArguments ($args0 + @('--batch-size','128','--flash-attn','off')) 'model.gguf' 5555 $plan
+    if (($argsE6 -contains '--no-repack') -ne ($E6 -eq 126) -or
+        ($argsE6 -contains '--repack') -ne ($E6 -ne 126) -or
+        $argsE6[$argsE6.IndexOf('--ctx-checkpoints')+1] -ne '1') {
+        throw "Incorrect E6 settings for $E6"
+    }
+}
+function Assert-E6Blocked([scriptblock]$Action,[string]$Message) {
+    try { & $Action | Out-Null } catch {
+        if ($_.Exception.Message -notlike "*$Message*") { throw }
+        return
+    }
+    throw "Expected E6 rejection: $Message"
+}
+function Save-E6Fixture($Attempt,$Outcome,$Reason) {
+    $folder = Join-Path $fixture "results/$($Attempt.sessionId)"
+    [IO.Directory]::CreateDirectory($folder) | Out-Null
+    $record = @{sessionId=$Attempt.sessionId;outcome=$Outcome;reason=$Reason;powerGuardReleased=$true;
+        e6Result=Get-E6Result $Outcome $Attempt;e6Attempt=$Attempt}
+    $record | ConvertTo-Json -Depth 6 | Set-Content (Join-Path $folder 'session-end.json')
+}
+$fixture = Join-Path ([IO.Path]::GetTempPath()) ("e6-" + [guid]::NewGuid())
+try {
+    $first = Get-E6Attempt $plans[123] $fixture
+    Save-E6Fixture $first 'stopped-low-memory' 'memory_floor_below_512_MiB'
+    Assert-E6Blocked { Get-E6Attempt $plans[124] $fixture } 'Review the previous'
+    Assert-E6Blocked { Get-E6Attempt $plans[123] $fixture -Repeat } 'no-result'
+    $next = Get-E6Attempt $plans[124] $fixture -ContinueAfterReview
+    if (!$next.continueAfterReview -or $next.previousSessionId -cne $first.sessionId -or
+        $next.previousOutcome -cne 'stopped-low-memory') { throw 'Missing review record' }
+    Save-E6Fixture $next 'failed' 'server_exited'
+    $afterFailure = Get-E6Attempt $plans[125] $fixture -ContinueAfterReview
+    if ($afterFailure.previousOutcome -ne 'failed') { throw 'Missing failure record' }
+    $original = Join-Path $fixture "results/$($next.sessionId)/session-end.json"
+    $originalHash = (Get-FileHash $original).Hash
+    $retry = Get-E6Attempt $plans[124] $fixture -Repeat
+    if ($retry.sessionId -cne "$($next.sessionId)-REPEAT-2" -or $retry.previousSessionId -cne $next.sessionId) {
+        throw 'Incorrect retry identity'
+    }
+    Save-E6Fixture $retry 'stopped-deadline' 'deadline:startup_30_seconds'
+    $again = Get-E6Attempt $plans[124] $fixture -Repeat
+    if ($again.sessionId -cne "$($next.sessionId)-REPEAT-3") { throw 'Retry overwrites an earlier attempt' }
+    Save-E6Fixture $again 'stopped-deadline' 'deadline:count_long_prompt'
+    Assert-E6Blocked { Get-E6Attempt $plans[124] $fixture -Repeat } 'no-result'
+    if ((Get-FileHash $original).Hash -cne $originalHash) { throw 'Original attempt changed' }
+    if ((Get-E6Result 'stopped-deadline' $again) -cne 'not-finished') { throw 'Two-timeout rule failed' }
+} finally {
+    if (Test-Path -LiteralPath $fixture) {
+        $resolved = (Resolve-Path -LiteralPath $fixture).Path
+        if ($resolved -cne [IO.Path]::GetFullPath($fixture) -or
+            [IO.Path]::GetDirectoryName($resolved) -ne [IO.Path]::GetFullPath([IO.Path]::GetTempPath()).TrimEnd('\')) {
+            throw 'Unexpected fixture location.'
+        }
+        Remove-Item -LiteralPath $resolved -Recurse -Force
+    }
+}
+'PASS: seven E6 setups, review, repeat identity, preserved records and consecutive timeouts'
 
 # Exercise the dispatch loop with no server, sleep or file writes.
 $source=Get-Content $tool -Raw

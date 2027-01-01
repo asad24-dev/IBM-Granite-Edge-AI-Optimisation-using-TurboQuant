@@ -1,0 +1,19 @@
+{
+  "endedUtc": "2027-01-01T15:02:30.3316072+00:00",
+  "scope": "E6 native memory forecast",
+  "e6Attempt": {
+    "sessionId": "NATIVE-8GB-E6-MICRO-Q3_K_L-4K-ON-125",
+    "plannedId": "NATIVE-8GB-E6-MICRO-Q3_K_L-4K-ON-125",
+    "attempt": 1,
+    "repeat": false,
+    "continueAfterReview": false,
+    "previousSessionId": "NATIVE-8GB-E6-H1B-Q4_0-4K-ON-124",
+    "previousOutcome": "completed",
+    "previousReason": null
+  },
+  "e6Result": "finished",
+  "sessionId": "NATIVE-8GB-E6-MICRO-Q3_K_L-4K-ON-125",
+  "powerGuardReleased": true,
+  "reason": null,
+  "outcome": "completed"
+}

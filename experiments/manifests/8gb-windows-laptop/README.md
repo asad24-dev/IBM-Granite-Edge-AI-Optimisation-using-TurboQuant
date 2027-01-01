@@ -360,3 +360,19 @@ Each run preserves its own runner and planned manifest under provenance.
 [NATIVE-8GB-H1B-Q4-4K-U64-FAON-121](runs/NATIVE-8GB-H1B-Q4-4K-U64-FAON-121.run-manifest.json) Short chat at 64/on.
 
 [NATIVE-8GB-H350M-Q4-4K-U64-FAON-122](runs/NATIVE-8GB-H350M-Q4-4K-U64-FAON-122.run-manifest.json) Short chat at 64/on.
+
+## E6 one-checkpoint forecasts
+
+[NATIVE-8GB-E6-H1B-Q4_1-4K-ON-123](runs/NATIVE-8GB-E6-H1B-Q4_1-4K-ON-123.run-manifest.json) Fits, finished.
+
+[NATIVE-8GB-E6-H1B-Q4_0-4K-ON-124](runs/NATIVE-8GB-E6-H1B-Q4_0-4K-ON-124.run-manifest.json) Fits, finished.
+
+[NATIVE-8GB-E6-MICRO-Q3_K_L-4K-ON-125](runs/NATIVE-8GB-E6-MICRO-Q3_K_L-4K-ON-125.run-manifest.json) Fits, finished.
+
+[NATIVE-8GB-E6-MICRO-Q4_K_M-4K-OFF-126](runs/NATIVE-8GB-E6-MICRO-Q4_K_M-4K-OFF-126.run-manifest.json) Fits, finished.
+
+[NATIVE-8GB-E6-MICRO-Q5_K_M-4K-ON-127](runs/NATIVE-8GB-E6-MICRO-Q5_K_M-4K-ON-127.run-manifest.json) Fits, finished.
+
+[NATIVE-8GB-E6-MICRO-Q8_0-4K-ON-128](runs/NATIVE-8GB-E6-MICRO-Q8_0-4K-ON-128.run-manifest.json) Does not fit, finished. Forecast incorrect.
+
+[NATIVE-8GB-E6-MICRO-Q4_K_M-4K-ON-129](runs/NATIVE-8GB-E6-MICRO-Q4_K_M-4K-ON-129.run-manifest.json) Tight, finished.

@@ -1,0 +1,19 @@
+{
+  "scope": "E6 native memory forecast",
+  "reason": null,
+  "outcome": "completed",
+  "endedUtc": "2027-01-01T14:52:51.0786116+00:00",
+  "sessionId": "NATIVE-8GB-E6-H1B-Q4_0-4K-ON-124",
+  "e6Result": "finished",
+  "powerGuardReleased": true,
+  "e6Attempt": {
+    "sessionId": "NATIVE-8GB-E6-H1B-Q4_0-4K-ON-124",
+    "plannedId": "NATIVE-8GB-E6-H1B-Q4_0-4K-ON-124",
+    "attempt": 1,
+    "repeat": false,
+    "continueAfterReview": false,
+    "previousSessionId": "NATIVE-8GB-E6-H1B-Q4_1-4K-ON-123",
+    "previousOutcome": "completed",
+    "previousReason": null
+  }
+}

@@ -1575,3 +1575,33 @@ Offline work. No new inference and no model loaded.
 - One checkpoint is planned for the app and used for E6. The app itself has not changed. The
   [new E6 predictions](../../experiments/protocols/8gb-windows-laptop/memory-predictions.md#e6-with-one-checkpoint)
   were written before any E6 file was run. The earlier ones are kept.
+
+### E6 forecasts, 1 January 2027
+
+[Runs 123–127](../../experiments/processed-results/8gb-windows-laptop/native-e6-forecast/README.md)
+used five separate boots. All five Fits predictions matched completed
+requests. Run 125 reached the 128-token cap. Private memory after loading
+differed from the forecast by at most 1.36 MiB, working set by 0.36 MiB
+and sampled growth by 2.97 MiB. H-Micro Q5_K_M finished with at least
+1,532.80 MiB available. The remaining conditions are pending.
+
+### E6 Q8_0, 1 January 2027
+
+[Run 128](../../experiments/processed-results/8gb-windows-laptop/native-e6-forecast/README.md)
+finished at the 128-token cap. The frozen rule predicted Does not fit at
+3,767.62 MiB available. The minimum of 538.66 MiB stayed 26.66 MiB above
+the stop. This is an incorrect fit prediction. Private memory, working set
+and peak growth differed from their forecasts by +2.60, −0.20 and +2.39
+MiB respectively. Run 129 remains available for the repacking comparison.
+
+### E6 Q4_K_M repacking comparison, 1 January 2027
+
+[Run 129](../../experiments/processed-results/8gb-windows-laptop/native-e6-forecast/README.md)
+finished with the Tight classification and a minimum of 645.71 MiB
+available. Compared with 126, repacking raised the post-load working set
+by 1,420.12 MiB and shortened the request from 188.81 to 128.08 s.
+The answers contained 94 and 119 tokens respectively.
+
+All seven E6 sessions finished. Five Fits predictions were correct,
+one Does not fit prediction was wrong and one Tight result was unscored.
+All seven memory comparisons stayed within the frozen tolerances.
