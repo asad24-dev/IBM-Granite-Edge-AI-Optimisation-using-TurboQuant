@@ -6,7 +6,7 @@ A second GGUF estimate for Granite 4.0 hybrid models, with a chat forecast, is u
 [memory forecast tool](../../tools/GraniteEdgeAI.MemoryForecast/README.md) but not by the app.
 Support matrix, candidate generation, mode selection, orchestration, screens and owner adapters
 remain later gates.
-**Last reviewed:** 2026-12-30
+**Last reviewed:** 2027-01-01
 
 ## Purpose
 
@@ -56,8 +56,11 @@ The estimate gives three totals, because they answer different questions:
 - `PrivateMemory`: belongs to the engine only. Windows cannot simply drop it.
 - `RamAfterLoading`: RAM in use on a quiet computer, before the first message.
 - `NeededMemory`: private memory plus the weights that are still read from the file.
-  This assumes that the originals of copied weights are not needed again, which is
-  still to be confirmed on the 8 GB laptop.
+  The originals of copied weights are left out, because the engine did not read them
+  again when this was [measured on the 8 GB laptop](../../experiments/processed-results/8gb-windows-laptop/native-repack-residency/README.md).
+  That test used one short chat with H-Micro Q3_K_M and H-1B Q4_K_M: after Windows was
+  asked to clear the engine's RAM, the next answer brought back only the other weights. It
+  has not been measured while other programs need the memory.
 
 ### What it accepts
 
@@ -79,10 +82,13 @@ draft model and no LoRA adapter.
 - **Measured runs:** private memory and RAM after loading are within 5 MiB in all 87
   saved sessions on the 8 GB laptop. The two fitted amounts, and most of the rules, come
   from the same runs, so this is not a test on new data.
-- **What the runs cover:** 5 files and 14 setups, and 49 sessions are the same one
+- **Later runs:** 30 more sessions, made after the rules were written, are within 5 MiB
+  too ([runs 085-122](../../experiments/processed-results/8gb-windows-laptop/native-memory-formula-check/README.md#runs-085-122-made-after-the-rules-were-written)).
+  They use three of the same five files.
+- **What the first 87 cover:** 5 files and 14 setups, and 49 sessions are the same one
   (H-Micro Q3_K_M at 4K). H-350M has one session, with the largest errors. H-1B was
-  measured only at 4K. Flash attention on and a micro-batch of 64 were measured only for
-  H-Micro Q3_K_M at 4K. Q4_0 has not been measured. The other accepted combinations
+  measured only at 4K. Flash attention on was measured only for H-Micro Q3_K_M at 4K, and
+  in the later runs once each for H-1B and H-350M. Q4_0 has not been measured. The other accepted combinations
   follow from the rules.
 - **Engine:** the compute buffer equals the size that the engine reports for 36 settings
   ([compute sizes](../../experiments/processed-results/8gb-windows-laptop/native-compute-sizes/README.md)).
@@ -134,9 +140,14 @@ It gives two numbers:
 | H-1B | 898 | 67 |
 | H-350M | 357 | 34 |
 
+**Limit 1 is planned for the app**, which still uses the engine's default of 32. In a
+[13-turn chat](../../experiments/processed-results/8gb-windows-laptop/native-chat-reuse/late-title.md)
+on H-Micro it saved about 370 MiB by turn 11. The only extra reading was 38 tokens for the
+chat title. Going back further in a chat could cost more.
+
 **Both numbers need a margin.** They leave out small parts such as the engine's lists of
-tokens and text. Measured growth was 1.2 to 4.2 MiB higher in all 80 saved sessions, and
-the gap may be larger with more checkpoints.
+tokens and text. Measured growth was 1.2 to 4.2 MiB higher in all 118 saved sessions, with
+up to 8 checkpoints. The gap may be larger with more.
 
 The caller must give every request since the engine started, also hidden ones such as a
 request for a chat title, because they can erase checkpoints. All counts must be the
@@ -146,11 +157,11 @@ in the counts for a chat that simply continues. Count one more token for an answ
 cut or cancelled, because the chat template adds its end token. The engine's prompt cache must be off
 (`--cache-ram 0`), because it keeps whole chats in memory.
 
-The forecast gives the same checkpoints as the engine's log for all 161
-[saved requests](../../experiments/processed-results/8gb-windows-laptop/native-chat-requests/README.md).
-How much of each input was already known is taken from that log. The sessions repeat the
-same few inputs and never held more than 5 checkpoints, so the largest possible growth has
-not been measured.
+The forecast gives the same checkpoints as the engine's log for all 300
+[saved requests](../../experiments/processed-results/8gb-windows-laptop/native-chat-requests/README.md),
+139 of them from runs made after it was written. How much of each input was already known is
+taken from that log. The sessions repeat the same few inputs and never held more than 8
+checkpoints, so the largest possible growth has not been measured.
 
 ## Forbidden responsibilities
 

@@ -50,8 +50,8 @@ internal sealed record HybridMemoryEstimate
 
     /// <summary>
     /// Weights that the engine reads from the file for every token. The originals of
-    /// copied weights are left out, because the engine should not need them again. That
-    /// is still to be confirmed on the 8 GB laptop.
+    /// copied weights are left out, because the engine did not read them again in the
+    /// two files measured.
     /// </summary>
     internal ByteCount WeightsStillRead => Weights.Subtract(SecondCopy);
 
