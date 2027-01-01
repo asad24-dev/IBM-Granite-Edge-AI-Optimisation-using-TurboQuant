@@ -37,24 +37,66 @@ class ReadRequestsTests(unittest.TestCase):
                + 'forcing full prompt re-processing\n' + FINISHED.format(read=286, answer=5))
         self.assertEqual([r['shared'] for r in extract.read_requests(log)], [0, 41])
 
+    def test_shared_start_below_the_logged_similarity_comes_from_the_checkpoint_search(self):
+        log = ('task.n_tokens = 286\n' + FINISHED.format(read=286, answer=5) + 'task.n_tokens = 724\n'
+               + 'Checking checkpoint with [37, 37] against 41...\n' + FINISHED.format(read=686, answer=158))
+        self.assertEqual([r['shared'] for r in extract.read_requests(log)], [0, 41])
+
+    def test_two_possible_shared_starts_are_settled_by_the_first_token_read(self):
+        log = ('task.n_tokens = 2154\n' + FINISHED.format(read=2154, answer=379)
+               + SIMILAR.format(2532 / 2565, 1) + 'task.n_tokens = 2565\n{}' + FINISHED.format(read=33, answer=425))
+        for start in (2531, 2532):
+            requests = extract.read_requests(log.format(f'cached n_tokens = {start}, memory_seq_rm [{start}, end)\n'))
+            self.assertEqual(requests[1]['shared'], start)
+        with self.assertRaises(ValueError):
+            extract.read_requests(log.format(''))
+
+    def test_only_a_stopped_run_may_end_in_a_request(self):
+        log = 'task.n_tokens = 86\nn_decoded =    100, tg = 6.5 t/s\nn_decoded =    388, tg = 6.6 t/s\n'
+        [request] = extract.read_requests(log, stopped=True)
+        self.assertEqual((request['answer'], request['read']), (388, ''))
+        with self.assertRaisesRegex(ValueError, 'did not finish'):
+            extract.read_requests(log)
+
+    def test_stopped_request_never_gets_the_count_of_the_one_before(self):
+        log = ('task.n_tokens = 86\nn_decoded =    100, tg = 6.5 t/s\n' + FINISHED.format(read=86, answer=137)
+               + 'task.n_tokens = 246\n')
+        with self.assertRaisesRegex(ValueError, 'did not finish'):
+            extract.read_requests(log, stopped=True)
+
+    def test_nothing_is_shared_when_the_request_turns_reuse_off(self):
+        log = ('task.n_tokens = 57\n' + FINISHED.format(read=57, answer=81)
+               + SIMILAR.format(1, 57 / 137) + 'task.n_tokens = 57\n' + FINISHED.format(read=57, answer=81))
+        self.assertEqual([r['shared'] for r in extract.read_requests(log)], [0, 57])
+        self.assertEqual([r['shared'] for r in extract.read_requests(log, reuse=False)], [0, 0])
+
     def test_unclear_logs_are_an_error(self):
         first = 'task.n_tokens = 86\n' + FINISHED.format(read=86, answer=137)
-        for log in ('task.n_tokens = 246\n',
-                    first + FINISHED.format(read=80, answer=1),
-                    first + SIMILAR.format(0.5, 0.9) + 'task.n_tokens = 286\n',
-                    first + 'task.n_tokens = 286\nforcing full prompt re-processing\n',
-                    first + SIMILAR.format(41 / 286, 41 / 222) + 'task.n_tokens = 286\n'
-                    'Checking checkpoint with [37, 37] against 42...\n'):
-            with self.subTest(log=log), self.assertRaises(ValueError):
+        last = FINISHED.format(read=286, answer=5)
+        for message, log in (
+                ('did not finish', 'task.n_tokens = 246\n'),
+                ('two values for read', first + FINISHED.format(read=80, answer=1)),
+                ('0 values fit', first + SIMILAR.format(0.5, 0.9) + 'task.n_tokens = 286\n' + last),
+                ('is not known', first + 'task.n_tokens = 286\nforcing full prompt re-processing\n' + last),
+                ('two values for the shared start',
+                 first + SIMILAR.format(41 / 286, 41 / 222) + 'task.n_tokens = 286\n'
+                 'Checking checkpoint with [37, 37] against 42...\n' + last)):
+            with self.subTest(message), self.assertRaisesRegex(ValueError, message):
                 extract.read_requests(log)
 
 
 class PublishedResultTests(unittest.TestCase):
     def test_table_can_be_rebuilt_from_the_saved_logs(self):
+        results = ROOT / 'experiments/processed-results/8gb-windows-laptop'
+        self.rebuild(results / 'native-chat-requests/requests.csv')
+        self.rebuild(results / 'native-chat-requests/requests-085-122.csv', '--sessions',
+                     results / 'native-memory-formula-check/runs-085-122/sessions.csv')
+
+    def rebuild(self, published, *options):
         with tempfile.TemporaryDirectory() as folder:
             output = Path(folder) / 'requests.csv'
-            subprocess.run([sys.executable, extract.__file__, '--output', output], check=True, capture_output=True)
-            published = ROOT / 'experiments/processed-results/8gb-windows-laptop/native-chat-requests/requests.csv'
+            subprocess.run([sys.executable, extract.__file__, '--output', output, *options],
+                           check=True, capture_output=True)
             self.assertEqual(output.read_text(encoding='utf-8'), published.read_text(encoding='utf-8'))
 
 

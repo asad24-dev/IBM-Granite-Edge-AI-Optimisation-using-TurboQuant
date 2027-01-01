@@ -280,7 +280,7 @@ stores this table as Q4_K or Q4_0. See the
 [predictions](../../protocols/8gb-windows-laptop/memory-predictions.md).
 
 `check_memory_formulas.py --facts FACTS_JSON --output NEW_DIRECTORY --through-run 84` compares
-those rules with the saved native runs. See the
+those rules with the saved native runs. `--from-run` sets the first run. See the
 [results](../../processed-results/8gb-windows-laptop/native-memory-formula-check/README.md).
 
 ### Comparison with other memory estimates
@@ -303,7 +303,7 @@ and two micro-batches, with flash attention off and on. See the
 
 `extract_chat_requests.py --output NEW_CSV` lists every chat request in the saved engine
 logs, with the checkpoints that the engine restored, erased, dropped and saved. The tests of the
-chat forecast use it. See the
+chat forecast use it. `--sessions` takes the table of other runs. See the
 [results](../../processed-results/8gb-windows-laptop/native-chat-requests/README.md).
 
 ## E11 native Q3/4K conversation reuse

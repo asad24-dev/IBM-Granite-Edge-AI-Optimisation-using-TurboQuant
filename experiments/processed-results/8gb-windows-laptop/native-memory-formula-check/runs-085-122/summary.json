@@ -1,0 +1,33 @@
+{
+  "unit": "MiB, calculated minus measured",
+  "sessions": 38,
+  "sessions_skipped": [],
+  "largest_buffer_error": 0.005,
+  "private_after_load": {
+    "used_in_fit": {
+      "sessions": 0
+    },
+    "not_used_in_fit": {
+      "sessions": 38,
+      "lowest": -1.01,
+      "median": 0.12,
+      "highest": 2.79
+    }
+  },
+  "working_set_after_load": {
+    "sessions": 30,
+    "lowest": -0.55,
+    "median": -0.26,
+    "highest": 4.91
+  },
+  "growth": {
+    "sessions": 38,
+    "lowest": -9.6,
+    "median": -1.23,
+    "highest": -0.77
+  },
+  "checkpoint_positions": {
+    "sessions": 38,
+    "identical": 38
+  }
+}

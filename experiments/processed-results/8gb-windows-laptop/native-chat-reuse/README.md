@@ -47,6 +47,9 @@ The title here arrived before either configuration had a second checkpoint.
 Zero remains a candidate for uninterrupted chat. The observations do not
 justify reducing the startup reserve or changing the packaged app yet.
 
+Later, [runs 109-114](late-title.md) tested this in a longer chat, and one
+checkpoint is now planned for the app.
+
 ## Dissertation reference
 
 Upload [E11.tex](E11.tex) as the main document in a blank Overleaf project

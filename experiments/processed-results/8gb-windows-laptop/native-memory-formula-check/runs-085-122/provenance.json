@@ -1,0 +1,464 @@
+{
+  "text_hash_basis": "scripts and model facts are hashed with LF line endings; raw files as stored",
+  "generator_sha256": "831C7465E36F9422C9F8C4CC0885805BB58286B3A3364A5C27714C65AA4DF6FD",
+  "calculator_sha256": "0B1545A97A8B718687FFBFC30E8B50227DF675B4E1BA78CDC5A50AC6680D5AE1",
+  "model_facts_sha256": "44CD0568AB239BD0C0ACC109490BF536A4047A856FFA971F045E72FC78CB2C11",
+  "inputs": [
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-H1B-4K-RESIDENCY-A-Pilot-097/H1B-4096/stderr.log",
+      "sha256": "1D54FCFBE7B9920A23E106F8B73F9925716998EE5B8387F4F012DB72E999C32B"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-H1B-4K-RESIDENCY-A-Pilot-097/H1B-4096/summary.json",
+      "sha256": "5B6D69C2EEE94C90F5C500CFA2C12BDE1B6F5075F7DBD22BF715A8F03776E99C"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-H1B-4K-RESIDENCY-A-Pilot-097/H1B-4096/samples.jsonl",
+      "sha256": "D98E826F685B28BD519DB175DDCA698027C00D53744E779BC6E6A96CDBA08CEB"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-H1B-4K-RESIDENCY-A-R1-100/H1B-4096/stderr.log",
+      "sha256": "58EBE84BB8C952D04734A532182D3EC6CD4D146812C964FC59FBDA63303A7F99"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-H1B-4K-RESIDENCY-A-R1-100/H1B-4096/summary.json",
+      "sha256": "274F3214A0CCAA3B04FA98DC7097FCC0BC47E05EA6AD6ABFEA38AFE1C53E691D"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-H1B-4K-RESIDENCY-A-R1-100/H1B-4096/samples.jsonl",
+      "sha256": "10123D051B685B5E3629DC464CEECE6979C4A6E774F81D68476A221756F85118"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-H1B-4K-RESIDENCY-A-R2-105/H1B-4096/stderr.log",
+      "sha256": "DF2F17CD05289A38F7C359D041C9C5A6CBE6F25C850F48A16706A18BB006CE66"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-H1B-4K-RESIDENCY-A-R2-105/H1B-4096/summary.json",
+      "sha256": "7CEDECC872A28AD5F6D144200071626E7B37CC72DBFD8C5B054B4DB6E7767F51"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-H1B-4K-RESIDENCY-A-R2-105/H1B-4096/samples.jsonl",
+      "sha256": "024157E844BF1DB2F6417302FF6733C34108A1214A91C1CA8918BD399F342CF3"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-H1B-4K-RESIDENCY-A-R3-107/H1B-4096/stderr.log",
+      "sha256": "EEC80C9CC40CD3F5A032ECA792C4EFC2E62A353DF6DF521573615BFEAA24BA0B"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-H1B-4K-RESIDENCY-A-R3-107/H1B-4096/summary.json",
+      "sha256": "85B028B83E1EEEEB5C2C572166835FE4A3A06D47FE40CCDFC884C27FEFFE2929"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-H1B-4K-RESIDENCY-A-R3-107/H1B-4096/samples.jsonl",
+      "sha256": "AFAC21B3A35038FCA481EC7CB642F9633DF1C8D2966E33261358A4919C80853D"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-H1B-4K-RESIDENCY-B-Pilot-098/H1B-4096/stderr.log",
+      "sha256": "CD329B482B7CD670471C680BD86132170A5B166290158EF92317149A6EC1C296"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-H1B-4K-RESIDENCY-B-Pilot-098/H1B-4096/summary.json",
+      "sha256": "ABCD5CA1E323BD06EA00890B725F9B30B529E22E57651421C32685575D960BE0"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-H1B-4K-RESIDENCY-B-Pilot-098/H1B-4096/samples.jsonl",
+      "sha256": "E17947CA43586D832F4036F8D4BBAF639CCA92B72FC8F3A385B5BD782C05736E"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-H1B-4K-RESIDENCY-B-R1-101/H1B-4096/stderr.log",
+      "sha256": "0A8962F0094ABED219391DD108448981CF8654AA4AA0AD8E6460B1E2D2D5B5FE"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-H1B-4K-RESIDENCY-B-R1-101/H1B-4096/summary.json",
+      "sha256": "0A947423EFBF1AEB6297DE58FA98353DF4097FF210A777DCBC572501004B8F61"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-H1B-4K-RESIDENCY-B-R1-101/H1B-4096/samples.jsonl",
+      "sha256": "B0553FDF79215C9895672F0A4E92043CA9F2DA7B3A160E9E61995AA48AD01B08"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-H1B-4K-RESIDENCY-B-R2-103/H1B-4096/stderr.log",
+      "sha256": "E89A5D2ADF86FAAE7AC7705614A73D8BE9CFD7B2FF2E8ACA3C9E643E1161852A"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-H1B-4K-RESIDENCY-B-R2-103/H1B-4096/summary.json",
+      "sha256": "87307CA8612F3C82475B532E9C0216706C806627224EFA6398C2EB3643EECE01"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-H1B-4K-RESIDENCY-B-R2-103/H1B-4096/samples.jsonl",
+      "sha256": "EC0A4B42279472FF5873C1F7005A9BA13781688F44449EB0075BCCD6DF49F587"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-H1B-4K-RESIDENCY-B-R3-108/H1B-4096/stderr.log",
+      "sha256": "006190F32DC4216C142DAC296298C240B0D045BF0C83BB81CF616ABBA458EA66"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-H1B-4K-RESIDENCY-B-R3-108/H1B-4096/summary.json",
+      "sha256": "833DF04189FC71FDA0CACA646F5669B30E68A9775D7CEC4F74B285BE7015C618"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-H1B-4K-RESIDENCY-B-R3-108/H1B-4096/samples.jsonl",
+      "sha256": "113DB229F6BE3C5CFA08DF44B3B419C8D58347A01EB106FD8976936707329860"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-H1B-4K-RESIDENCY-C-Pilot-099/H1B-4096/stderr.log",
+      "sha256": "D89080AA66B0E5B140C753BF06B302096F2A915A4962AAD341AAB3E3E2EDFC7B"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-H1B-4K-RESIDENCY-C-Pilot-099/H1B-4096/summary.json",
+      "sha256": "89B62A09471CAE5744E15348B584A73A5FA631F1D8C6DD7FB0224B6CD5FF7044"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-H1B-4K-RESIDENCY-C-Pilot-099/H1B-4096/samples.jsonl",
+      "sha256": "9B4C1F6459639787239562FDC326F26DFE2FDE8090C3CCAF3138A302944D615F"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-H1B-4K-RESIDENCY-C-R1-102/H1B-4096/stderr.log",
+      "sha256": "B6A257EDB89DE6C9EDED2FE9A979A37A881DBFCF7E9A9528070F98400F361826"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-H1B-4K-RESIDENCY-C-R1-102/H1B-4096/summary.json",
+      "sha256": "6151F94FE8AC55968D6AB06F84A4D9645EC399B43E0C78ED1D864A1609594A5D"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-H1B-4K-RESIDENCY-C-R1-102/H1B-4096/samples.jsonl",
+      "sha256": "57C339E5D5F92D03792C962E98A2BD54E24E91ABAFFDCA664BC56B2433B6E184"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-H1B-4K-RESIDENCY-C-R2-104/H1B-4096/stderr.log",
+      "sha256": "6490800E3722F8F714995FCD0907BE591804E6F8FC03AC8822008B781F780397"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-H1B-4K-RESIDENCY-C-R2-104/H1B-4096/summary.json",
+      "sha256": "CD1A6737EBFB119E8F1F4269A1931BF7484D6E2EDFCC821169FF78B774B29A83"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-H1B-4K-RESIDENCY-C-R2-104/H1B-4096/samples.jsonl",
+      "sha256": "C5CE862F61CC203021C56F80DCF7156D248E7D3BF2C5D895EB187550A914FDDB"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-H1B-4K-RESIDENCY-C-R3-106/H1B-4096/stderr.log",
+      "sha256": "85F5AE4AA03410A676D74588A251A7774C892B0E637A184A251EB3632DE76237"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-H1B-4K-RESIDENCY-C-R3-106/H1B-4096/summary.json",
+      "sha256": "C8161F31ECD9A817FCF37CA9D40FAA2D92699118756C045136EA08E591E9313C"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-H1B-4K-RESIDENCY-C-R3-106/H1B-4096/samples.jsonl",
+      "sha256": "1778531C5A3E51F76327AD955E4C0F765C4967E6F38A885017EAE2CB64CD82AA"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-H1B-Q4-4K-U64-FAON-121/H1B-4096/stderr.log",
+      "sha256": "83AD1A1B18471B9ECC77B0E4ACE23C2A3A4DC665AF6379AFFA4370F3708BC654"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-H1B-Q4-4K-U64-FAON-121/H1B-4096/summary.json",
+      "sha256": "023476FE0AEB3BD002B840A9CC6FF84C96242593986DE12C3201A57A5E984549"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-H1B-Q4-4K-U64-FAON-121/H1B-4096/samples.jsonl",
+      "sha256": "F650CA79D9F4182B91441869937B9CBF64F14C294E0306CFA970A91816014ECC"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-H350M-Q4-4K-U64-FAON-122/H350M-4096/stderr.log",
+      "sha256": "149BDB0134937F974772B0B2DAA950B2FED00D19E7B73FE6D1202235B1BB6EF6"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-H350M-Q4-4K-U64-FAON-122/H350M-4096/summary.json",
+      "sha256": "08F47339216B5E9F3222B4286EB47914D20FDE7C21D302FBA3CA7AFBBEAE3BC5"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-H350M-Q4-4K-U64-FAON-122/H350M-4096/samples.jsonl",
+      "sha256": "312657A93A58FB74E5A1FBA1F9928F37C9ACDF3E6EAD61A4B00209F9902CC9FA"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-B128-U128-FAOFF-115/Q3-4096/stderr.log",
+      "sha256": "79D1CA260454855173A1FB3F7CD9DC8F067AF8BCA0E826C85BFC7B5EEE0D0D29"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-B128-U128-FAOFF-115/Q3-4096/summary.json",
+      "sha256": "3667D631C054E97FDB318A5A79C32FB845DA95E92F900C444C644602946630E2"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-B128-U128-FAOFF-115/Q3-4096/samples.jsonl",
+      "sha256": "43B6DFA4CE28D87972285E6EFE12FD2247F2EEC50B57C8EC795550F5E4CC1295"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-B128-U128-FAOFF-118/Q3-4096/stderr.log",
+      "sha256": "0B4FF4E86A0CDA758D58C816A84C2129796CADD872AE337C3EFB64BB3B23B327"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-B128-U128-FAOFF-118/Q3-4096/summary.json",
+      "sha256": "30D239D0505F90903D1A86AE6FE3CE1C163054B828C53CA9FA50213A813FE2BF"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-B128-U128-FAOFF-118/Q3-4096/samples.jsonl",
+      "sha256": "C934DE07C6173DF1FA38B777C646585DA099358391BDAE40352D2F7246765048"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-B128-U128-FAOFF-119/Q3-4096/stderr.log",
+      "sha256": "9394C56102E9EB481D5DD197F0EB76DEB842698D49BF6BE5ED35477DA03DE75A"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-B128-U128-FAOFF-119/Q3-4096/summary.json",
+      "sha256": "CF9DB1AC7CBF71346CD2556509061728E77C87E03EDAE52E44883B21058DC6AE"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-B128-U128-FAOFF-119/Q3-4096/samples.jsonl",
+      "sha256": "0B0C9B4B1573B36215A2A303057360CAAB32314D99ECF6D79E5F5C07ECB4B6F6"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-B128-U64-FAON-116/Q3-4096/stderr.log",
+      "sha256": "691AD2C85DCAC9878A5AD2222D17E119A4EBAF0CA3FD52DC8851113B36C86730"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-B128-U64-FAON-116/Q3-4096/summary.json",
+      "sha256": "7C3F04B2E7BFD22EAA5C6345062012CD3BC12954880025909E7344B075955687"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-B128-U64-FAON-116/Q3-4096/samples.jsonl",
+      "sha256": "31C78C25639789D1826359F067723ED275D71E5027A19C62593DEE3446BBA103"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-B128-U64-FAON-117/Q3-4096/stderr.log",
+      "sha256": "D7D729D7C78EEF1205798049851A2E5A2046A0C8D31649625BFE72EBDF2D0345"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-B128-U64-FAON-117/Q3-4096/summary.json",
+      "sha256": "F1BAA8AF29BC0D7F4F3427FE5F18E10D95E121F8A8E9D150D7D79D5E7DCD8CF3"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-B128-U64-FAON-117/Q3-4096/samples.jsonl",
+      "sha256": "CF76E3C4A1F0D5904D8B40F8FE8D300F30AC4BD97A19A3B2C3CC5C2F2B9183F6"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-B128-U64-FAON-120/Q3-4096/stderr.log",
+      "sha256": "83802D6CA24E9D04AD175CBCF345D1E8864B9C1331C861C69CB6E5F5316CB5E8"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-B128-U64-FAON-120/Q3-4096/summary.json",
+      "sha256": "967B606844460C61CA218AF9A82DDA9B61FE3E7A9A32D708F3823CCC7E81E5E2"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-B128-U64-FAON-120/Q3-4096/samples.jsonl",
+      "sha256": "B7C07D04132B51F4D67BFCF270D99F3D63291EBD780717E072C22D4A0A1DCB1D"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-CHAT-CP1-LATE-R1-109/Q3-4096/stderr.log",
+      "sha256": "25798DF52C0BA8A31BDFD7B3202F62A18925C86CC5DD07CFF7CAF230C6F298F4"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-CHAT-CP1-LATE-R1-109/Q3-4096/summary.json",
+      "sha256": "E5E8F42763D361E3972ED225A237E4670EAF77E86D24AD80FE69E39CA98076C5"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-CHAT-CP1-LATE-R1-109/Q3-4096/samples.jsonl",
+      "sha256": "A47B63296F964453D5A417E9E92751FBBC2D05049F1072CBBC64EB56D731F22D"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-CHAT-CP1-LATE-R2-112/Q3-4096/stderr.log",
+      "sha256": "34B797D4EC584B7DC946B3FEF2F8242B67D0673161596BE869705502A123EBED"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-CHAT-CP1-LATE-R2-112/Q3-4096/summary.json",
+      "sha256": "616A34734EE29B03C7B23CFB315AA239627DAB414EA2457F73A1E8F07EC328BB"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-CHAT-CP1-LATE-R2-112/Q3-4096/samples.jsonl",
+      "sha256": "5D498B173BD621F7ABEA2C9CA4DEAA47EE990EA53CFA509DB102AC1CF99C6FA5"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-CHAT-CP1-LATE-R3-113/Q3-4096/stderr.log",
+      "sha256": "087EC999DDDC0C4590E13574058B074B5BBD99D45CDBFB69266176122170B109"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-CHAT-CP1-LATE-R3-113/Q3-4096/summary.json",
+      "sha256": "726EAD3599DD053149ADCAD6C5DA9C26F08344AC4937F44071A436325C572887"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-CHAT-CP1-LATE-R3-113/Q3-4096/samples.jsonl",
+      "sha256": "6125413D217C92DA92E27E79C06DCD2F7AFE45B1A4FCA6204A576B504AC615E7"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-CHAT-CP32-LATE-R1-110/Q3-4096/stderr.log",
+      "sha256": "09421A240E979A36D863574DF8086F83622CE60AE6DF2338C9D77846EB967001"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-CHAT-CP32-LATE-R1-110/Q3-4096/summary.json",
+      "sha256": "7C6AE507BD0F57D99BC1D592FD47E7D563539474ED5325384A7DCCCFC20FFBC8"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-CHAT-CP32-LATE-R1-110/Q3-4096/samples.jsonl",
+      "sha256": "AABFA49EDAAA6F212B7C19E55CA3E81A4A022C7047A60D2587FCBBDF0BF11165"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-CHAT-CP32-LATE-R2-111/Q3-4096/stderr.log",
+      "sha256": "65107251381C81753BBBF870252F6021347DD3D338F29BCCC6D8754EDD7A2288"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-CHAT-CP32-LATE-R2-111/Q3-4096/summary.json",
+      "sha256": "867E8E37AFD1C1A56EF3FE6BFBB316912B1259DADE06130A5123B1CC00984C66"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-CHAT-CP32-LATE-R2-111/Q3-4096/samples.jsonl",
+      "sha256": "DD7C49D30AE2B2CF1F1BA2C71B3235A9709D5A0768E149264E0617E16024642F"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-CHAT-CP32-LATE-R3-114/Q3-4096/stderr.log",
+      "sha256": "8604D897FD3CF41C60CA5087DDF80496169B8D20427E1989C96B595DD713A85D"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-CHAT-CP32-LATE-R3-114/Q3-4096/summary.json",
+      "sha256": "F5075E5616E15232A4C7044263651A4003E0461B9376B36609960759D83AE6B9"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-CHAT-CP32-LATE-R3-114/Q3-4096/samples.jsonl",
+      "sha256": "AC6A99598FBEFC9CC75D4F7D5B4CD91CDD6FA2615A3D4949E5C0AB6D8FDECB92"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-RESIDENCY-A-Pilot-085/Q3-4096/stderr.log",
+      "sha256": "EDB2C40D60DF08911E5A42BEFF85252FD57D87A638BFAFE66EEBB36C2C2D03AC"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-RESIDENCY-A-Pilot-085/Q3-4096/summary.json",
+      "sha256": "6EA8168B79B31BE15DA8213B81FF2980FA6FD5C7B212FE157EF46E9D25F92003"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-RESIDENCY-A-Pilot-085/Q3-4096/samples.jsonl",
+      "sha256": "FFDA234AC020532C3A152F4DFB88FDDAA445E17768655237B9D198367DBD96F8"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-RESIDENCY-A-R1-088/Q3-4096/stderr.log",
+      "sha256": "4CA2A979F447408D80CA01FCC18262E441824559FCD8C852594B9C599F1F1C91"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-RESIDENCY-A-R1-088/Q3-4096/summary.json",
+      "sha256": "9AAFB3C6BFD00594CC71C687FD930A5B8B9184A19C4ADCF9915A54E50063F065"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-RESIDENCY-A-R1-088/Q3-4096/samples.jsonl",
+      "sha256": "58521477DCF38D6B04371FF4E453E0479909679D23058621AA6D8A17E1DC1F6B"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-RESIDENCY-A-R2-093/Q3-4096/stderr.log",
+      "sha256": "4DA638A48DB0D46F2E6D225C9AEF5811037B7B67577AA1CCC611BF6AD75A6B53"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-RESIDENCY-A-R2-093/Q3-4096/summary.json",
+      "sha256": "8946C70E73E85F73950846CC4E84D94878E2D280991CCD826A6261ADDB6211B9"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-RESIDENCY-A-R2-093/Q3-4096/samples.jsonl",
+      "sha256": "7E064F074E9DCBFA7B0CA1C10EDAE47A291F815C3E79950C077DB0DA5C96B2C5"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-RESIDENCY-A-R3-095/Q3-4096/stderr.log",
+      "sha256": "C37F4E4497D88FA87EB6E2505B4B21D9ED238322FB6442DEBC682EDF0A3B9D96"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-RESIDENCY-A-R3-095/Q3-4096/summary.json",
+      "sha256": "DCD22B0A3A80017357CC7750E06B2551934E717BE63154407856948A84A49834"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-RESIDENCY-A-R3-095/Q3-4096/samples.jsonl",
+      "sha256": "470CCFA95A47A10B6AC7407C7E83620C3B3D904FB3AD4E2241C5C8A43E236183"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-RESIDENCY-B-Pilot-086/Q3-4096/stderr.log",
+      "sha256": "A6C62B4A79BD05FE2DC933271BB3082F5894EA9E1BC6CF79E08D30B8610CA3DB"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-RESIDENCY-B-Pilot-086/Q3-4096/summary.json",
+      "sha256": "075EFC633AEDC5CB25348C701B743EEEFF44915C3A39F7F8E8E202C5A4768869"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-RESIDENCY-B-Pilot-086/Q3-4096/samples.jsonl",
+      "sha256": "0C64FE798C2C83590424E037DA9631E7EF1D01CFA0C823B51AAB46C36072A696"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-RESIDENCY-B-R1-089/Q3-4096/stderr.log",
+      "sha256": "557B46BFD5B75EEF977DBD82123D894FCF87325869362F5B2915D7A82C0ADB5C"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-RESIDENCY-B-R1-089/Q3-4096/summary.json",
+      "sha256": "348933E4AF26476021DBC61A624DD299502A464162C9CCF8C8E7E24332F041AA"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-RESIDENCY-B-R1-089/Q3-4096/samples.jsonl",
+      "sha256": "804EA984981FAB56AE5336440CAB3B38D0A449D3FE50CC7F3A9B2D63A2F1D3AF"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-RESIDENCY-B-R2-091/Q3-4096/stderr.log",
+      "sha256": "3F3982BE6E8ACBFE1773F38B74941BCC6438B3199517D94BE4C3CDEC20004DE8"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-RESIDENCY-B-R2-091/Q3-4096/summary.json",
+      "sha256": "2544A8532C42DAAB71F2D495FF05B8C5C8499C8592677CFC00E4B33E6E7D304B"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-RESIDENCY-B-R2-091/Q3-4096/samples.jsonl",
+      "sha256": "4B9723A15548120F62782B171A3299277A16B1F3E1235F16101B1EF73BD17181"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-RESIDENCY-B-R3-096/Q3-4096/stderr.log",
+      "sha256": "851F11BFE590B185103EABE3807D784FB2E93DF360A0EBCF1A3EB1A71C44DDE9"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-RESIDENCY-B-R3-096/Q3-4096/summary.json",
+      "sha256": "473E01A0A0598A1EAD4D58610C7B8AFBFE610600E565D4DBA47745B85F12566B"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-RESIDENCY-B-R3-096/Q3-4096/samples.jsonl",
+      "sha256": "34A60C70FF7CECD4250BFF862A896F1E9868BF9E8732E96DAC4A21C96CAB264E"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-RESIDENCY-C-Pilot-087/Q3-4096/stderr.log",
+      "sha256": "CA2FF30BC8C246C8F8548EE78CFCD8F38CC01E79655691E59200177B10B49ACA"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-RESIDENCY-C-Pilot-087/Q3-4096/summary.json",
+      "sha256": "2B7D06750801241EBD4F0B1BDA9138E10F7E82B45C7075F67546069033065D50"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-RESIDENCY-C-Pilot-087/Q3-4096/samples.jsonl",
+      "sha256": "4E1C37A90C9B777B9BBB913B767F1C7F35B60A34296F0EC1B2551C47793127F3"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-RESIDENCY-C-R1-090/Q3-4096/stderr.log",
+      "sha256": "4C820121BC12FB24AE3127ED29A510F463A0A75F9B62B9B706341846652D3607"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-RESIDENCY-C-R1-090/Q3-4096/summary.json",
+      "sha256": "AA3C079B88F0CF7FED3E62D54C8E02B787D0F392D2FCE847C406933A2B2E9590"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-RESIDENCY-C-R1-090/Q3-4096/samples.jsonl",
+      "sha256": "4A9756F344542174F6C656028F4E3F806353608D417AE3A48EC8DD31CF868F47"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-RESIDENCY-C-R2-092/Q3-4096/stderr.log",
+      "sha256": "46AEE07272487F9EE74EFC1ED9B1EF857942D3A8AC7530D98088340C61EB55E0"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-RESIDENCY-C-R2-092/Q3-4096/summary.json",
+      "sha256": "D61584837CEFC13917DCEE8A0EE30D6F33BA0EB92B5F07FC37692918B3883342"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-RESIDENCY-C-R2-092/Q3-4096/samples.jsonl",
+      "sha256": "74F6A63CE1B5E12C8FCB4D82EA327E86A5B302A264502F3747A871F42459620B"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-RESIDENCY-C-R3-094/Q3-4096/stderr.log",
+      "sha256": "485ADC1CD59CF746409F05E9F67933ED14EDBDFC2543435BEA5A720B9C35400B"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-RESIDENCY-C-R3-094/Q3-4096/summary.json",
+      "sha256": "2A5C1F669D72339C051744065C612FD96B2DCAEFF464EBED298DA7BCFB036E02"
+    },
+    {
+      "path": "experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-RESIDENCY-C-R3-094/Q3-4096/samples.jsonl",
+      "sha256": "7B7E6B3CC2B3F49BAC2C7911AF633E0D8225F4865F5236D3B173E0454CD2E3F1"
+    }
+  ]
+}

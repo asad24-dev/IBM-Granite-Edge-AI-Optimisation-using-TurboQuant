@@ -66,10 +66,17 @@ public sealed class HybridMemoryEvidenceTests
         Assert.HasCount(36, sizes);
     }
 
+    /// <summary>
+    /// The estimate covers files that are mapped into memory, so it leaves out the eight
+    /// later sessions that read the file without mapping it.
+    /// </summary>
     [TestMethod]
-    public void TryEstimate_MeasuredSessions_IsWithinFiveMebibytes()
+    [DataRow("sessions.csv", 87)]
+    [DataRow("later-sessions.csv", 30)]
+    public void TryEstimate_MeasuredSessions_IsWithinFiveMebibytes(string sessionFile, int count)
     {
-        List<Dictionary<string, string>> sessions = LoadRows("sessions.csv");
+        List<Dictionary<string, string>> sessions =
+            [.. LoadRows(sessionFile).Where(session => session.GetValueOrDefault("mmap") != "False")];
         foreach (Dictionary<string, string> session in sessions)
         {
             HybridMemoryEstimate estimate = Estimate(FileOf(session), SettingsOf(session));
@@ -79,7 +86,7 @@ public sealed class HybridMemoryEvidenceTests
             Assert.AreEqual(Number(session["working_set_measured"]), Mib(estimate.RamAfterLoading), 5, run);
         }
 
-        Assert.HasCount(87, sessions);
+        Assert.HasCount(count, sessions);
     }
 
     [TestMethod]
