@@ -34,8 +34,19 @@ the lid open and other apps closed. Wait at least 180 s after boot. Record
 available RAM immediately before starting the server and classify it using
 the table above. Sample about once per second. Stop below 512 MiB. Preserve
 all logs, even on a stop. A full answer within the cap counts as finished.
-Other interruptions give no result. Two consecutive 900 s chat timeouts
-count as not finished. Score each prediction using the recorded starting RAM.
+Other interruptions give no result. If the repeat also reaches a time limit,
+count it as not finished. This applies to any two consecutive timeouts across
+startup (30 s), token counting (30 s) or chat (900 s), even at different
+stages. A single health probe timeout during startup is not a run timeout.
+Score each prediction using the recorded starting RAM.
+
+Use -Repeat with the same E6 number after a no-result attempt. The runner
+creates a new session ID with a -REPEAT-2 suffix and retains the initial
+manifest and evidence. Further no-result attempts use increasing suffixes.
+After reviewing a stopped or failed condition, use -ContinueAfterReview
+with the next E6 number. The runner records the decision, prior session ID
+and outcome in the power record, environment and summary. Neither switch
+bypasses the restart, power or memory checks.
 
 Report the measured post-load private bytes and working set, peak private
 growth from load, available RAM, timing and outcome. Keep the frozen targets

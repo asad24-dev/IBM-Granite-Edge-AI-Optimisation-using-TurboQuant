@@ -3,8 +3,8 @@
 param(
     [Parameter(Mandatory)][ValidateSet('Validate','Prepare','Run')][string]$Action,
     [Parameter(Mandatory)][string]$WorkRoot,
-    [ValidateSet('Q3-4096')][string]$Profile='Q3-4096',
-    [ValidateSet('on')][string]$RepackMode='on',
+    [string]$Profile='Q3-4096',
+    [ValidateSet('on','off')][string]$RepackMode='on',
     [ValidateSet('chat')][string]$RequestFormat='chat',
     [string]$ModelPath,
     [string]$SessionId,
@@ -13,9 +13,20 @@ param(
     [ValidateSet('FlashPilot','Micro64Pilot','SettingsR1','SettingsR2','SettingsR3','ConfirmR1','ConfirmR2','ConfirmR3')][string]$SettingsBlock,
     [ValidateRange(123,129)][int]$E6,
     [switch]$Download,
+    [switch]$ContinueAfterReview,
+    [switch]$Repeat,
     [switch]$RequireFreshRestart
 )
 $ErrorActionPreference='Stop'
+if ($Profile -cne 'Q3-4096' -or ($E6 -and $PSBoundParameters.ContainsKey('Profile'))) {
+    throw 'The profile is fixed for this study. E6 selects it from the manifest.'
+}
+if ($RepackMode -ne 'on' -or ($E6 -and $PSBoundParameters.ContainsKey('RepackMode'))) {
+    throw 'Only E6 may use repacking off, as selected by its manifest.'
+}
+if (($ContinueAfterReview -or $Repeat) -and (!$E6 -or $Action -ne 'Run' -or ($Repeat -and $ContinueAfterReview))) {
+    throw 'Choose at most one E6 follow-up switch for Run.'
+}
 Set-StrictMode -Version Latest
 $repository=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../../..'))
 $WorkRoot=[IO.Path]::GetFullPath($WorkRoot)
@@ -55,6 +66,64 @@ function Get-E6Forecast([long]$AvailableBytes, $Plan) {
     if ($AvailableBytes -lt $Plan.does_not_fit_below_mib * 1MB) { return 'Does not fit' }
     return 'Tight'
 }
+function Get-E6Attempt($Plan, [string]$Root, [switch]$Repeat, [switch]$ContinueAfterReview) {
+    $baseId = $Plan.run_id
+    $priorId = $null
+    $priorOutcome = $null
+    $priorReason = $null
+    $attempt = 1
+    $id = $baseId
+    if ($Repeat) {
+        $priorId = $baseId
+    } elseif ($Plan.e6_run -gt 123) {
+        $previous = Get-Item -Path "$repository/experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-E6-*-$($Plan.e6_run-1).run-manifest.json"
+        $priorId = (Get-Content -LiteralPath $previous.FullName -Raw | ConvertFrom-Json).run_id
+    } elseif ($ContinueAfterReview) {
+        throw 'Run 123 has no previous condition to review.'
+    }
+    if ($priorId) {
+        $firstId = $priorId
+        $number = 1
+        while (Test-Path -LiteralPath "$Root/results/$firstId-REPEAT-$($number+1)") {
+            $number++
+            $priorId = "$firstId-REPEAT-$number"
+        }
+        $previousRoot = Join-Path $Root "results/$priorId"
+        $endPath = Join-Path $previousRoot 'session-end.json'
+        if (!(Test-Path -LiteralPath $endPath)) { throw "Missing complete session record for $priorId." }
+        $end = Get-Content -LiteralPath $endPath -Raw | ConvertFrom-Json -AsHashtable
+        $priorOutcome = $end.outcome
+        if ($end.sessionId -cne $priorId -or !$end.powerGuardReleased -or $priorOutcome -notin @('completed','stopped-low-memory','stopped-deadline','failed','completed-decode-coverage-insufficient','completed-thread-settings-needs-review','completed-allocation-incomplete-needs-review','completed-allocation-mismatch-needs-review')) {
+            throw "Review incomplete or unsafe cleanup for $priorId."
+        }
+        $priorReason = $end['reason']
+        if ($end['e6Result'] -notin @('finished','stopped','no-result','not-finished')) {
+            throw "Missing E6 result for $priorId."
+        }
+        if ($Repeat) {
+            if ($end.e6Result -ne 'no-result' -or $priorOutcome -in @('completed','stopped-low-memory')) {
+                throw 'Repeat requires a no-result attempt.'
+            }
+            $attempt = $number + 1
+            $id = "$baseId-REPEAT-$attempt"
+        } elseif ($priorOutcome -ne 'completed' -and !$ContinueAfterReview) {
+            throw 'Review the previous E6 run before continuing.'
+        } elseif ($priorOutcome -eq 'completed' -and $ContinueAfterReview) {
+            throw 'The previous run completed. Continue without the review switch.'
+        }
+    }
+    return [ordered]@{sessionId=$id;plannedId=$baseId;attempt=$attempt;repeat=[bool]$Repeat;
+        continueAfterReview=[bool]$ContinueAfterReview;previousSessionId=$priorId;
+        previousOutcome=$priorOutcome;previousReason=$priorReason}
+}
+function Get-E6Result($Outcome, $Attempt) {
+    if ($Outcome -eq 'completed') { return 'finished' }
+    if ($Outcome -eq 'stopped-low-memory') { return 'stopped' }
+    if ($Outcome -eq 'stopped-deadline' -and $Attempt.repeat -and $Attempt.previousOutcome -eq 'stopped-deadline') {
+        return 'not-finished'
+    }
+    return 'no-result'
+}
 function Assert-E6Manifest($Manifest,$Id,$SourceHash) {
     $plan = $Manifest.e6_run
     $order = @('H1B-Q4_1-ON-4096','H1B-Q4_0-ON-4096','MICRO-Q3_K_L-ON-4096',
@@ -68,7 +137,13 @@ function Assert-E6Manifest($Manifest,$Id,$SourceHash) {
         $Manifest.catalog_sha256 -cne (Get-FileHash $catalogPath).Hash) {
         throw 'Unexpected E6 model, order or repacking mode.'
     }
-    if ($Manifest.status -cne 'planned-not-run' -or $Manifest.run_id -cne $Id -or
+    $model = $expectedProfile.Split('-')[0]
+    $expectedId = "NATIVE-8GB-E6-$model-$quantisation-4K-$($RepackMode.ToUpperInvariant())-$E6"
+    if ($Manifest.run_id -cne $expectedId) { throw 'Unexpected E6 base ID.' }
+    if ($Id -cne $expectedId -and $Repeat -and $e6Attempt.plannedId -ceq $expectedId) {
+        $expectedId = $e6Attempt.sessionId
+    }
+    if ($Manifest.status -cne 'planned-not-run' -or $expectedId -cne $Id -or
         $plan -ne $E6 -or $Manifest.profile -cne $Profile -or
         $Manifest.tool_sha256 -cne $SourceHash -or $Manifest.model_sha256 -cne $candidate.sha256 -or
         $Manifest.model_bytes -ne $candidate.bytes -or $Manifest.model_file -cne $candidate.filename -or
@@ -409,14 +484,20 @@ $power=[ordered]@{sessionId=$SessionId;repackMode=$RepackMode;startedUtc=[DateTi
     scriptSha256=(Get-FileHash $PSCommandPath).Hash;manifestSha256=(Get-FileHash $RunManifestPath).Hash;released=$false}
 try{
     $guard=[GraniteNativeStudy.IdleSleepGuard]::new()
+    if ($E6) {
+        $power.e6Attempt = $e6Attempt
+        $row.e6Attempt = $e6Attempt
+    }
     $runRoot=Join-Path $sessionRoot $Profile;[IO.Directory]::CreateDirectory($runRoot)|Out-Null
     [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($guardPath))|Out-Null
     Write-NewJson $power $guardPath
     $power.activePowerScheme=(@(& powercfg.exe /GETACTIVESCHEME)-join ' ').Trim();if($LASTEXITCODE -ne 0){throw 'Could not read the power scheme.'}
-    Write-NewJson @{sessionId=$SessionId;startedUtc=[DateTimeOffset]::UtcNow.ToString('o');os=($os|Select-Object Caption,Version,BuildNumber,LastBootUpTime);
+    $environment = @{sessionId=$SessionId;startedUtc=[DateTimeOffset]::UtcNow.ToString('o');os=($os|Select-Object Caption,Version,BuildNumber,LastBootUpTime);
         disk=(Get-PSDrive C|Select-Object Used,Free);model=$prepared;candidate=$candidate;runtimeSourceCommit=$base.sourceCommit;prediction=$prediction;
         reuse=@{diagnosticSha256=$nativeHash;awakeSha256=$awakeHash};sampleIntervalSeconds=1;availableMemoryStopMiB=512;
-        startupDeadlineSeconds=30;longDeadlineSeconds=900;promptThreads=$manifest.prompt_threads;answerThreads=$manifest.answer_threads;repackMode=$RepackMode;requestFormat=$RequestFormat;block=$blockName;position=$position;cacheCondition='Fresh server, normal warmup, OS cache uncontrolled'} (Join-Path $sessionRoot 'environment.json')
+        startupDeadlineSeconds=30;longDeadlineSeconds=900;promptThreads=$manifest.prompt_threads;answerThreads=$manifest.answer_threads;repackMode=$RepackMode;requestFormat=$RequestFormat;block=$blockName;position=$position;cacheCondition='Fresh server, normal warmup, OS cache uncontrolled'}
+    if ($E6) { $environment.e6Attempt = $e6Attempt }
+    Write-NewJson $environment (Join-Path $sessionRoot 'environment.json')
     $self=[Diagnostics.Process]::GetCurrentProcess();$script:clock=[Diagnostics.Stopwatch]::StartNew();$script:nextSample=0.0;$script:minimumAvailable=[double]::PositiveInfinity;$script:phase='before_start'
     $script:samples=[IO.StreamWriter]::new([IO.File]::Open((Join-Path $runRoot 'samples.jsonl'),[IO.FileMode]::CreateNew,[IO.FileAccess]::Write,[IO.FileShare]::Read),[Text.UTF8Encoding]::new($false));$script:samples.AutoFlush=$true
     $before=Sample-Now -Force;$row.availableBeforeBytes=$before.availableBytes
@@ -439,7 +520,11 @@ try{
     if($SettingsBlock -or $E6){
         $script:phase='count_long_prompt'
         $body=Get-Content -LiteralPath $referenceRequest -Raw -Encoding utf8|ConvertFrom-Json -AsHashtable
-        $count=Request-Json '/v1/chat/completions/input_tokens' $body 30
+        try {
+            $count=Request-Json '/v1/chat/completions/input_tokens' $body 30
+        } catch [OperationCanceledException] {
+            throw 'deadline:count_long_prompt'
+        }
         $bestCount=$count.input_tokens
         if($count.object -cne 'response.input_tokens' -or $bestCount -ne 3276){throw 'Reference prompt token count changed'}
     }elseif($DecodeBlock){
@@ -556,26 +641,26 @@ try{
             $row.repackCheck=Get-RepackReportStatus $RepackMode $row.allocations.values.repackMiB
         }
         if($row.outcome -ceq 'completed' -and ($row.repackCheck -ceq 'unexpected-repack-report' -or -not $row.predictionMatches.kv -or -not $row.predictionMatches.baseRecurrent)){$row.outcome='completed-allocation-mismatch-needs-review'}
+        $endRecord = @{sessionId=$SessionId;endedUtc=[DateTimeOffset]::UtcNow.ToString('o');outcome=$row.outcome;powerGuardReleased=$power.released;scope=$(if($E6){'E6 native memory forecast'}elseif($SettingsBlock){'E4 and E10 native settings study'}else{'E10 native chat thread study'})}
+        if ($E6) {
+            $row.e6Result = Get-E6Result $row.outcome $e6Attempt
+            $endRecord.e6Result = $row.e6Result
+            $endRecord.reason = $row.reason
+            $endRecord.e6Attempt = $e6Attempt
+        }
         Write-NewJson $row (Join-Path $runRoot 'summary.json')
-        Write-NewJson @{sessionId=$SessionId;endedUtc=[DateTimeOffset]::UtcNow.ToString('o');outcome=$row.outcome;powerGuardReleased=$power.released;scope=$(if($E6){'E6 native memory forecast'}elseif($SettingsBlock){'E4 and E10 native settings study'}else{'E10 native chat thread study'})} (Join-Path $sessionRoot 'session-end.json')
+        Write-NewJson $endRecord (Join-Path $sessionRoot 'session-end.json')
         $power.endedUtc=[DateTimeOffset]::UtcNow.ToString('o');[IO.File]::WriteAllText($guardPath,($power|ConvertTo-Json -Depth 8)+[Environment]::NewLine,[Text.UTF8Encoding]::new($false))
     }
 
 }
 Write-Output "Finished $(if($E6){'E6'}else{'E10'}) ${SessionId}: $($row.outcome). Reason: $($row.reason). Review $sessionRoot before another run."
+if ($E6) { Write-Host "E6 result: $($row.e6Result)" }
 if($row.outcome -ne 'completed'){throw 'Study needs review; do not retry the same ID.'}
 
 }
 if(!$RequireFreshRestart){throw 'Specify -RequireFreshRestart'}
 if ($E6 -and (Get-PSDrive C).Free -lt 4GB) { throw 'C: has less than 4 GiB free.' }
-if ($E6 -and $E6 -gt 123) {
-    $previous = Get-Item -Path "$repository/experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-E6-*-$($E6-1).run-manifest.json"
-    $priorPlan = Get-Content -LiteralPath $previous.FullName -Raw | ConvertFrom-Json
-    $priorResult = Join-Path $WorkRoot "results/$($priorPlan.run_id)/session-end.json"
-    if (!(Test-Path -LiteralPath $priorResult) -or (Get-Content -LiteralPath $priorResult -Raw | ConvertFrom-Json).outcome -cne 'completed') {
-        throw 'Review the previous E6 run before continuing.'
-    }
-}
 if($SettingsBlock -and $DecodeBlock){throw 'Choose one block type'}
 $blockName=if($SettingsBlock){$SettingsBlock}else{$DecodeBlock}
 if($blockName){
@@ -591,6 +676,10 @@ if($blockName){
 $prepared=Get-Content -LiteralPath $preparedPath -Raw | ConvertFrom-Json -AsHashtable
 $lock=[IO.File]::Open((Join-Path $WorkRoot 'native-study.lock'),[IO.FileMode]::OpenOrCreate,[IO.FileAccess]::ReadWrite,[IO.FileShare]::None)
 try{
+if ($E6) {
+    $e6Attempt = Get-E6Attempt $plan $WorkRoot -Repeat:$Repeat -ContinueAfterReview:$ContinueAfterReview
+    $ids = @($e6Attempt.sessionId)
+}
 $records=@()
 for($i=0;$i -lt $ids.Count;$i++){
     $id=$ids[$i]
