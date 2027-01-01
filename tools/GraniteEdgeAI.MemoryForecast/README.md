@@ -33,7 +33,8 @@ Other values can need much more memory.
 ## Options
 
 `--help` lists them. The engine settings have the names of the engine's own options, and
-their defaults are the settings that the app uses today.
+their defaults are the settings that the app uses today. `--ctx-checkpoints 1` gives the
+forecast for the checkpoint limit that is planned for the app.
 
 - `--chat 38,300:200,50:120` describes a chat in tokens: 38 before the first message, then
   a message of 300 with an answer of 200, then 50 and 120. A message includes the tokens

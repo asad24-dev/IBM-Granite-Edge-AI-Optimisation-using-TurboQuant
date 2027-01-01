@@ -1562,3 +1562,16 @@ generation speed was 11.09% lower, so the 10% rule retains 128/off for E6.
 At 64/on the H-1B and H-350M compute buffers matched the frozen forecasts
 at 7.15 and 3.93 MiB. Private memory after loading was 853.24 and 274.65
 MiB, respectively, compared with forecasts of 852.45 and 277.44 MiB.
+
+### Calculator frozen for E6, 1 January 2027
+
+Offline work. No new inference and no model loaded.
+
+- The [formula check](../../experiments/processed-results/8gb-windows-laptop/native-memory-formula-check/README.md#runs-085-122-made-after-the-rules-were-written)
+  has a second table for runs 085-122, which were made after the rules were written.
+  Private memory after loading is within 2.8 MiB in all 38 sessions.
+- The chat forecast gives the same checkpoints as the log for the 139 requests of these
+  runs. Measured growth was 1.2 to 4.0 MiB above the forecast.
+- One checkpoint is planned for the app and used for E6. The app itself has not changed. The
+  [new E6 predictions](../../experiments/protocols/8gb-windows-laptop/memory-predictions.md#e6-with-one-checkpoint)
+  were written before any E6 file was run. The earlier ones are kept.

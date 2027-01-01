@@ -7,8 +7,10 @@ on 11 Granite 4.0 files at 4K context. These are calculations. No engine was sta
 | --- | --- |
 | `app-settings.csv` | The app's current settings: micro-batch 128, flash attention off |
 | `ubatch-64-flash-on.csv` | Micro-batch 64, flash attention on |
+| `checkpoint-limit-1.csv` | As the first table, but at most 1 checkpoint. Added 1 January 2027 for [E6](../../../protocols/8gb-windows-laptop/memory-predictions.md#e6-with-one-checkpoint) |
 
-Both use the second copy (repacking) and at most 32 checkpoints. Sizes are in MiB.
+All use the second copy (repacking). The first two keep at most 32 checkpoints. Sizes are
+in MiB.
 
 | Column | Meaning |
 | --- | --- |
@@ -29,8 +31,9 @@ that both versions agree, not that the rules are right.
 - `other_private` was fitted to saved runs of three of these files, and `other_in_ram` to
   runs of five.
 - The other six files have not been run on the 8 GB laptop. E6 will test them.
-- Micro-batch 64 with flash attention on was measured only for H-Micro Q3_K_M. The other
-  ten rows of that table follow from the rules.
+- Micro-batch 64 with flash attention on had been measured only for H-Micro Q3_K_M. H-1B
+  Q4_K_M and H-350M Q4_K_M were [measured later](../native-batch-flash/README.md#small-model-checks-at-64on).
+  The other eight rows of that table follow from the rules.
 - The largest growth has not been measured.
 
 ## Repeat
@@ -45,5 +48,6 @@ repository. The first command saves the first 4,000,000 bytes of each file in
 dotnet run --project tools/GraniteEdgeAI.MemoryForecast -c Release -- FOLDER --header-only --chat 38,3238:100 --csv NEW_CSV
 ```
 
-Add `--ubatch-size 64 --flash-attn on` for the second table. Complete files work too,
+Add `--ubatch-size 64 --flash-attn on` for the second table, or `--ctx-checkpoints 1` for
+the third. Complete files work too,
 without `--header-only`.

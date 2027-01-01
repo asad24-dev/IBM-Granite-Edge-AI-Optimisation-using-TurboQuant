@@ -12,6 +12,7 @@ public sealed class ForecastCommandTests
 {
     private const string AppSettings = "--chat 38,3238:100";
     private const string OtherSettings = "--chat 38,3238:100 --ubatch-size 64 --flash-attn on";
+    private const string OneCheckpoint = "--chat 38,3238:100 --ctx-checkpoints 1";
 
     private readonly string _folder = Directory.CreateTempSubdirectory("memory-forecast-").FullName;
 
@@ -28,6 +29,7 @@ public sealed class ForecastCommandTests
     [DataRow("H1B", "granite-4.0-h-1b-Q4_K_M.gguf", "app-settings.csv", AppSettings)]
     [DataRow("H350M", "granite-4.0-h-350m-Q4_K_M.gguf", "app-settings.csv", AppSettings)]
     [DataRow("Q3", "granite-4.0-h-micro-Q3_K_M.gguf", "ubatch-64-flash-on.csv", OtherSettings)]
+    [DataRow("Q3", "granite-4.0-h-micro-Q3_K_M.gguf", "checkpoint-limit-1.csv", OneCheckpoint)]
     public void Run_PublishedBlockList_GivesTheSavedForecast(string key, string file, string table, string options)
     {
         SaveFile(file, PublishedHeader(key, file).Build());
@@ -44,6 +46,7 @@ public sealed class ForecastCommandTests
     [TestMethod]
     [DataRow("app-settings.csv", AppSettings)]
     [DataRow("ubatch-64-flash-on.csv", OtherSettings)]
+    [DataRow("checkpoint-limit-1.csv", OneCheckpoint)]
     public void WriteCsv_ElevenPublishedFiles_GivesTheSavedTable(string table, string text)
     {
         ForecastOptions options = ForecastOptions.Parse(["models", .. text.Split(' ')]);
