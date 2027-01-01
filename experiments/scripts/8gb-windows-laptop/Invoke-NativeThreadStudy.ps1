@@ -11,6 +11,8 @@ param(
     [string]$RunManifestPath,
     [ValidateSet("Pilot","R1","R2","R3")][string]$DecodeBlock,
     [ValidateSet('FlashPilot','Micro64Pilot','SettingsR1','SettingsR2','SettingsR3','ConfirmR1','ConfirmR2','ConfirmR3')][string]$SettingsBlock,
+    [ValidateRange(123,129)][int]$E6,
+    [switch]$Download,
     [switch]$RequireFreshRestart
 )
 $ErrorActionPreference='Stop'
@@ -32,7 +34,7 @@ function Get-RepackArguments([string[]]$Captured,[string]$Mode,[string]$Path,[in
     }
     if($seen.Count -ne 3){throw 'Missing required captured arguments.'}
     $result.Add('--log-verbosity');$result.Add('4')
-    $result.Add('--repack')
+    $result.Add($(if($Mode -ceq 'on'){'--repack'}else{'--no-repack'}))
     return ,$result.ToArray()
 }
 function Get-SettingsPlan($Block) {
@@ -48,7 +50,48 @@ function Get-SettingsPlan($Block) {
         default { throw 'Unknown settings block' }
     }
 }
+function Get-E6Forecast([long]$AvailableBytes, $Plan) {
+    if ($AvailableBytes -ge $Plan.fits_from_mib * 1MB) { return 'Fits' }
+    if ($AvailableBytes -lt $Plan.does_not_fit_below_mib * 1MB) { return 'Does not fit' }
+    return 'Tight'
+}
+function Assert-E6Manifest($Manifest,$Id,$SourceHash) {
+    $plan = $Manifest.e6_run
+    $order = @('H1B-Q4_1-ON-4096','H1B-Q4_0-ON-4096','MICRO-Q3_K_L-ON-4096',
+        'MICRO-Q4_K_M-OFF-4096','MICRO-Q5_K_M-ON-4096','MICRO-Q8_0-ON-4096','MICRO-Q4_K_M-ON-4096')
+    $expectedProfile = $order[$E6-123]
+    $family = if ($E6 -le 124) { '1b' } else { 'micro' }
+    $quantisation = $expectedProfile.Split('-')[1]
+    $expectedFile = "granite-4.0-h-$family-$quantisation.gguf"
+    if ($Profile -cne $expectedProfile -or $candidate.filename -cne $expectedFile -or
+        !$expectedProfile.EndsWith("-$($RepackMode.ToUpperInvariant())-4096") -or
+        $Manifest.catalog_sha256 -cne (Get-FileHash $catalogPath).Hash) {
+        throw 'Unexpected E6 model, order or repacking mode.'
+    }
+    if ($Manifest.status -cne 'planned-not-run' -or $Manifest.run_id -cne $Id -or
+        $plan -ne $E6 -or $Manifest.profile -cne $Profile -or
+        $Manifest.tool_sha256 -cne $SourceHash -or $Manifest.model_sha256 -cne $candidate.sha256 -or
+        $Manifest.model_bytes -ne $candidate.bytes -or $Manifest.model_file -cne $candidate.filename -or
+        $Manifest.repack_mode -cne $RepackMode -or $Manifest.request_format -cne 'chat' -or
+        $Manifest.prompt_threads -ne 8 -or $Manifest.answer_threads -ne 8 -or
+        $Manifest.batch_size -ne 128 -or $Manifest.ubatch_size -ne 128 -or
+        $Manifest.flash_attention -cne 'off' -or $Manifest.checkpoint_limit -ne 1 -or
+        $Manifest.target_input -ne 3276 -or $Manifest.answer_limit -ne 128 -or
+        $Manifest.deadline_seconds -ne 900 -or $Manifest.conditions.available_floor_mib -ne 512 -or
+        $Manifest.conditions.settling_seconds -ne 180 -or !$Manifest.conditions.restart -or
+        !$Manifest.conditions.ac -or $Manifest.conditions.shared_boot -or
+        $Manifest.source_request_sha256 -cne (Get-FileHash $referenceRequest).Hash -or
+        $Manifest.source_request_sha256 -cne '3001DA7A076E177F0DDEE834272154E129D9EEEAFA3075A6423BC7441FB37369' -or
+        $Manifest.protocol_sha256 -cne (Get-FileHash $protocolPath).Hash -or
+        $Manifest.predictions_sha256 -cne (Get-FileHash $predictionPath).Hash) {
+        throw 'E6 manifest or frozen input mismatch.'
+    }
+    $rule = ((Get-Content -LiteralPath $predictionPath -Raw) -split '## E6 with one checkpoint')[-1]
+    $thresholds = [string]::Format([Globalization.CultureInfo]::InvariantCulture, '| {0} | {1:N0} | {2:N0} |', $Manifest.label,$Manifest.fits_from_mib,$Manifest.does_not_fit_below_mib)
+    if (!$rule.Contains($thresholds)) { throw 'Thresholds differ from frozen E6 table.' }
+}
 function Assert-ThreadManifest($Manifest,$Id,$SourceHash) {
+    if ($Manifest.ContainsKey('e6_run')) { Assert-E6Manifest $Manifest $Id $SourceHash; return }
     $decode=$Manifest.ContainsKey('decode_block')
     if($decode -and ($Manifest.workload -cne 'network-lesson-v1' -or $Manifest.prompt_threads -ne 8)){throw 'Invalid generation workload'}
     if($Manifest.ContainsKey('settings_block')){
@@ -92,12 +135,16 @@ function Assert-ThreadManifest($Manifest,$Id,$SourceHash) {
     }
 }
 function Get-ThreadArguments($Captured,$Path,$Port,$Manifest){
-    $values=Get-RepackArguments $Captured 'on' $Path $Port
+    $values=Get-RepackArguments $Captured $Manifest.repack_mode $Path $Port
+    if ($Manifest.ContainsKey('e6_run')) {
+        if ($values -contains '--ctx-checkpoints') { throw 'Duplicate checkpoint limit.' }
+        $values += @('--ctx-checkpoints','1')
+    }
     $index=[array]::IndexOf($values,'--threads')
     if($index -lt 0 -or $values[$index+1] -ne '8' -or $values -contains '--threads-batch' -or
         @($values|Where-Object {$_ -eq '--threads'}).Count -ne 1){throw 'Unexpected thread flags'}
     $values[$index+1]=[string]$Manifest.answer_threads
-    if($Manifest.ContainsKey('settings_block')){
+    if($Manifest.ContainsKey('settings_block') -or $Manifest.ContainsKey('e6_run')){
         foreach($flag in '--batch-size','--flash-attn'){
             $at=[array]::IndexOf($values,$flag)
             if($at -lt 0 -or @($values -ceq $flag).Count -ne 1 -or
@@ -114,7 +161,11 @@ function Test-ThreadLog($Lines,$Manifest){
     $info=@($Lines -match $pattern)
     if($info.Count -ne 1 -or $info[0] -notmatch $pattern){return $false}
     if([int]$Matches[1] -ne $Manifest.answer_threads -or [int]$Matches[2] -ne $Manifest.prompt_threads){return $false}
-    if($Manifest.ContainsKey('settings_block')){
+    if ($Manifest.ContainsKey('e6_run') -and
+        (-not ($Lines -match 'context checkpoints enabled, max = 1,') -or -not ($Lines -match 'llama_context:\s*n_ctx\s*=\s*4096\b'))) {
+        return $false
+    }
+    if($Manifest.ContainsKey('settings_block') -or $Manifest.ContainsKey('e6_run')){
         $expected=@{n_batch=$Manifest.batch_size;n_ubatch=$Manifest.ubatch_size;flash_attn=$(if($Manifest.flash_attention -eq 'on'){'enabled'}else{'disabled'})}
         foreach($key in $expected.Keys){
             $entries=@($Lines -match "\b$key\s*=")
@@ -219,6 +270,7 @@ function Sample-Now([switch]$Force){
     $script:samples.WriteLine(($sample | ConvertTo-Json -Compress))
     $script:minimumAvailable=[math]::Min($script:minimumAvailable,[double]$m.availableBytes)
     $script:nextSample=$script:clock.Elapsed.TotalSeconds+1
+    if ($E6 -and [GraniteNativeStudy.PowerStatus]::ReadACLineStatus() -ne 1) { throw 'AC power lost' }
     if($m.availableBytes -lt 512MB){throw 'memory_floor_below_512_MiB'}
     return [pscustomobject]$sample
 }
@@ -231,6 +283,38 @@ foreach($file in $base.runtimeFiles){if((Get-FileHash -LiteralPath $file.staged)
 $capturePath=Join-Path $WorkRoot 'captured-settings/Q3-4096.json'
 $capture=Get-Content -LiteralPath $capturePath -Raw|ConvertFrom-Json -AsHashtable
 Assert-CpuOptions $capture.options
+$sourceHash=(Get-FileHash $PSCommandPath).Hash
+if ($Download -and (!$E6 -or $Action -ne 'Prepare')) { throw 'Download requires E6 preparation.' }
+if ($E6) {
+    if ($SettingsBlock -or $DecodeBlock -or $SessionId -or $RunManifestPath -or $ModelPath) {
+        throw 'E6 selects its own model and manifest.'
+    }
+    $protocolPath = Join-Path $repository 'experiments/protocols/8gb-windows-laptop/native-e6-forecast.md'
+    $predictionPath = Join-Path $repository 'experiments/protocols/8gb-windows-laptop/memory-predictions.md'
+    $catalogPath = Join-Path $repository 'experiments/protocols/8gb-windows-laptop/memory-tool-files.json'
+    if ((Get-FileHash $catalogPath).Hash -cne '55F14C3CD5E343D4339EFC585CEDF33022543DA721DF208C865CAF3FF243C93C' -or
+        (Get-FileHash $predictionPath).Hash -cne '8E9A74E7D34F0371A4BB5C88F010BA804536A1981E86AFD20E851239BCF1CFCA') {
+        throw 'Frozen E6 inputs changed.'
+    }
+    $planFile = Get-Item -Path "$repository/experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-E6-*-$E6.run-manifest.json"
+    $RunManifestPath = $planFile.FullName
+    $plan = Get-Content -LiteralPath $RunManifestPath -Raw | ConvertFrom-Json -AsHashtable
+    $SessionId = $plan.run_id
+    $Profile = $plan.profile
+    $RepackMode = $plan.repack_mode
+    $catalog = Get-Content -LiteralPath $catalogPath -Raw | ConvertFrom-Json -AsHashtable
+    $candidate = $catalog.models | Where-Object filename -CEQ $plan.model_file
+    $referenceRequest = Join-Path $repository 'experiments/raw-results/8gb-windows-laptop/NATIVE-8GB-Q3-4K-THREADS-P8-D8-R1-037/Q3-4096/request.json'
+    Assert-E6Manifest $plan $SessionId $sourceHash
+    $ModelPath = Join-Path $WorkRoot "e6/models/$($candidate.filename)"
+    $healthTool = Join-Path $PSScriptRoot 'Invoke-NativeRepackResidency.ps1'
+    if ((Get-FileHash $healthTool).Hash -cne '72C2A9721C5D76EED79CEBD7736002F6CB4F5D0C919F5781CF5DDF3C051F827B') {
+        throw 'Reviewed health helper changed.'
+    }
+    $healthAst = [Management.Automation.Language.Parser]::ParseFile($healthTool,[ref]$null,[ref]$null)
+    $healthFn = $healthAst.Find({param($n) $n -is [Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -eq 'Wait-ResidencyHealth'},$true)
+    . ([scriptblock]::Create($healthFn.Extent.Text))
+}
 if($Action -eq 'Validate'){
     $null=Get-ThreadCpuSample;Start-Sleep -Milliseconds 1050;$probe=Get-ThreadCpuSample
     if($null -eq $probe.systemBusyPercent -or $probe.reportedMHz.Count -ne 8){throw "CPU counters unavailable"}
@@ -238,19 +322,36 @@ if($Action -eq 'Validate'){
     $guard=[GraniteNativeStudy.IdleSleepGuard]::new()
     try{$ac=[GraniteNativeStudy.PowerStatus]::ReadACLineStatus()}finally{$guard.Dispose()}
     [pscustomobject]@{status='validated-without-inference';cpu=$probe;availableMiB=$memory.availableBytes/1MB;acLineStatus=$ac;
-        runtime='pinned closure verified';models='Not required by Validate; each needs Prepare before Run';profiles=@('Q3-4096')}
+        runtime='pinned closure verified';models='Not required by Validate; each needs Prepare before Run';profiles=@($Profile)}
     return
 }
+if (!$E6) {
 $candidate=@{sha256='BB684177D546A2C6D3AEC9CC591FC8FA75D9C16A27E798CBB2400FE52D9B7E29';bytes=1555472032}
 $prediction=@{kv_mib=32;base_recurrent_mib=73.79;repack_bytes=369229824;repack_mib=352.125}
 $preparedFolder=Join-Path $WorkRoot 'e10-threads/prepared'
-$sourceHash=(Get-FileHash $PSCommandPath).Hash
-$preparedPath=Join-Path $preparedFolder "Q3-4096.$($sourceHash.Substring(0,12)).json"
+} else {
+    $prediction = $plan.forecast
+    $preparedFolder = Join-Path $WorkRoot 'e6/prepared'
+}
+$preparedPath=Join-Path $preparedFolder "$Profile.$($sourceHash.Substring(0,12)).json"
 if($Action -eq 'Prepare'){
     if(-not $ModelPath){$ModelPath=$base.models.Q3.path}
     $ModelPath=[IO.Path]::GetFullPath($ModelPath)
     if($ModelPath.StartsWith($repository+[IO.Path]::DirectorySeparatorChar,[StringComparison]::OrdinalIgnoreCase)){throw 'Keep model weights outside the repository.'}
     if(Test-Path -LiteralPath $preparedPath){throw 'Model preparation exists; nothing overwritten.'}
+    if ($E6 -and (Get-PSDrive C).Free -lt 4GB) { throw 'C: has less than 4 GiB free.' }
+    if ($Download -and !(Test-Path -LiteralPath $ModelPath)) {
+        if ([IO.Path]::GetPathRoot($ModelPath) -ne 'C:\') { throw 'Expected C: for the E6 model store.' }
+        $partial = "$ModelPath.partial"
+        if (Test-Path -LiteralPath $partial) { throw 'Review the existing partial file first.' }
+        $free = (Get-PSDrive C).Free
+        if ($free -lt $candidate.bytes + 4GB) { throw 'Download would leave less than 4 GiB free on C:.' }
+        [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($ModelPath)) | Out-Null
+        Invoke-WebRequest -Uri $candidate.download_url -OutFile $partial -ErrorAction Stop
+        Assert-SmallModelFile $candidate $partial -Hash
+        if ((Get-PSDrive C).Free -lt 4GB) { throw 'Review disk space before continuing.' }
+        [IO.File]::Move($partial,$ModelPath)
+    }
     Assert-SmallModelFile $candidate $ModelPath -Hash
     [IO.Directory]::CreateDirectory($preparedFolder)|Out-Null
     $item=Get-Item -LiteralPath $ModelPath
@@ -319,17 +420,23 @@ try{
     $self=[Diagnostics.Process]::GetCurrentProcess();$script:clock=[Diagnostics.Stopwatch]::StartNew();$script:nextSample=0.0;$script:minimumAvailable=[double]::PositiveInfinity;$script:phase='before_start'
     $script:samples=[IO.StreamWriter]::new([IO.File]::Open((Join-Path $runRoot 'samples.jsonl'),[IO.FileMode]::CreateNew,[IO.FileAccess]::Write,[IO.FileShare]::Read),[Text.UTF8Encoding]::new($false));$script:samples.AutoFlush=$true
     $before=Sample-Now -Force;$row.availableBeforeBytes=$before.availableBytes
+    if ($E6) {
+        $row.fitForecast = Get-E6Forecast $before.availableBytes $manifest
+        Write-NewJson @{availableBeforeBytes=$before.availableBytes;prediction=$row.fitForecast;
+            fitsFromMiB=$manifest.fits_from_mib;doesNotFitBelowMiB=$manifest.does_not_fit_below_mib} (Join-Path $runRoot 'prelaunch.json')
+    }
     $listener=[Net.Sockets.TcpListener]::new([Net.IPAddress]::Loopback,0);$listener.Start();$port=$listener.LocalEndpoint.Port;$listener.Stop()
     $arguments=Get-ThreadArguments $capture.arguments $prepared.modelPath $port $manifest
     $executable=Join-Path $WorkRoot 'runtime-cpu/llama-server.exe'
     Write-NewJson @{executable=$executable;arguments=$arguments;sourceCaptureSha256=(Get-FileHash $capturePath).Hash} (Join-Path $runRoot 'command.json')
     $handler=[Net.Http.SocketsHttpHandler]::new();$handler.UseProxy=$false;$handler.AllowAutoRedirect=$false;$client=[Net.Http.HttpClient]::new($handler);$client.BaseAddress=[Uri]"http://127.0.0.1:$port/";$client.Timeout=[Threading.Timeout]::InfiniteTimeSpan
     $script:phase='load';$start=$script:clock.Elapsed.TotalSeconds;$script:server=[NativeStudyServer]::new($executable,$arguments,$runRoot);$healthy=$false
-    while($script:clock.Elapsed.TotalSeconds-$start -lt 30){try{$health=Request-Json '/health' $null 1;if($health.status -eq 'ok'){$healthy=$true;break}}catch{if($_.Exception.Message -match 'memory_floor|server_exited'){throw}};Sample-Now|Out-Null;[Threading.Thread]::Sleep(100)}
+    if ($E6) { Wait-ResidencyHealth $start; $healthy=$true }
+    while(!$healthy -and $script:clock.Elapsed.TotalSeconds-$start -lt 30){try{$health=Request-Json '/health' $null 1;if($health.status -eq 'ok'){$healthy=$true;break}}catch{if($_.Exception.Message -match 'memory_floor|server_exited'){throw}};Sample-Now|Out-Null;[Threading.Thread]::Sleep(100)}
     if(-not $healthy){throw 'deadline:startup_30_seconds'}
     $row.healthReadySeconds=$script:clock.Elapsed.TotalSeconds-$start;$afterLoad=Sample-Now -Force;$row.afterLoadWorkingSetBytes=$afterLoad.workingSetBytes;$row.afterLoadPrivateBytes=$afterLoad.privateBytes
     # One independent, cold-history request. Use the model's actual chat template.
-    if($SettingsBlock){
+    if($SettingsBlock -or $E6){
         $script:phase='count_long_prompt'
         $body=Get-Content -LiteralPath $referenceRequest -Raw -Encoding utf8|ConvertFrom-Json -AsHashtable
         $count=Request-Json '/v1/chat/completions/input_tokens' $body 30
@@ -360,12 +467,18 @@ try{
     }
     if($bestCount -lt 3072){throw 'Long input outside target range'}
     }
-    Write-NewJson $body (Join-Path $runRoot 'request.json')
+    if ($E6) { [IO.File]::Copy($referenceRequest,(Join-Path $runRoot 'request.json')) }
+    else { Write-NewJson $body (Join-Path $runRoot 'request.json') }
     $row.inputTokens=$bestCount
     Write-Host "Starting chat request with $bestCount input tokens."
     $request=[Net.Http.HttpRequestMessage]::new([Net.Http.HttpMethod]::Post,'/v1/chat/completions')
     $request.Headers.Accept.ParseAdd('text/event-stream')
-    $request.Content=[Net.Http.StringContent]::new(($body|ConvertTo-Json -Depth 8 -Compress),[Text.Encoding]::UTF8,'application/json')
+    if ($E6) {
+        $request.Content = [Net.Http.ByteArrayContent]::new([IO.File]::ReadAllBytes($referenceRequest))
+        $request.Content.Headers.ContentType = [Net.Http.Headers.MediaTypeHeaderValue]::new('application/json')
+    } else {
+        $request.Content=[Net.Http.StringContent]::new(($body|ConvertTo-Json -Depth 8 -Compress),[Text.Encoding]::UTF8,'application/json')
+    }
     $response=$null; $reader=$null; $writer=$null
     $script:phase='prefill'; Sample-Now -Force|Out-Null
     $start=$script:clock.Elapsed.TotalSeconds
@@ -414,7 +527,8 @@ try{
     if(!$timing -or $timing.prompt_n -ne $bestCount -or $timing.cache_n -ne 0 -or
        $timing.prompt_ms -le 0 -or $timing.predicted_ms -le 0){throw 'Check prompt coverage and timings'}
     $row.predictedTokens=$timing.predicted_n
-    $minimumTokens=if($DecodeBlock){256}else{32}
+    $minimumTokens=if($E6){1}elseif($DecodeBlock){256}else{32}
+    if ($E6 -and $timing.predicted_n -gt 128) { throw 'E6 answer limit exceeded.' }
     if($DecodeBlock -and $timing.predicted_n -gt 384){throw 'Answer limit exceeded'}
     $row.outcome=if($row.responseNonempty -and $finish -in @('stop','length') -and $timing.predicted_n -ge $minimumTokens){'completed'}else{'completed-decode-coverage-insufficient'}
 }catch{$row.reason=$_.Exception.Message;$row.outcome=if($row.reason -match 'memory_floor'){'stopped-low-memory'}elseif($row.reason -match 'deadline|cancelled|canceled'){'stopped-deadline'}else{'failed'}}finally{
@@ -430,19 +544,38 @@ try{
         if($row.outcome -eq 'completed' -and $row.allocations.allocationCaptureStatus -ne 'reported-components-extracted'){$row.outcome='completed-allocation-incomplete-needs-review'}
         $row.predictionMatches=@{kv=($null -ne $row.allocations.values.kvMiB -and [math]::Abs($row.allocations.values.kvMiB-$prediction.kv_mib) -le 0.0051);
             baseRecurrent=($null -ne $row.allocations.values.recurrentMiB -and [math]::Abs($row.allocations.values.recurrentMiB-$prediction.base_recurrent_mib) -le 0.0051)}
-        $row.repackCheck=Get-RepackReportStatus $RepackMode $row.allocations.values.repackMiB
+        if ($E6) {
+            $actual = $row.allocations.values.repackMiB
+            $expected = $prediction.repack_mib
+            $row.repackCheck = if ($expected -eq 0) {
+                Get-RepackReportStatus 'off' $actual
+            } elseif ($null -ne $actual -and [math]::Abs($actual-$expected) -le 0.01) {
+                'expected-buffer-reported'
+            } else { 'unexpected-repack-report' }
+        } else {
+            $row.repackCheck=Get-RepackReportStatus $RepackMode $row.allocations.values.repackMiB
+        }
         if($row.outcome -ceq 'completed' -and ($row.repackCheck -ceq 'unexpected-repack-report' -or -not $row.predictionMatches.kv -or -not $row.predictionMatches.baseRecurrent)){$row.outcome='completed-allocation-mismatch-needs-review'}
         Write-NewJson $row (Join-Path $runRoot 'summary.json')
-        Write-NewJson @{sessionId=$SessionId;endedUtc=[DateTimeOffset]::UtcNow.ToString('o');outcome=$row.outcome;powerGuardReleased=$power.released;scope=$(if($SettingsBlock){'E4 and E10 native settings study'}else{'E10 native chat thread study'})} (Join-Path $sessionRoot 'session-end.json')
+        Write-NewJson @{sessionId=$SessionId;endedUtc=[DateTimeOffset]::UtcNow.ToString('o');outcome=$row.outcome;powerGuardReleased=$power.released;scope=$(if($E6){'E6 native memory forecast'}elseif($SettingsBlock){'E4 and E10 native settings study'}else{'E10 native chat thread study'})} (Join-Path $sessionRoot 'session-end.json')
         $power.endedUtc=[DateTimeOffset]::UtcNow.ToString('o');[IO.File]::WriteAllText($guardPath,($power|ConvertTo-Json -Depth 8)+[Environment]::NewLine,[Text.UTF8Encoding]::new($false))
     }
 
 }
-Write-Output "Finished E10 ${SessionId}: $($row.outcome). Reason: $($row.reason). Review $sessionRoot before another run."
-if($row.outcome -ne 'completed'){throw 'E10 thread study needs review; do not retry the same ID.'}
+Write-Output "Finished $(if($E6){'E6'}else{'E10'}) ${SessionId}: $($row.outcome). Reason: $($row.reason). Review $sessionRoot before another run."
+if($row.outcome -ne 'completed'){throw 'Study needs review; do not retry the same ID.'}
 
 }
 if(!$RequireFreshRestart){throw 'Specify -RequireFreshRestart'}
+if ($E6 -and (Get-PSDrive C).Free -lt 4GB) { throw 'C: has less than 4 GiB free.' }
+if ($E6 -and $E6 -gt 123) {
+    $previous = Get-Item -Path "$repository/experiments/manifests/8gb-windows-laptop/runs/NATIVE-8GB-E6-*-$($E6-1).run-manifest.json"
+    $priorPlan = Get-Content -LiteralPath $previous.FullName -Raw | ConvertFrom-Json
+    $priorResult = Join-Path $WorkRoot "results/$($priorPlan.run_id)/session-end.json"
+    if (!(Test-Path -LiteralPath $priorResult) -or (Get-Content -LiteralPath $priorResult -Raw | ConvertFrom-Json).outcome -cne 'completed') {
+        throw 'Review the previous E6 run before continuing.'
+    }
+}
 if($SettingsBlock -and $DecodeBlock){throw 'Choose one block type'}
 $blockName=if($SettingsBlock){$SettingsBlock}else{$DecodeBlock}
 if($blockName){
