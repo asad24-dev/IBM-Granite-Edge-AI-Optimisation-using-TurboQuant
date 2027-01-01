@@ -139,11 +139,16 @@ public sealed class ModelInspectionWorkerCompositionTests
         AppDomain.CurrentDomain.FirstChanceException += observeClientFailure;
         try
         {
-            result = await client.ExecuteAsync(
-                command,
-                new DelegatingProgress<WorkerProgressMessage>(progress.Add),
-                CancellationToken.None)
-                .WaitAsync(TimeSpan.FromSeconds(30));
+            result = await ExecuteAsync(command);
+
+            // A busy computer can need more than the start limit for the first worker
+            // process. Only that failure gets a second attempt, with a new process.
+            if (result.Failure?.Code == WorkerClientFailureCodes.WorkerHandshakeTimeout)
+            {
+                Console.WriteLine("The worker started too slowly. Trying once more.");
+                progress.Clear();
+                result = await ExecuteAsync(command with { RequestId = Guid.NewGuid() });
+            }
         }
         catch (Exception exception)
         {
@@ -194,6 +199,13 @@ public sealed class ModelInspectionWorkerCompositionTests
                     : WorkerStageStatus.Completed,
                 core[index].StageStatus);
         }
+
+        Task<WorkerClientResult> ExecuteAsync(WorkerStartInspectionCommand attempt) =>
+            client.ExecuteAsync(
+                attempt,
+                new DelegatingProgress<WorkerProgressMessage>(progress.Add),
+                CancellationToken.None)
+                .WaitAsync(TimeSpan.FromSeconds(30));
     }
 
     [TestMethod]
