@@ -1605,3 +1605,11 @@ The answers contained 94 and 119 tokens respectively.
 All seven E6 sessions finished. Five Fits predictions were correct,
 one Does not fit prediction was wrong and one Tight result was unscored.
 All seven memory comparisons stayed within the frozen tolerances.
+
+### Other tools on the E6 files, 2 January 2027
+
+Offline work. No new inference. The estimates that six methods gave on 29 December are now
+[next to the E6 results](../../experiments/processed-results/8gb-windows-laptop/native-tool-comparison/README.md#results-on-the-new-files-mib).
+For RAM after loading, our calculator was within 1 MiB on all six files. The largest errors
+of the others were between 877 MiB (llmfit) and 2,826 MiB (`--fit`). None of them
+counts the repacked copy. Our calculator was made for these models and this engine.

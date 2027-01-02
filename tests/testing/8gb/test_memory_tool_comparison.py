@@ -94,6 +94,26 @@ class PublishedResultTests(unittest.TestCase):
         summary = json.loads((RESULTS / 'native-tool-comparison/summary.json').read_text(encoding='utf-8'))
         self.assertEqual(tools.build_summary(rows), summary)
 
+    def test_e6_table_has_the_saved_estimates_and_the_measured_values(self):
+        def table(name):
+            with open(RESULTS / 'native-tool-comparison' / name, newline='', encoding='utf-8') as stream:
+                return list(csv.DictReader(stream))
+
+        saved = {row['file']: row for row in table('comparison.csv') if row['sessions'] == '0'}
+        results = table('e6-results.csv')
+        self.assertEqual({row['file'] for row in results}, set(saved))
+        for row in results:
+            path, = (ROOT / 'experiments/manifests/8gb-windows-laptop/runs').glob(
+                f"NATIVE-8GB-E6-*-{row['run']}.run-manifest.json")
+            run = json.loads(path.read_text(encoding='utf-8'))
+            self.assertEqual((run['model_file'], run['repack_mode']), (row['file'], 'on'))
+            measured = dict(measured='afterLoadWorkingSetBytes', private_measured='afterLoadPrivateBytes')
+            for column, value in row.items():
+                if column in measured:
+                    self.assertEqual(float(value), round(run['observations'][measured[column]] / 1024 ** 2, 1))
+                elif column != 'run':
+                    self.assertEqual(value, saved[row['file']][column])
+
 
 if __name__ == '__main__':
     unittest.main()
