@@ -30,7 +30,8 @@ that both versions agree, not that the rules are right.
 
 - `other_private` was fitted to saved runs of three of these files, and `other_in_ram` to
   runs of five.
-- The other six files have not been run on the 8 GB laptop. E6 will test them.
+- The other six files had not been run on the 8 GB laptop when this was saved. The
+  [E6 results](../native-e6-forecast/README.md) came later.
 - Micro-batch 64 with flash attention on had been measured only for H-Micro Q3_K_M. H-1B
   Q4_K_M and H-350M Q4_K_M were [measured later](../native-batch-flash/README.md#small-model-checks-at-64on).
   The other eight rows of that table follow from the rules.
